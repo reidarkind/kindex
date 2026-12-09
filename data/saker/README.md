@@ -1,0 +1,67 @@
+# Saksbiblioteket
+
+## Kindex-regelen for beslutning
+
+Regelen gir `kindex.beslutning` for den meldte transaksjonen (det første scenariet i saken). Den ligger i motoren som `vurderSak(sak, { sprak?, terskelsett? })` i `motor/src/saksvurdering.ts`, som også gir begrunnelsene (kriteriene som slo til, med tallene) og nøkkeltallene per scenario. `kontroller.ts` og saksbiblioteket i webflaten bruker den samme funksjonen.
+
+**Terskelsettet** er det som gjaldt da vedtaket ble fattet (`sakensTerskelsett`): saker i USA (land `US`, FTC eller DOJ) bruker `usa2010` før 2023 og `usa2023` fra 2023; andre (EU, EØS, Norge) bruker `eu2004` før 2027 og `eu2026` fra 2027. `usa2010` brukes også for saker før 2010 (AT&T 1982); eldre retningslinjer er ikke lagt inn. For de amerikanske settene regnes «innenfor trygg havn» som verken presumpsjon eller «warrant scrutiny». Settet kan overstyres med `valg.terskelsett`.
+
+**Grunnlag for inngrep** (`grunnlag_for_inngrep`) når minst én av disse holder:
+
+1. *Horisontalt:* et fusjonssteg er utenfor terskelsettets trygge havner **og** simulert andelsvektet snittprisendring på leddet ved sentrale parametre er over 5 %.
+2. *Vertikalt:* scenariet gir nye døde lenker, eller rivalenes kundemøtte HHI etter scenariet er over 2 500 og høyere enn før. Rivalene er kundene på ledd t + 1 som ikke tilhører et konsern som finnes på begge sider av leddparet (de integrerte).
+3. *Umulig lukking:* lukkingen kan ikke oppfylles med andelene, fordi rivalene da mangler leverandører med nok volum (motoren gir `ingen_tillatt_kobling`). Det er det sterkeste vertikale signalet: rivalene kan ikke betjenes uten den integrerte leverandøren.
+
+**Ingen grunn til inngrep** (`ingen_grunn_til_inngrep`) når alle disse holder:
+
+- alle fusjonsstegene er innenfor en horisontal trygg havn i terskelsettet;
+- scenariet stenger ingen lenker (ingen eksklusivavtale, leveringsnekt, vertikal integrasjon med lukking eller tilgangssteg som senker en verdi);
+- hvert vertikalt integrasjonssteg er innenfor den ikke-horisontale trygge havnen (EUs retningslinjer 2008 pkt. 25, 2026 pkt. 223): hver part under 30 % og HHI under 2 000 på begge ledd (HHI på de observerte andelene).
+
+**Bør undersøkes** (`bor_undersokes`) ellers, for eksempel utenfor trygg havn med simulert snittpris på høyst 5 %, fusjon på et ledd med ukjent konkurranseform (der simuleres ingenting, f.eks. et innkjøpsledd), lukking uten døde lenker og uten rival-HHI over 2 500, eller vertikal integrasjon utenfor pkt. 223 uten lukking.
+
+**Oppsplitting og atferd.** For saker der myndigheten vurderte en eksisterende struktur (sakstype `oppsplitting` eller `atferd`), brukes regelen på kjeden før, altså status quo: stengte lenker som gir døde lenker eller rivalenes kundemøtte HHI over 2 500, gir `grunnlag_for_inngrep`; integrerte konsern innenfor pkt. 223 og ingen stengte lenker gir `ingen_grunn_til_inngrep`; ellers `bor_undersokes`. Ulik pris for tilgang (friksjon) er ikke stengning og fanges bare på friksjonsnivået, som krever strømdata.
+
+**Vertikale saker.** Det meldte scenariet legger inn den lukkingen myndigheten undersøkte (skadeteorien, typisk `lukking: 'salg'` for innsatsfaktorlukking), fordi regelen tester *evnen* til lukking. Insentivet vurderes ikke. Vedtaksscenariet viser integrasjonen slik den ble godkjent (f.eks. `lukking: 'ingen'` med leveringsplikt). Der myndigheten ikke undersøkte lukking, er det meldte scenariet integrasjon uten lukking.
+
+### Simuleringen bak regelen
+
+- `simulerFusjon` på leddet med leddets konkurranseform og parameterspenn. Sakene bruker logit med ε 2–4 (sentralt 2,5) og S₀ 2–30 % (sentralt 10 %), som dagligvarekatalogen, med mindre saken sier noe annet.
+- Den uobserverte resten (dekningsgrad under 1) legges inn som mange små aktører på høyst 1 % hver. Motoren ville ellers skalert de observerte andelene opp, og dermed partene.
+- Tapet regnes som prosent av omsetningen i markedet (markedsstørrelse 100), og i mill. kr der leddet har `markedsstorrelseMnok`.
+- Partenes egen prisendring (andelsvektet) regnes med `simulerLogit` i hvert punkt i rutenettet og ved sentrale verdier.
+
+### Forbehold
+
+- ΔK brukes aldri om fusjoner. Fusjoner måles med ΔHHI og simulering.
+- Simuleringen holder kostnadene faste: ingen synergier, ingen nyetablering, ingen koordinerte virkninger.
+- Regelen ser bare på tallene. Myndighetene vurderer i tillegg lokale markeder, kjøpermakt, innovasjon, synergier og «failing firm». Uenighet mellom regelen og myndigheten er et signal, ikke en dom.
+
+## Filene
+
+| Fil | Innhold |
+| --- | --- |
+| `saker/<id>.ts` | Én sak som `Sak` (motor/src/modell.ts). `tsc` kontrollerer typen. |
+| `saker/index.ts` | Listen over sakene. |
+| `hjelp.ts` | Hjelpere for kilder, aktører og standard parameterspenn. |
+| `bygg.ts` | Skriver `web/public/saker/<id>.json` og `web/public/saker/index.json`. |
+| `kontroller.ts` | Kontrollerer JSON-filene (format, kilder og henvisninger, scenariosteg mot aktørene), kjører `analyser`, `sammenlign` og `simulerFusjon`, og regner Kindex-beslutningen. Feiler hvis beslutningen i filen avviker fra regelen. |
+
+```sh
+npx tsc -p data/saker            # typekontroll av sakene
+npx tsx data/saker/bygg.ts       # skriv JSON
+npx tsx data/saker/kontroller.ts # kontroller og regn nøkkeltall (én sak: legg til id-en)
+```
+
+## Kilder
+
+Hver sak har alle kilder i `kilder` med id K1, K2, … Tekstene viser til dem med `[K1]` eller `[K1, K4]`, med samme id-er på norsk og engelsk. Kilder på aktører, ledd, myndighetens tall og `etterpa.kilder` har id og finnes i `kilder`. Kontrollskriptet feiler når en henvisning mangler, en kilde ikke er brukt, eller en tekst med faktapåstander (sammendrag, vurdering, etterpå, dom) er uten henvisning. Kindex-tallene regnes av motoren og har ingen ekstern kilde, men inndataene har.
+
+## Modellering av tiltak
+
+Tiltakene i vedtakene legges inn med scenariostegene i motoren:
+
+- Salg av en del av virksomheten: `{ type: 'salg', ledd, selger, kjoper, andel, navn? }` flytter `andel` av leddet fra selgeren til en eksisterende eller ny aktør. Coop/ICA: 0,9 poeng til NorgesGruppen og 0,8 til Bunnpris (93 butikker etter butikkantall), og 1,7 poeng fra Coops grossist til ASKO. TeliaSonera/Tele2: 1,9 % fra Telia til ICE (Network Norways kundebase), som gir tilsynets tabell eksakt.
+- Salg av hele den overlappende virksomheten i markedet: fusjonen tas ikke med i vedtaksscenariet, eller kjøperen overtar med `exit` (`til`).
+- Oppsplitting: `{ type: 'oppsplitting', ledd, aktor, nye, t?, tilgang? }` deler en aktør i uavhengige enheter. Med `t` er oppsplittingen vertikal: enhetene står utenfor konsernet, og eierbindingene over leddpar t fjernes. AT&T: de lokale Bell-selskapene skilles fra AT&T (én enhet, fordi de sju regionale selskapene hadde hver sin region). Microsoft: Internet Explorer skilles fra Windows. I begge sakene var rivalenes lenker formelt åpne, så HHI og K er uendret; det som forsvinner, er internvolumet. Forskjellen i vilkår for tilgang ligger på friksjonsnivået og krever strømdata.
+- Simuleringen gjelder fusjonen alene. Salg som tiltak endrer andelene og HHI, men prisvirkningen av salget simuleres ikke.

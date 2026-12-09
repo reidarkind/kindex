@@ -1,0 +1,199 @@
+"""Felles hjelpere for katalogbyggingen: kilder, andelsanslag.csv, Brreg-oppslag, validering og skriving.
+
+Formatet som skrives, er definert i motor/src/modell.ts (Kjede, Katalog, Katalogkjede).
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import math
+import re
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROT = Path(__file__).resolve().parents[2]
+DATA = ROT / "data"
+RAW = DATA / "raw"
+UT = ROT / "web" / "public" / "katalog"
+
+TOLERANSE = 0.005
+MALEGRUNNLAG = {"volum", "omsetning", "abonnement", "trafikk", "annet"}
+KONKURRANSEFORMER = {"cournot", "logit", "ces", "ukjent"}
+RESTANTAKELSER = {"atomistisk", "en_aktor", "som_observert"}
+TILGANGSTYPER = {"eksklusiv_selgerkrav", "eksklusiv_kjoperkrav", "leveringsnekt", "eierbinding", "friksjon", "annet"}
+
+
+def kilde(tekst: str, url: str | None = None, dato: str | int | None = None, merknad: str | None = None) -> dict:
+    k: dict = {"tekst": tekst}
+    if url:
+        k["url"] = url
+    if dato is not None:
+        k["dato"] = str(dato)
+    if merknad:
+        k["merknad"] = merknad
+    return k
+
+
+def slug(tekst: str) -> str:
+    t = tekst.lower()
+    for a, b in (("æ", "ae"), ("ø", "o"), ("å", "a"), ("é", "e"), ("ü", "u"), ("ö", "o"), ("ä", "a")):
+        t = t.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+# ---------------------------------------------------------------- andelsanslag.csv
+
+def les_andelsanslag() -> list[dict]:
+    with open(DATA / "andelsanslag.csv", encoding="utf-8") as f:
+        return list(csv.DictReader(f, delimiter=";"))
+
+
+def rad_kilde(r: dict, merknad: str | None = None) -> dict:
+    tekst = r["dokument"]
+    if r.get("opprinnelig_kilde"):
+        tekst += f" ({r['opprinnelig_kilde']})"
+    m = "; ".join(x for x in (r.get("merknad") or "", merknad or "") if x)
+    return kilde(tekst, r.get("url") or None, r.get("aar"), m or None)
+
+
+def tall(verdi: str) -> float:
+    return float(verdi.replace(",", ".").strip())
+
+
+# ---------------------------------------------------------------- Brreg
+
+BRREG_CACHE = RAW / "brreg_navn.json"
+
+
+def brreg_navn(orgnr: list[str]) -> dict[str, dict]:
+    """Slår opp navn (og historiske navn) i Enhetsregisteret. Mellomlagres i data/raw/brreg_navn.json."""
+    cache: dict[str, dict] = {}
+    if BRREG_CACHE.exists():
+        cache = json.loads(BRREG_CACHE.read_text(encoding="utf-8"))
+    mangler = [o for o in set(orgnr) if o and re.fullmatch(r"\d{9}", o) and o not in cache]
+
+    def hent(o: str) -> tuple[str, dict]:
+        for sti in ("enheter", "underenheter"):
+            url = f"https://data.brreg.no/enhetsregisteret/api/{sti}/{o}"
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "application/json"}),
+                                            timeout=30) as r:
+                    j = json.load(r)
+            except urllib.error.HTTPError as e:
+                if e.code == 410:
+                    j = json.load(e)
+                else:
+                    continue
+            except Exception:
+                continue
+            if j.get("navn"):
+                return o, {"navn": j["navn"], "historiskeNavn": j.get("historiskeNavn", []),
+                           "overordnet": j.get("overordnetEnhet")}
+        return o, {}
+
+    if mangler:
+        print(f"  Brreg-oppslag for {len(mangler)} organisasjonsnumre", flush=True)
+        with ThreadPoolExecutor(8) as ex:
+            for o, v in ex.map(hent, mangler):
+                cache[o] = v
+        BRREG_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        BRREG_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")
+    return cache
+
+
+def navn_i_aar(info: dict, aar: int) -> str | None:
+    """Navnet enheten hadde midt i året, hvis historikken sier noe; ellers dagens navn."""
+    if not info:
+        return None
+    dato = f"{aar}-07-01"
+    for h in info.get("historiskeNavn", []):
+        fra, til = (h.get("fraDato") or "")[:10], (h.get("tilDato") or "")[:10]
+        if (not fra or fra <= dato) and (not til or dato < til):
+            return h["navn"]
+    return info["navn"]
+
+
+# ---------------------------------------------------------------- validering
+
+def valider(kj: dict) -> list[str]:
+    feil: list[str] = []
+    navn = f"{kj.get('id')}/{kj.get('aar')}"
+    for felt in ("id", "navn", "aar", "ledd", "leddpar"):
+        if felt not in kj:
+            feil.append(f"{navn}: mangler {felt}")
+    if feil:
+        return feil
+    ledd = kj["ledd"]
+    if len(kj["leddpar"]) != len(ledd) - 1:
+        feil.append(f"{navn}: leddpar.length {len(kj['leddpar'])} ≠ ledd.length − 1 ({len(ledd) - 1})")
+    if len({l["id"] for l in ledd}) != len(ledd):
+        feil.append(f"{navn}: ledd-id-er er ikke unike")
+    idsett = []
+    for l in ledd:
+        ln = f"{navn}/{l['id']}"
+        ids = [a["id"] for a in l["aktorer"]]
+        if len(set(ids)) != len(ids):
+            dup = sorted({i for i in ids if ids.count(i) > 1})
+            feil.append(f"{ln}: aktør-id-er er ikke unike: {dup[:5]}")
+        idsett.append(set(ids))
+        if l["malegrunnlag"] not in MALEGRUNNLAG:
+            feil.append(f"{ln}: ukjent målegrunnlag {l['malegrunnlag']}")
+        if l["konkurranseform"] not in KONKURRANSEFORMER:
+            feil.append(f"{ln}: ukjent konkurranseform {l['konkurranseform']}")
+        if l.get("restantakelse") and l["restantakelse"] not in RESTANTAKELSER:
+            feil.append(f"{ln}: ukjent restantakelse")
+        s = 0.0
+        for a in l["aktorer"]:
+            v = a.get("andel")
+            if not isinstance(v, (int, float)) or math.isnan(v) or v < 0 or v > 1:
+                feil.append(f"{ln}/{a['id']}: andel {v} utenfor [0, 1]")
+            else:
+                s += v
+        if s > 1 + TOLERANSE:
+            feil.append(f"{ln}: sum andeler {s:.4f} > 1")
+        d = l.get("dekningsgrad")
+        if d is not None and (d < 0 or d > 1 or abs(d - s) > TOLERANSE):
+            feil.append(f"{ln}: dekningsgrad {d} stemmer ikke med sum andeler {s:.4f}")
+        if sum(1 for a in l["aktorer"] if a.get("import")) > 1:
+            feil.append(f"{ln}: mer enn én importaktør")
+        if l.get("antallTak") is not None and l["antallTak"] < len(l["aktorer"]):
+            feil.append(f"{ln}: antallTak {l['antallTak']} < antall aktører {len(l['aktorer'])}")
+        for p in ("parameter", "utenforandel"):
+            if l.get(p) and l[p]["min"] > l[p]["max"]:
+                feil.append(f"{ln}: {p} min > max")
+    for i, lp in enumerate(kj["leddpar"]):
+        if lp.get("t") != i:
+            feil.append(f"{navn}: leddpar[{i}].t = {lp.get('t')}")
+            continue
+        if i + 1 >= len(idsett):
+            continue
+        for tg in lp.get("tilgang", []):
+            if tg["fra"] not in idsett[i] or tg["til"] not in idsett[i + 1]:
+                feil.append(f"{navn}: tilgang {tg['fra']} → {tg['til']} viser til ukjent aktør")
+            if not 0 <= tg["verdi"] <= 1:
+                feil.append(f"{navn}: tilgang {tg['fra']} → {tg['til']} verdi {tg['verdi']}")
+            if tg.get("type") and tg["type"] not in TILGANGSTYPER:
+                feil.append(f"{navn}: ukjent tilgangstype {tg['type']}")
+        for st in lp.get("strommer", []) or []:
+            if st["fra"] not in idsett[i] or st["til"] not in idsett[i + 1]:
+                feil.append(f"{navn}: strøm {st['fra']} → {st['til']} viser til ukjent aktør")
+            if st["volum"] < 0:
+                feil.append(f"{navn}: negativ strøm")
+    return feil
+
+
+def rund(x: float, n: int = 6) -> float:
+    return float(round(x, n))
+
+
+def skriv_json(sti: Path, obj) -> None:
+    sti.parent.mkdir(parents=True, exist_ok=True)
+    sti.write_text(json.dumps(obj, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def dekning(aktorer: list[dict]) -> float:
+    """Dekningsgraden: summen av andelene, avrundet og begrenset til [0, 1]."""
+    return min(1.0, rund(sum(a["andel"] for a in aktorer)))

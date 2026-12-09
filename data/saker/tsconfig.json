@@ -1,0 +1,9 @@
+{
+  "extends": "../../motor/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "typeRoots": ["../../motor/node_modules/@types", "../../node_modules/@types"]
+  },
+  "include": ["*.ts", "saker/*.ts"]
+}

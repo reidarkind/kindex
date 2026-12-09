@@ -1,0 +1,91 @@
+import type { Sak } from '../../../motor/src/modell.js';
+import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+
+const K = kilder({
+  K1: { tekst: 'Federal Trade Commission, «Statement of Federal Trade Commission’s Acting Director of the Bureau of Competition on the Agency’s Review of Amazon.com, Inc.’s Acquisition of Whole Foods Market Inc.»', url: 'https://www.ftc.gov/news-events/news/press-releases/2017/08/statement-federal-trade-commissions-acting-director-bureau-competition-agencys-review-amazoncom-incs', dato: '2017-08-23' },
+  K2: { tekst: 'CNBC, «Amazon and Whole Foods control only a sliver of the grocery market — for now» (GlobalData-tall)', url: 'https://www.cnbc.com/2017/06/16/amazon-whole-foods-control-only-sliver-of-the-grocery-market-for-now.html', dato: '2017-06-16' },
+  K3: { tekst: 'The Motley Fool, «Are Whole Foods Prices Really Lower Under Amazon?» (Gordon Haskett-kurven)', url: 'https://www.fool.com/investing/2018/09/14/are-whole-foods-prices-really-lower-under-amazon.aspx', dato: '2018-09-14' },
+  K4: { tekst: 'Transport Topics / Bloomberg, «Two Years After Amazon Deal, Whole Foods Is Just $10 Cheaper»', url: 'https://ttnews.com/articles/two-years-after-amazon-deal-whole-foods-just-10-cheaper', dato: '2019-07-10' },
+});
+const m = ref(K.K2, 'GlobalData, andel av dagligvaresalget i USA 2017, gjengitt av CNBC. Ikke tall fra FTC.');
+
+export const sak: Sak = {
+  id: 'amazon-wholefoods-2017',
+  tittel: to('Amazon / Whole Foods', 'Amazon / Whole Foods'),
+  myndighet: 'ftc',
+  aar: 2017,
+  dato: '2017-08-23',
+  land: 'US',
+  sakstype: 'horisontal_fusjon',
+  utfall: 'godkjent',
+  marked: to('Dagligvarehandel i USA; FTC publiserte ingen markedsavgrensning [K1].', 'Grocery retail in the US; the FTC published no market definition [K1].'),
+  sammendrag: to(
+    'Amazon kjøpte Whole Foods Market for om lag 13,7 mrd. dollar. FTC avsluttet gjennomgangen 23. august 2017 uten å be om mer informasjon («second request») [K1].',
+    'Amazon acquired Whole Foods Market for about $13.7bn. The FTC closed its review on 23 August 2017 without a second request [K1].',
+  ),
+  vurdering: to(
+    'FTC uttalte at den etter undersøkelsen ikke ville forfølge saken videre etter Clayton Act § 7 eller FTC Act § 5, og publiserte ingen andeler eller HHI [K1]. Analytikere anslo Whole Foods til 1,2 % og Amazon til 0,2 % av dagligvaresalget i USA, mot 14,5 % for Walmart og 7,2 % for Kroger [K2].',
+    'The FTC stated that after its investigation it would not pursue the matter further under Clayton Act section 7 or FTC Act section 5, and published no shares or HHI [K1]. Analysts put Whole Foods at 1.2% and Amazon at 0.2% of US grocery sales, against 14.5% for Walmart and 7.2% for Kroger [K2].',
+  ),
+  myndighetensTall: [
+    { navn: to('FTCs konklusjon', 'FTC conclusion'), verdi: 'ingen videre undersøkelse; ingen tall publisert', kilde: ref(K.K1) },
+    { navn: to('Andeler 2017 (GlobalData): Walmart / Kroger / Whole Foods / Amazon', 'Shares 2017 (GlobalData): Walmart / Kroger / Whole Foods / Amazon'), verdi: '14,5 / 7,2 / 1,2 / 0,2 %', kilde: ref(K.K2) },
+  ],
+  kjede: {
+    id: 'dagligvare-usa-2017',
+    navn: 'Dagligvare USA 2017',
+    aar: 2017,
+    ledd: [
+      {
+        id: 'dagligvare',
+        navn: 'Dagligvarehandel',
+        marked: 'Dagligvarehandel i USA, nasjonalt',
+        aktorer: [
+          { id: 'walmart', navn: 'Walmart', andel: 0.145, kilde: m },
+          { id: 'kroger', navn: 'Kroger', andel: 0.072, kilde: m },
+          { id: 'whole-foods', navn: 'Whole Foods Market', andel: 0.012, kilde: m },
+          { id: 'amazon', navn: 'Amazon', andel: 0.002, kilde: m },
+        ],
+        malegrunnlag: 'omsetning',
+        dekningsgrad: 0.231,
+        restantakelse: 'atomistisk',
+        konkurranseform: 'logit',
+        parameter: LOGIT_EPS,
+        utenforandel: S0_STANDARD,
+        kilde: m,
+      },
+    ],
+    leddpar: [],
+  },
+  scenarier: [
+    { id: 'meldt', navn: to('Meldt transaksjon', 'Notified transaction'), steg: [{ type: 'horisontal_fusjon', ledd: 'dagligvare', aktorer: ['amazon', 'whole-foods'], ny: 'amazon' }], beskrivelse: to('Amazon kjøper Whole Foods [K1].', 'Amazon buys Whole Foods [K1].') },
+    { id: 'vedtaket', navn: to('Vedtaket: godkjent', 'The decision: cleared'), steg: [{ type: 'horisontal_fusjon', ledd: 'dagligvare', aktorer: ['amazon', 'whole-foods'], ny: 'amazon' }], beskrivelse: to('Som meldt [K1].', 'As notified [K1].') },
+  ],
+  etterpa: {
+    tekst: to(
+      'Gordon Haskett fulgte en kurv i én Whole Foods-butikk: i september 2018 var den 0,8 % billigere enn ved kunngjøringen i juni 2017, men 1,3 % dyrere enn rett etter de første prisskuttene [K3]. To år etter var kurven om lag 10 dollar billigere for Prime-medlemmer [K4]. Prediksjonen (ingen prisøkning) traff.',
+      'Gordon Haskett tracked a basket in one Whole Foods store: in September 2018 it was 0.8% cheaper than at the announcement in June 2017, but 1.3% more expensive than right after the first price cuts [K3]. Two years on the basket was about $10 cheaper for Prime members [K4]. The prediction (no price increase) was borne out.',
+    ),
+    kilder: [ref(K.K3), ref(K.K4)],
+    dom: { konklusjon: 'bekymring_avkreftet', begrunnelse: to(
+        'Prisene i Whole Foods falt litt, ikke opp [K3, K4]. Målingene gjelder én butikk og er ikke en ex post-studie.',
+        'Whole Foods prices fell slightly rather than rising [K3, K4]. The measurements cover one store and are not an ex post study.',
+      ) },
+  },
+  kindex: { beslutning: 'ingen_grunn_til_inngrep', 
+    prediksjon: to(
+      'ΔHHI under ett punkt (andeler 1,2 % og 0,2 % [K2]), innenfor EUs trygge havner og under terskelen for granskning i USAs retningslinjer fra 2010. Simulering: snittpris 0,0 %, partene +0,1 % (0,1–0,2). Ingen grunn til inngrep; ingen målbar prisvirkning.',
+      'ΔHHI below one point (shares 1.2% and 0.2% [K2]), within the EU safe harbours and below the scrutiny threshold of the 2010 US guidelines. Simulation: average price 0.0%, parties +0.1% (0.1–0.2). No grounds for intervention; no measurable price effect.',
+    ),
+    motMyndigheten: to(
+      'Enig: FTC godkjente uten videre undersøkelse [K1].',
+      'Agrees: the FTC cleared without further investigation [K1].',
+    ),
+   },
+  kilder: K.alle,
+  antakelser: ['Nasjonalt marked; lokale markeder for økologisk dagligvare er ikke modellert.', 'Resten av markedet (76,9 %) er mange små aktører.', 'Logit med ε 2–4 og utenforandel 2–30 %.'],
+  datakvalitet: to(
+    'FTC publiserte ingen tall [K1]. Andelene er et analysehus’ anslag gjengitt i pressen [K2].',
+    'The FTC published no figures [K1]. The shares are an analyst firm’s estimates reported in the press [K2].',
+  ),
+};

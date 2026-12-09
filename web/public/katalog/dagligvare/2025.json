@@ -1,0 +1,293 @@
+{
+ "id": "dagligvare",
+ "navn": "Dagligvare: grossist → kjede",
+ "beskrivelse": "Norsk dagligvarehandel på kjedegruppenivå med grossistleddet bundet i siloer.",
+ "aar": 2025,
+ "ledd": [
+  {
+   "id": "grossist",
+   "navn": "Grossist",
+   "marked": "Grossistleddet for dagligvarer til butikk, Norge",
+   "aktorer": [
+    {
+     "id": "asko",
+     "navn": "ASKO",
+     "andel": 0.469,
+     "konsern": "NorgesGruppen",
+     "kilde": {
+      "tekst": "Avledet fra kjedeandelene og silostrukturen",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2025",
+      "merknad": "Anslag: grossistens andel = egen kjedes andel + Bunnpris. Ingen kilde oppgir grossistandeler i dagligvare."
+     }
+    },
+    {
+     "id": "coop-grossist",
+     "navn": "Coop Norge Handel",
+     "andel": 0.292,
+     "konsern": "Coop",
+     "kilde": {
+      "tekst": "Avledet fra kjedeandelene og silostrukturen",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2025",
+      "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+     }
+    },
+    {
+     "id": "rema-distribusjon",
+     "navn": "Rema Distribusjon",
+     "andel": 0.24,
+     "konsern": "Reitan",
+     "kilde": {
+      "tekst": "Avledet fra kjedeandelene og silostrukturen",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2025",
+      "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+     }
+    }
+   ],
+   "malegrunnlag": "omsetning",
+   "dekningsgrad": 1.0,
+   "restantakelse": "atomistisk",
+   "konkurranseform": "ukjent",
+   "kilde": {
+    "tekst": "Avledet fra kjedeandelene (silostrukturen)",
+    "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+    "dato": "2025"
+   }
+  },
+  {
+   "id": "kjede",
+   "navn": "Kjedegruppe (detalj)",
+   "marked": "Dagligvarehandel i butikk, Norge, kjedegruppenivå",
+   "aktorer": [
+    {
+     "id": "ng",
+     "navn": "NorgesGruppen",
+     "andel": 0.435,
+     "kilde": {
+      "tekst": "Konkurransetilsynet Dagligvarerapport 2025, Figur 10 (s. 25) (Konkurransetilsynet (innhentede omsetningstall fra kjedene))",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Dagligvarerapport-2025.pdf",
+      "dato": "2025",
+      "merknad": "KT-def. (fysisk butikksalg, 4 kjeder), svart datalabel, 2022-24 identisk i KT-rapport 2024-25 Fig. 2"
+     },
+     "konsern": "NorgesGruppen"
+    },
+    {
+     "id": "coop",
+     "navn": "Coop",
+     "andel": 0.292,
+     "kilde": {
+      "tekst": "Konkurransetilsynet Dagligvarerapport 2025, Figur 10 (s. 25) (Konkurransetilsynet (innhentede omsetningstall fra kjedene))",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Dagligvarerapport-2025.pdf",
+      "dato": "2025",
+      "merknad": "KT-def. (fysisk butikksalg, 4 kjeder), svart datalabel, 2022-24 identisk i KT-rapport 2024-25 Fig. 2"
+     },
+     "konsern": "Coop"
+    },
+    {
+     "id": "rema",
+     "navn": "Rema 1000 (Reitan)",
+     "andel": 0.24,
+     "kilde": {
+      "tekst": "Konkurransetilsynet Dagligvarerapport 2025, Figur 10 (s. 25) (Konkurransetilsynet (innhentede omsetningstall fra kjedene))",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Dagligvarerapport-2025.pdf",
+      "dato": "2025",
+      "merknad": "KT-def. (fysisk butikksalg, 4 kjeder), svart datalabel, 2022-24 identisk i KT-rapport 2024-25 Fig. 2"
+     },
+     "konsern": "Reitan"
+    },
+    {
+     "id": "bunnpris",
+     "navn": "Bunnpris",
+     "andel": 0.034,
+     "kilde": {
+      "tekst": "Konkurransetilsynet Dagligvarerapport 2025, Figur 10 (s. 25) (Konkurransetilsynet (innhentede omsetningstall fra kjedene))",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Dagligvarerapport-2025.pdf",
+      "dato": "2025",
+      "merknad": "KT-def. (fysisk butikksalg, 4 kjeder), svart datalabel, 2022-24 identisk i KT-rapport 2024-25 Fig. 2"
+     }
+    }
+   ],
+   "malegrunnlag": "omsetning",
+   "dekningsgrad": 1.0,
+   "restantakelse": "atomistisk",
+   "konkurranseform": "logit",
+   "parameter": {
+    "type": "epsilon",
+    "min": 2,
+    "max": 4,
+    "sentral": 2.5
+   },
+   "utenforandel": {
+    "min": 0.02,
+    "max": 0.3,
+    "sentral": 0.1
+   },
+   "kilde": {
+    "tekst": "Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (NIQ)",
+    "url": "https://www.dagligvarehandelen.no/files/2026/06/02/Dagligvarefasiten_2026.pdf",
+    "dato": "2025",
+    "merknad": "siste reviderte NIQ-tall; markedsstørrelse; andelene har egen kilde per aktør"
+   },
+   "markedsstorrelseMnok": 238542.0
+  }
+ ],
+ "leddpar": [
+  {
+   "t": 0,
+   "tilgang": [
+    {
+     "fra": "asko",
+     "til": "ng",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2018",
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+     }
+    },
+    {
+     "fra": "asko",
+     "til": "coop",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2018",
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+     }
+    },
+    {
+     "fra": "asko",
+     "til": "rema",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2018",
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+     }
+    },
+    {
+     "fra": "coop-grossist",
+     "til": "ng",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2018",
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+     }
+    },
+    {
+     "fra": "coop-grossist",
+     "til": "coop",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2018",
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+     }
+    },
+    {
+     "fra": "coop-grossist",
+     "til": "rema",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2018",
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+     }
+    },
+    {
+     "fra": "coop-grossist",
+     "til": "bunnpris",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2018",
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+     }
+    },
+    {
+     "fra": "rema-distribusjon",
+     "til": "ng",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2018",
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+     }
+    },
+    {
+     "fra": "rema-distribusjon",
+     "til": "coop",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2018",
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+     }
+    },
+    {
+     "fra": "rema-distribusjon",
+     "til": "rema",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+      "dato": "2018",
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+     }
+    }
+   ]
+  }
+ ],
+ "kilder": [
+  {
+   "tekst": "Melding Coop/ICA 2014, tabell 4 (Nielsen)",
+   "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
+   "dato": "2014"
+  },
+  {
+   "tekst": "NIQ/Nielsen, Dagligvarefasiten 2015–2022",
+   "url": "https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202022.pdf"
+  },
+  {
+   "tekst": "Konkurransetilsynet, Dagligvarerapport 2025",
+   "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Dagligvarerapport-2025.pdf",
+   "dato": "2026-04"
+  },
+  {
+   "tekst": "Menon for Virke (2018), vedlegg om dagligvaremarkedet",
+   "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
+   "dato": "2018"
+  }
+ ],
+ "antakelser": [
+  "Andelene er omsetningsandeler på kjedegruppenivå, ikke volum.",
+  "Serievalg: 2004 og 2009–2013 fra Nielsen-tabellen i Coop/ICA-meldingen; 2014–2021 fra NIQ/Nielsen Dagligvarefasiten (tradisjonell dagligvare); 2022–2025 fra Konkurransetilsynets egne tall (fysisk butikksalg i de fire kjedene). For 2022–2023 avviker NIQ og tilsynet med høyst 0,2 prosentpoeng. Seriene har ulik definisjon, så små sprang ved 2014 og 2022 kan være definisjonsbrudd.",
+  "«Øvrige» er ikke tatt inn som aktør; resten er dekningsgrad under 1 med atomistisk rest. Fra 2020 dekker kildene bare de fire kjedegruppene.",
+  "Grossistleddet er avledet, ikke målt: hver kjedegruppe eier sin grossist (ASKO, Coop Norge Handel, Rema Distribusjon, ICA Norge), og grossistens andel settes lik egen kjedes andel. Bunnpris har innkjøpsavtale med ASKO (Dagligvarerapport 2025, s. 15) og legges til ASKO alle år, som i Coop/ICA-casen.",
+  "Tilgang: grossist → annen kjedegruppe er stengt (eierbinding). Bunnpris kan kjøpe fra ASKO og Rema Distribusjon (åpne lenker, fordi Bunnpris har vekslet mellom dem), ikke fra Coop (leverer bare til egne butikker) eller ICA (antakelse).",
+  "Leverandørleddet er ikke med: det finnes ingen åpne andeler for leverandører samlet.",
+  "Konkurranseform: kjedeleddet logit med kjedevalgselastisitet ε 2–4 (sentralt 2,5) og utenforandel S₀ 2–30 % (sentralt 10 %) som i Coop/ICA-casen (docs/caser/Coop-ICA_K-analyse.md, tabell kap. 3 og kap. 11). Feltet parameter inneholder ε, ikke α. Grossistleddet ukjent."
+ ]
+}

@@ -1,0 +1,120 @@
+import type { Sak } from '../../../motor/src/modell.js';
+import { kilder, ref, to } from '../hjelp.js';
+
+const K = kilder({
+  K1: { tekst: 'Federal Judicial Center, «The Breakup of “Ma Bell”: United States v. AT&T»', url: 'https://www.fjc.gov/history/spotlight-judicial-history/breakup-ma-bell', dato: '2026' },
+  K2: { tekst: 'FCC, Industry Analysis Division, «Long Distance Market Shares, Fourth Quarter 1998», mars 1999, tabell 3.2 (kopi i Missouri PSC EFIS)', url: 'https://efis.psc.mo.gov/Document/Display/96845', dato: '1999-03' },
+  K3: { tekst: 'Watzinger og Schnitzer, «The Breakup of the Bell System and its Impact on US Innovation», arbeidsnotat', url: 'https://www.monika-schnitzer.com/uploads/4/9/4/1/49415675/watzinger_schnitzer_breakup_of_bell.pdf', dato: '2022' },
+});
+const ld = ref(K.K2, 'Tabell 3.2: inntektsandeler blant fjernsambandsoperatører 1984, året etter at avtalen ble godkjent.');
+
+export const sak: Sak = {
+  id: 'att-1982',
+  tittel: to('United States v. AT&T: oppsplittingen av Bell-systemet', 'United States v. AT&T: the breakup of the Bell System'),
+  myndighet: 'doj',
+  aar: 1982,
+  dato: '1982-08-24',
+  land: 'US',
+  sakstype: 'oppsplitting',
+  utfall: 'oppsplitting_palagt',
+  marked: to('Lokal telefoni, fjernsamband og telefonutstyr i USA [K1].', 'Local telephone service, long-distance service and telephone equipment in the US [K1].'),
+  sammendrag: to(
+    'Justisdepartementet saksøkte AT&T i 1974 for å ha brukt eierskapet til de lokale telefonselskapene til å hemme konkurranse i fjernsamband og utstyr. Partene ble enige i januar 1982 om at AT&T skulle skille ut de lokale selskapene; dommer Greene godkjente avtalen med endringer, og saken ble avsluttet 24. august 1982. Oppsplittingen trådte i kraft 1. januar 1984, med sju regionale «Baby Bells» [K1].',
+    'The Justice Department sued AT&T in 1974 for using its ownership of the local telephone companies to restrain competition in long distance and equipment. In January 1982 the parties agreed that AT&T would divest the local companies; Judge Greene approved the agreement with modifications, and the case was dismissed on 24 August 1982. The breakup took effect on 1 January 1984, with seven regional “Baby Bells” [K1].',
+  ),
+  vurdering: to(
+    'AT&T eide Western Electric, Bell Labs, Long Lines og 22 lokale selskaper [K1]. Konkurrenter som MCI måtte koble seg til AT&Ts lokale sentraler, men de lokale selskapene var ikke forpliktet til å behandle dem likt med Long Lines og kunne ta høyere priser for tilkobling [K1]. Rundt 1974 hadde de lokale Bell-selskapene over 85 % av lokal telefoni, Long Lines 85 % av fjernsambandet og Western Electric 82 % av utstyret [K3].',
+    'AT&T owned Western Electric, Bell Labs, Long Lines and 22 local companies [K1]. Rivals such as MCI had to connect to AT&T’s local exchanges, but the local companies did not have to treat them on an equal basis with Long Lines and could charge them more for connection [K1]. Around 1974 the local Bell companies had over 85% of local service, Long Lines 85% of long distance and Western Electric 82% of equipment [K3].',
+  ),
+  myndighetensTall: [
+    { navn: to('Fjernsamband 1984: AT&T / MCI / Sprint (inntekt)', 'Long distance 1984: AT&T / MCI / Sprint (revenue)'), verdi: '90,1 / 4,5 / 2,7 %; HHI 8 155', kilde: ref(K.K2, 'tabell 3.2') },
+    { navn: to('Lokale Bell-selskaper, andel av lokal telefoni (ca. 1974)', 'Local Bell companies, share of local service (c. 1974)'), verdi: 'over 85 %', kilde: ref(K.K3, 's. 7') },
+  ],
+  kjede: {
+    id: 'telefoni-usa-1984',
+    navn: 'Fjernsamband → lokal aksess, USA 1984',
+    aar: 1984,
+    ledd: [
+      {
+        id: 'fjern',
+        navn: 'Fjernsamband',
+        marked: 'Fjernsamband i USA',
+        aktorer: [
+          { id: 'att', navn: 'AT&T Long Lines', andel: 0.901, konsern: 'AT&T', kilde: ld },
+          { id: 'mci', navn: 'MCI', andel: 0.045, kilde: ld },
+          { id: 'sprint', navn: 'Sprint', andel: 0.027, kilde: ld },
+        ],
+        malegrunnlag: 'omsetning',
+        dekningsgrad: 0.973,
+        restantakelse: 'atomistisk',
+        antallTak: 30,
+        konkurranseform: 'ukjent',
+        kilde: ld,
+      },
+      {
+        id: 'lokal',
+        navn: 'Lokal aksess',
+        marked: 'Lokale telefonnett i USA',
+        aktorer: [{ id: 'bell', navn: 'Lokale Bell-selskaper', andel: 0.85, konsern: 'AT&T', anslatt: true, kilde: ref(K.K3, 's. 7: «over 85 %» rundt 1974; satt til 85 %.') }],
+        malegrunnlag: 'annet',
+        dekningsgrad: 0.85,
+        restantakelse: 'atomistisk',
+        antallTak: 1500,
+        konkurranseform: 'ukjent',
+        kilde: ref(K.K3),
+      },
+    ],
+    leddpar: [{ t: 0, tilgang: [{ fra: 'att', til: 'bell', verdi: 1, type: 'eierbinding', kilde: ref(K.K1) }] }],
+  },
+  scenarier: [
+    { id: 'for', navn: to('Før oppsplittingen', 'Before the breakup'), steg: [], beskrivelse: to('AT&T eier både fjernsambandet og de lokale Bell-selskapene; rivalene kan koble seg til, men på dårligere vilkår [K1].', 'AT&T owns both long distance and the local Bell companies; rivals can connect, but on worse terms [K1].') },
+    {
+      id: 'etter',
+      navn: to('Etter oppsplittingen (1984)', 'After the breakup (1984)'),
+      steg: [
+        {
+          type: 'oppsplitting',
+          ledd: 'lokal',
+          aktor: 'bell',
+          t: 0,
+          nye: [{ id: 'bell', navn: 'Regionale Bell-selskaper (skilt fra AT&T)', andel: 0.85 }],
+        },
+      ],
+      beskrivelse: to(
+        'De lokale selskapene skilles fra AT&T og organiseres i sju regionale selskaper [K1]. Oppsplittingssteget fjerner konsernbindingen over leddparet, så internvolumet mellom AT&T og lokalnettene faller fra om lag 77 % av volumet til null. De sju selskapene dekket hver sin region og er derfor én enhet på det nasjonale lokalleddet; å dele dem i sju ville senket HHI uten at det ble mer konkurranse lokalt. Lenkene fra rivalene var formelt åpne fra før, så HHI og K er uendret. Endringen i vilkårene for tilgang (friksjonsnivået) krever strømdata Kindex ikke har.',
+        'The local companies are separated from AT&T and organised into seven regional companies [K1]. The breakup step removes the group binding across the stage pair, so the internal volume between AT&T and the local networks falls from about 77% of volume to zero. The seven companies each covered their own region and are therefore one unit at the national local stage; splitting them into seven would lower the HHI without adding local competition. The rivals’ links were formally open already, so HHI and K are unchanged. The change in the terms of access (the friction level) needs flow data Kindex does not have.',
+      ),
+    },
+  ],
+  etterpa: {
+    tekst: to(
+      'Etter at de lokale selskapene ble skilt ut og pålagt lik tilgang, falt AT&Ts andel av fjernsambandet fra 90,1 % i 1984 til 44,5 % i 1997, mens MCI vokste til 19,4 %; HHI falt fra 8 155 til 2 508 [K2]. Patenteringen i amerikansk telekom økte med 19 % etter oppsplittingen [K3]. Lokale priser steg, og de regionale selskapene ble etter hvert slått sammen igjen; SBC kjøpte AT&T i 2005 [K1].',
+      'After the local companies were separated and required to give equal access, AT&T’s share of long distance fell from 90.1% in 1984 to 44.5% in 1997, while MCI grew to 19.4%; the HHI fell from 8,155 to 2,508 [K2]. Patenting in US telecom rose by 19% after the breakup [K3]. Local rates rose, and the regional companies were gradually merged again; SBC bought AT&T in 2005 [K1].',
+    ),
+    kilder: [ref(K.K2), ref(K.K3)],
+    dom: { konklusjon: 'bekymring_bekreftet', begrunnelse: to(
+        'Da tilgangen ble lik, tok rivalene over halvparten av fjernsambandet på 13 år [K2], som bekrefter at kontrollen over lokalnettet holdt dem tilbake. Fallet skyldes også teknologi og regulering, og ingen studie skiller virkningene.',
+        'Once access was equal, rivals took more than half of long distance in 13 years [K2], confirming that control of the local network had held them back. The fall also reflects technology and regulation, and no study separates the effects.',
+      ) },
+  },
+  kindex: { beslutning: 'bor_undersokes', 
+    prediksjon: to(
+      'Fjernsambandet har HHI om lag 8 150 og lokalleddet minst 7 225 [K2, K3]. Rivalenes lenker til Bell-selskapene var formelt åpne, så Kindex finner ingen døde lenker. AT&T er integrert langt utenfor den ikke-horisontale trygge havnen: bør undersøkes. Oppsplittingen fjerner internvolumet (om lag 77 % av volumet gikk innen AT&T), men HHI og K er uendret fordi lenkene var åpne. Den ulike tilgangsprisen er friksjon og krever strømdata.',
+      'Long distance has an HHI of about 8,150 and the local stage at least 7,225 [K2, K3]. The rivals’ links to the Bell companies were formally open, so Kindex finds no dead links. AT&T is integrated far outside the non-horizontal safe harbour: should be investigated. The breakup removes the internal volume (about 77% of volume stayed within AT&T), but HHI and K are unchanged because the links were open. The unequal access price is friction and needs flow data.',
+    ),
+    motMyndigheten: to(
+      'Delvis enig: Kindex flagger den integrerte monopolstrukturen, men gir ikke grunnlag for oppsplitting, fordi skadeteorien gjaldt ulike vilkår for tilgang [K1], som Kindex bare ser på friksjonsnivået.',
+      'Partly agrees: Kindex flags the integrated monopoly structure but gives no grounds for a breakup, because the theory of harm concerned unequal terms of access [K1], which Kindex sees only at the friction level.',
+    ),
+   },
+  kilder: K.alle,
+  antakelser: [
+    'To ledd: fjernsamband (inntektsandeler 1984) og lokal aksess (Bell-selskapenes andel rundt 1974). Årene er ulike fordi tallene før 1984 ikke er funnet i primærkilder.',
+    'Rivalenes lenker til Bell-selskapene er åpne (verdi 1): de kunne koble seg til, men til høyere pris. Den ulike prisingen er friksjon, ikke stengning.',
+    'Utstyrsleddet (Western Electric) er ikke modellert.',
+  ],
+  datakvalitet: to(
+    'Fjernsambandsandelene er FCCs egne [K2]. Andelen for de lokale Bell-selskapene er et avrundet tall fra et arbeidsnotat [K3]. Domstolens egne tall er ikke hentet.',
+    'The long-distance shares are the FCC’s own [K2]. The share for the local Bell companies is a rounded figure from a working paper [K3]. The court’s own figures have not been retrieved.',
+  ),
+};

@@ -1,0 +1,38 @@
+name: Lean
+on:
+  push:
+    branches: [main]
+    paths: ['lean/**', '.github/workflows/lean.yml']
+  pull_request:
+    paths: ['lean/**', '.github/workflows/lean.yml']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: lean/.lake
+          key: lake-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+      - run: lake exe cache get
+      - run: lake build
+      - name: Ingen sorry
+        run: "! grep -rn --include=*.lean '\\bsorry\\b' Kindex Kindex.lean"
+      - name: Bare standardaksiomer
+        run: |
+          {
+            echo 'import Kindex'
+            grep -hoE '^(theorem|lemma) [A-Za-z0-9_.]+' Kindex/*.lean | awk '{print "#print axioms Kindex." $2}'
+          } > Aksiomer.lean
+          lake env lean Aksiomer.lean > aksiomer.txt 2>&1 || { cat aksiomer.txt; exit 1; }
+          cat aksiomer.txt
+          if grep -E "depends on axioms" aksiomer.txt | grep -vE "\[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]"; then
+            echo "Ikke-standard aksiomer funnet"; exit 1
+          fi

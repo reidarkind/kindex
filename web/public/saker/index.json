@@ -1,0 +1,220 @@
+{
+ "versjon": 1,
+ "generert": "2026-12-09T21:12:57+00:00",
+ "saker": [
+  {
+   "id": "att-1982",
+   "fil": "att-1982.json",
+   "tittel": {
+    "nb": "United States v. AT&T: oppsplittingen av Bell-systemet",
+    "en": "United States v. AT&T: the breakup of the Bell System"
+   },
+   "myndighet": "doj",
+   "aar": 1982,
+   "land": "US",
+   "sakstype": "oppsplitting",
+   "utfall": "oppsplitting_palagt",
+   "beslutning": "bor_undersokes",
+   "dom": "bekymring_bekreftet"
+  },
+  {
+   "id": "microsoft-2001",
+   "fil": "microsoft-2001.json",
+   "tittel": {
+    "nb": "United States v. Microsoft",
+    "en": "United States v. Microsoft"
+   },
+   "myndighet": "domstol",
+   "aar": 2001,
+   "land": "US",
+   "sakstype": "oppsplitting",
+   "utfall": "oppsplitting_vurdert_ikke_palagt",
+   "beslutning": "bor_undersokes",
+   "dom": "delvis_bekreftet"
+  },
+  {
+   "id": "shell-yx-2008",
+   "fil": "shell-yx-2008.json",
+   "tittel": {
+    "nb": "Shell / 92 YX-stasjoner",
+    "en": "Shell / 92 YX stations"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2008,
+   "land": "NO",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent_med_vilkar",
+   "beslutning": "grunnlag_for_inngrep",
+   "dom": "uavklart"
+  },
+  {
+   "id": "tomtom-teleatlas-2008",
+   "fil": "tomtom-teleatlas-2008.json",
+   "tittel": {
+    "nb": "TomTom / Tele Atlas",
+    "en": "TomTom / Tele Atlas"
+   },
+   "myndighet": "europakommisjonen",
+   "aar": 2008,
+   "land": "EU",
+   "sakstype": "vertikal_fusjon",
+   "utfall": "godkjent",
+   "beslutning": "grunnlag_for_inngrep",
+   "dom": "uavklart"
+  },
+  {
+   "id": "ica-ng-2013",
+   "fil": "ica-ng-2013.json",
+   "tittel": {
+    "nb": "ICA Norge / NorgesGruppen: samarbeid om innkjøp og distribusjon",
+    "en": "ICA Norway / NorgesGruppen: purchasing and distribution cooperation"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2013,
+   "land": "NO",
+   "sakstype": "samarbeid",
+   "utfall": "stanset",
+   "beslutning": "bor_undersokes",
+   "dom": "uavklart",
+   "katalogkjede": "dagligvare"
+  },
+  {
+   "id": "sats-elixia-2014",
+   "fil": "sats-elixia-2014.json",
+   "tittel": {
+    "nb": "Elixia / SATS",
+    "en": "Elixia / SATS"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2014,
+   "land": "NO",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent_med_vilkar",
+   "beslutning": "grunnlag_for_inngrep",
+   "dom": "delvis_bekreftet"
+  },
+  {
+   "id": "coop-ica-2015",
+   "fil": "coop-ica-2015.json",
+   "tittel": {
+    "nb": "Coop / ICA Norge",
+    "en": "Coop / ICA Norway"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2015,
+   "land": "NO",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent_med_vilkar",
+   "beslutning": "bor_undersokes",
+   "dom": "uavklart",
+   "katalogkjede": "dagligvare"
+  },
+  {
+   "id": "telia-tele2-2015",
+   "fil": "telia-tele2-2015.json",
+   "tittel": {
+    "nb": "TeliaSonera / Tele2 Norge",
+    "en": "TeliaSonera / Tele2 Norway"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2015,
+   "land": "NO",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent_med_vilkar",
+   "beslutning": "bor_undersokes",
+   "dom": "bekymring_avkreftet",
+   "katalogkjede": "mobil"
+  },
+  {
+   "id": "leroy-havfisk-2016",
+   "fil": "leroy-havfisk-2016.json",
+   "tittel": {
+    "nb": "Lerøy Seafood / Havfisk og Norway Seafoods",
+    "en": "Lerøy Seafood / Havfisk and Norway Seafoods"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2016,
+   "land": "NO",
+   "sakstype": "vertikal_fusjon",
+   "utfall": "godkjent",
+   "beslutning": "ingen_grunn_til_inngrep",
+   "dom": "bekymring_avkreftet",
+   "katalogkjede": "torsk"
+  },
+  {
+   "id": "amazon-wholefoods-2017",
+   "fil": "amazon-wholefoods-2017.json",
+   "tittel": {
+    "nb": "Amazon / Whole Foods",
+    "en": "Amazon / Whole Foods"
+   },
+   "myndighet": "ftc",
+   "aar": 2017,
+   "land": "US",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent",
+   "beslutning": "ingen_grunn_til_inngrep",
+   "dom": "bekymring_avkreftet"
+  },
+  {
+   "id": "siemens-alstom-2019",
+   "fil": "siemens-alstom-2019.json",
+   "tittel": {
+    "nb": "Siemens / Alstom",
+    "en": "Siemens / Alstom"
+   },
+   "myndighet": "europakommisjonen",
+   "aar": 2019,
+   "land": "EU",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "forbudt",
+   "beslutning": "grunnlag_for_inngrep",
+   "dom": "uavklart"
+  },
+  {
+   "id": "google-sok-2025",
+   "fil": "google-sok-2025.json",
+   "tittel": {
+    "nb": "United States v. Google (søk)",
+    "en": "United States v. Google (search)"
+   },
+   "myndighet": "domstol",
+   "aar": 2025,
+   "land": "US",
+   "sakstype": "oppsplitting",
+   "utfall": "oppsplitting_vurdert_ikke_palagt",
+   "beslutning": "grunnlag_for_inngrep",
+   "dom": "uavklart"
+  },
+  {
+   "id": "infomedia-retriever-2025",
+   "fil": "infomedia-retriever-2025.json",
+   "tittel": {
+    "nb": "Retriever / Infomedia",
+    "en": "Retriever / Infomedia"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2025,
+   "land": "NO",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent_med_vilkar",
+   "beslutning": "grunnlag_for_inngrep",
+   "dom": "bekymring_bekreftet"
+  },
+  {
+   "id": "slb-championx-2025",
+   "fil": "slb-championx-2025.json",
+   "tittel": {
+    "nb": "Schlumberger (SLB) / ChampionX",
+    "en": "Schlumberger (SLB) / ChampionX"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2025,
+   "land": "NO",
+   "sakstype": "vertikal_fusjon",
+   "utfall": "godkjent_med_vilkar",
+   "beslutning": "grunnlag_for_inngrep",
+   "dom": "uavklart"
+  }
+ ]
+}

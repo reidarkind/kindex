@@ -1,0 +1,178 @@
+import { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import type { Analysevalg, Kjede, Restantakelse } from '@kindex/motor';
+import { hentKatalog, hentKjedefil } from '../lib/katalog';
+import { hentSakskatalog } from '../lib/saker';
+import { useLast } from '../lib/bruk';
+import { analyser, useMotor } from '../lib/motorKlient';
+import { terskelvalg, useInnstillinger } from '../lib/innstillinger';
+import { lagre, nyId } from '../lib/lagring';
+import { hash } from '../lib/format';
+import { useSprak, useT } from '../i18n';
+import { engelsk, medSprak } from '../lib/sprakMotor';
+import { useTittel } from '../lib/tittel';
+import { Kjedediagram } from '../komponenter/Kjedediagram';
+import { AnalyseVisning } from '../komponenter/AnalyseVisning';
+import { Historikk } from '../komponenter/Historikk';
+import { Folsomhet } from '../komponenter/Folsomhet';
+import { Analyseinnstillinger, Analysestatus } from '../komponenter/Analyseinnstillinger';
+
+function lastNed(kjede: Kjede) {
+  const blob = new Blob([JSON.stringify(kjede, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${kjede.id}-${kjede.aar}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+export function KjedeSide() {
+  const { kjedeId = '', aar } = useParams();
+  const nav = useNavigate();
+  const o = useT();
+  const { sprak } = useSprak();
+  const katalog = useLast(hentKatalog, []);
+  const oppforing = katalog.status === 'ok' ? katalog.data.kjeder.find((k) => k.id === kjedeId) : undefined;
+  const år = oppforing ? [...oppforing.aar].sort((a, b) => a.aar - b.aar) : [];
+  const valgtAar = aar ? Number(aar) : år[år.length - 1]?.aar;
+  const fil = år.find((a) => a.aar === valgtAar)?.fil;
+  const kjede = useLast(() => (fil ? hentKjedefil(fil) : Promise.reject(new Error(o.kjede.aaretFinnesIkke))), [fil]);
+  const [rest, settRest] = useState<Restantakelse | ''>('');
+  const inn = useInnstillinger();
+  const valg: Analysevalg = medSprak({ ...terskelvalg(inn, o), ...(rest ? { restantakelse: rest } : {}) }, sprak);
+  const k = kjede.status === 'ok' ? kjede.data : null;
+  const nokkel = k ? `katalog:${kjedeId}:${valgtAar}:${hash(JSON.stringify(valg))}` : null;
+  const analyse = useMotor(nokkel, () => analyser(k!, valg, { nokkel: `katalog:${kjedeId}:${valgtAar}` }));
+  const [kopierer, settKopierer] = useState(false);
+  const sakskatalog = useLast(hentSakskatalog, []);
+  const saker = sakskatalog.status === 'ok' ? sakskatalog.data.saker.filter((s) => s.katalogkjede === kjedeId) : [];
+
+  const navn = oppforing ? (engelsk(oppforing, 'navn', sprak) ?? oppforing.navn) : '';
+  useTittel(oppforing ? `${navn}${valgtAar ? ` ${valgtAar}` : ''}` : o.katalog.tittel);
+
+  if (katalog.status === 'laster')
+    return (
+      <p className="laster" role="status">
+        {o.katalog.laster}
+      </p>
+    );
+  if (katalog.status === 'feil')
+    return (
+      <p className="feil" role="alert">
+        {o.katalog.feil(katalog.feil)}
+      </p>
+    );
+  if (!oppforing)
+    return (
+      <section>
+        <h1>{o.kjede.fantIkke}</h1>
+        <p>
+          {o.kjede.fantIkkeTekst(kjedeId)} <Link to="/katalog">{o.ikkeFunnet.tilKatalogen}</Link>
+        </p>
+      </section>
+    );
+  if (aar && !fil)
+    return (
+      <section>
+        <h1>{navn}</h1>
+        <p className="feil" role="alert">
+          {o.kjede.ingenTallFor(aar)} {år.map((a, i) => (
+            <span key={a.aar}>
+              {i > 0 && ', '}
+              <Link to={`/katalog/${kjedeId}/${a.aar}`}>{a.aar}</Link>
+            </span>
+          ))}
+          .
+        </p>
+      </section>
+    );
+
+  const velgAar = (a: number) => nav(`/katalog/${kjedeId}/${a}`);
+  const i = år.findIndex((a) => a.aar === valgtAar);
+
+  async function kopier() {
+    if (!k) return;
+    settKopierer(true);
+    const id = nyId();
+    await lagre({ id, navn: `${k.navn} ${k.aar}`, endret: '', kjede: structuredClone(k), scenarier: [] });
+    nav(`/mine/${id}`);
+  }
+
+  return (
+    <article className="kjedeside">
+      <nav className="brødsmuler" aria-label={o.kjede.brodsmuler}>
+        <Link to="/katalog">{o.katalog.tittel}</Link> › {navn}
+      </nav>
+      <h1>
+        {navn} <span className="aar">{valgtAar}</span>
+      </h1>
+      <p className="ingress">{sprak === 'en' ? (engelsk(oppforing, 'beskrivelse', sprak) ?? oppforing.beskrivelse) : (k?.beskrivelse ?? oppforing.beskrivelse)}</p>
+      {saker.length > 0 && (
+        <p className="kjedesaker">
+          {o.saker.kjedeSaker}:{' '}
+          {saker.map((s, i) => (
+            <span key={s.id}>
+              {i > 0 && ', '}
+              <Link to={`/saker/${s.id}`}>{sprak === 'en' ? (s.tittel.en ?? s.tittel.nb) : s.tittel.nb}</Link> ({s.aar})
+            </span>
+          ))}
+        </p>
+      )}
+      <div className="knapperad">
+        <label>
+          {o.felles.aar}{' '}
+          <select value={valgtAar} onChange={(e) => velgAar(Number(e.target.value))}>
+            {år.map((a) => (
+              <option key={a.aar} value={a.aar}>
+                {a.aar}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="button" className="sekundær" disabled={i <= 0} onClick={() => velgAar(år[i - 1]!.aar)} aria-label={o.kjede.forrigeAar}>
+          ‹
+        </button>
+        <button type="button" className="sekundær" disabled={i >= år.length - 1} onClick={() => velgAar(år[i + 1]!.aar)} aria-label={o.kjede.nesteAar}>
+          ›
+        </button>
+        <span className="mellomrom" />
+        <button type="button" onClick={kopier} disabled={!k || kopierer}>
+          {o.kjede.kopier}
+        </button>
+        <button type="button" className="sekundær" onClick={() => k && lastNed(k)} disabled={!k}>
+          {o.kjede.lastNed}
+        </button>
+      </div>
+      {kjede.status === 'feil' && (
+        <p className="feil" role="alert">
+          {o.kjede.filFeil(kjede.feil)}
+        </p>
+      )}
+      {k && (
+        <>
+          <Kjedediagram kjede={k} analyse={analyse.status === 'ok' ? analyse.data : analyse.forrige} />
+          <Analyseinnstillinger
+            restantakelse={rest}
+            onRestantakelse={settRest}
+            harRest={k.ledd.some((l) => (l.dekningsgrad ?? l.aktorer.reduce((s, a) => s + a.andel, 0)) < 1 - 1e-9)}
+          />
+          <Analysestatus tilstand={analyse} />
+          {analyse.status === 'ok' && <AnalyseVisning kjede={k} analyse={analyse.data} />}
+          <section aria-labelledby="historikk-t">
+            <h2 id="historikk-t">{o.kjede.historikk}</h2>
+            <Historikk oppforing={oppforing} valgtAar={valgtAar ?? 0} onVelgAar={velgAar} />
+          </section>
+          <details className="seksjon">
+            <summary>
+              <h2>{o.kjede.folsomhet}</h2>
+            </summary>
+            <Folsomhet kjede={k} />
+          </details>
+          <p className="dempet liten">
+            {o.kjede.restIKatalogen}: {k.ledd.map((l) => `${l.navn}: ${o.restantakelse[l.restantakelse ?? 'som_observert']?.toLowerCase()}`).join(' · ')}
+          </p>
+        </>
+      )}
+    </article>
+  );
+}

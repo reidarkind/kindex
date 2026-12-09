@@ -1,0 +1,304 @@
+{
+ "versjon": 1,
+ "generert": "2026-12-09T20:18:34+00:00",
+ "kjeder": [
+  {
+   "id": "torsk",
+   "navn": "Torsk: fartøy → kjøper",
+   "beskrivelse": "Førstehåndsomsetning av torsk 2002–2021 fra Fiskeridirektoratets seddeldata. Eneste kjede med observerte strømmer per lenke. Kjøper-ID mangler i det åpne uttrekket fra 2022.",
+   "hendelser": [
+    {
+     "aar": 2016,
+     "tekst": "Lerøy Seafood Group kjøper Havfisk (trålrederi) og Norway Seafoods (foredling). Vertikalt oppkjøp, klarert uten inngrep.",
+     "kilde": {
+      "tekst": "Melding Lerøy/Havfisk/Norway Seafoods 2016",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf",
+      "dato": "2016"
+     }
+    }
+   ],
+   "aar": [
+    {
+     "aar": 2002,
+     "fil": "torsk/2002.json"
+    },
+    {
+     "aar": 2003,
+     "fil": "torsk/2003.json"
+    },
+    {
+     "aar": 2004,
+     "fil": "torsk/2004.json"
+    },
+    {
+     "aar": 2005,
+     "fil": "torsk/2005.json"
+    },
+    {
+     "aar": 2006,
+     "fil": "torsk/2006.json"
+    },
+    {
+     "aar": 2007,
+     "fil": "torsk/2007.json"
+    },
+    {
+     "aar": 2008,
+     "fil": "torsk/2008.json"
+    },
+    {
+     "aar": 2009,
+     "fil": "torsk/2009.json"
+    },
+    {
+     "aar": 2010,
+     "fil": "torsk/2010.json"
+    },
+    {
+     "aar": 2011,
+     "fil": "torsk/2011.json"
+    },
+    {
+     "aar": 2012,
+     "fil": "torsk/2012.json"
+    },
+    {
+     "aar": 2013,
+     "fil": "torsk/2013.json"
+    },
+    {
+     "aar": 2014,
+     "fil": "torsk/2014.json"
+    },
+    {
+     "aar": 2015,
+     "fil": "torsk/2015.json"
+    },
+    {
+     "aar": 2016,
+     "fil": "torsk/2016.json"
+    },
+    {
+     "aar": 2017,
+     "fil": "torsk/2017.json"
+    },
+    {
+     "aar": 2018,
+     "fil": "torsk/2018.json"
+    },
+    {
+     "aar": 2019,
+     "fil": "torsk/2019.json"
+    },
+    {
+     "aar": 2020,
+     "fil": "torsk/2020.json"
+    },
+    {
+     "aar": 2021,
+     "fil": "torsk/2021.json"
+    }
+   ],
+   "navnEn": "Cod: vessel → buyer",
+   "beskrivelseEn": "Norwegian first-hand cod sales 2002–2021 from the Directorate of Fisheries' sales notes, with observed flows per link. Test case: Lerøy's acquisition of Havfisk (2016)."
+  },
+  {
+   "id": "dagligvare",
+   "navn": "Dagligvare: grossist → kjede",
+   "beskrivelse": "Norsk dagligvare 2004 og 2009–2025 på kjedegruppenivå, med siloer der hver kjede eier sin grossist. Tester strukturnivået mot ICA/NorgesGruppen 2013 og Coop/ICA 2015.",
+   "hendelser": [
+    {
+     "aar": 2013,
+     "tekst": "Konkurransetilsynet stanser ICA/NorgesGruppens samarbeid om innkjøp og distribusjon (V2013-6, 19. april 2013).",
+     "kilde": {
+      "tekst": "Coop/ICA-casen, kap. 2, med kilder K7–K9",
+      "dato": "2013-04-19",
+      "merknad": "docs/caser/Coop-ICA_K-analyse.md"
+     }
+    },
+    {
+     "aar": 2015,
+     "tekst": "Coop kjøper ICA Norge; godkjent med salg av 93 butikker (V2015-24).",
+     "kilde": {
+      "tekst": "Konkurransetilsynet, vedtak V2015-24",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
+      "dato": "2015"
+     }
+    }
+   ],
+   "aar": [
+    {
+     "aar": 2004,
+     "fil": "dagligvare/2004.json"
+    },
+    {
+     "aar": 2009,
+     "fil": "dagligvare/2009.json"
+    },
+    {
+     "aar": 2010,
+     "fil": "dagligvare/2010.json"
+    },
+    {
+     "aar": 2011,
+     "fil": "dagligvare/2011.json"
+    },
+    {
+     "aar": 2012,
+     "fil": "dagligvare/2012.json"
+    },
+    {
+     "aar": 2013,
+     "fil": "dagligvare/2013.json"
+    },
+    {
+     "aar": 2014,
+     "fil": "dagligvare/2014.json"
+    },
+    {
+     "aar": 2015,
+     "fil": "dagligvare/2015.json"
+    },
+    {
+     "aar": 2016,
+     "fil": "dagligvare/2016.json"
+    },
+    {
+     "aar": 2017,
+     "fil": "dagligvare/2017.json"
+    },
+    {
+     "aar": 2018,
+     "fil": "dagligvare/2018.json"
+    },
+    {
+     "aar": 2019,
+     "fil": "dagligvare/2019.json"
+    },
+    {
+     "aar": 2020,
+     "fil": "dagligvare/2020.json"
+    },
+    {
+     "aar": 2021,
+     "fil": "dagligvare/2021.json"
+    },
+    {
+     "aar": 2022,
+     "fil": "dagligvare/2022.json"
+    },
+    {
+     "aar": 2023,
+     "fil": "dagligvare/2023.json"
+    },
+    {
+     "aar": 2024,
+     "fil": "dagligvare/2024.json"
+    },
+    {
+     "aar": 2025,
+     "fil": "dagligvare/2025.json"
+    }
+   ],
+   "navnEn": "Groceries: wholesaler → retail chain",
+   "beskrivelseEn": "Norwegian grocery retail 2004 and 2009–2025 at chain-group level, with silos where each chain owns its wholesaler. Test cases: ICA/NorgesGruppen (2013) and Coop/ICA (2015)."
+  },
+  {
+   "id": "kjott",
+   "navn": "Kjøtt: bonde → slakteri → foredling → dagligvarekjede",
+   "beskrivelse": "Søylestrukturen i norsk kjøtt (2025): Nortura, Fatland, Furuseth og Nordfjord Kjøtt med bindinger til dagligvarekjedene. Andelene er delvis anslått; se antakelsene.",
+   "hendelser": [
+    {
+     "aar": 2014,
+     "tekst": "Nortura kjøper Prima Slakt; godkjent på vilkår (V2014-13).",
+     "kilde": {
+      "tekst": "Konkurransetilsynet, vedtak V2014-13",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0073-204-offentlig-versjon-av-v2014-13.pdf",
+      "dato": "2014-10-22"
+     }
+    }
+   ],
+   "aar": [
+    {
+     "aar": 2025,
+     "fil": "kjott/2025.json"
+    }
+   ],
+   "navnEn": "Meat: farmer → slaughterhouse → processing → retail chain",
+   "beskrivelseEn": "Red meat and pork in Norway: the Nortura, Fatland, Furuseth and Nordfjord Kjøtt pillars and their ties to the grocery chains (2025)."
+  },
+  {
+   "id": "mobil",
+   "navn": "Mobil: nett → tjenesteleverandør → kunde",
+   "beskrivelse": "Norsk mobiltelefoni 2015–2025 fra Nkoms ekomstatistikk og markedsanalyser. Tester horisontale fusjoner og nettoperatørenes vertikale binding.",
+   "hendelser": [
+    {
+     "aar": 2015,
+     "tekst": "TeliaSonera kjøper Tele2 Norge (Network Norway); godkjent med tiltak (V2015-1).",
+     "kilde": {
+      "tekst": "Konkurransetilsynet, vedtak V2015-1",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf",
+      "dato": "2015"
+     }
+    },
+    {
+     "aar": 2022,
+     "tekst": "Lyse kjøper Ice.",
+     "kilde": {
+      "tekst": "Melding Lyse/ICE 2022",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2022/02/2022_0108-3-OFF-Lyse-AS-ICE-Group-Scandinavia-Holdings-AS-Phonepartner-Norge-Holding-AS-og-ICE-Retail-Holding-AS.pdf",
+      "dato": "2022"
+     }
+    }
+   ],
+   "aar": [
+    {
+     "aar": 2015,
+     "fil": "mobil/2015.json"
+    },
+    {
+     "aar": 2016,
+     "fil": "mobil/2016.json"
+    },
+    {
+     "aar": 2017,
+     "fil": "mobil/2017.json"
+    },
+    {
+     "aar": 2018,
+     "fil": "mobil/2018.json"
+    },
+    {
+     "aar": 2019,
+     "fil": "mobil/2019.json"
+    },
+    {
+     "aar": 2020,
+     "fil": "mobil/2020.json"
+    },
+    {
+     "aar": 2021,
+     "fil": "mobil/2021.json"
+    },
+    {
+     "aar": 2022,
+     "fil": "mobil/2022.json"
+    },
+    {
+     "aar": 2023,
+     "fil": "mobil/2023.json"
+    },
+    {
+     "aar": 2024,
+     "fil": "mobil/2024.json"
+    },
+    {
+     "aar": 2025,
+     "fil": "mobil/2025.json"
+    }
+   ],
+   "navnEn": "Mobile: network → service provider → customer",
+   "beskrivelseEn": "Norwegian mobile market 2015–2025 by subscriptions: network operators, service providers on each network, and private and business customers."
+  }
+ ]
+}

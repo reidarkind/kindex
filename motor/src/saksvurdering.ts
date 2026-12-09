@@ -1,0 +1,597 @@
+/**
+ * Kindex-beslutningen for en konkurransesak (saksbiblioteket, data/saker/README.md).
+ *
+ * `vurderSak` legger scenariene i saken på kjeden, måler hvert fusjonssteg mot terskelsettet som
+ * gjaldt da vedtaket ble fattet (ΔHHI, HHI etter, trygg havn eller presumpsjon), simulerer
+ * fusjonen og måler de vertikale virkningene (døde lenker, rivalenes kundemøtte HHI). Beslutningen
+ * regnes for den meldte transaksjonen (det første scenariet), eller for status quo når saken
+ * gjelder en eksisterende struktur (sakstype 'oppsplitting' eller 'atferd').
+ *
+ * Regelen, i rekkefølge:
+ *
+ * GRUNNLAG FOR INNGREP når minst én holder:
+ *   1. Horisontalt: et fusjonssteg er utenfor terskelsettets trygge havn (USA: presumpsjon eller
+ *      «warrant scrutiny») OG simulert andelsvektet snittprisendring ved sentrale parametre > 5 %.
+ *   2. Vertikalt: scenariet gir nye døde lenker, eller rivalenes kundemøtte HHI etter er over 2 500
+ *      og høyere enn før.
+ *   3. Umulig lukking: lukkingen kan ikke oppfylles med andelene (motoren: ingen_tillatt_kobling).
+ * INGEN GRUNN TIL INNGREP når alle holder:
+ *   - alle fusjonsstegene er innenfor en trygg havn;
+ *   - scenariet stenger ingen lenker;
+ *   - hver vertikal integrasjon er innenfor den ikke-horisontale trygge havnen (hver part under 30 %
+ *     og HHI under 2 000 på begge ledd).
+ * BØR UNDERSØKES ellers.
+ *
+ * Alt er modellanslag: simuleringen holder kostnadene faste, og regelen ser bare på tallene.
+ */
+import type { Kjede, Ledd, Parameterspenn, Sak, Scenariosteg } from './modell.js';
+import { analyser } from './analyser.js';
+import { sammenlign } from './sammenlign.js';
+import { simulerFusjon } from './simulering.js';
+import { utforSteg } from './scenarier.js';
+import { eksakt, intervall, tall, type Tall } from './tall.js';
+import { terskelsett as slaOppSett, TERSKELSETT, type Terskelsett } from './terskler.js';
+import type { Analyse } from './typer.js';
+import { desimal, heltall, tx, type Sprak } from './sprak.js';
+
+export type Beslutning = 'ingen_grunn_til_inngrep' | 'bor_undersokes' | 'grunnlag_for_inngrep';
+
+export type Terskelsettvalg = keyof typeof TERSKELSETT | Terskelsett;
+
+/** Grensene i regelen. Endres de, endres beslutningene i saksbiblioteket. */
+export const SAKSREGEL = {
+  /** Simulert snittprisendring (prosent) over denne gir grunnlag for inngrep utenfor trygg havn. */
+  prisgrense: 5,
+  /** Rivalenes kundemøtte HHI (0–1) over denne gir grunnlag for inngrep ved lukking. */
+  rivalHhi: 0.25,
+  /** Den ikke-horisontale trygge havnen: hver part under 30 % … */
+  vertikalAndel: 0.3,
+  /** … og HHI (0–1) under 0,2 på begge ledd. */
+  vertikalHhi: 0.2,
+} as const;
+
+export interface Saksvalg {
+  sprak?: Sprak;
+  /** Overstyrer terskelsettet. Standard: settet som gjaldt da vedtaket ble fattet (`sakensTerskelsett`). */
+  terskelsett?: Terskelsettvalg;
+}
+
+export interface Fusjonsnokkeltall {
+  ledd: string;
+  leddNavn: string;
+  parter: string[];
+  deltaHHI: Tall;
+  hhiEtter: Tall;
+  /** Innenfor trygg havn (EU) eller under presumpsjon og granskning (USA). */
+  tryggHavn: boolean;
+  /** Terskelsettets tekst om endringen. */
+  terskeltekst: string;
+  /** Simulert andelsvektet snittprisendring (prosent), med spenn over parameterrutenettet. */
+  snittprisendring: Tall | null;
+  /** Partenes egen prisendring (prosent, andelsvektet). */
+  parterPrisendring: Tall | null;
+  /** Tap i konsumentoverskudd, prosent av omsetningen i markedet. */
+  tapProsent: Tall | null;
+  /** Tap i mill. kr per år, når leddet har markedsstørrelse. */
+  tapMnok: Tall | null;
+  kompenserende: Tall | null;
+  /** Hvorfor det ikke er simulert (f.eks. ukjent konkurranseform). */
+  ingenSimulering?: string;
+}
+
+export interface Vertikalnokkeltall {
+  /** Leddparet (ledd t → t + 1). */
+  t: number;
+  nyeDodeLenker: number;
+  dodeLenkerEtter: number;
+  /** Høyeste kundemøtte HHI (0–1) blant kunder utenfor integrerte konsern, før og etter. */
+  rivalHhiFor: number;
+  rivalHhiEtter: Tall | null;
+  /** Kunden med høyest rival-HHI etter. */
+  rivalMaks: string;
+}
+
+export interface Scenarionokkeltall {
+  id: string;
+  /** 'umulig_lukking': lukkingen kan ikke oppfylles med andelene. */
+  status: 'ok' | 'umulig_lukking' | 'feil';
+  feil?: string;
+  fusjoner: Fusjonsnokkeltall[];
+  vertikale: Vertikalnokkeltall[];
+  /** Døde lenker i alt etter scenariet. */
+  dodeLenker: number;
+  /** Scenariet stenger lenker (eksklusivitet, leveringsnekt, lukking, senket tilgang). */
+  lukker: boolean;
+  /** Alle vertikale integrasjonssteg er innenfor den ikke-horisontale trygge havnen. */
+  vertikalTryggHavn: boolean;
+  /** HHI per ledd før og etter, fra sammenligningen med kjeden før. */
+  ledd: { id: string; navn: string; hhiFor: Tall; hhiEtter: Tall; deltaHHI: Tall; deltah: Tall | null }[];
+  deltaK: Tall | null;
+  /** Internvolumet (volum innen samme konsern) per leddpar før og etter. */
+  internvolum: { t: number; for: Tall | null; etter: Tall | null }[];
+  /** Oppsummeringen fra sammenlign(), på valgt språk. */
+  oppsummering: string[];
+}
+
+export interface Saksbegrunnelse {
+  kode:
+    | 'horisontal_pris'
+    | 'horisontal_under_prisgrense'
+    | 'horisontal_ukjent_form'
+    | 'horisontal_trygg'
+    | 'dode_lenker'
+    | 'rival_hhi'
+    | 'umulig_lukking'
+    | 'lukking_uten_skade'
+    | 'ingen_stengning'
+    | 'vertikal_utenfor'
+    | 'vertikal_trygg';
+  /** Beslutningen kriteriet peker mot. */
+  utslag: Beslutning;
+  tekst: string;
+  scenario?: string;
+  ledd?: string;
+  leddpar?: number;
+}
+
+export interface Saksvurdering {
+  sak: string;
+  beslutning: Beslutning;
+  /** 'meldt': det første scenariet; 'status_quo': kjeden før (oppsplitting og atferd). */
+  grunnlag: 'meldt' | 'status_quo';
+  /** Scenariet beslutningen gjelder (tom ved status quo). */
+  scenario: string;
+  terskelsett: { id: string; navn: string; overstyrt: boolean };
+  /** Kriteriene som slo til i retning av beslutningen, med tallene. */
+  begrunnelser: Saksbegrunnelse[];
+  /** Alle kriteriene som ble vurdert. */
+  kriterier: Saksbegrunnelse[];
+  scenarier: Scenarionokkeltall[];
+  /** Status quo (oppsplitting og atferd): de vertikale tallene i kjeden før. */
+  statusQuo?: { vertikale: Vertikalnokkeltall[]; dodeLenker: number; vertikalTryggHavn: boolean };
+  klasse: 'modellanslag';
+  forklaring: 'saksvurdering';
+  /** Kort beskrivelse av regelen på valgt språk. */
+  regel: string;
+}
+
+/**
+ * Terskelsettet som gjaldt da vedtaket ble fattet: USA (land 'US', FTC eller DOJ) → usa2010 før
+ * 2023 og usa2023 fra 2023; ellers (EU, EØS, Norge) → eu2004 før 2027 og eu2026 fra 2027.
+ * usa2010 brukes også for saker før 2010; eldre retningslinjer er ikke lagt inn.
+ */
+export function sakensTerskelsett(sak: Pick<Sak, 'aar' | 'land' | 'myndighet'>): keyof typeof TERSKELSETT {
+  const usa = sak.land === 'US' || sak.myndighet === 'ftc' || sak.myndighet === 'doj';
+  if (usa) return sak.aar < 2023 ? 'usa2010' : 'usa2023';
+  return sak.aar < 2027 ? 'eu2004' : 'eu2026';
+}
+
+const STANDARD_EPS: Parameterspenn = { min: 2, max: 4, sentral: 2.5, type: 'epsilon' };
+const STANDARD_S0: Parameterspenn = { min: 0.02, max: 0.3, sentral: 0.1 };
+
+/** Uobservert rest som mange små aktører (høyst 1 % hver), så simuleringen ikke skalerer partene opp. */
+function medAtomistiskRest(l: Ledd): Ledd {
+  const sum = l.aktorer.reduce((a, x) => a + x.andel, 0);
+  const rest = Math.max(0, 1 - sum);
+  if (rest < 1e-6) return l;
+  const n = Math.ceil(rest / 0.01);
+  const ekstra = Array.from({ length: n }, (_, i) => ({ id: `__rest${i}`, navn: 'rest', andel: rest / n }));
+  return { ...l, aktorer: [...l.aktorer, ...ekstra], dekningsgrad: 1 };
+}
+
+const sentralAv = (p: Parameterspenn): number => p.sentral ?? Math.sqrt(p.min * p.max);
+
+function simuler(
+  k: Kjede,
+  s: Extract<Scenariosteg, { type: 'horisontal_fusjon' }>,
+  sprak: Sprak | undefined,
+): Pick<Fusjonsnokkeltall, 'snittprisendring' | 'parterPrisendring' | 'tapProsent' | 'tapMnok' | 'kompenserende' | 'ingenSimulering'> {
+  const v = tx(sprak);
+  const L = k.ledd.find((l) => l.id === s.ledd)!;
+  const tom = { snittprisendring: null, parterPrisendring: null, tapProsent: null, tapMnok: null, kompenserende: null };
+  if (L.konkurranseform === 'ukjent')
+    return {
+      ...tom,
+      ingenSimulering: v(
+        `Ingen simulering på ${L.navn}: konkurranseformen er ukjent (f.eks. et innkjøpsledd).`,
+        `No simulation at ${L.navn}: the form of competition is unknown (e.g. a purchasing stage).`,
+      ),
+    };
+  const form = L.konkurranseform;
+  const parameter = L.parameter ?? STANDARD_EPS;
+  const utenforandel = L.utenforandel ?? STANDARD_S0;
+  const ledd = medAtomistiskRest(L);
+  const basis = { form, ...(form === 'cournot' ? {} : { utenforandel }), markedsstorrelseMnok: 100, ...(sprak ? { sprak } : {}) };
+  const ny = { id: s.ny, navn: s.ny };
+  const r = simulerFusjon(ledd, s.aktorer, { ...basis, parameter }, ny);
+  if (r.status === 'feil') return { ...tom, ingenSimulering: v(`Simuleringen feilet på ${L.navn}: ${r.feil}`, `The simulation failed at ${L.navn}: ${r.feil}`) };
+  // Partenes egen prisendring: spennet fra rutenettet, punktet ved de sentrale verdiene.
+  const parter = r.punkter.map((p) => p.prisendring.find((x) => x.aktor === s.ny)?.prosent).filter((x): x is number => x !== undefined);
+  const pe = sentralAv(parameter);
+  const ps = sentralAv(utenforandel);
+  const midt = simulerFusjon(
+    ledd,
+    s.aktorer,
+    { ...basis, parameter: { ...parameter, min: pe, max: pe, sentral: pe }, ...(form === 'cournot' ? {} : { utenforandel: { min: ps, max: ps, sentral: ps } }), rutenett: 1 },
+    ny,
+  );
+  const parterPunkt = midt.status === 'ok' ? midt.punkter[0]?.prisendring.find((x) => x.aktor === s.ny)?.prosent : undefined;
+  const merknad = r.snittprisendring.merknad;
+  const parterPrisendring = parter.length
+    ? tall(intervall(Math.min(...parter), Math.max(...parter), parterPunkt), 'modellanslag', r.snittprisendring.forklaring, v(`Partenes egen prisendring. ${merknad ?? ''}`, `The parties’ own price change. ${merknad ?? ''}`).trim())
+    : null;
+  const tapProsent = r.tap ? { ...r.tap, merknad: v(`Prosent av omsetningen i markedet. ${merknad ?? ''}`, `Percent of market revenue. ${merknad ?? ''}`).trim() } : null;
+  let tapMnok: Tall | null = null;
+  if (r.tap && L.markedsstorrelseMnok) {
+    const m = L.markedsstorrelseMnok / 100;
+    const iv = r.tap.verdi;
+    tapMnok = tall(
+      intervall((iv.lav ?? NaN) * m, (iv.hoy ?? NaN) * m, iv.punkt === undefined ? undefined : iv.punkt * m),
+      'modellanslag',
+      r.tap.forklaring,
+      v(`Mill. kr per år, markedsstørrelse ${heltall(L.markedsstorrelseMnok, sprak)} mill. kr.`, `NOK million per year, market size NOK ${heltall(L.markedsstorrelseMnok, sprak)} million.`),
+    );
+  }
+  return { snittprisendring: r.snittprisendring, parterPrisendring, tapProsent, tapMnok, kompenserende: r.kompenserendeKostnadsreduksjon };
+}
+
+/** Høyeste kundemøtte HHI blant kundene på ledd t + 1 utenfor konsernene i `unntak`. */
+function rivalHhi(a: Analyse, k: Kjede, t: number, unntak: Set<string>): { maks: number; tall: Tall | null; id: string } {
+  const p = a.leddpar[t];
+  let maks = 0;
+  let id = '';
+  let beste: Tall | null = null;
+  if (!p) return { maks, tall: null, id };
+  const kunder = new Map(k.ledd[t + 1]!.aktorer.map((x) => [x.id, x]));
+  for (const pk of p.perKunde) {
+    const x = kunder.get(pk.id);
+    if (!x || (x.konsern && unntak.has(x.konsern))) continue;
+    const verdi = pk.hhi.verdi.punkt ?? pk.hhi.verdi.hoy ?? 0;
+    if (verdi > maks) {
+      maks = verdi;
+      id = pk.id;
+      beste = pk.hhi;
+    }
+  }
+  return { maks, tall: beste, id };
+}
+
+/** Konsern som har aktører på begge sider av leddpar t. */
+function integrerte(k: Kjede, t: number): Set<string> {
+  const opp = new Set(k.ledd[t]!.aktorer.map((x) => x.konsern).filter((x): x is string => !!x));
+  return new Set(k.ledd[t + 1]!.aktorer.map((x) => x.konsern).filter((x): x is string => !!x && opp.has(x)));
+}
+
+const hhiObs = (l: Ledd): number => l.aktorer.reduce((a, x) => a + x.andel * x.andel, 0);
+
+/** Den ikke-horisontale trygge havnen: hver part under 30 % og HHI under 2 000 på begge ledd. */
+function vertikalTrygg(k: Kjede, t: number, oppstrom: string, nedstrom: string): boolean {
+  const L0 = k.ledd[t]!;
+  const L1 = k.ledd[t + 1]!;
+  const a = L0.aktorer.find((x) => x.id === oppstrom)?.andel ?? 0;
+  const b = L1.aktorer.find((x) => x.id === nedstrom)?.andel ?? 0;
+  return a < SAKSREGEL.vertikalAndel && b < SAKSREGEL.vertikalAndel && hhiObs(L0) < SAKSREGEL.vertikalHhi && hhiObs(L1) < SAKSREGEL.vertikalHhi;
+}
+
+/** Regelen i ord, på valgt språk. */
+export function saksregel(sprak?: Sprak): string {
+  return tx(sprak)(
+    'Grunnlag for inngrep: et fusjonssteg utenfor trygg havn med simulert snittpris over 5 %, nye døde lenker, rivalenes kundemøtte HHI over 2 500 og høyere enn før, eller lukking som ikke kan oppfylles. Ingen grunn til inngrep: alle fusjonssteg innenfor trygg havn, ingen stengte lenker og vertikal integrasjon innenfor den ikke-horisontale trygge havnen (hver part under 30 %, HHI under 2 000). Ellers: bør undersøkes.',
+    'Grounds for intervention: a merger step outside the safe harbour with a simulated average price increase above 5%, new dead links, rivals’ customer-facing HHI above 2,500 and higher than before, or foreclosure that cannot be met. No grounds for intervention: every merger step within a safe harbour, no closed links and vertical integration within the non-horizontal safe harbour (each party below 30%, HHI below 2,000). Otherwise: should be investigated.',
+  );
+}
+
+/**
+ * Vurderer en sak med Kindex-regelen. Kaster ikke: feil i et scenario gir `status: 'feil'` på
+ * scenariet. Feiler den meldte transaksjonen, blir beslutningen «bør undersøkes» med feilen som
+ * begrunnelse.
+ */
+export function vurderSak(sak: Sak, valg: Saksvalg = {}): Saksvurdering {
+  const sprak = valg.sprak;
+  const v = tx(sprak);
+  const pkt = (x: number | null | undefined): string => (x === null || x === undefined || Number.isNaN(x) ? '–' : heltall(Math.round(x * 1e4), sprak));
+  const pst = (x: number | null | undefined): string => (x === null || x === undefined || Number.isNaN(x) ? '–' : desimal(x, sprak, 1));
+  const settValg: Terskelsettvalg = valg.terskelsett ?? sakensTerskelsett(sak);
+  const sett = slaOppSett(settValg, sprak);
+  const settId = sett.id as keyof typeof TERSKELSETT;
+  const terskelvalg = { terskelsett: [typeof settValg === 'string' ? settValg : sett], ...(sprak ? { sprak } : {}) };
+  const a0 = analyser(sak.kjede, terskelvalg);
+  const kriterier: Saksbegrunnelse[] = [];
+  const scenarier: Scenarionokkeltall[] = [];
+  const forste = sak.scenarier[0];
+  const statusQuoSak = sak.sakstype === 'oppsplitting' || sak.sakstype === 'atferd';
+
+  for (const sc of sak.scenarier) {
+    const ut: Scenarionokkeltall = {
+      id: sc.id,
+      status: 'ok',
+      fusjoner: [],
+      vertikale: [],
+      dodeLenker: 0,
+      lukker: false,
+      vertikalTryggHavn: true,
+      ledd: [],
+      deltaK: null,
+      internvolum: [],
+      oppsummering: [],
+    };
+    scenarier.push(ut);
+    const teller = sc === forste && !statusQuoSak;
+    const legg = (b: Omit<Saksbegrunnelse, 'scenario'>): void => {
+      if (teller) kriterier.push({ ...b, scenario: sc.id });
+    };
+    let k = sak.kjede;
+    const konserner = new Set<string>();
+    try {
+      for (const st of sc.steg) {
+        if (st.type === 'horisontal_fusjon') {
+          const etter = utforSteg(k, st, sprak);
+          const s1 = sammenlign(k, etter, terskelvalg);
+          const t = k.ledd.findIndex((l) => l.id === st.ledd);
+          const le = s1.ledd[t];
+          const vurd = le?.terskler[0];
+          const tryggHavn = vurd ? (sett.type === 'trygg_havn' ? !!vurd.tryggHavn : !vurd.presumpsjon && !vurd.granskning) : false;
+          const sim = simuler(k, st, sprak);
+          const leddNavn = k.ledd[t]!.navn;
+          const f: Fusjonsnokkeltall = {
+            ledd: st.ledd,
+            leddNavn,
+            parter: [...st.aktorer],
+            deltaHHI: le?.deltaHHI ?? tall(eksakt(NaN), 'identitet', 'delta_hhi'),
+            hhiEtter: s1.etter.ledd[t]?.HHI ?? tall(eksakt(NaN), 'identitet', 'HHI'),
+            tryggHavn,
+            terskeltekst: vurd?.tekst ?? '',
+            ...sim,
+          };
+          ut.fusjoner.push(f);
+          const dPkt = pkt(f.deltaHHI.verdi.punkt ?? f.deltaHHI.verdi.lav);
+          const hPkt = pkt(f.hhiEtter.verdi.punkt ?? f.hhiEtter.verdi.lav);
+          const tall_ = v(`ΔHHI ${dPkt} til ${hPkt}`, `ΔHHI ${dPkt} to ${hPkt}`);
+          if (tryggHavn)
+            legg({
+              kode: 'horisontal_trygg',
+              utslag: 'ingen_grunn_til_inngrep',
+              ledd: st.ledd,
+              tekst: v(`${leddNavn}: ${tall_}, innenfor ${sett.navn}.`, `${leddNavn}: ${tall_}, within ${sett.navn}.`),
+            });
+          else if (!f.snittprisendring)
+            legg({
+              kode: 'horisontal_ukjent_form',
+              utslag: 'bor_undersokes',
+              ledd: st.ledd,
+              tekst: v(
+                `${leddNavn}: ${tall_}, utenfor ${sett.navn}. ${f.ingenSimulering ?? ''}`,
+                `${leddNavn}: ${tall_}, outside ${sett.navn}. ${f.ingenSimulering ?? ''}`,
+              ).trim(),
+            });
+          else {
+            const sp = f.snittprisendring.verdi;
+            const spenn = `${pst(sp.punkt)} % (${pst(sp.lav)}–${pst(sp.hoy)})`;
+            const over = (sp.punkt ?? -Infinity) > SAKSREGEL.prisgrense;
+            legg({
+              kode: over ? 'horisontal_pris' : 'horisontal_under_prisgrense',
+              utslag: over ? 'grunnlag_for_inngrep' : 'bor_undersokes',
+              ledd: st.ledd,
+              tekst: over
+                ? v(
+                    `${leddNavn}: ${tall_}, utenfor ${sett.navn}, og simulert snittpris +${spenn}, over grensen på 5 %.`,
+                    `${leddNavn}: ${tall_}, outside ${sett.navn}, and simulated average price +${spenn.replace(' %', '%')}, above the 5% threshold.`,
+                  )
+                : v(
+                    `${leddNavn}: ${tall_}, utenfor ${sett.navn}, men simulert snittpris +${spenn}, høyst 5 %.`,
+                    `${leddNavn}: ${tall_}, outside ${sett.navn}, but simulated average price +${spenn.replace(' %', '%')}, at most 5%.`,
+                  ),
+            });
+          }
+          k = etter;
+        } else {
+          if (st.type === 'vertikal_integrasjon') {
+            konserner.add(st.konsern);
+            const trygg = vertikalTrygg(k, st.t, st.oppstrom, st.nedstrom);
+            if (!trygg) ut.vertikalTryggHavn = false;
+            const a = k.ledd[st.t]!.aktorer.find((x) => x.id === st.oppstrom);
+            const b = k.ledd[st.t + 1]!.aktorer.find((x) => x.id === st.nedstrom);
+            const tekstTall = v(
+              `${a?.navn ?? st.oppstrom} ${pst((a?.andel ?? 0) * 100)} % og ${b?.navn ?? st.nedstrom} ${pst((b?.andel ?? 0) * 100)} %, HHI ${pkt(hhiObs(k.ledd[st.t]!))} og ${pkt(hhiObs(k.ledd[st.t + 1]!))}`,
+              `${a?.navn ?? st.oppstrom} ${pst((a?.andel ?? 0) * 100)}% and ${b?.navn ?? st.nedstrom} ${pst((b?.andel ?? 0) * 100)}%, HHI ${pkt(hhiObs(k.ledd[st.t]!))} and ${pkt(hhiObs(k.ledd[st.t + 1]!))}`,
+            );
+            legg({
+              kode: trygg ? 'vertikal_trygg' : 'vertikal_utenfor',
+              utslag: trygg ? 'ingen_grunn_til_inngrep' : 'bor_undersokes',
+              leddpar: st.t,
+              tekst: trygg
+                ? v(`Vertikal integrasjon innenfor den ikke-horisontale trygge havnen: ${tekstTall}.`, `Vertical integration within the non-horizontal safe harbour: ${tekstTall}.`)
+                : v(
+                    `Vertikal integrasjon utenfor den ikke-horisontale trygge havnen (hver part under 30 %, HHI under 2 000): ${tekstTall}.`,
+                    `Vertical integration outside the non-horizontal safe harbour (each party below 30%, HHI below 2,000): ${tekstTall}.`,
+                  ),
+            });
+          }
+          if (st.type === 'eksklusivavtale' || st.type === 'leveringsnekt' || (st.type === 'vertikal_integrasjon' && st.lukking !== 'ingen')) ut.lukker = true;
+          if (st.type === 'tilgang') {
+            const gml = k.leddpar[st.t]?.tilgang.find((l) => l.fra === st.fra && l.til === st.til)?.verdi ?? 1;
+            if (st.verdi < gml) ut.lukker = true;
+          }
+          k = utforSteg(k, st, sprak);
+        }
+      }
+    } catch (e) {
+      ut.status = 'feil';
+      ut.feil = e instanceof Error ? e.message : String(e);
+      continue;
+    }
+
+    const s = sammenlign(sak.kjede, k, terskelvalg);
+    const a1 = s.etter;
+    if (a1.status === 'feil') {
+      const umulig = ut.lukker && a1.feil.every((x) => x.kode === 'ingen_tillatt_kobling');
+      ut.status = umulig ? 'umulig_lukking' : 'feil';
+      ut.feil = a1.feil.map((x) => x.tekst).join(' ');
+      if (umulig)
+        legg({
+          kode: 'umulig_lukking',
+          utslag: 'grunnlag_for_inngrep',
+          tekst: v(
+            `Lukkingen kan ikke oppfylles med andelene: rivalene mangler leverandører med nok volum. ${ut.feil}`,
+            `The foreclosure cannot be met with the shares: the rivals lack suppliers with enough volume. ${ut.feil}`,
+          ),
+        });
+      continue;
+    }
+    ut.oppsummering = s.oppsummering;
+    ut.deltaK = s.deltaK;
+    ut.internvolum = a1.leddpar.map((p, t) => ({ t, for: a0.leddpar[t]?.internvolum ?? null, etter: p.internvolum }));
+    ut.dodeLenker = a1.leddpar.reduce((n, p) => n + p.dodeLenker.length, 0);
+    ut.ledd = s.ledd.map((le, t) => ({
+      id: le.id,
+      navn: le.navn,
+      hhiFor: a0.ledd[t]!.HHI,
+      hhiEtter: a1.ledd[t]!.HHI,
+      deltaHHI: le.deltaHHI,
+      deltah: le.deltah,
+    }));
+    s.leddpar.forEach((p, t) => {
+      if (!p.lenker.length && !p.nyeDodeLenker.length && !p.borteDodeLenker.length) return;
+      const unntak = new Set([...konserner, ...integrerte(k, t)]);
+      const rf = rivalHhi(a0, sak.kjede, t, unntak);
+      const re = rivalHhi(a1, k, t, unntak);
+      const vt: Vertikalnokkeltall = {
+        t,
+        nyeDodeLenker: p.nyeDodeLenker.length,
+        dodeLenkerEtter: a1.leddpar[t]!.dodeLenker.length,
+        rivalHhiFor: rf.maks,
+        rivalHhiEtter: re.tall,
+        rivalMaks: re.id,
+      };
+      ut.vertikale.push(vt);
+      const navn = `${k.ledd[t]!.navn} → ${k.ledd[t + 1]!.navn}`;
+      const kunde = k.ledd[t + 1]!.aktorer.find((x) => x.id === re.id)?.navn ?? re.id;
+      if (vt.nyeDodeLenker > 0)
+        legg({
+          kode: 'dode_lenker',
+          utslag: 'grunnlag_for_inngrep',
+          leddpar: t,
+          tekst: v(`${navn}: ${vt.nyeDodeLenker} nye døde lenker.`, `${navn}: ${vt.nyeDodeLenker} new dead links.`),
+        });
+      else if (re.maks > SAKSREGEL.rivalHhi && re.maks > rf.maks + 1e-6)
+        legg({
+          kode: 'rival_hhi',
+          utslag: 'grunnlag_for_inngrep',
+          leddpar: t,
+          tekst: v(
+            `${navn}: rivalenes kundemøtte HHI stiger fra ${pkt(rf.maks)} til ${pkt(re.maks)} (${kunde}), over 2 500.`,
+            `${navn}: rivals’ customer-facing HHI rises from ${pkt(rf.maks)} to ${pkt(re.maks)} (${kunde}), above 2,500.`,
+          ),
+        });
+      else if (ut.lukker)
+        legg({
+          kode: 'lukking_uten_skade',
+          utslag: 'bor_undersokes',
+          leddpar: t,
+          tekst: v(
+            `${navn}: lenker stenges, men ingen nye døde lenker, og rivalenes kundemøtte HHI er ${pkt(re.maks)} (før ${pkt(rf.maks)}).`,
+            `${navn}: links are closed, but there are no new dead links, and rivals’ customer-facing HHI is ${pkt(re.maks)} (before ${pkt(rf.maks)}).`,
+          ),
+        });
+    });
+    if (ut.lukker && !ut.vertikale.length)
+      legg({
+        kode: 'lukking_uten_skade',
+        utslag: 'bor_undersokes',
+        tekst: v('Scenariet stenger lenker, men uten målbar virkning på tilgangen.', 'The scenario closes links, but with no measurable effect on access.'),
+      });
+    if (!ut.lukker)
+      legg({ kode: 'ingen_stengning', utslag: 'ingen_grunn_til_inngrep', tekst: v('Scenariet stenger ingen lenker.', 'The scenario closes no links.') });
+  }
+
+  let statusQuo: Saksvurdering['statusQuo'];
+  if (statusQuoSak) {
+    const vertikale: Vertikalnokkeltall[] = [];
+    let trygg = true;
+    sak.kjede.leddpar.forEach((p, t) => {
+      for (const a of sak.kjede.ledd[t]!.aktorer)
+        for (const b of sak.kjede.ledd[t + 1]!.aktorer)
+          if (a.konsern && a.konsern === b.konsern) {
+            const ok = vertikalTrygg(sak.kjede, t, a.id, b.id);
+            if (!ok) trygg = false;
+            const tekstTall = v(
+              `${a.navn} ${pst(a.andel * 100)} % og ${b.navn} ${pst(b.andel * 100)} %, HHI ${pkt(hhiObs(sak.kjede.ledd[t]!))} og ${pkt(hhiObs(sak.kjede.ledd[t + 1]!))}`,
+              `${a.navn} ${pst(a.andel * 100)}% and ${b.navn} ${pst(b.andel * 100)}%, HHI ${pkt(hhiObs(sak.kjede.ledd[t]!))} and ${pkt(hhiObs(sak.kjede.ledd[t + 1]!))}`,
+            );
+            kriterier.push({
+              kode: ok ? 'vertikal_trygg' : 'vertikal_utenfor',
+              utslag: ok ? 'ingen_grunn_til_inngrep' : 'bor_undersokes',
+              leddpar: t,
+              tekst: ok
+                ? v(`${a.konsern} er integrert innenfor den ikke-horisontale trygge havnen: ${tekstTall}.`, `${a.konsern} is integrated within the non-horizontal safe harbour: ${tekstTall}.`)
+                : v(
+                    `${a.konsern} er integrert utenfor den ikke-horisontale trygge havnen (hver part under 30 %, HHI under 2 000): ${tekstTall}.`,
+                    `${a.konsern} is integrated outside the non-horizontal safe harbour (each party below 30%, HHI below 2,000): ${tekstTall}.`,
+                  ),
+            });
+          }
+      if (!p.tilgang.some((l) => l.verdi < 1)) return;
+      const r = rivalHhi(a0, sak.kjede, t, integrerte(sak.kjede, t));
+      const dode = a0.leddpar[t]?.dodeLenker.length ?? 0;
+      vertikale.push({ t, nyeDodeLenker: dode, dodeLenkerEtter: dode, rivalHhiFor: 0, rivalHhiEtter: r.tall, rivalMaks: r.id });
+      const navn = `${sak.kjede.ledd[t]!.navn} → ${sak.kjede.ledd[t + 1]!.navn}`;
+      const kunde = sak.kjede.ledd[t + 1]!.aktorer.find((x) => x.id === r.id)?.navn ?? r.id;
+      if (dode > 0)
+        kriterier.push({ kode: 'dode_lenker', utslag: 'grunnlag_for_inngrep', leddpar: t, tekst: v(`${navn}: ${dode} døde lenker i dagens struktur.`, `${navn}: ${dode} dead links in the current structure.`) });
+      else if (r.maks > SAKSREGEL.rivalHhi)
+        kriterier.push({
+          kode: 'rival_hhi',
+          utslag: 'grunnlag_for_inngrep',
+          leddpar: t,
+          tekst: v(
+            `${navn}: stengte lenker gir rivalenes kundemøtte HHI ${pkt(r.maks)} (${kunde}), over 2 500.`,
+            `${navn}: closed links give rivals’ customer-facing HHI ${pkt(r.maks)} (${kunde}), above 2,500.`,
+          ),
+        });
+      else
+        kriterier.push({
+          kode: 'lukking_uten_skade',
+          utslag: 'bor_undersokes',
+          leddpar: t,
+          tekst: v(
+            `${navn}: lenker er stengt, men uten døde lenker, og rivalenes kundemøtte HHI er ${pkt(r.maks)}.`,
+            `${navn}: links are closed, but without dead links, and rivals’ customer-facing HHI is ${pkt(r.maks)}.`,
+          ),
+        });
+    });
+    if (!vertikale.length)
+      kriterier.push({ kode: 'ingen_stengning', utslag: 'ingen_grunn_til_inngrep', tekst: v('Ingen lenker er stengt i dagens struktur.', 'No links are closed in the current structure.') });
+    statusQuo = { vertikale, dodeLenker: a0.leddpar.reduce((n, p) => n + p.dodeLenker.length, 0), vertikalTryggHavn: trygg };
+  } else if (forste) {
+    const sc = scenarier[0]!;
+    if (sc.status === 'feil')
+      kriterier.push({
+        kode: 'lukking_uten_skade',
+        utslag: 'bor_undersokes',
+        scenario: sc.id,
+        tekst: v(`Scenariet kunne ikke regnes: ${sc.feil ?? ''}`, `The scenario could not be computed: ${sc.feil ?? ''}`),
+      });
+  }
+
+  const beslutning: Beslutning = kriterier.some((x) => x.utslag === 'grunnlag_for_inngrep')
+    ? 'grunnlag_for_inngrep'
+    : kriterier.some((x) => x.utslag === 'bor_undersokes')
+      ? 'bor_undersokes'
+      : 'ingen_grunn_til_inngrep';
+
+  const ut: Saksvurdering = {
+    sak: sak.id,
+    beslutning,
+    grunnlag: statusQuoSak ? 'status_quo' : 'meldt',
+    scenario: statusQuoSak ? '' : (forste?.id ?? ''),
+    terskelsett: { id: settId, navn: sett.navn, overstyrt: valg.terskelsett !== undefined },
+    begrunnelser: kriterier.filter((x) => x.utslag === beslutning),
+    kriterier,
+    scenarier,
+    klasse: 'modellanslag',
+    forklaring: 'saksvurdering',
+    regel: saksregel(sprak),
+  };
+  if (statusQuo) ut.statusQuo = statusQuo;
+  return ut;
+}

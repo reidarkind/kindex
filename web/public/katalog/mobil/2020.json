@@ -1,0 +1,343 @@
+{
+ "id": "mobil",
+ "navn": "Mobil: nett → tjenesteleverandør → kunde",
+ "beskrivelse": "Norsk mobiltelefoni målt i abonnement: mobilnett, tjenesteleverandører (inkl. nettoperatørenes egne merkevarer) og kundesegment.",
+ "aar": 2020,
+ "ledd": [
+  {
+   "id": "nett",
+   "navn": "Mobilnett",
+   "marked": "Tilgang og originering i mobilnett, Norge (marked 15)",
+   "aktorer": [
+    {
+     "id": "telenor",
+     "navn": "Telenor-nett",
+     "andel": 0.516,
+     "kilde": {
+      "tekst": "Nkom M15 Vedlegg 1 markedsanalyse 9. april 2024 (sak 2300455) (Nkom ekomstatistikk)",
+      "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf",
+      "dato": "2020",
+      "merknad": "Tabell 8; netteier inkl. egne kunder + tilgangskjøpere (MVNO/tjenesteleverandører); Ice uten nasjonal gjesting-korreksjon"
+     },
+     "konsern": "Telenor"
+    },
+    {
+     "id": "telia",
+     "navn": "Telia-nett",
+     "andel": 0.375,
+     "kilde": {
+      "tekst": "Nkom M15 Vedlegg 1 markedsanalyse 9. april 2024 (sak 2300455) (Nkom ekomstatistikk)",
+      "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf",
+      "dato": "2020",
+      "merknad": "Tabell 8; netteier inkl. egne kunder + tilgangskjøpere (MVNO/tjenesteleverandører); Ice uten nasjonal gjesting-korreksjon"
+     },
+     "konsern": "Telia"
+    },
+    {
+     "id": "ice",
+     "navn": "Ice-nett",
+     "andel": 0.11,
+     "kilde": {
+      "tekst": "Nkom M15 Vedlegg 1 markedsanalyse 9. april 2024 (sak 2300455) (Nkom ekomstatistikk)",
+      "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf",
+      "dato": "2020",
+      "merknad": "Tabell 8; netteier inkl. egne kunder + tilgangskjøpere (MVNO/tjenesteleverandører); Ice uten nasjonal gjesting-korreksjon"
+     },
+     "konsern": "ICE Group"
+    }
+   ],
+   "malegrunnlag": "abonnement",
+   "dekningsgrad": 1.0,
+   "restantakelse": "som_observert",
+   "antallTak": 3,
+   "konkurranseform": "ukjent",
+   "kilde": {
+    "tekst": "Nkom, markedsanalyser for marked 15",
+    "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf",
+    "dato": "2020",
+    "merknad": "Nettandeler fra Nkoms markedsanalyse (M15), andel av abonnement inkl. tilgangskjøpere."
+   }
+  },
+  {
+   "id": "tjenesteleverandor",
+   "navn": "Tjenesteleverandør",
+   "marked": "Mobiltelefoni til sluttbruker, privat og bedrift, Norge",
+   "aktorer": [
+    {
+     "id": "telenor",
+     "navn": "Telenor (inkl. Talkmore)",
+     "andel": 0.461264,
+     "konsern": "Telenor"
+    },
+    {
+     "id": "telia",
+     "navn": "Telia (inkl. OneCall, MyCall, Phonero)",
+     "andel": 0.351076,
+     "konsern": "Telia"
+    },
+    {
+     "id": "ice",
+     "navn": "Ice",
+     "andel": 0.109578,
+     "konsern": "ICE Group"
+    },
+    {
+     "id": "fjordkraft-mobil",
+     "navn": "Fjordkraft Mobil",
+     "andel": 0.028694
+    },
+    {
+     "id": "chili-mobil",
+     "navn": "Chili Mobil",
+     "andel": 0.012108
+    },
+    {
+     "id": "lycamobile-norway-ltd",
+     "navn": "Lycamobile Norway Ltd",
+     "andel": 0.01061
+    },
+    {
+     "id": "xplora-mobile",
+     "navn": "Xplora Mobile",
+     "andel": 0.009455
+    },
+    {
+     "id": "unifon",
+     "navn": "Unifon",
+     "andel": 0.008072
+    },
+    {
+     "id": "atea",
+     "navn": "Atea",
+     "andel": 0.003085
+    },
+    {
+     "id": "happybytes",
+     "navn": "Happybytes",
+     "andel": 0.002399
+    },
+    {
+     "id": "gudbrandsdal-energi",
+     "navn": "Gudbrandsdal Energi",
+     "andel": 0.00122
+    },
+    {
+     "id": "bitpro",
+     "navn": "Bitpro",
+     "andel": 0.000932
+    },
+    {
+     "id": "vipps-mobil",
+     "navn": "Vipps Mobil",
+     "andel": 0.000827
+    },
+    {
+     "id": "saga-mobil",
+     "navn": "Saga Mobil",
+     "andel": 0.000635
+    },
+    {
+     "id": "release-mobile",
+     "navn": "Release Mobile",
+     "andel": 3.7e-05
+    },
+    {
+     "id": "primafon",
+     "navn": "Primafon",
+     "andel": 9e-06
+    }
+   ],
+   "malegrunnlag": "abonnement",
+   "dekningsgrad": 1.0,
+   "konkurranseform": "logit",
+   "parameter": {
+    "type": "epsilon",
+    "min": 2,
+    "max": 4,
+    "sentral": 2.5
+   },
+   "utenforandel": {
+    "min": 0.01,
+    "max": 0.05,
+    "sentral": 0.02
+   },
+   "kilde": {
+    "tekst": "Nkom, Ekomstat_Mobiltjenester.csv (datasett helår 2025, publisert 18.06.2026)",
+    "url": "https://nkom.no/statistikk/nedlasting-av-datasett/_/attachment/download/523578f6-0ba3-49e5-bee6-64dc29a42b4d:f8cb2e516c3911c79b8a57f389b1f35ac1c76e96/Ekomstat_Mobiltjenester.csv",
+    "dato": "2020",
+    "merknad": "Mobiltelefoni, abonnement fakturert + kontantkort, privat + bedrift, helår. Andel av summen over alle tilbydere i fila."
+   }
+  },
+  {
+   "id": "kunde",
+   "navn": "Kunde",
+   "marked": "Sluttbrukere av mobiltelefoni, Norge",
+   "aktorer": [
+    {
+     "id": "privat",
+     "navn": "Privatkunder",
+     "andel": 0.738213
+    },
+    {
+     "id": "bedrift",
+     "navn": "Bedriftskunder",
+     "andel": 0.261787
+    }
+   ],
+   "malegrunnlag": "abonnement",
+   "dekningsgrad": 1.0,
+   "konkurranseform": "ukjent",
+   "kilde": {
+    "tekst": "Nkom, Ekomstat_Mobiltjenester.csv",
+    "url": "https://nkom.no/statistikk/nedlasting-av-datasett/_/attachment/download/523578f6-0ba3-49e5-bee6-64dc29a42b4d:f8cb2e516c3911c79b8a57f389b1f35ac1c76e96/Ekomstat_Mobiltjenester.csv",
+    "dato": "2020",
+    "merknad": "Abonnement fordelt på markedssegment privat og bedrift."
+   }
+  }
+ ],
+ "leddpar": [
+  {
+   "t": 0,
+   "tilgang": [
+    {
+     "fra": "ice",
+     "til": "telenor",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Nkom M15-analyse 9. april 2024",
+      "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf",
+      "merknad": "Antakelse: en nettoperatørs egne merkevarer kjøper ikke tilgang i et konkurrerende nett (unntatt Ice' nasjonale gjesting i Telia-nettet)."
+     }
+    },
+    {
+     "fra": "telenor",
+     "til": "telenor",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Nkom M15-analyse 9. april 2024: nettoperatørenes egne merkevarer bruker eget nett",
+      "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf"
+     }
+    },
+    {
+     "fra": "telia",
+     "til": "telenor",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Nkom M15-analyse 9. april 2024",
+      "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf",
+      "merknad": "Antakelse: en nettoperatørs egne merkevarer kjøper ikke tilgang i et konkurrerende nett (unntatt Ice' nasjonale gjesting i Telia-nettet)."
+     }
+    },
+    {
+     "fra": "ice",
+     "til": "telia",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Nkom M15-analyse 9. april 2024",
+      "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf",
+      "merknad": "Antakelse: en nettoperatørs egne merkevarer kjøper ikke tilgang i et konkurrerende nett (unntatt Ice' nasjonale gjesting i Telia-nettet)."
+     }
+    },
+    {
+     "fra": "telenor",
+     "til": "telia",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Nkom M15-analyse 9. april 2024",
+      "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf",
+      "merknad": "Antakelse: en nettoperatørs egne merkevarer kjøper ikke tilgang i et konkurrerende nett (unntatt Ice' nasjonale gjesting i Telia-nettet)."
+     }
+    },
+    {
+     "fra": "telia",
+     "til": "telia",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Nkom M15-analyse 9. april 2024: nettoperatørenes egne merkevarer bruker eget nett",
+      "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf"
+     }
+    },
+    {
+     "fra": "ice",
+     "til": "ice",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Nkom M15-analyse 9. april 2024: nettoperatørenes egne merkevarer bruker eget nett",
+      "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf"
+     }
+    },
+    {
+     "fra": "telenor",
+     "til": "ice",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Nkom M15-analyse 9. april 2024",
+      "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf",
+      "merknad": "Antakelse: en nettoperatørs egne merkevarer kjøper ikke tilgang i et konkurrerende nett (unntatt Ice' nasjonale gjesting i Telia-nettet)."
+     }
+    },
+    {
+     "fra": "telia",
+     "til": "ice",
+     "verdi": 1,
+     "type": "annet",
+     "kilde": {
+      "tekst": "Nkom M15-analyser 2020 og 2024; melding Lyse/ICE 2022",
+      "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf",
+      "dato": "2020",
+      "merknad": "Nasjonal gjesting: Ice bruker Telias nett der Ice ikke har dekning. Andelen av Ice-trafikken i eget nett økte fra 41 % (1. kv. 2018) til om lag 90 % (2021–2022)."
+     }
+    }
+   ]
+  },
+  {
+   "t": 1,
+   "tilgang": []
+  }
+ ],
+ "kilder": [
+  {
+   "tekst": "Nkom, nedlasting av datasett (ekomstatistikken)",
+   "url": "https://nkom.no/statistikk/nedlasting-av-datasett",
+   "dato": "2026-06-18"
+  },
+  {
+   "tekst": "Nkom, M15 Vedlegg 1 markedsanalyse 9. april 2024 (sak 2300455)",
+   "url": "https://www.nkom.no/aktuelt/slik-sikres-konkurranse-i-mobilmarkedet/_/attachment/download/dfd46e00-9c19-4aa3-ab38-b5898e566200:44b19503caf01d7b9cf88a1012a4f7bfa2fc0538/Vedlegg%201%20Analyse%20av%20markedet%20for%20tilgang%20til%20og%20samtaleoriginering%20i%20mobilnett%20-%20Offentlig.pdf",
+   "dato": "2024-04-09"
+  },
+  {
+   "tekst": "Nkom, M15 Vedlegg 1 markedsanalyse 26. mars 2020 (sak 1804194)",
+   "url": "https://www.nkom.no/ekom-markedet/markeder/marked-15-tilgang-til-mobilnett/_/attachment/download/56bc8b75-1d9f-420f-ad34-871049b7bdcd:c7b07e7682c6445aaa14e2ddf2d3c01571692d22/M15%20Vedlegg%201%20Markedsanalyse.pdf",
+   "dato": "2020-03-26"
+  },
+  {
+   "tekst": "Konkurransetilsynet, melding Lyse/ICE 2022 (offentlig versjon)",
+   "url": "https://konkurransetilsynet.no/wp-content/uploads/2022/02/2022_0108-3-OFF-Lyse-AS-ICE-Group-Scandinavia-Holdings-AS-Phonepartner-Norge-Holding-AS-og-ICE-Retail-Holding-AS.pdf",
+   "dato": "2022"
+  },
+  {
+   "tekst": "Konkurransetilsynet, A2017-1 Telia Company/Phonero (henleggelse)",
+   "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/a2017-1-telia-company-ab-phonero-as-konkurranseloven-20-jf.-16-underretning-om-henleggelse-av-saken.pdf",
+   "dato": "2017-04-07"
+  }
+ ],
+ "antakelser": [
+  "Målegrunnlag er abonnement (mobiltelefoni, fakturert + kontantkort), ikke volum. M2M og mobilt bredbånd er holdt utenfor.",
+  "Nkom-fila fører historikken under dagens tilbydernavn: Telenor inkluderer Talkmore, Telia inkluderer OneCall, MyCall og Phonero (også før oppkjøpet i 2017). Ice heter «ice norge» til 2019 og «lyse tele» fra 2020 i fila; begge er samme aktør (Ice).",
+  "Nettleddet 2015–2022 er Nkoms andeler av abonnement per nett, inkl. tilgangskjøpere (M15-analysene 2020 og 2024). 2023–2025 er beregnet ved å summere tilbydernes abonnement per vertsnett etter Nkoms oversikt fra april 2024; tilbydere uten kjent nett er uobservert rest.",
+  "Nettleddet og tjenesteleverandørleddet er målt med ulike tellinger (Nkom-analysene og datasettet), så summen av tjenesteleverandører per nett stemmer ikke eksakt med nettandelen.",
+  "Nkom-fila fører Phonero under Telia også før Telias oppkjøp i 2017, men Phonero var MVNO på Telenors nett fram til oppkjøpet (Konkurransetilsynet A2017-1, avsnitt 7). Til og med 2016 er lenken Telenor-nett → Telia derfor åpen. Med Telia bundet til eget nett ville Telia-aggregatet vært større enn Telia-nettets andel i M15-analysen (2016: 39,9 mot 38 %), og Telenor-nettet kunne ikke fylles av Telenors merkevarer og de uavhengige (2015: 57,996 mot 58 %; 2016: 56,0 mot 58 %): ingen kobling ville respektert andelene. Fra 2017 er Telia bundet til eget nett; når Phonero-kundene ble flyttet, er ikke kjent.",
+  "Tilgang: nettoperatørenes egne merkevarer er bundet til eget nett (eierbinding, andre nett stengt). Ice har nasjonal gjesting i Telia-nettet (åpen lenke, markert). Lenkene fra nett til uavhengige tjenesteleverandører er åpne: de kan bytte vertsnett (f.eks. Fjordkraft Telenor → Telia 2023, Lycamobile Telia → Telenor 2023/24). Strømmer er ikke observert.",
+  "Konkurranseform: nettleddet ukjent (grossistsalget er lite og regulert). Tjenesteleverandørleddet logit med elastisitet ε 2–4 (sentralt 2,5) som i Coop/ICA-casen, et konvensjonelt spenn uten egen forankring for mobil; utenforandel S₀ 1–5 % fordi nesten alle har mobilabonnement. Feltet parameter inneholder her ε, ikke α. Kundeleddet ukjent.",
+  "Kundeleddet (privat/bedrift) er en fordeling av abonnementene, ikke et marked med konkurrerende aktører."
+ ]
+}
