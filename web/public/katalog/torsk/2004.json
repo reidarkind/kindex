@@ -11973,7 +11973,8 @@
      "til": "ovrige-viken",
      "volum": 1.214
     }
-   ]
+   ],
+   "strommerDekning": 0.9411
   }
  ],
  "kilder": [
@@ -12008,7 +12009,7 @@
   "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 0.941); antatt fordelt som de observerte (restantakelse som_observert). Strømmer finnes bare for sedler med kjøper-ID.",
   "Havfisk er bare representert ved de tre GADUS-trålerne (navneidentifisert som i sjømatnotatet); resten av Havfisk-flåten er ikke koblet. Eierbindingen GADUS → Lerøy (fra 2016) og GADUS → Norway Seafoods (2014–2015, Aker-sfæren) er markert med verdi 1 (ikke stengt), fordi strømmene viser leveranser også til andre kjøpere. Eierforhold før 2014 er ikke kontrollert og ikke markert.",
   "Konkurranseform: fartøyleddet er satt til ukjent, fordi kvantum er bestemt av kvoter og prisgulvet av salgslagenes minstepris. Kjøperleddet er logit med α = 0,047–0,127 per kr/kg (sentralt 0,087), ±1 SE rundt OLS-estimatet for fersk torsk sløyd uten hode i Råfisklagets distrikt 2014–2018 (sjømatnotatet kap. 6.1). Estimatet gjelder kystflåtens kjøpervalg og overføres her til hele leddet og alle år.",
-  "Eksportleddet er ikke bygget: eksport per foretak krever søknadspliktige tolldata, og SSBs åpne utenrikshandel har ikke eksportør.",
+  "Eksportleddet er ikke bygget. SSBs åpne utenrikshandel (tabell 08801 og bulkfila) gir eksport per varenummer og land, men ikke per eksportør. Eksport per foretak finnes bare i tolldeklarasjonene (Tolletaten/SSB), som er søknadspliktige mikrodata. Sjømatrådets åpne rapporter gir marked og produktform, ikke eksportør. Meldingen Lerøy/Havfisk 2016 har ingen eksportørandeler. Det finnes altså ingen åpne eksportørandeler å bygge leddet på.",
   "Kjøper-ID mangler for en vesentlig del av sedlene i de første årene (38 % av volumet i 2002), også for utenlandske fartøy. Dekningsgraden på kjøperleddet er derfor lav disse årene."
  ]
 }

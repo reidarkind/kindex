@@ -1,11 +1,11 @@
 {
  "versjon": 1,
- "generert": "2026-12-10T10:15:56+00:00",
+ "generert": "2026-12-10T13:12:59+00:00",
  "kjeder": [
   {
    "id": "torsk",
    "navn": "Torsk: fartøy → kjøper",
-   "beskrivelse": "Førstehåndsomsetning av torsk 2002–2021 fra Fiskeridirektoratets seddeldata. Eneste kjede med observerte strømmer per lenke. Kjøper-ID mangler i det åpne uttrekket fra 2022.",
+   "beskrivelse": "Førstehåndsomsetning av torsk 2002–2025 fra Fiskeridirektoratets seddeldata. Eneste kjede med observerte strømmer per lenke. Fra 2022 mangler kjøper-ID i det åpne uttrekket; kjøperen er da avledet fra mottaksstasjonen for om lag halvparten av volumet.",
    "hendelser": [
     {
      "aar": 2016,
@@ -97,15 +97,31 @@
     {
      "aar": 2021,
      "fil": "torsk/2021.json"
+    },
+    {
+     "aar": 2022,
+     "fil": "torsk/2022.json"
+    },
+    {
+     "aar": 2023,
+     "fil": "torsk/2023.json"
+    },
+    {
+     "aar": 2024,
+     "fil": "torsk/2024.json"
+    },
+    {
+     "aar": 2025,
+     "fil": "torsk/2025.json"
     }
    ],
    "navnEn": "Cod: vessel → buyer",
-   "beskrivelseEn": "Norwegian first-hand cod sales 2002–2021 from the Directorate of Fisheries' sales notes, with observed flows per link. Test case: Lerøy's acquisition of Havfisk (2016)."
+   "beskrivelseEn": "Norwegian first-hand cod sales 2002–2025 from the Directorate of Fisheries' sales notes, with observed flows per link. From 2022 the open extract lacks the buyer ID; the buyer is then derived from the receiving station for about half the volume. Test case: Lerøy's acquisition of Havfisk (2016)."
   },
   {
    "id": "dagligvare",
    "navn": "Dagligvare: grossist → kjede",
-   "beskrivelse": "Norsk dagligvare 2004 og 2009–2025 på kjedegruppenivå, med siloer der hver kjede eier sin grossist. Tester strukturnivået mot ICA/NorgesGruppen 2013 og Coop/ICA 2015.",
+   "beskrivelse": "Norsk dagligvare 2004–2025 på kjedegruppenivå, med siloer der hver kjede eier sin grossist. Tester strukturnivået mot ICA/NorgesGruppen 2013 og Coop/ICA 2015.",
    "hendelser": [
     {
      "aar": 2013,
@@ -130,6 +146,22 @@
     {
      "aar": 2004,
      "fil": "dagligvare/2004.json"
+    },
+    {
+     "aar": 2005,
+     "fil": "dagligvare/2005.json"
+    },
+    {
+     "aar": 2006,
+     "fil": "dagligvare/2006.json"
+    },
+    {
+     "aar": 2007,
+     "fil": "dagligvare/2007.json"
+    },
+    {
+     "aar": 2008,
+     "fil": "dagligvare/2008.json"
     },
     {
      "aar": 2009,
@@ -201,12 +233,12 @@
     }
    ],
    "navnEn": "Groceries: wholesaler → retail chain",
-   "beskrivelseEn": "Norwegian grocery retail 2004 and 2009–2025 at chain-group level, with silos where each chain owns its wholesaler. Test cases: ICA/NorgesGruppen (2013) and Coop/ICA (2015)."
+   "beskrivelseEn": "Norwegian grocery retail 2004–2025 at chain-group level, with silos where each chain owns its wholesaler. Test cases: ICA/NorgesGruppen (2013) and Coop/ICA (2015)."
   },
   {
    "id": "kjott",
    "navn": "Kjøtt: bonde → slakteri → foredling → dagligvarekjede",
-   "beskrivelse": "Søylestrukturen i norsk kjøtt (2025): Nortura, Fatland, Furuseth og Nordfjord Kjøtt med bindinger til dagligvarekjedene. Andelene er delvis anslått; se antakelsene.",
+   "beskrivelse": "Søylestrukturen i norsk kjøtt 2015–2025: Nortura, Fatland, Furuseth, Nordfjord Kjøtt og de mindre private slakteriene, med import og bindinger til dagligvarekjedene. Private andeler og foredlingsleddet er delvis anslått; se antakelsene.",
    "hendelser": [
     {
      "aar": 2014,
@@ -220,17 +252,57 @@
    ],
    "aar": [
     {
+     "aar": 2015,
+     "fil": "kjott/2015.json"
+    },
+    {
+     "aar": 2016,
+     "fil": "kjott/2016.json"
+    },
+    {
+     "aar": 2017,
+     "fil": "kjott/2017.json"
+    },
+    {
+     "aar": 2018,
+     "fil": "kjott/2018.json"
+    },
+    {
+     "aar": 2019,
+     "fil": "kjott/2019.json"
+    },
+    {
+     "aar": 2020,
+     "fil": "kjott/2020.json"
+    },
+    {
+     "aar": 2021,
+     "fil": "kjott/2021.json"
+    },
+    {
+     "aar": 2022,
+     "fil": "kjott/2022.json"
+    },
+    {
+     "aar": 2023,
+     "fil": "kjott/2023.json"
+    },
+    {
+     "aar": 2024,
+     "fil": "kjott/2024.json"
+    },
+    {
      "aar": 2025,
      "fil": "kjott/2025.json"
     }
    ],
    "navnEn": "Meat: farmer → slaughterhouse → processing → retail chain",
-   "beskrivelseEn": "Red meat and pork in Norway: the Nortura, Fatland, Furuseth and Nordfjord Kjøtt pillars and their ties to the grocery chains (2025)."
+   "beskrivelseEn": "Red meat and pork in Norway 2015–2025: the Nortura, Fatland, Furuseth and Nordfjord Kjøtt pillars, the smaller private slaughterhouses and imports, and their ties to the grocery chains. Private shares and the processing stage are partly estimated."
   },
   {
    "id": "mobil",
    "navn": "Mobil: nett → tjenesteleverandør → kunde",
-   "beskrivelse": "Norsk mobiltelefoni 2015–2025 fra Nkoms ekomstatistikk og markedsanalyser. Tester horisontale fusjoner og nettoperatørenes vertikale binding.",
+   "beskrivelse": "Norsk mobiltelefoni 2015–2025 fra Nkoms ekomstatistikk og markedsanalyser, med vertsnett per tjenesteleverandør og år. Tester horisontale fusjoner og nettoperatørenes vertikale binding.",
    "hendelser": [
     {
      "aar": 2015,
@@ -248,6 +320,15 @@
       "tekst": "Melding Lyse/ICE 2022",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2022/02/2022_0108-3-OFF-Lyse-AS-ICE-Group-Scandinavia-Holdings-AS-Phonepartner-Norge-Holding-AS-og-ICE-Retail-Holding-AS.pdf",
       "dato": "2022"
+     }
+    },
+    {
+     "aar": 2025,
+     "tekst": "Ice flytter nasjonal gjesting fra Telias til Telenors nett (fra 1. januar 2025).",
+     "kilde": {
+      "tekst": "Ice/Lyse, pressemelding 1. oktober 2024",
+      "url": "https://kommunikasjon.ntb.no/pressemelding/18260628/ice-bytter-leverandor-av-nasjonal-gjesting",
+      "dato": "2024-10-01"
      }
     }
    ],
@@ -298,7 +379,7 @@
     }
    ],
    "navnEn": "Mobile: network → service provider → customer",
-   "beskrivelseEn": "Norwegian mobile market 2015–2025 by subscriptions: network operators, service providers on each network, and private and business customers."
+   "beskrivelseEn": "Norwegian mobile market 2015–2025 by subscriptions: network operators, service providers with their host network per year, and private and business customers."
   },
   {
    "id": "apotek",

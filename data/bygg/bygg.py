@@ -35,17 +35,20 @@ MODULER = {"torsk": torsk, "dagligvare": dagligvare, "kjott": kjott, "mobil": mo
 # Engelske navn og beskrivelser for katalogen. Kildetekster og antakelser er på norsk.
 ENGELSK = {
     "torsk": ("Cod: vessel → buyer",
-              "Norwegian first-hand cod sales 2002–2021 from the Directorate of Fisheries' sales notes, "
-              "with observed flows per link. Test case: Lerøy's acquisition of Havfisk (2016)."),
+              "Norwegian first-hand cod sales 2002–2025 from the Directorate of Fisheries' sales notes, "
+              "with observed flows per link. From 2022 the open extract lacks the buyer ID; the buyer is then "
+              "derived from the receiving station for about half the volume. Test case: Lerøy's acquisition of "
+              "Havfisk (2016)."),
     "dagligvare": ("Groceries: wholesaler → retail chain",
-                   "Norwegian grocery retail 2004 and 2009–2025 at chain-group level, with silos where each chain "
+                   "Norwegian grocery retail 2004–2025 at chain-group level, with silos where each chain "
                    "owns its wholesaler. Test cases: ICA/NorgesGruppen (2013) and Coop/ICA (2015)."),
     "kjott": ("Meat: farmer → slaughterhouse → processing → retail chain",
-              "Red meat and pork in Norway: the Nortura, Fatland, Furuseth and Nordfjord Kjøtt pillars and their "
-              "ties to the grocery chains (2025)."),
+              "Red meat and pork in Norway 2015–2025: the Nortura, Fatland, Furuseth and Nordfjord Kjøtt pillars, "
+              "the smaller private slaughterhouses and imports, and their ties to the grocery chains. Private "
+              "shares and the processing stage are partly estimated."),
     "mobil": ("Mobile: network → service provider → customer",
-              "Norwegian mobile market 2015–2025 by subscriptions: network operators, service providers on each "
-              "network, and private and business customers."),
+              "Norwegian mobile market 2015–2025 by subscriptions: network operators, service providers with their "
+              "host network per year, and private and business customers."),
     "apotek": ("Pharmacy: wholesaler → pharmacy chain",
                "Pharmaceutical wholesalers and pharmacy chains in Norway 2020–2024 and 2026 from the Norwegian "
                "Medical Products Agency (DMP). Each wholesaler supplies mainly its own chain (hampered links). "

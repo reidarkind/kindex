@@ -1,9 +1,13 @@
-"""Mobilkjeden 2015–2025: nett → tjenesteleverandør → kunde (issue #25).
+"""Mobilkjeden 2015–2025: nett → tjenesteleverandør → kunde (issue #25, #10).
 
 Tjenesteleverandørleddet og kundeleddet regnes fra Nkoms datasett Ekomstat_Mobiltjenester.csv
 (lastes ned til data/raw/nkom/). Nettleddet tas fra Nkoms markedsanalyser for marked 15
 (andeler av abonnement per nett, i data/andelsanslag.csv) for 2015–2022; for 2023–2025 er det
-regnet fra tilbyderdataene og nettilknytningen Nkom oppgir i analysen fra april 2024.
+regnet fra tilbyderdataene og vertsnettet per tilbyder og år (VERTSNETT).
+
+Vertsnettet per tilbyder og år (VERTSNETT) er kartlagt fra Nkoms M15-analyser (2016, 2020, 2024),
+Konkurransetilsynets vedtak og pressemeldinger. Det gir strømmer nett → tjenesteleverandør
+(abonnement), og Nkom-fila gir strømmer tjenesteleverandør → kundesegment.
 """
 
 from __future__ import annotations
@@ -29,8 +33,9 @@ M15_2020 = ("https://www.nkom.no/ekom-markedet/markeder/marked-15-tilgang-til-mo
 V2015_1 = "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf"
 A2017_1 = ("https://konkurransetilsynet.no/wp-content/uploads/2018/08/a2017-1-telia-company-ab-phonero-as-"
            "konkurranseloven-20-jf.-16-underretning-om-henleggelse-av-saken.pdf")
-# Telia kjøpte Phonero (klarert 7. april 2017). Før det var Phonero MVNO på Telenors nett (A2017-1, avsnitt 7).
-PHONERO_TIL_TELIA = 2017
+# Telia kjøpte Phonero (klarert 7. april 2017). Før det var Phonero MVNO på Telenors nett (A2017-1, avsnitt 7);
+# kundene ble flyttet til Telias nett i første halvår 2018 (Nkom M15-analyse 2020, avsn. 505).
+PHONERO_TIL_TELIA = 2018
 LYSE_ICE = ("https://konkurransetilsynet.no/wp-content/uploads/2022/02/2022_0108-3-OFF-Lyse-AS-ICE-Group-Scandinavia-"
             "Holdings-AS-Phonepartner-Norge-Holding-AS-og-ICE-Retail-Holding-AS.pdf")
 
@@ -38,13 +43,60 @@ LYSE_ICE = ("https://konkurransetilsynet.no/wp-content/uploads/2022/02/2022_0108
 EGET_NETT = {"telenor norge": "telenor", "telia norge": "telia", "ice norge": "ice", "lyse tele": "ice"}
 NETT_NAVN = {"telenor": "Telenor-nett", "telia": "Telia-nett", "ice": "Ice-nett"}
 KONSERN = {"telenor": "Telenor", "telia": "Telia"}
-# Nettilknytning for tjenesteleverandører (MVNO/SP) etter Nkoms M15-analyse 9. april 2024 (tabell 2–3,
-# fotnote 77; status 2023H1 og april 2024). Brukes bare til å regne nettandeler 2023–2025.
-MVNO_NETT_2024 = {
-    "happybytes": "telenor", "plussmobil": "telenor", "primafon": "telenor", "saga mobil": "telenor",
-    "xplora mobile": "telenor", "smb mobil": "telenor", "unifon": "telenor", "intility": "telenor",
-    "chili mobil": "telia", "fjordkraft mobil": "telia",
+M15_2016 = ("https://nkom.no/ekom-markedet/markeder/marked-15-tilgang-til-mobilnett/_/attachment/download/7222b6dd-"
+            "8e5d-4c4c-8069-071d12cb3025:fa60df9f9d37595d03ae1762628a6b089fb2e7e9/Vedlegg%201%20Markedsanalyse.pdf")
+NKOM_2023 = ("https://nkom.no/ekom-markedet/markeder/marked-15-tilgang-til-mobilnett/_/attachment/download/0e01828f-"
+             "c638-43ec-9b10-5688f4766df0:8b5d1c456ea2cfc4c36a0181055cbf2c5e872f6b/Rapport%20-%20B%C3%A6rekraftig%20"
+             "konkurranse%20i%20det%20norske%20mobilmarkedet_290623.pdf")
+ICE_GJESTING = "https://kommunikasjon.ntb.no/pressemelding/18260628/ice-bytter-leverandor-av-nasjonal-gjesting"
+TEK_CHILI = "https://www.tek.no/nyheter/nyhet/i/naOam5/er-du-chili-kunde-snart-blir-du-overfoert-til-telias-nett"
+TEK_VIPPS = "https://www.tek.no/nyheter/nyhet/i/dlOAzO/vipps-lanserer-mobilabonnement"
+ICE_GJESTING_TELENOR = 2025   # nasjonal gjesting flyttet fra Telia til Telenor fra 1.1.2025
+
+# Vertsnett per tjenesteleverandør og år: (fra år, til år, nett, kilde). År merket «utledet» i kilden er
+# ikke nevnt i noen kilde, men har samme nett i kildene før og etter. Tilbydere som mangler, har ukjent nett.
+_M15 = "Nkom M15-analyse"
+VERTSNETT: dict[str, list[tuple[int, int, str, str]]] = {
+    "chili mobil": [(2015, 2016, "telenor", f"{_M15} 2016 avsn. 362, fotnote 72"),
+                    (2017, 2025, "telia", f"Tek.no 1.3.2017 (flyttet etter påske 2017); {_M15} 2020 tabell 4, "
+                                          "2024 tabell 3")],
+    "fjordkraft mobil": [(2015, 2022, "telenor", f"{_M15} 2016 fotnote 72 (forgjengerne); 2020 tabell 4"),
+                         (2023, 2025, "telia", f"{_M15} 2024 avsn. 307–309, fotnote 77 (flyttet 2. kv. 2023)")],
+    "lycamobile norway ltd": [(2015, 2023, "telia", f"{_M15} 2016 avsn. 188; 2020 avsn. 557"),
+                              (2024, 2025, "telenor", f"{_M15} 2024 avsn. 179, tabell 3, fotnote 77 "
+                                                      "(MVNO-avtale med Telenor nov. 2023)")],
+    "unifon": [(2015, 2025, "telenor", f"{_M15} 2016 fotnote 72; 2020 tabell 4, fotnote 87; 2024 tabell 3")],
+    "xplora mobile": [(2015, 2025, "telenor", f"{_M15} 2016 avsn. 362; 2020 tabell 4; 2024 fotnote 39")],
+    "happybytes": [(2018, 2025, "telenor", f"{_M15} 2020 fotnote 87, tabell 4; 2024 fotnote 36–37")],
+    "saga mobil": [(2017, 2025, "telenor", f"{_M15} 2020 fotnote 87, tabell 4; 2024 fotnote 39 (2017 utledet)")],
+    "primafon": [(2015, 2025, "telenor", f"{_M15} 2016 fotnote 72; 2020 fotnote 87; 2024 fotnote 39")],
+    "plussmobil": [(2022, 2025, "telenor", f"{_M15} 2024 avsn. 308, fotnote 39 og 77")],
+    "smb mobil": [(2022, 2025, "telenor", f"{_M15} 2024 tabell 3, fotnote 40")],
+    "intility": [(2023, 2025, "telenor", f"{_M15} 2024 tabell 3")],
+    "atea": [(2017, 2021, "telenor", f"{_M15} 2020 fotnote 54 og 87, tabell 4 (via eRate; 2017, 2020–2021 utledet)")],
+    "gudbrandsdal energi": [(2018, 2022, "telenor", f"{_M15} 2020 fotnote 54 og 87 (via eRate)")],
+    "vipps mobil": [(2020, 2022, "telenor", "Tek.no 20.10.2020 («Vipps har Telenor-dekning»); "
+                                            f"{_M15} 2024 avsn. 308")],
+    "norgesenergi": [(2021, 2022, "telenor", "Nkom, Bærekraftig konkurranse i det norske mobilmarkedet (2023), s. 10")],
+    "release mobile": [(2019, 2022, "telenor", "Svak kilde: brukeromtaler på Bytt.no; kundene flyttet til Ice og "
+                                               f"SMB Mobil april 2023 ({_M15} 2024 avsn. 308)")],
+    "komplett mobil": [(2016, 2018, "telenor", f"{_M15} 2016 avsn. 362; 2020 fotnote 87")],
+    "hello": [(2015, 2016, "telenor", f"{_M15} 2016 fotnote 72")],
+    "xito": [(2015, 2015, "telenor", f"{_M15} 2016 avsn. 362")],
+    "nextgentel": [(2015, 2019, "telia", f"{_M15} 2016 fotnote 72; 2020 fotnote 87")],
+    "lyse marked": [(2015, 2016, "telia", f"{_M15} 2016 avsn. 360, fotnote 72 (2016 utledet)")],
+    "nte telekom": [(2015, 2017, "telia", f"{_M15} 2016 fotnote 72 (2016–2017 utledet)")],
+    "klepp energi": [(2015, 2017, "telia", f"{_M15} 2016 fotnote 72 (2016–2017 utledet)")],
+    "notodden energi": [(2015, 2016, "telia", f"{_M15} 2016 fotnote 72 (2016 utledet)")],
 }
+
+
+def vertsnett(tilbyder: str, aar: int) -> tuple[str, str] | None:
+    """(nett, kilde) for en tjenesteleverandør i året, eller None når nettet er ukjent."""
+    for fra, til, nett, k in VERTSNETT.get(tilbyder, []):
+        if fra <= aar <= til:
+            return nett, k
+    return None
 
 
 def ice_konsern(aar: int) -> str:
@@ -67,11 +119,13 @@ def bygg() -> tuple[dict, list[dict]]:
     rader = last_nkom()
     abon = defaultdict(lambda: defaultdict(float))         # år → tilbyder → abonnement
     segment = defaultdict(lambda: defaultdict(float))      # år → segment → abonnement
+    tl_seg = defaultdict(lambda: defaultdict(float))       # år → (tilbyder, segment) → abonnement
     for r in rader:
         aar = int(r["Rapport"][:4])
         v = float(r["svar"] or 0)
         abon[aar][r["Tilbyder"]] += v
         segment[aar][r["Markedssegment"]] += v
+        tl_seg[aar][(r["Tilbyder"], r["Markedssegment"])] += v
 
     nett_csv = defaultdict(dict)
     for r in les_andelsanslag():
@@ -116,18 +170,17 @@ def bygg() -> tuple[dict, list[dict]]:
         else:
             nv = defaultdict(float)
             for t, v in abon[aar].items():
-                n = EGET_NETT.get(t) or MVNO_NETT_2024.get(t)
-                if t == "lycamobile norway ltd":
-                    n = "telia" if aar <= 2023 else "telenor"
+                vn = vertsnett(t, aar)
+                n = EGET_NETT.get(t) or (vn[0] if vn else None)
                 if n:
                     nv[n] += v
             sum_kjent = sum(nv.values())
             for nid, v in sorted(nv.items(), key=lambda x: -x[1]):
                 nett_aktorer.append({"id": nid, "navn": NETT_NAVN[nid], "andel": rund(v / tot), "kilde": kilde(
-                    "Beregnet fra Nkom Ekomstat_Mobiltjenester.csv og nettilknytningen i Nkoms M15-analyse "
-                    "9. april 2024", M15_2024, aar,
-                    "Anslag: tilbydernes abonnement summert per vertsnett. Lycamobile på Telia til og med 2023, "
-                    "Telenor fra 2024. Tilbydere uten kjent vertsnett er uobservert rest.")})
+                    "Beregnet fra Nkom Ekomstat_Mobiltjenester.csv og vertsnettet per tilbyder og år", M15_2024, aar,
+                    "Anslag: tilbydernes abonnement summert per vertsnett (Nkoms M15-analyse 9. april 2024 og "
+                    "kildene i antakelsene). Lycamobile på Telia til og med 2023, Telenor fra 2024; Fjordkraft på "
+                    "Telia fra 2023. Tilbydere uten kjent vertsnett er uobservert rest.")})
             nett_merknad = (f"Beregnet; {sum_kjent / tot:.1%} av abonnementene har kjent vertsnett.")
         for a in nett_aktorer:
             a["konsern"] = KONSERN.get(a["id"]) or ice_konsern(aar)
@@ -155,17 +208,52 @@ def bygg() -> tuple[dict, list[dict]]:
                         A2017_1, aar,
                         "Nkom-fila fører Phonero under Telia også før oppkjøpet i 2017. Phonero var MVNO og "
                         "tjenesteleverandør på Telenors nett fram til oppkjøpet, så Telia-aggregatet kjøpte "
-                        "tilgang i Telenor-nettet. Lenken er derfor åpen til og med 2016.")})
-                elif eier == "ice" and n == "telia":
+                        "tilgang i Telenor-nettet. Kundene ble flyttet til Telias nett i første halvår 2018 (Nkom "
+                        "M15-analyse 2020, avsn. 505). Lenken er derfor åpen til og med 2017.")})
+                elif eier == "ice" and n == "telia" and aar < ICE_GJESTING_TELENOR:
                     tilgang.append({"fra": n, "til": eier, "verdi": 1, "type": "annet", "kilde": kilde(
                         "Nkom M15-analyser 2020 og 2024; melding Lyse/ICE 2022", M15_2024, aar,
                         "Nasjonal gjesting: Ice bruker Telias nett der Ice ikke har dekning. Andelen av Ice-"
                         "trafikken i eget nett økte fra 41 % (1. kv. 2018) til om lag 90 % (2021–2022).")})
+                elif eier == "ice" and n == "telenor" and aar >= ICE_GJESTING_TELENOR:
+                    tilgang.append({"fra": n, "til": eier, "verdi": 1, "type": "annet", "kilde": kilde(
+                        "Ice/Lyse, pressemelding «Ice bytter leverandør av nasjonal gjesting» (1. oktober 2024)",
+                        ICE_GJESTING, aar,
+                        "Nasjonal gjesting i Telenors nett fra 1. januar 2025 (avtale over tre år); overgangen fra "
+                        "Telia var ferdig høsten 2025.")})
                 else:
                     tilgang.append({"fra": n, "til": eier, "verdi": 0, "type": "eierbinding", "kilde": kilde(
                         "Nkom M15-analyse 9. april 2024", M15_2024, None,
                         "Antakelse: en nettoperatørs egne merkevarer kjøper ikke tilgang i et konkurrerende nett "
-                        "(unntatt Ice' nasjonale gjesting i Telia-nettet).")})
+                        "(unntatt Ice' nasjonale gjesting).")})
+
+        # --- strømmer: nett → tjenesteleverandør (vertsnett) og tjenesteleverandør → kundesegment
+        st_nett = defaultdict(float)
+        for t, v in abon[aar].items():
+            if v <= 0:
+                continue
+            aid = EGET_NETT.get(t, slug(t))
+            if aar < PHONERO_TIL_TELIA - 1:
+                continue  # Phonero (på Telenor-nettet) ligger i Telia-tallene; fordelingen er ukjent
+            if aid in ("telenor", "telia", "ice"):
+                n = aid if aid in nett_ids else "telia"  # Ice 2015: all trafikk i Telias nett
+            else:
+                vn = vertsnett(t, aar)
+                if not vn:
+                    continue
+                n = vn[0]
+            if n in nett_ids:
+                st_nett[(n, aid)] += v
+        strom_nett = [{"fra": n, "til": a, "volum": rund(v, 0), "enhet": "abonnement"}
+                      for (n, a), v in sorted(st_nett.items())]
+        st_kunde = defaultdict(float)
+        kunde_ids = {a["id"] for a in kunde_aktorer}
+        for (t, seg), v in tl_seg[aar].items():
+            aid = EGET_NETT.get(t, slug(t))
+            if v > 0 and aid in tl and slug(seg) in kunde_ids:
+                st_kunde[(aid, slug(seg))] += v
+        strom_kunde = [{"fra": a, "til": k, "volum": rund(v, 0), "enhet": "abonnement"}
+                       for (a, k), v in sorted(st_kunde.items())]
 
         kjede = {
             "id": ID,
@@ -189,13 +277,24 @@ def bygg() -> tuple[dict, list[dict]]:
                  "kilde": kilde("Nkom, Ekomstat_Mobiltjenester.csv", NKOM_URL, aar,
                                 "Abonnement fordelt på markedssegment privat og bedrift.")},
             ],
-            "leddpar": [{"t": 0, "tilgang": tilgang}, {"t": 1, "tilgang": []}],
+            "leddpar": [
+                {"t": 0, "tilgang": tilgang, **({"strommer": strom_nett,
+                 "strommerDekning": rund(sum(x["volum"] for x in strom_nett) / tot, 4)} if strom_nett else {})},
+                {"t": 1, "tilgang": [], "strommer": strom_kunde,
+                 "strommerDekning": rund(sum(x["volum"] for x in strom_kunde) / tot, 4)},
+            ],
             "kilder": [
                 kilde("Nkom, nedlasting av datasett (ekomstatistikken)", NKOM_SIDE, "2026-06-18"),
                 kilde("Nkom, M15 Vedlegg 1 markedsanalyse 9. april 2024 (sak 2300455)", M15_2024, "2024-04-09"),
                 kilde("Nkom, M15 Vedlegg 1 markedsanalyse 26. mars 2020 (sak 1804194)", M15_2020, "2020-03-26"),
                 kilde("Konkurransetilsynet, melding Lyse/ICE 2022 (offentlig versjon)", LYSE_ICE, 2022),
                 kilde("Konkurransetilsynet, A2017-1 Telia Company/Phonero (henleggelse)", A2017_1, "2017-04-07"),
+                kilde("Nkom, M15 Vedlegg 1 markedsanalyse 2016", M15_2016, 2016),
+                kilde("Nkom, Bærekraftig konkurranse i det norske mobilmarkedet (29.6.2023)", NKOM_2023, "2023-06-29"),
+                kilde("Ice/Lyse, «Ice bytter leverandør av nasjonal gjesting» (pressemelding)", ICE_GJESTING,
+                      "2024-10-01"),
+                kilde("Tek.no, Chili-kunder overføres til Telias nett", TEK_CHILI, "2017-03-01"),
+                kilde("Tek.no, Vipps lanserer mobilabonnement (Telenor-dekning)", TEK_VIPPS, "2020-10-20"),
             ],
             "antakelser": [
                 "Målegrunnlag er abonnement (mobiltelefoni, fakturert + kontantkort), ikke volum. M2M og mobilt "
@@ -209,16 +308,29 @@ def bygg() -> tuple[dict, list[dict]]:
                 "Nettleddet og tjenesteleverandørleddet er målt med ulike tellinger (Nkom-analysene og datasettet), "
                 "så summen av tjenesteleverandører per nett stemmer ikke eksakt med nettandelen.",
                 "Nkom-fila fører Phonero under Telia også før Telias oppkjøp i 2017, men Phonero var MVNO på "
-                "Telenors nett fram til oppkjøpet (Konkurransetilsynet A2017-1, avsnitt 7). Til og med 2016 er "
-                "lenken Telenor-nett → Telia derfor åpen. Med Telia bundet til eget nett ville Telia-aggregatet "
-                "vært større enn Telia-nettets andel i M15-analysen (2016: 39,9 mot 38 %), og Telenor-nettet "
-                "kunne ikke fylles av Telenors merkevarer og de uavhengige (2015: 57,996 mot 58 %; 2016: 56,0 "
-                "mot 58 %): ingen kobling ville respektert andelene. Fra 2017 er Telia bundet til eget nett; når "
-                "Phonero-kundene ble flyttet, er ikke kjent.",
+                "Telenors nett fram til oppkjøpet (Konkurransetilsynet A2017-1, avsnitt 7), og kundene ble flyttet "
+                "til Telias nett i første halvår 2018 (Nkom M15-analyse 2020, avsn. 505). Til og med 2017 er lenken "
+                "Telenor-nett → Telia derfor åpen. Med Telia bundet til eget nett ville Telia-aggregatet vært større "
+                "enn Telia-nettets andel i M15-analysen (2016: 39,9 mot 38 %), og ingen kobling ville respektert "
+                "andelene. Fra 2018 er Telia bundet til eget nett.",
+                "Vertsnett per tjenesteleverandør og år (issue #10) er kartlagt fra Nkoms M15-analyser 2016, 2020 og "
+                "2024, Konkurransetilsynets vedtak og presseoppslag; kilden per tilbyder står i data/bygg/mobil.py "
+                "(VERTSNETT). Bytter: Chili Mobil Telenor → Telia 2017, Fjordkraft Mobil Telenor → Telia 2023, "
+                "Lycamobile Telia → Telenor 2024. År uten egen kilde (Saga 2017, Atea 2017 og 2020–21, Lyse Marked "
+                "2016, NTE/Klepp/Notodden 2016–17) er utledet fordi nettet er det samme før og etter. Release Mobile "
+                "har bare en svak kilde (brukeromtaler). Bitpro og BT Solutions har ukjent vertsnett.",
+                "Strømmer nett → tjenesteleverandør er tilbyderens abonnement lagt på vertsnettet. Nettoperatørenes "
+                "egne merkevarer ligger på eget nett; Ice i 2015 på Telias nett (all Ice-trafikk gikk i Telia-nettet "
+                "til juni 2016). For 2015–2016 er strømmene nett → tjenesteleverandør utelatt: Telia-aggregatet "
+                "rommer Phonero-kundene på Telenor-nettet, og fordelingen er ukjent; uten Telia ville strømmene "
+                "dekket bare om lag halvparten av abonnementene. Strømmer tjenesteleverandør → kunde er abonnement per "
+                "tilbyder og markedssegment i Nkom-fila. Strømmene er tellinger fra Nkom-fila; nettandelene er fra "
+                "M15-analysene, så marginalene avviker noe.",
                 "Tilgang: nettoperatørenes egne merkevarer er bundet til eget nett (eierbinding, andre nett stengt). "
-                "Ice har nasjonal gjesting i Telia-nettet (åpen lenke, markert). Lenkene fra nett til uavhengige "
+                "Ice har nasjonal gjesting i Telia-nettet til og med 2024 og i Telenor-nettet fra 1. januar 2025 "
+                "(åpen lenke, markert; pressemelding fra Ice/Lyse 1. oktober 2024). Lenkene fra nett til uavhengige "
                 "tjenesteleverandører er åpne: de kan bytte vertsnett (f.eks. Fjordkraft Telenor → Telia 2023, "
-                "Lycamobile Telia → Telenor 2023/24). Strømmer er ikke observert.",
+                "Lycamobile Telia → Telenor 2023/24).",
                 "Konkurranseform: nettleddet ukjent (grossistsalget er lite og regulert). Tjenesteleverandørleddet "
                 "logit med elastisitet ε 2–4 (sentralt 2,5) som i Coop/ICA-casen, et konvensjonelt spenn uten "
                 "egen forankring for mobil; utenforandel S₀ 1–5 % fordi nesten alle har mobilabonnement. Feltet "
@@ -234,12 +346,14 @@ def bygg() -> tuple[dict, list[dict]]:
     katalog = {
         "id": ID,
         "navn": "Mobil: nett → tjenesteleverandør → kunde",
-        "beskrivelse": "Norsk mobiltelefoni 2015–2025 fra Nkoms ekomstatistikk og markedsanalyser. Tester "
-                       "horisontale fusjoner og nettoperatørenes vertikale binding.",
+        "beskrivelse": "Norsk mobiltelefoni 2015–2025 fra Nkoms ekomstatistikk og markedsanalyser, med vertsnett "
+                       "per tjenesteleverandør og år. Tester horisontale fusjoner og nettoperatørenes vertikale binding.",
         "hendelser": [
             {"aar": 2015, "tekst": "TeliaSonera kjøper Tele2 Norge (Network Norway); godkjent med tiltak (V2015-1).",
              "kilde": kilde("Konkurransetilsynet, vedtak V2015-1", V2015_1, 2015)},
             {"aar": 2022, "tekst": "Lyse kjøper Ice.", "kilde": kilde("Melding Lyse/ICE 2022", LYSE_ICE, 2022)},
+            {"aar": 2025, "tekst": "Ice flytter nasjonal gjesting fra Telias til Telenors nett (fra 1. januar 2025).",
+             "kilde": kilde("Ice/Lyse, pressemelding 1. oktober 2024", ICE_GJESTING, "2024-10-01")},
         ],
     }
     return katalog, kjeder

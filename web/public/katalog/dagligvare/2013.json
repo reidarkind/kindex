@@ -385,6 +385,12 @@
    "dato": "2014"
   },
   {
+   "tekst": "Nielsen, pressenotat «Kjedenes markedsandeler, Dagligvarerapporten 2009» (19.3.2009), s. 2–3",
+   "url": "https://www.norgesgruppen.no/globalassets/nyhetsarkiv/dagligvarerapporten_132520a.pdf",
+   "dato": "2009-03-19",
+   "merknad": "Andeler 2005–2008 og totalomsetning. Ingen lisens oppgitt; Nielsen ber om kildeangivelse."
+  },
+  {
    "tekst": "NIQ/Nielsen, Dagligvarefasiten 2015–2022",
    "url": "https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202022.pdf"
   },
@@ -401,11 +407,11 @@
  ],
  "antakelser": [
   "Andelene er omsetningsandeler på kjedegruppenivå, ikke volum.",
-  "Serievalg: 2004 og 2009–2013 fra Nielsen-tabellen i Coop/ICA-meldingen; 2014–2021 fra NIQ/Nielsen Dagligvarefasiten (tradisjonell dagligvare); 2022–2025 fra Konkurransetilsynets egne tall (fysisk butikksalg i de fire kjedene). For 2022–2023 avviker NIQ og tilsynet med høyst 0,2 prosentpoeng. Seriene har ulik definisjon, så små sprang ved 2014 og 2022 kan være definisjonsbrudd.",
+  "Serievalg: 2004 og 2009–2013 fra Nielsen-tabellen i Coop/ICA-meldingen; 2005–2008 fra Nielsens pressenotat om Dagligvarerapporten 2009 (samme kilde, Nielsen Dagligvareregister; kontrollert mot figur 3.6 i NOU 2011:4, avvik høyst 0,2 prosentpoeng); 2014–2021 fra NIQ/Nielsen Dagligvarefasiten (tradisjonell dagligvare); 2022–2025 fra Konkurransetilsynets egne tall (fysisk butikksalg i de fire kjedene). For 2022–2023 avviker NIQ og tilsynet med høyst 0,2 prosentpoeng. Seriene har ulik definisjon, så små sprang ved 2014 og 2022 kan være definisjonsbrudd.",
   "«Øvrige» er ikke tatt inn som aktør; resten er dekningsgrad under 1 med atomistisk rest. Fra 2020 dekker kildene bare de fire kjedegruppene.",
   "Grossistleddet er avledet, ikke målt: hver kjedegruppe eier sin grossist (ASKO, Coop Norge Handel, Rema Distribusjon, ICA Norge), og grossistens andel settes lik egen kjedes andel. Bunnpris har innkjøpsavtale med ASKO (Dagligvarerapport 2025, s. 15) og legges til ASKO alle år, som i Coop/ICA-casen.",
   "Tilgang: grossist → annen kjedegruppe er stengt (eierbinding). Bunnpris kan kjøpe fra ASKO og Rema Distribusjon (åpne lenker, fordi Bunnpris har vekslet mellom dem), ikke fra Coop (leverer bare til egne butikker) eller ICA (antakelse).",
-  "Leverandørleddet er ikke med: det finnes ingen åpne andeler for leverandører samlet.",
+  "Leverandørleddet er ikke med: det finnes ingen åpne andeler for leverandørene samlet. NOU 2011:4, særskilt vedlegg 12, gir omtrentlige andeler og CR3/HHI per varegruppe for 2008–2010 (f.eks. melk: Tine ca. 85 %; pølser: Nortura over 70 %; sjokolade: Freia drøyt 50 %), og SØA for Virke (2026) viser leverandørandeler per kategori uten navn og tall. Det holder ikke til et samlet leverandørledd.",
   "Konkurranseform: kjedeleddet logit med kjedevalgselastisitet ε 2–4 (sentralt 2,5) og utenforandel S₀ 2–30 % (sentralt 10 %) som i Coop/ICA-casen (docs/caser/Coop-ICA_K-analyse.md, tabell kap. 3 og kap. 11). Feltet parameter inneholder ε, ikke α. Grossistleddet ukjent."
  ]
 }

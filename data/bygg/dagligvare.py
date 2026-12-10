@@ -1,8 +1,9 @@
-"""Dagligvarekjeden 2004, 2009–2025: grossist → kjede (issue #23).
+"""Dagligvarekjeden 2004–2025: grossist → kjede (issue #23, #8).
 
 Kjedeandelene leses fra data/andelsanslag.csv. Én serie per år etter fast prioritet (se KILDEVALG).
 Grossistleddet utledes fra silostrukturen: hver kjedegruppe eier sin grossist, og Bunnpris kjøper
-gjennom ASKO. Leverandørleddet mangler andelsdata og er ikke med.
+gjennom ASKO. Leverandørleddet mangler åpne andeler for leverandørene samlet og er ikke med
+(NOU 2011:4 har bare omtrentlige andeler per varegruppe; se antakelsene).
 """
 
 from __future__ import annotations
@@ -17,6 +18,8 @@ V2015_24 = ("https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-
             "offentlig-versjon-av-vedtak.pdf")
 MENON = "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf"
 KT2025 = "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Dagligvarerapport-2025.pdf"
+NIELSEN2009 = "https://www.norgesgruppen.no/globalassets/nyhetsarkiv/dagligvarerapporten_132520a.pdf"
+NOU2011_4 = "https://www.regjeringen.no/contentassets/a46b6fc6d9e44882a47be0621ed899a4/serskilt-vedl-nou-4.pdf"
 
 KJEDE = {"ng": "NorgesGruppen", "coop": "Coop", "rema": "Rema 1000 (Reitan)", "ica": "ICA Norge", "bunnpris": "Bunnpris"}
 GROSSIST = {"ng": ("asko", "ASKO"), "coop": ("coop-grossist", "Coop Norge Handel"),
@@ -36,6 +39,8 @@ def aktor_id(navn: str) -> str | None:
 def kildevalg(aar: int, r: dict) -> int:
     """Lavere tall = foretrukket kilde for året. Gir én sammenhengende serie per periode."""
     d, u = r["dokument"], r["url"]
+    if 2005 <= aar <= 2008:
+        return 0 if "Dagligvarerapporten 2009" in d else 9
     if aar <= 2013:
         return 0 if "Melding Coop/ICA" in d else 9
     if aar <= 2021:
@@ -136,6 +141,9 @@ def bygg() -> tuple[dict, list[dict]]:
             "leddpar": [{"t": 0, "tilgang": tilgang}],
             "kilder": [
                 kilde("Melding Coop/ICA 2014, tabell 4 (Nielsen)", MELDING, 2014),
+                kilde("Nielsen, pressenotat «Kjedenes markedsandeler, Dagligvarerapporten 2009» (19.3.2009), s. 2–3",
+                      NIELSEN2009, "2009-03-19",
+                      "Andeler 2005–2008 og totalomsetning. Ingen lisens oppgitt; Nielsen ber om kildeangivelse."),
                 kilde("NIQ/Nielsen, Dagligvarefasiten 2015–2022",
                       "https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202022.pdf"),
                 kilde("Konkurransetilsynet, Dagligvarerapport 2025", KT2025, "2026-04"),
@@ -143,7 +151,9 @@ def bygg() -> tuple[dict, list[dict]]:
             ],
             "antakelser": [
                 "Andelene er omsetningsandeler på kjedegruppenivå, ikke volum.",
-                "Serievalg: 2004 og 2009–2013 fra Nielsen-tabellen i Coop/ICA-meldingen; 2014–2021 fra NIQ/Nielsen "
+                "Serievalg: 2004 og 2009–2013 fra Nielsen-tabellen i Coop/ICA-meldingen; 2005–2008 fra Nielsens "
+                "pressenotat om Dagligvarerapporten 2009 (samme kilde, Nielsen Dagligvareregister; kontrollert mot "
+                "figur 3.6 i NOU 2011:4, avvik høyst 0,2 prosentpoeng); 2014–2021 fra NIQ/Nielsen "
                 "Dagligvarefasiten (tradisjonell dagligvare); 2022–2025 fra Konkurransetilsynets egne tall (fysisk "
                 "butikksalg i de fire kjedene). For 2022–2023 avviker NIQ og tilsynet med høyst 0,2 prosentpoeng. "
                 "Seriene har ulik definisjon, så små sprang ved 2014 og 2022 kan være definisjonsbrudd.",
@@ -156,11 +166,19 @@ def bygg() -> tuple[dict, list[dict]]:
                 "Tilgang: grossist → annen kjedegruppe er stengt (eierbinding). Bunnpris kan kjøpe fra ASKO og "
                 "Rema Distribusjon (åpne lenker, fordi Bunnpris har vekslet mellom dem), ikke fra Coop (leverer "
                 "bare til egne butikker) eller ICA (antakelse).",
-                "Leverandørleddet er ikke med: det finnes ingen åpne andeler for leverandører samlet.",
+                "Leverandørleddet er ikke med: det finnes ingen åpne andeler for leverandørene samlet. NOU 2011:4, "
+                "særskilt vedlegg 12, gir omtrentlige andeler og CR3/HHI per varegruppe for 2008–2010 (f.eks. melk: "
+                "Tine ca. 85 %; pølser: Nortura over 70 %; sjokolade: Freia drøyt 50 %), og SØA for Virke (2026) viser "
+                "leverandørandeler per kategori uten navn og tall. Det holder ikke til et samlet leverandørledd.",
                 "Konkurranseform: kjedeleddet logit med kjedevalgselastisitet ε 2–4 (sentralt 2,5) og "
                 "utenforandel S₀ 2–30 % (sentralt 10 %) som i Coop/ICA-casen (docs/caser/Coop-ICA_K-analyse.md, "
                 "tabell kap. 3 og kap. 11). Feltet parameter inneholder ε, ikke α. Grossistleddet ukjent.",
-            ] + (["ICA Norge er med på kjedeleddet i 2015 med restandelen før overtakelsen."] if aar == 2015 else []),
+            ] + (["ICA Norge er med på kjedeleddet i 2015 med restandelen før overtakelsen."] if aar == 2015 else [])
+              + (["Bunnpris er regnet inn i NorgesGruppen dette året: Nielsen oppga Bunnpris særskilt først fra "
+                  "2007 (konseptkjedene), og paraplytallene hadde Bunnpris i NorgesGruppen til og med 2009. "
+                  "Grossistleddet påvirkes ikke, fordi Bunnpris uansett kjøper gjennom ASKO."] if aar <= 2006 else [])
+              + (["Bunnpris er trukket ut av NorgesGruppens paraplyandel med Nielsens tall for konseptkjeden "
+                  "(3,3 % i 2007, 3,6 % i 2008)."] if aar in (2007, 2008) else []),
         }
         kjeder.append(kjede)
         print(f"  dagligvare {aar}: {len(gross)} grossister, {len(kjeder_akt)} kjeder, "
@@ -169,7 +187,7 @@ def bygg() -> tuple[dict, list[dict]]:
     katalog = {
         "id": ID,
         "navn": "Dagligvare: grossist → kjede",
-        "beskrivelse": "Norsk dagligvare 2004 og 2009–2025 på kjedegruppenivå, med siloer der hver kjede eier sin "
+        "beskrivelse": "Norsk dagligvare 2004–2025 på kjedegruppenivå, med siloer der hver kjede eier sin "
                        "grossist. Tester strukturnivået mot ICA/NorgesGruppen 2013 og Coop/ICA 2015.",
         "hendelser": [
             {"aar": 2013, "tekst": "Konkurransetilsynet stanser ICA/NorgesGruppens samarbeid om innkjøp og "

@@ -1,7 +1,9 @@
-"""Torskekjeden 2002–2021: fartøy(grupper) → kjøper, med observerte strømmer per lenke (issue #22).
+"""Torskekjeden 2002–2025: fartøy(grupper) → kjøper, med observerte strømmer per lenke (issue #22, #7).
 
 Kilde: Fiskeridirektoratets seddeldata (åpne data, NLOD), aggregert av torsk_aggreger.py.
-Kjøpernavn fra Enhetsregisteret. Se antakelsene i kjedefilen for avgrensning og gruppering.
+Kjøpernavn fra Enhetsregisteret. Fra 2022 mangler kjøper-ID i det åpne uttrekket; kjøperen er da
+avledet fra mottaksstasjonen og Fiskeridirektoratets kjøperregister (se torsk_aggreger.py).
+Eksportleddet er ikke bygget: åpne data har ikke eksportør (se antakelsene).
 """
 
 from __future__ import annotations
@@ -13,13 +15,16 @@ import pandas as pd
 import torsk_aggreger
 from felles import brreg_navn, dekning as dekningsgrad, kilde, navn_i_aar, rund, slug
 
-AAR = list(range(2002, 2022))
+AAR = list(range(2002, 2026))
+FORSTE_AVLEDET = torsk_aggreger.FORSTE_AVLEDET
 ID = "torsk"
 
 FDIR_URL = ("https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-yrkesfiske/"
             "apne-data-fangstdata-seddel-koblet-med-fartoydata")
 FDIR_FIL = "https://register.fiskeridir.no/uttrekk/fangstdata_{aar}.csv.zip"
 BRREG_URL = "https://data.brreg.no/enhetsregisteret/api/enheter"
+KJOPERREG_URL = "https://api.fiskeridir.no/buyer-api/swagger-ui/index.html"
+SSB_UH = "https://www.ssb.no/en/utenriksokonomi/utenrikshandel/artikler/import-og-eksport-alle-land-og-varenummer"
 MELDING_LEROY = ("https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-"
                  "Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf")
 SJOMAT_NOTAT = "data/sjomat/Sjomat_K-analyse.md"
@@ -188,6 +193,22 @@ def bygg_aar(aar: int, navn: dict[str, dict]) -> dict:
             })
 
     belop = d["belop"].sum()
+    avledet = rund(d.loc[d["avledet"] == 1, "vekt"].sum() / total, 3)
+    if aar >= FORSTE_AVLEDET:
+        kjoper_kilde = kilde(
+            "Fiskeridirektoratet, fangstdata (seddel), mottaksstasjon; Fiskeridirektoratets kjøperregister "
+            "(åpent API, NLOD); kjøpernavn fra Enhetsregisteret", FDIR_FIL.format(aar=aar), aar,
+            "Mottaker ID er tom i det åpne uttrekket fra 2022. Kjøperen er avledet fra mottaksstasjonen "
+            "(Mattilsynets godkjenningsnummer) via hovedenheten som står som eier av kjøpsstedet i kjøperregisteret "
+            "(uttrekk desember 2026), ellers via kjøperen stasjonen hadde i 2019–2021. Fryselagre og terminaler "
+            f"har mange kjøpere og er uobservert rest. Avledet andel av volumet: {avledet:.1%}. "
+            "Markedsstørrelse = sum «Beløp for fisker» for alle torskesedler i året.")
+    else:
+        kjoper_kilde = kilde(
+            "Fiskeridirektoratet, fangstdata (seddel); kjøpernavn fra Enhetsregisteret",
+            FDIR_FIL.format(aar=aar), aar,
+            "Mottaker ID (orgnr) slått opp i Enhetsregisteret med navnet som gjaldt i året. "
+            "Markedsstørrelse = sum «Beløp for fisker» for alle torskesedler i året.")
     kjede = {
         "id": ID,
         "navn": "Torsk: fartøy → kjøper",
@@ -217,27 +238,28 @@ def bygg_aar(aar: int, navn: dict[str, dict]) -> dict:
                 "konkurranseform": "logit",
                 "parameter": ALFA,
                 "markedsstorrelseMnok": rund(belop / 1e6, 1),
-                "kilde": kilde(
-                    "Fiskeridirektoratet, fangstdata (seddel); kjøpernavn fra Enhetsregisteret",
-                    FDIR_FIL.format(aar=aar), aar,
-                    "Mottaker ID (orgnr) slått opp i Enhetsregisteret med navnet som gjaldt i året. "
-                    "Markedsstørrelse = sum «Beløp for fisker» for alle torskesedler i året."),
+                "kilde": kjoper_kilde,
             },
         ],
-        "leddpar": [{"t": 0, "tilgang": tilgang, "strommer": strommer}],
+        "leddpar": [{"t": 0, "tilgang": tilgang, "strommer": strommer,
+                     "strommerDekning": rund(sum(x["volum"] for x in strommer) / total, 4)}],
         "kilder": [
             kilde("Fiskeridirektoratet, åpne data: fangstdata (seddel) koblet med fartøydata (NLOD)", FDIR_URL, aar),
             kilde("Brønnøysundregistrene, Enhetsregisteret (åpent API)", BRREG_URL),
+        ] + ([
+            kilde("Fiskeridirektoratet, kjøperregisteret (åpent API, NLOD): kjøpssteder med godkjenningsnummer og "
+                  "organisasjonsnummer", KJOPERREG_URL, "2026-12"),
+        ] if aar >= FORSTE_AVLEDET else []) + [
             kilde("K-analyse av norsk torskekjede (sjømatnotatet)", None, "2026-08",
                   f"{SJOMAT_NOTAT}; α̂ og Lerøy/Havfisk-identifikasjonen"),
             kilde("Melding Lerøy/Havfisk/Norway Seafoods 2016 (offentlig versjon)", MELDING_LEROY, 2016),
         ],
-        "antakelser": antakelser(aar, total, dekning),
+        "antakelser": antakelser(aar, total, dekning, avledet),
     }
     return kjede
 
 
-def antakelser(aar: int, total: float, dekning: float) -> list[str]:
+def antakelser(aar: int, total: float, dekning: float, avledet: float = 0.0) -> list[str]:
     a = [
         "Utvalg: Art - FDIR ∈ {Torsk, Nordøstarktisk torsk}, dokumenttype sluttseddel, rundvekt > 0. "
         "Andelene er rundvekt; teorien forutsetter volum, og alt landet volum regnes som videreført.",
@@ -263,9 +285,26 @@ def antakelser(aar: int, total: float, dekning: float) -> list[str]:
         "salgslagenes minstepris. Kjøperleddet er logit med α = 0,047–0,127 per kr/kg (sentralt 0,087), ±1 SE "
         "rundt OLS-estimatet for fersk torsk sløyd uten hode i Råfisklagets distrikt 2014–2018 (sjømatnotatet "
         "kap. 6.1). Estimatet gjelder kystflåtens kjøpervalg og overføres her til hele leddet og alle år.",
-        "Eksportleddet er ikke bygget: eksport per foretak krever søknadspliktige tolldata, og SSBs åpne "
-        "utenrikshandel har ikke eksportør.",
+        "Eksportleddet er ikke bygget. SSBs åpne utenrikshandel (tabell 08801 og bulkfila) gir eksport per "
+        "varenummer og land, men ikke per eksportør. Eksport per foretak finnes bare i tolldeklarasjonene "
+        "(Tolletaten/SSB), som er søknadspliktige mikrodata. Sjømatrådets åpne rapporter gir marked og "
+        "produktform, ikke eksportør. Meldingen Lerøy/Havfisk 2016 har ingen eksportørandeler. Det finnes "
+        "altså ingen åpne eksportørandeler å bygge leddet på.",
     ]
+    if aar >= FORSTE_AVLEDET:
+        a.append(
+            f"Kjøper-ID mangler i det åpne uttrekket fra 2022. Kjøperen er avledet fra mottaksstasjonen for "
+            f"{avledet:.1%} av volumet: stasjonens godkjenningsnummer slås opp i Fiskeridirektoratets kjøperregister "
+            "(eier = hovedenhetens orgnr, slik registeret står i desember 2026), ellers brukes kjøperen stasjonen "
+            "hadde i 2019–2021 når én kjøper hadde minst 90 % av volumet der. Fryselagre og terminaler (stasjoner "
+            "nr. 9000–9999 og kjøpsstedtype fryselager) tar imot frosne landinger for mange kjøpere og blir "
+            "uobservert rest; de hadde om lag 42 % av volumet i 2021. Kontroll mot 2021, der kjøper-ID finnes: "
+            "med historikk fra 2018–2020 gir avledningen riktig kjøper for 96,5 % av det avledede volumet og "
+            "dekker 44 % av alt volum. Eierskifter etter 2021 som ikke står i registeret, er ikke fanget.")
+        a.append(
+            "Fordi resten er de frosne landingene til fryselager (i hovedsak havfiskeflåten og handelshus), er "
+            "restantakelsen som_observert svakere fra 2022 enn før: resten er ikke et tilfeldig utvalg. "
+            "Kjøperleddet 2022–2025 er derfor ikke direkte sammenlignbart med 2002–2021.")
     if aar <= 2006:
         a.append("Kjøper-ID mangler for en vesentlig del av sedlene i de første årene (38 % av volumet i 2002), "
                  "også for utenlandske fartøy. Dekningsgraden på kjøperleddet er derfor lav disse årene.")
@@ -288,8 +327,9 @@ def bygg() -> tuple[dict, list[dict]]:
     katalog = {
         "id": ID,
         "navn": "Torsk: fartøy → kjøper",
-        "beskrivelse": ("Førstehåndsomsetning av torsk 2002–2021 fra Fiskeridirektoratets seddeldata. Eneste kjede "
-                        "med observerte strømmer per lenke. Kjøper-ID mangler i det åpne uttrekket fra 2022."),
+        "beskrivelse": ("Førstehåndsomsetning av torsk 2002–2025 fra Fiskeridirektoratets seddeldata. Eneste kjede "
+                        "med observerte strømmer per lenke. Fra 2022 mangler kjøper-ID i det åpne uttrekket; "
+                        "kjøperen er da avledet fra mottaksstasjonen for om lag halvparten av volumet."),
         "hendelser": [
             {"aar": 2016, "tekst": "Lerøy Seafood Group kjøper Havfisk (trålrederi) og Norway Seafoods (foredling). "
                                    "Vertikalt oppkjøp, klarert uten inngrep.",

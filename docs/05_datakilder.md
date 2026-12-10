@@ -105,3 +105,49 @@ Merknader:
 - **Norges Banks tabell 6** har to desimaler for 2022–2024 og hele prosent for 2025. Filene for 2021 og tidligere ligger ikke ute (prøvd 10.12.2026). Gruppene er samlegrupper; bare DNB og Nordea er konsern.
 - **Forleggerforeningens PDF** svarte 403 på direkte nedlasting med `curl` og ble hentet med et nettleserbasert verktøy. `bok.py` laster derfor ikke ned noe; tallene er skrevet av fra PDF-ene og står i skriptet med side. Bransjestatistikken dekker bare medlemsforlag (85,6 % av totalmarkedet i 2025).
 - **Amedia/Aschehoug:** kjøpet ble kunngjort i september 2026, ikke i desember 2025.
+
+## Tillegg 10. desember 2026: issue #7–#10 (torsk, dagligvare, kjøtt, mobil)
+
+Kontrollert og brukt av `data/bygg/torsk.py`, `torsk_aggreger.py`, `dagligvare.py`, `kjott.py` og `mobil.py`. Nedlastede filer ligger i `data/raw/fiskeridir/`, `data/raw/fiskeridir_kjoper/`, `data/raw/dagligvare_kilder/`, `data/raw/kjott_kilder/` og `data/raw/mobil_kilder/` (git-ignorert). Kjøttallene er skrevet av fra PDF-ene til `../data/kjott_tidsserie.csv` med dokument, tabell og side per tall.
+
+| Kilde | Gir | År | Lisens | Brukt i |
+| --- | --- | --- | --- | --- |
+| [Fiskeridirektoratet, fangstdata (seddel) koblet med fartøydata](https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-yrkesfiske/apne-data-fangstdata-seddel-koblet-med-fartoydata), årsfiler 2022–2025 | Sluttsedler med mottaksstasjon; Mottaker ID tom | 2022–2025 | NLOD | torsk |
+| [Fiskeridirektoratet, kjøperregisteret (åpent API)](https://api.fiskeridir.no/buyer-api/swagger-ui/index.html), `/buyer-api/v1/locations` | 2 859 aktive kjøpssteder med Mattilsynets godkjenningsnummer, kjøpsstedtype og hovedenhetens orgnr (uttrekk 10.12.2026) | 2026 | NLOD (FDIR-lisens for databruk) | torsk 2022–2025 |
+| SSB utenrikshandel (tabell 08801 og bulkfila) | Eksport per varenummer og land, ikke per eksportør | 1988– | CC BY 4.0 (ikke kontrollert nå) | torsk: eksportleddet ikke mulig |
+| [Nielsen, pressenotat «Kjedenes markedsandeler, Dagligvarerapporten 2009»](https://www.norgesgruppen.no/globalassets/nyhetsarkiv/dagligvarerapporten_132520a.pdf) (19.3.2009) | Paraplykjedenes andeler 2005–2008 og totalomsetning 2002–2008 (s. 2–3); Bunnpris 2007–2008 | 2005–2008 | Ikke oppgitt; Nielsen ber om kildeangivelse | dagligvare |
+| [NOU 2011:4 Mat, makt og avmakt](https://regjeringen.no/contentassets/a46b6fc6d9e44882a47be0621ed899a4/pdfs/nou201120110004000dddpdfs.pdf), figur 3.6, og [særskilt vedlegg](https://www.regjeringen.no/contentassets/a46b6fc6d9e44882a47be0621ed899a4/serskilt-vedl-nou-4.pdf), vedlegg 12 | Kjedeandeler 1994–2010 (bare grafikk); leverandørandeler per varegruppe 2008–2010 (omtrentlige, «ca.») med CR3/HHI | 2008–2010 | Ikke oppgitt | dagligvare: kontroll; leverandørleddet ikke mulig |
+| [Animalia, Kjøttets tilstand](https://animalia.no/statistikk/kjottets-tilstand), utgavene 2016–2026 | Norturas andel av avregnet slakt (tabell 5.1.2/5.4.2/5.3.2); antall dyr per slakteri og dyreslag | 2015–2025 | Ikke oppgitt | kjøtt |
+| [Landbruksdirektoratet, Markedsrapport](https://www.landbruksdirektoratet.no/nb/nyhetsrom/rapporter) 2018, 2019, 2020, 2022, 2023, 2024, 2025 | Produksjon, import, eksport og totalt tilført for storfe-, svine- og sau/lammekjøtt | 2015–2025 | Ikke oppgitt | kjøtt |
+| SSB tabell 08801 (varenummer 0201–0204) | Import i produktvekt | 2012–2025 | CC BY 4.0 (ikke kontrollert nå) | kjøtt: kontroll |
+| Konkurransetilsynet, V2014-13 Nortura/Prima | Nortura overtok 100 % av Prima Slakt (avsn. 5) | 2014 | Ikke oppgitt | kjøtt |
+| Nkom, M15-analyser 2016, 2020 og 2024, og «Bærekraftig konkurranse i det norske mobilmarkedet» (29.6.2023) | Vertsnett per tjenesteleverandør, nettbytter, nettandeler | 2015–2024 | Ikke oppgitt | mobil |
+| [Ice/Lyse, «Ice bytter leverandør av nasjonal gjesting»](https://kommunikasjon.ntb.no/pressemelding/18260628/ice-bytter-leverandor-av-nasjonal-gjesting) (1.10.2024) | Nasjonal gjesting i Telenor-nettet fra 1.1.2025 | 2025 | Pressemelding | mobil |
+| Tek.no (Chili 1.3.2017, Vipps 20.10.2020) | Nettbytte og vertsnett | 2017, 2020 | Ikke oppgitt | mobil |
+
+### #7 Torsk etter 2021 og eksportledd
+
+- **Kjøper-ID.** Fiskeridirektoratet har ikke et nyere åpent uttrekk med kjøper: årsfilene 2022–2025 (lastet ned 10.12.2026) har Mottaker ID tom for 98,5 % av torskevolumet i 2022 og 100 % i 2024 og 2025. **Mottaksstasjon** er derimot fylt ut (99,4–99,9 % av volumet) og er Mattilsynets godkjenningsnummer for anlegget.
+- **Avledning.** Kjøperregisteret gir godkjenningsnummer → hovedenhetens orgnr. Fryselagre og terminaler (kjøpsstedtype `FROZEN_STORAGE_FACILITY_T` eller stasjonsnummer 9000–9999) tar imot frosne landinger for mange kjøpere og blir uobservert rest (42 % av volumet i 2021). Stasjoner som ikke står i registeret, får kjøperen de hadde i 2019–2021 når én kjøper hadde minst 90 % der. Kontroll på 2021 med historikk fra 2018–2020: riktig kjøper for 96,5 % av det avledede volumet, som er 44 % av alt volum. Dekningsgraden på kjøperleddet blir 45–49 % i 2022–2025 (96 % i 2021).
+- **Brudd i serien.** Bygget på samme måte gir 2021 K = 8,175 mot 7,992 med observert kjøper. Kjøperleddet 2022–2025 er derfor ikke direkte sammenlignbart med 2002–2021. Registeret viser eierskap i desember 2026; eierskifter i 2022–2025 er ikke fanget.
+- **Eksportleddet er ikke mulig med åpne data.** SSBs utenrikshandel har varenummer og land, ikke eksportør. Eksport per foretak finnes bare i tolldeklarasjonene (Tolletaten/SSB, søknadspliktige mikrodata). Sjømatrådets åpne månedsstatistikk og analyser gir marked og produktform, ikke eksportør. Meldingen Lerøy/Havfisk 2016 har ingen eksportørandeler. Ingen åpen kilde med eksportørandeler for torsk ble funnet.
+
+### #8 Dagligvare: leverandørledd og 2005–2008
+
+- **2005–2008 er lagt til** fra Nielsens pressenotat om Dagligvarerapporten 2009. NorgesGruppen omfatter Bunnpris og andre assosierte kjeder i paraplytallene; Bunnpris er trukket ut for 2007 (3,3 %) og 2008 (3,6 %), der Nielsen oppgir den. For 2005–2006 ligger Bunnpris i NorgesGruppen (som i 2004). Serien stemmer med NOU 2011:4 figur 3.6 innen 0,2 prosentpoeng og med 2004-tallene i Coop/ICA-meldingen innen 0,1.
+- **Leverandørleddet er ikke mulig.** Ingen åpen kilde gir leverandørandeler samlet. NOU 2011:4, særskilt vedlegg 12, har omtrentlige andeler per varegruppe for 2008–2010 (melk: Tine ca. 85 %; pølser: Nortura over 70 %; sjokolade: Freia drøyt 50 %; øl: Ringnes over 50 %). Konkurransetilsynets dagligvarerapporter 2022–2025 har bare enkelttall (Tine over 70 % av melk i 2022). SØA for Virke (2026) viser leverandørandeler per kategori uten navn og tall. Kontrollert uten treff: Konkurransetilsynets rapport om innkjøpsbetingelser (2019), Menon 67/2022. Ikke kontrollert: Menon for Virke (2018) om leverandørsiden, NorgesGruppens «Dagligvaremarkedet».
+- **Grossistleddet** er fortsatt avledet fra silostrukturen (uendret).
+
+### #9 Kjøtt som tidsserie, med import og flere private aktører
+
+- **2015–2025** (før: bare 2025). 2012–2014 er utelatt: dyretall for sau mangler, og Ldirs handelstabeller for de årene er ikke funnet (markedsrapportene før 2018 og 2021-utgaven er ikke lastet ned).
+- **Slakterileddet** har nå Nortura (offisiell andel), Fatland, Furuseth, Prima, Midt-Norge Slakteri, Kvål/Eidsmo Dullum, Horns, Nordfjord Kjøtt (til 2024) og import. De private er anslått fra antall dyr per dyreslag vektet med norsk produksjon; metoden treffer Norturas offisielle andel innen 0–1,4 prosentpoeng i 2015–2025.
+- **Prima** er egen aktør: Nortura eier Prima Slakt (V2014-13), men Prima leieslakter og Norturas offisielle andel er uten Prima.
+- **Import** er Ldirs tall for tolltariffens kapittel 2 i produktvekt (SSB som underliggende kilde), delt på totalt tilført. Importandelen (alle tre dyreslag) går fra 10,1 % (2015) og 13,1 % (2021) til 4,2 % (2024) og 7,3 % (2025). Ldirs 2015-tall for norsk produksjon av svinekjøtt (122 665 t) ser ut som 2008-tallet og er erstattet med Animalias 135 355 t.
+- **Foredlingsleddet** har fortsatt bare ett observert Nortura-tall (ca. 45 %, om lag 2024) og Nordfjords omsetningsandel (2024); begge er brukt for alle år og merket som anslått.
+
+### #10 Vertsnett per tjenesteleverandør (mobil)
+
+- Vertsnett er kartlagt for alle tilbydere i Nkom-fila unntatt Bitpro og BT Solutions (ukjent). Kilde per tilbyder og år står i `VERTSNETT` i `mobil.py`. Bytter: Chili Telenor → Telia (2017), Phonero Telenor → Telia (første halvår 2018, M15-analysen 2020 avsn. 505), Fjordkraft Telenor → Telia (2023), Lycamobile Telia → Telenor (2024), og Ice' nasjonale gjesting Telia → Telenor (fra 1.1.2025).
+- Vertsnettet gir strømmer nett → tjenesteleverandør (abonnement) fra 2017, og Nkom-fila gir strømmer tjenesteleverandør → kundesegment for alle år. 2015–2016 har ikke strømmer nett → tjenesteleverandør, fordi Phonero-kundene på Telenor-nettet ligger i Telia-tallene.
+- Nettandeler for helår 2023–2025 er ikke publisert av Nkom (siste er første halvår 2023: Telenor 47,7 %, Telia 38,7 %, Ice 13,6 %); de er fortsatt regnet fra tilbydernes abonnement og vertsnettet.
