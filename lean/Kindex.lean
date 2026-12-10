@@ -7,3 +7,5 @@ import Kindex.Paths
 import Kindex.Bounds
 import Kindex.Friction
 import Kindex.Equilibrium
+import Kindex.DeadLinks
+import Kindex.SinkhornConvergence
