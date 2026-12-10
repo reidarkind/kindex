@@ -62,7 +62,7 @@ export { type Intervall, type Tall } from './tall.js';
 export { entropi, hhi, binaerEntropi } from './entropi.js';
 export { strukturellKobling, type Koblingsresultat, type Koblingsvalg } from './kobling.js';
 export { maksFlyt, finnDodeLenker, kontrollerA8, type DodLenke, type Begrunnelse } from './maksflyt.js';
-export { sinkhorn, kontrollerA9 } from './sinkhorn.js';
+export { sinkhorn, kontrollerA9, type Sinkhornresultat, type Sinkhornvalg } from './sinkhorn.js';
 export {
   STANDARDSPENN,
   STANDARD_UTENFORANDEL,

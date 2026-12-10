@@ -27,7 +27,10 @@ Referanse: `../skript/dode_lenker_test.py` (LP-varianten, med kontroll mot krite
 
 For hvert par naboledd: finn P med radsummer s_t, kolonnesummer s_{t+1}, null der B er null, og størst entropi.
 
-1. Kjør Sinkhorn: u ← r / (B v), v ← c / (Bᵀ u), til rad- og kolonnesummer stemmer innenfor toleranse.
+1. Kjør Sinkhorn: u ← r / (B v), v ← c / (Bᵀ u), til rad- og kolonnesummer stemmer innenfor toleranse. Bare de åpne lenkene lagres og regnes med (glissen matrise); summene blir de samme.
+   - **Newton-fase.** Er Sinkhorn ikke ferdig etter 200 iterasjoner, prøves Newton-steg på likningene for x = ln u og y = ln v: Jacobimatrisen [[diag a, P], [Pᵀ, diag b]] løses med Schur-komplementet på den minste siden og Cholesky. Grunnen: Sinkhorn konvergerer lineært med en rate gitt av den andre singulærverdien til den skalerte koblingen. En nesten mettet delmengde (A8 med et lite overskudd, f.eks. en selger med andel 1e-6 som er den eneste andre leverandøren til en kunde) gir en rate like under 1 og hundretusener av iterasjoner. Newton konvergerer kvadratisk og trenger 5–11 steg i katalogen.
+   - **Sikring.** Et Newton-steg tas bare når summen av kvadrerte restledd minker (Armijo med halvering) og alle skaleringer er positive og endelige. Fasen er alt eller ingenting: den godtas bare når den når toleransen og ett steg til ville endret hver P_ij med under 0,1 %. Ellers settes u og v tilbake, og Sinkhorn fortsetter som om Newton aldri var prøvd. Uten kobling på produktform (en død lenke som ikke er fjernet) driver Newton skaleringene mot null og uendelig i like store steg, og avvises; slike tilfeller feiler kontrollen som før.
+   - Resultatet har produktform u_i · B_ij · v_j uansett vei, og godtas bare etter kontrollen i steg 2.
 2. **Kontroller** (A9, `product_form_max_entropy_dead`): P = u_i · B_ij · v_j med u, v > 0, og riktige summer. Består P, er den den entydige strukturelle koblingen (A5, `max_entropy_coupling_unique`).
 3. Konvergerer ikke Sinkhorn, eller feiler kontrollen: rapporter det. Ikke vis tall.
 

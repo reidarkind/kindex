@@ -353,6 +353,19 @@ export interface Sak {
   datakvalitet?: Tospraklig;
 }
 
+/** Kort oppsummering av en kjede, uten analyse: det katalogkortet trenger. */
+export interface Kjedekort {
+  navn: string;
+  /** Antall ledd. */
+  ledd: number;
+  /** Antall navngitte aktører over alle ledd. */
+  aktorer: number;
+  /** Største observerte andel på noe ledd. */
+  storsteAndel: number;
+  /** Sann når minst én andel er anslått (aktor.anslatt). */
+  anslatt?: boolean;
+}
+
 export interface Sakskatalog {
   versjon: 1;
   generert: string;
@@ -377,5 +390,7 @@ export interface Sakskatalog {
     kindexIEttertid?: Ettertidsdom;
     /** Katalogkjeden saken er koblet til (sak.etterpa.katalogkjede). */
     katalogkjede?: string;
+    /** Nøkkeltall om sakens kjede (sak.kjede), til kortene i katalogen. */
+    kjede?: Kjedekort;
   }[];
 }
