@@ -30,12 +30,15 @@
     "en": "Shares 2012 (NG / Coop / Rema / ICA / Bunnpris)"
    },
    "verdi": "38,5 / 23,3 / 22,2 / 12,3 / 3,7 %",
+   "verdiEn": "38.5 / 23.3 / 22.2 / 12.3 / 3.7%",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
     "dato": "2013-04-19",
-    "merknad": "avsn. 13"
+    "merknad": "avsn. 13",
+    "merknadEn": "para. 13"
    }
   },
   {
@@ -44,25 +47,32 @@
     "en": "NorgesGruppen and ICA combined"
    },
    "verdi": "over 50 %",
+   "verdiEn": "over 50%",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
     "dato": "2013-04-19",
-    "merknad": "avsn. 104"
+    "merknad": "avsn. 104",
+    "merknadEn": "para. 104"
    }
   }
  ],
  "kjede": {
   "id": "ica-ng-2012",
   "navn": "Dagligvare 2012: grossist → kjedegruppe",
+  "navnEn": "Groceries 2012: wholesaler → chain group",
   "beskrivelse": "Norsk dagligvarehandel på kjedegruppenivå med grossistleddet bundet i siloer, som i katalogkjeden «dagligvare».",
+  "beskrivelseEn": "Norwegian grocery retail at chain-group level with the wholesale stage tied in silos, as in the catalogue chain “dagligvare” (groceries).",
   "aar": 2012,
   "ledd": [
    {
     "id": "grossist",
     "navn": "Grossist (innkjøp og distribusjon)",
+    "navnEn": "Wholesaler (purchasing and distribution)",
     "marked": "Grossistleddet for dagligvarer til butikk, Norge",
+    "markedEn": "The wholesale stage for groceries to shops, Norway",
     "aktorer": [
      {
       "id": "asko",
@@ -73,9 +83,11 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018",
-       "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+       "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare.",
+       "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share. No source gives wholesaler shares in groceries."
       }
      },
      {
@@ -87,9 +99,11 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018",
-       "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+       "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare.",
+       "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share. No source gives wholesaler shares in groceries."
       }
      },
      {
@@ -101,23 +115,28 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
        "dato": "2013-04-19",
-       "merknad": "Anslag: Rema Distribusjons andel = Remas kjedeandel + Bunnpris, som kjøper gjennom Rema 1000. Ingen kilde oppgir grossistandeler i dagligvare."
+       "merknad": "Anslag: Rema Distribusjons andel = Remas kjedeandel + Bunnpris, som kjøper gjennom Rema 1000. Ingen kilde oppgir grossistandeler i dagligvare.",
+       "merknadEn": "Estimate: Rema Distribusjon’s share = Rema’s chain share + Bunnpris, which buys through Rema 1000. No source gives wholesaler shares in groceries."
       }
      },
      {
       "id": "ica-grossist",
       "navn": "ICA Norge (grossist)",
+      "navnEn": "ICA Norge (wholesaler)",
       "andel": 0.123,
       "konsern": "ICA",
       "anslatt": true,
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018",
-       "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+       "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare.",
+       "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share. No source gives wholesaler shares in groceries."
       }
      }
     ],
@@ -129,6 +148,7 @@
     "kilde": {
      "id": "K4",
      "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+     "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
      "dato": "2018"
     }
@@ -136,7 +156,9 @@
    {
     "id": "kjede",
     "navn": "Kjedegruppe (detalj)",
+    "navnEn": "Chain group (retail)",
     "marked": "Dagligvarehandel i butikk, Norge, kjedegruppenivå",
+    "markedEn": "Grocery retail in shops, Norway, chain-group level",
     "aktorer": [
      {
       "id": "ng",
@@ -146,9 +168,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
        "dato": "2013-04-19",
-       "merknad": "V2013-6 avsn. 13: nasjonale andeler 2012 (kilde i vedtaket: NorgesGruppens Dagligvarerapporten 2013)."
+       "merknad": "V2013-6 avsn. 13: nasjonale andeler 2012 (kilde i vedtaket: NorgesGruppens Dagligvarerapporten 2013).",
+       "merknadEn": "V2013-6 para. 13: national shares 2012 (source in the decision: NorgesGruppen’s Dagligvarerapporten 2013)."
       }
      },
      {
@@ -159,9 +183,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
        "dato": "2013-04-19",
-       "merknad": "V2013-6 avsn. 13: nasjonale andeler 2012 (kilde i vedtaket: NorgesGruppens Dagligvarerapporten 2013)."
+       "merknad": "V2013-6 avsn. 13: nasjonale andeler 2012 (kilde i vedtaket: NorgesGruppens Dagligvarerapporten 2013).",
+       "merknadEn": "V2013-6 para. 13: national shares 2012 (source in the decision: NorgesGruppen’s Dagligvarerapporten 2013)."
       }
      },
      {
@@ -172,9 +198,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
        "dato": "2013-04-19",
-       "merknad": "V2013-6 avsn. 13: nasjonale andeler 2012 (kilde i vedtaket: NorgesGruppens Dagligvarerapporten 2013)."
+       "merknad": "V2013-6 avsn. 13: nasjonale andeler 2012 (kilde i vedtaket: NorgesGruppens Dagligvarerapporten 2013).",
+       "merknadEn": "V2013-6 para. 13: national shares 2012 (source in the decision: NorgesGruppen’s Dagligvarerapporten 2013)."
       }
      },
      {
@@ -185,9 +213,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
        "dato": "2013-04-19",
-       "merknad": "V2013-6 avsn. 13: nasjonale andeler 2012 (kilde i vedtaket: NorgesGruppens Dagligvarerapporten 2013)."
+       "merknad": "V2013-6 avsn. 13: nasjonale andeler 2012 (kilde i vedtaket: NorgesGruppens Dagligvarerapporten 2013).",
+       "merknadEn": "V2013-6 para. 13: national shares 2012 (source in the decision: NorgesGruppen’s Dagligvarerapporten 2013)."
       }
      },
      {
@@ -197,9 +227,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
        "dato": "2013-04-19",
-       "merknad": "V2013-6 avsn. 13: nasjonale andeler 2012 (kilde i vedtaket: NorgesGruppens Dagligvarerapporten 2013)."
+       "merknad": "V2013-6 avsn. 13: nasjonale andeler 2012 (kilde i vedtaket: NorgesGruppens Dagligvarerapporten 2013).",
+       "merknadEn": "V2013-6 para. 13: national shares 2012 (source in the decision: NorgesGruppen’s Dagligvarerapporten 2013)."
       }
      }
     ],
@@ -222,6 +254,7 @@
     "kilde": {
      "id": "K1",
      "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
+     "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013",
      "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
      "dato": "2013-04-19"
     }
@@ -239,6 +272,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -251,6 +285,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -263,6 +298,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -275,6 +311,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -287,6 +324,7 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
        "dato": "2013-04-19"
       }
@@ -299,6 +337,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -311,6 +350,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -323,6 +363,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -335,6 +376,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -347,6 +389,7 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
        "dato": "2013-04-19"
       }
@@ -359,6 +402,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -371,6 +415,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -383,6 +428,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -395,6 +441,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -407,6 +454,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -419,6 +467,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -431,6 +480,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -443,6 +493,7 @@
       "kilde": {
        "id": "K4",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -455,6 +506,7 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
        "dato": "2013-04-19"
       }
@@ -468,6 +520,13 @@
    "Den uobserverte resten (under 0,5 %) har tak på 10 aktører totalt, slik at entropimålene får et punktanslag.",
    "Konkurranseformen på grossistleddet er ukjent (et innkjøpsledd); der simuleres ingenting.",
    "Logit med ε 2–4 (sentralt 2,5) og utenforandel 2–30 % (sentralt 10 %) på kjedeleddet, som i katalogen og Coop/ICA-casen."
+  ],
+  "antakelserEn": [
+   "The shares are revenue shares at chain-group level, not volume.",
+   "The wholesale stage is derived, not measured: each chain group owns its wholesaler, and the wholesaler’s share is set equal to its own chain’s share. Bunnpris has no wholesaler of its own and buys through Rema 1000.",
+   "The unobserved residual (under 0.5%) is capped at 10 firms in total, so that the entropy measures get a point estimate.",
+   "The form of competition at the wholesale stage is unknown (a purchasing stage); nothing is simulated there.",
+   "Logit with ε 2–4 (central 2.5) and outside share 2–30% (central 10%) at the chain stage, as in the catalogue and the Coop/ICA case."
   ]
  },
  "scenarier": [
@@ -516,24 +575,28 @@
    {
     "id": "K3",
     "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
     "dato": "2015-03-04"
    },
    {
     "id": "K5",
     "tekst": "Konkurransetilsynet, Dagligvarerapport 2024",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), Dagligvarerapport 2024 (grocery report)",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/04/Konkurransetilsynets-Dagligvarerapport-2024-25.pdf",
     "dato": "2025-04"
    },
    {
     "id": "K6",
     "tekst": "NHH Bulletin, «Konkurransen i dagligvare ble avgjort for ti år siden», innlegg av Kurt R. Brekke (først i DN 22. mars 2026), 23. mars 2026",
+    "tekstEn": "NHH Bulletin, “Konkurransen i dagligvare ble avgjort for ti år siden”, opinion piece by Kurt R. Brekke (first in DN on 22 March 2026), 23 March 2026",
     "url": "https://www.nhh.no/nhh-bulletin/artikkelarkiv/2026/mars/konkurransen-i-dagligvare-ble-avgjort-for-ti-ar-siden/",
     "dato": "2026-03-23"
    },
    {
     "id": "K7",
     "tekst": "Konkurransetilsynet, Årsrapport 2014",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), Årsrapport 2014 (annual report)",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/arsrapport-2014-konkurransetilsynet.pdf",
     "dato": "2015"
    }
@@ -574,43 +637,50 @@
    "id": "K1",
    "tekst": "Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-%E2%80%93-NorgesGruppen-ASA-%E2%80%93-ICA-Norge-AS-%E2%80%93-midlertidig-p%C3%A5legg-om-opph%C3%B8r-etter-konkurranseloven-%C2%A7-12-fjerde-ledd.pdf",
-   "dato": "2013-04-19"
+   "dato": "2013-04-19",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013"
   },
   {
    "id": "K2",
    "tekst": "Fornyings-, administrasjons- og kirkedepartementet, klagevedtak i saken NorgesGruppen/ICA Norge (V2013-6), vedtaksdelen, juli 2013",
    "url": "https://regjeringen.no/link/85e68a63ef2a4c369fc537fa4892ecb0.aspx?id=2150636",
-   "dato": "2013-07"
+   "dato": "2013-07",
+   "tekstEn": "Fornyings-, administrasjons- og kirkedepartementet (Ministry of Government Administration, Reform and Church Affairs), appeal decision in the case NorgesGruppen/ICA Norge (V2013-6), operative part, July 2013"
   },
   {
    "id": "K3",
    "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
-   "dato": "2015-03-04"
+   "dato": "2015-03-04",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015"
   },
   {
    "id": "K4",
    "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet",
    "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
-   "dato": "2018"
+   "dato": "2018",
+   "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)"
   },
   {
    "id": "K5",
    "tekst": "Konkurransetilsynet, Dagligvarerapport 2024",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/04/Konkurransetilsynets-Dagligvarerapport-2024-25.pdf",
-   "dato": "2025-04"
+   "dato": "2025-04",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), Dagligvarerapport 2024 (grocery report)"
   },
   {
    "id": "K6",
    "tekst": "NHH Bulletin, «Konkurransen i dagligvare ble avgjort for ti år siden», innlegg av Kurt R. Brekke (først i DN 22. mars 2026), 23. mars 2026",
    "url": "https://www.nhh.no/nhh-bulletin/artikkelarkiv/2026/mars/konkurransen-i-dagligvare-ble-avgjort-for-ti-ar-siden/",
-   "dato": "2026-03-23"
+   "dato": "2026-03-23",
+   "tekstEn": "NHH Bulletin, “Konkurransen i dagligvare ble avgjort for ti år siden”, opinion piece by Kurt R. Brekke (first in DN on 22 March 2026), 23 March 2026"
   },
   {
    "id": "K7",
    "tekst": "Konkurransetilsynet, Årsrapport 2014",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/arsrapport-2014-konkurransetilsynet.pdf",
-   "dato": "2015"
+   "dato": "2015",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), Årsrapport 2014 (annual report)"
   }
  ],
  "antakelser": [
@@ -619,6 +689,13 @@
   "Den uobserverte resten (under 0,5 %) har tak på 10 aktører totalt, slik at entropimålene får et punktanslag.",
   "Konkurranseformen på grossistleddet er ukjent (et innkjøpsledd); der simuleres ingenting.",
   "Logit med ε 2–4 (sentralt 2,5) og utenforandel 2–30 % (sentralt 10 %) på kjedeleddet, som i katalogen og Coop/ICA-casen."
+ ],
+ "antakelserEn": [
+  "The shares are revenue shares at chain-group level, not volume.",
+  "The wholesale stage is derived, not measured: each chain group owns its wholesaler, and the wholesaler’s share is set equal to its own chain’s share. Bunnpris has no wholesaler of its own and buys through Rema 1000.",
+  "The unobserved residual (under 0.5%) is capped at 10 firms in total, so that the entropy measures get a point estimate.",
+  "The form of competition at the wholesale stage is unknown (a purchasing stage); nothing is simulated there.",
+  "Logit with ε 2–4 (central 2.5) and outside share 2–30% (central 10%) at the chain stage, as in the catalogue and the Coop/ICA case."
  ],
  "datakvalitet": {
   "nb": "Kjedeandelene er fra vedtaket (avsn. 13) [K1]. Grossistandelene er avledet fra silostrukturen og merket som anslått [K4]. Innkjøpsandeler per leverandørmarked er ikke oppgitt [K1], så grossistleddet står for innkjøpssiden.",

@@ -1,15 +1,19 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019', url: 'https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf', dato: '2019-02-06' },
-  K2: { tekst: 'Europakommisjonen, pressemelding IP/19/881 «Mergers: Commission prohibits Siemens’ proposed acquisition of Alstom»', url: 'https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_19_881/IP_19_881_EN.pdf', dato: '2019-02-06' },
-  K3: { tekst: 'Europakommisjonen, pressemelding IP/20/1437 «Mergers: Commission clears acquisition of Bombardier by Alstom, subject to conditions» (M.9779)', url: 'https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_20_1437/IP_20_1437_EN.pdf', dato: '2020-07-31' },
-  K4: { tekst: 'Railway Gazette, «Hitachi Rail’s acquisition of Thales GTS approved» (M.10507)', url: 'https://railwaygazette.com/business/hitachi-rails-acquisition-of-thales-gts-approved/65230.article', dato: '2023-10-30' },
-  K5: { tekst: 'Europakommisjonen, STATEMENT/24/1729 «Statement by Commissioner Breton on withdrawal by CRRC Qingdao Sifang Locomotive Co., Ltd. from public procurement following the Commission\'s opening of an investigation under the Foreign Subsidies Regulation»', url: 'https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_24_1729/STATEMENT_24_1729_EN.pdf', dato: '2024-03-26' },
+  K1: { tekst: 'Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019', tekstEn: 'European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019', url: 'https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf', dato: '2019-02-06' },
+  K2: { tekst: 'Europakommisjonen, pressemelding IP/19/881 «Mergers: Commission prohibits Siemens’ proposed acquisition of Alstom»', tekstEn: 'European Commission, press release IP/19/881 “Mergers: Commission prohibits Siemens’ proposed acquisition of Alstom”', url: 'https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_19_881/IP_19_881_EN.pdf', dato: '2019-02-06' },
+  K3: { tekst: 'Europakommisjonen, pressemelding IP/20/1437 «Mergers: Commission clears acquisition of Bombardier by Alstom, subject to conditions» (M.9779)', tekstEn: 'European Commission, press release IP/20/1437 “Mergers: Commission clears acquisition of Bombardier by Alstom, subject to conditions” (M.9779)', url: 'https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_20_1437/IP_20_1437_EN.pdf', dato: '2020-07-31' },
+  K4: { tekst: 'Railway Gazette, «Hitachi Rail’s acquisition of Thales GTS approved» (M.10507)', tekstEn: 'Railway Gazette, “Hitachi Rail’s acquisition of Thales GTS approved” (M.10507)', url: 'https://railwaygazette.com/business/hitachi-rails-acquisition-of-thales-gts-approved/65230.article', dato: '2023-10-30' },
+  K5: { tekst: 'Europakommisjonen, STATEMENT/24/1729 «Statement by Commissioner Breton on withdrawal by CRRC Qingdao Sifang Locomotive Co., Ltd. from public procurement following the Commission\'s opening of an investigation under the Foreign Subsidies Regulation»', tekstEn: 'European Commission, STATEMENT/24/1729 “Statement by Commissioner Breton on withdrawal by CRRC Qingdao Sifang Locomotive Co., Ltd. from public procurement following the Commission\'s opening of an investigation under the Foreign Subsidies Regulation”', url: 'https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_24_1729/STATEMENT_24_1729_EN.pdf', dato: '2024-03-26' },
 });
-const m = (x: string) => ref(K.K1, `Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). ${x}`);
-const riv = 'Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %).';
+const m = (nb: string, en: string) =>
+  ref(K.K1, to(`Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). ${nb}`, `Table 3, recital (165): order intake 2008–2018 by value, EEA and Switzerland, very high-speed trains (≥ 300 km/h). ${en}`));
+const riv = to(
+  'Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %).',
+  'Estimate: midpoint of the range scaled by 0.8 so that the total is 100% when the parties are kept at the midpoints (55 + 15 = 70%, the lower end of the combined range [70–80]%).',
+) as { nb: string; en: string };
 
 export const sak: Sak = {
   id: 'siemens-alstom-2019',
@@ -34,35 +38,38 @@ export const sak: Sak = {
     'In very high-speed trains Alstom had [50–60]% and Siemens [10–20]% of order intake 2008–2018, combined [70–80]% [K1]. Post-merger HHI was “considerably higher than 2,000” and the increase “greatly above 250” in every segmentation; the figures are redacted [K1]. The Commission considered entry by China’s CRRC highly unlikely in the foreseeable future [K1, K2]. The Velaro licence carried too many restrictions, and selling the Pendolino did not solve the problem because it is not a very high-speed train [K1, K2].',
   ),
   myndighetensTall: [
-    { navn: to('Svært høyhastighetstog EØS+CH 2008–2018: Alstom / Siemens / samlet', 'Very high-speed EEA+CH 2008–2018: Alstom / Siemens / combined'), verdi: '[50–60] / [10–20] / [70–80] %', kilde: ref(K.K1, 'tabell 3, betr. (165)') },
-    { navn: to('Svært høyhastighetstog 2013–2018: Alstom / Siemens / samlet', 'Very high-speed 2013–2018: Alstom / Siemens / combined'), verdi: '[70–80] / [5–10] / [80–90] %', kilde: ref(K.K1, 'tabell 4, betr. (187)') },
-    { navn: to('HHI etter og ΔHHI', 'Post-merger HHI and ΔHHI'), verdi: '«betydelig høyere enn 2 000»; Δ «langt over 250» (tall sladdet)', kilde: ref(K.K1, 'betr. (166)') },
-    { navn: to('ETCS ombordutstyr EØS 2008–2018: Alstom / Siemens', 'ETCS on-board units EEA 2008–2018: Alstom / Siemens'), verdi: '[50–60] / [10–20] %', kilde: ref(K.K1, 'tabell 28, betr. (847)') },
+    { navn: to('Svært høyhastighetstog EØS+CH 2008–2018: Alstom / Siemens / samlet', 'Very high-speed EEA+CH 2008–2018: Alstom / Siemens / combined'), verdi: '[50–60] / [10–20] / [70–80] %', verdiEn: '[50–60] / [10–20] / [70–80]%', kilde: ref(K.K1, to('tabell 3, betr. (165)', 'table 3, recital (165)')) },
+    { navn: to('Svært høyhastighetstog 2013–2018: Alstom / Siemens / samlet', 'Very high-speed 2013–2018: Alstom / Siemens / combined'), verdi: '[70–80] / [5–10] / [80–90] %', verdiEn: '[70–80] / [5–10] / [80–90]%', kilde: ref(K.K1, to('tabell 4, betr. (187)', 'table 4, recital (187)')) },
+    { navn: to('HHI etter og ΔHHI', 'Post-merger HHI and ΔHHI'), verdi: '«betydelig høyere enn 2 000»; Δ «langt over 250» (tall sladdet)', verdiEn: '“significantly higher than 2,000”; Δ “well above 250” (figures redacted)', kilde: ref(K.K1, to('betr. (166)', 'recital (166)')) },
+    { navn: to('ETCS ombordutstyr EØS 2008–2018: Alstom / Siemens', 'ETCS on-board units EEA 2008–2018: Alstom / Siemens'), verdi: '[50–60] / [10–20] %', verdiEn: '[50–60] / [10–20]%', kilde: ref(K.K1, to('tabell 28, betr. (847)', 'table 28, recital (847)')) },
   ],
   kjede: {
     id: 'hoyhastighetstog-2018',
     navn: 'Svært høyhastighetstog, EØS og Sveits, 2008–2018',
+    navnEn: 'Very high-speed trains, EEA and Switzerland, 2008–2018',
     aar: 2018,
     ledd: [
       {
         id: 'tog',
         navn: 'Svært høyhastighetstog',
+        navnEn: 'Very high-speed trains',
         marked: 'Svært høyhastighetstog (≥ 300 km/t), EØS og Sveits',
+        markedEn: 'Very high-speed trains (≥ 300 km/h), EEA and Switzerland',
         aktorer: [
-          { id: 'alstom', navn: 'Alstom', andel: 0.55, anslatt: true, kilde: m('Midtpunkt av [50–60] %.') },
-          { id: 'siemens', navn: 'Siemens', andel: 0.15, anslatt: true, kilde: m('Midtpunkt av [10–20] %.') },
-          { id: 'hitachi', navn: 'Hitachi-Ansaldo', andel: 0.12, anslatt: true, kilde: m(`[10–20] %. ${riv}`) },
-          { id: 'bombardier', navn: 'Bombardier', andel: 0.06, anslatt: true, kilde: m(`[5–10] %. ${riv}`) },
-          { id: 'talgo', navn: 'Talgo', andel: 0.06, anslatt: true, kilde: m(`[5–10] %. ${riv}`) },
-          { id: 'stadler', navn: 'Stadler', andel: 0.02, anslatt: true, kilde: m(`[0–5] %. ${riv}`) },
-          { id: 'caf', navn: 'CAF', andel: 0.02, anslatt: true, kilde: m(`[0–5] %. ${riv}`) },
-          { id: 'crrc', navn: 'CRRC', andel: 0.02, anslatt: true, kilde: m(`[0–5] %. ${riv}`) },
+          { id: 'alstom', navn: 'Alstom', andel: 0.55, anslatt: true, kilde: m('Midtpunkt av [50–60] %.', 'Midpoint of [50–60]%.') },
+          { id: 'siemens', navn: 'Siemens', andel: 0.15, anslatt: true, kilde: m('Midtpunkt av [10–20] %.', 'Midpoint of [10–20]%.') },
+          { id: 'hitachi', navn: 'Hitachi-Ansaldo', andel: 0.12, anslatt: true, kilde: m(`[10–20] %. ${riv.nb}`, `[10–20]%. ${riv.en}`) },
+          { id: 'bombardier', navn: 'Bombardier', andel: 0.06, anslatt: true, kilde: m(`[5–10] %. ${riv.nb}`, `[5–10]%. ${riv.en}`) },
+          { id: 'talgo', navn: 'Talgo', andel: 0.06, anslatt: true, kilde: m(`[5–10] %. ${riv.nb}`, `[5–10]%. ${riv.en}`) },
+          { id: 'stadler', navn: 'Stadler', andel: 0.02, anslatt: true, kilde: m(`[0–5] %. ${riv.nb}`, `[0–5]%. ${riv.en}`) },
+          { id: 'caf', navn: 'CAF', andel: 0.02, anslatt: true, kilde: m(`[0–5] %. ${riv.nb}`, `[0–5]%. ${riv.en}`) },
+          { id: 'crrc', navn: 'CRRC', andel: 0.02, anslatt: true, kilde: m(`[0–5] %. ${riv.nb}`, `[0–5]%. ${riv.en}`) },
         ],
         malegrunnlag: 'omsetning',
         konkurranseform: 'logit',
         parameter: LOGIT_EPS,
         utenforandel: S0_STANDARD,
-        kilde: ref(K.K1, 'tabell 3'),
+        kilde: ref(K.K1, to('tabell 3', 'table 3')),
       },
     ],
     leddpar: [],
@@ -108,12 +115,24 @@ export const sak: Sak = {
     ),
    },
   kilder: K.alle,
-  antakelser: [
-    'Ett marked: svært høyhastighetstog. Signalsystemene er ikke modellert.',
-    'Andelene er ordreinngang over ti år, ikke salg i ett år; markedet er et anbudsmarked med få, store kontrakter.',
-    'Partene står på midtpunktene; rivalene er skalert ned slik at summen blir 100 %.',
-    'Logit med ε 2–4 og utenforandel 2–30 %; i et anbudsmarked er dette en grov tilnærming.',
-  ],
+  ...antakelser([
+    to(
+      'Ett marked: svært høyhastighetstog. Signalsystemene er ikke modellert.',
+      'One market: very high-speed trains. Signalling systems are not modelled.',
+    ),
+    to(
+      'Andelene er ordreinngang over ti år, ikke salg i ett år; markedet er et anbudsmarked med få, store kontrakter.',
+      'The shares are order intake over ten years, not sales in one year; the market is a tender market with few, large contracts.',
+    ),
+    to(
+      'Partene står på midtpunktene; rivalene er skalert ned slik at summen blir 100 %.',
+      'The parties are at the midpoints; the rivals are scaled down so that the total is 100%.',
+    ),
+    to(
+      'Logit med ε 2–4 og utenforandel 2–30 %; i et anbudsmarked er dette en grov tilnærming.',
+      'Logit with ε 2–4 and outside share 2–30%; in a tender market this is a rough approximation.',
+    ),
+  ]),
   datakvalitet: to(
     'Alle andeler er intervaller i den offentlige versjonen [K1]. Midtpunktene summerer til 107,5 %, så rivalene er skalert ned; partenes samlede andel (70 %) ligger i nedre ende av Kommisjonens intervall [K1].',
     'All shares are ranges in the public version [K1]. The midpoints sum to 107.5%, so the rivals are scaled down; the parties’ combined share (70%) lies at the low end of the Commission’s range [K1].',

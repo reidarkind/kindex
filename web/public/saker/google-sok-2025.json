@@ -30,12 +30,15 @@
     "en": "Google share of US general search 2020 (all / mobile)"
    },
    "verdi": "89,2 % / 94,9 %",
+   "verdiEn": "89.2% / 94.9%",
    "kilde": {
     "id": "K1",
     "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+    "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
     "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
     "dato": "2024-08-05",
-    "merknad": "FoF ¶23–24"
+    "merknad": "FoF ¶23–24",
+    "merknadEn": "FoF ¶23–24"
    }
   },
   {
@@ -44,12 +47,15 @@
     "en": "Queries via contracted access points (Apple / Android / third party)"
    },
    "verdi": "28 % / 19,4 % / 2,3 %",
+   "verdiEn": "28% / 19.4% / 2.3%",
    "kilde": {
     "id": "K1",
     "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+    "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
     "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
     "dato": "2024-08-05",
-    "merknad": "FoF ¶62"
+    "merknad": "FoF ¶62",
+    "merknadEn": "FoF ¶62"
    }
   },
   {
@@ -58,12 +64,15 @@
     "en": "Queries via Chrome / without Google default"
    },
    "verdi": "20 % / 30 %",
+   "verdiEn": "20% / 30%",
    "kilde": {
     "id": "K1",
     "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+    "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
     "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
     "dato": "2024-08-05",
-    "merknad": "FoF ¶63–64"
+    "merknad": "FoF ¶63–64",
+    "merknadEn": "FoF ¶63–64"
    }
   },
   {
@@ -72,24 +81,30 @@
     "en": "Estimated share shift from a Chrome divestiture"
    },
    "verdi": "7 %",
+   "verdiEn": "7%",
    "kilde": {
     "id": "K2",
     "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, Memorandum Opinion (tiltak), ECF 1436, 2. september 2025",
+    "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, Memorandum Opinion (remedies), ECF 1436, 2 September 2025",
     "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1436.0.pdf",
     "dato": "2025-09-02",
-    "merknad": "s. 113–114"
+    "merknad": "s. 113–114",
+    "merknadEn": "pp. 113–114"
    }
   }
  ],
  "kjede": {
   "id": "sok-usa-2020",
   "navn": "Søkemotor → tilgangspunkt, USA 2020",
+  "navnEn": "Search engine → access point, US 2020",
   "aar": 2020,
   "ledd": [
    {
     "id": "sok",
     "navn": "Generelle søkemotorer",
+    "navnEn": "General search engines",
     "marked": "Generelle søketjenester i USA",
+    "markedEn": "General search services in the US",
     "aktorer": [
      {
       "id": "google",
@@ -99,9 +114,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "FoF ¶23–25 (s. 13–14): andel av generelle søk i USA 2020. "
+       "merknad": "FoF ¶23–25 (s. 13–14): andel av generelle søk i USA 2020. ",
+       "merknadEn": "FoF ¶23–25 (pp. 13–14): share of general search in the US 2020. "
       }
      },
      {
@@ -111,9 +128,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "FoF ¶23–25 (s. 13–14): andel av generelle søk i USA 2020. "
+       "merknad": "FoF ¶23–25 (s. 13–14): andel av generelle søk i USA 2020. ",
+       "merknadEn": "FoF ¶23–25 (pp. 13–14): share of general search in the US 2020. "
       }
      },
      {
@@ -123,9 +142,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "FoF ¶23–25 (s. 13–14): andel av generelle søk i USA 2020. "
+       "merknad": "FoF ¶23–25 (s. 13–14): andel av generelle søk i USA 2020. ",
+       "merknadEn": "FoF ¶23–25 (pp. 13–14): share of general search in the US 2020. "
       }
      },
      {
@@ -135,9 +156,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "FoF ¶23–25 (s. 13–14): andel av generelle søk i USA 2020. "
+       "merknad": "FoF ¶23–25 (s. 13–14): andel av generelle søk i USA 2020. ",
+       "merknadEn": "FoF ¶23–25 (pp. 13–14): share of general search in the US 2020. "
       }
      }
     ],
@@ -149,15 +172,19 @@
     "kilde": {
      "id": "K1",
      "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+     "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
      "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
      "dato": "2024-08-05",
-     "merknad": "FoF ¶23–25 (s. 13–14): andel av generelle søk i USA 2020. "
+     "merknad": "FoF ¶23–25 (s. 13–14): andel av generelle søk i USA 2020. ",
+     "merknadEn": "FoF ¶23–25 (pp. 13–14): share of general search in the US 2020. "
     }
    },
    {
     "id": "tilgang",
     "navn": "Tilgangspunkter (nettlesere og enheter)",
+    "navnEn": "Access points (browsers and devices)",
     "marked": "Tilgangspunkter for søk i USA",
+    "markedEn": "Access points for search in the US",
     "aktorer": [
      {
       "id": "apple",
@@ -166,58 +193,72 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. Apple ISA."
+       "merknad": "FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. Apple ISA.",
+       "merknadEn": "FoF ¶62–64 (pp. 25–26): share of searches in the US by access point. Apple ISA."
       }
      },
      {
       "id": "android",
       "navn": "Android-produsenter og operatører",
+      "navnEn": "Android manufacturers and carriers",
       "andel": 0.194,
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. Android-avtalene."
+       "merknad": "FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. Android-avtalene.",
+       "merknadEn": "FoF ¶62–64 (pp. 25–26): share of searches in the US by access point. The Android agreements."
       }
      },
      {
       "id": "tredjepart",
       "navn": "Tredjeparts nettlesere (f.eks. Firefox)",
+      "navnEn": "Third-party browsers (e.g. Firefox)",
       "andel": 0.023,
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. "
+       "merknad": "FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. ",
+       "merknadEn": "FoF ¶62–64 (pp. 25–26): share of searches in the US by access point. "
       }
      },
      {
       "id": "chrome",
       "navn": "Chrome (nedlastet av brukeren)",
+      "navnEn": "Chrome (downloaded by the user)",
       "andel": 0.2,
       "konsern": "Google",
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. ¶63."
+       "merknad": "FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. ¶63.",
+       "merknadEn": "FoF ¶62–64 (pp. 25–26): share of searches in the US by access point. ¶63."
       }
      },
      {
       "id": "andre",
       "navn": "Tilgangspunkter uten Google som standard",
+      "navnEn": "Access points without Google as default",
       "andel": 0.303,
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. ¶64: om lag 30 %; satt til 30,3 % slik at summen blir 100 %."
+       "merknad": "FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. ¶64: om lag 30 %; satt til 30,3 % slik at summen blir 100 %.",
+       "merknadEn": "FoF ¶62–64 (pp. 25–26): share of searches in the US by access point. ¶64: about 30%; set to 30.3% so that the total is 100%."
       }
      }
     ],
@@ -226,9 +267,11 @@
     "kilde": {
      "id": "K1",
      "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+     "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
      "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
      "dato": "2024-08-05",
-     "merknad": "FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. "
+     "merknad": "FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. ",
+     "merknadEn": "FoF ¶62–64 (pp. 25–26): share of searches in the US by access point. "
     }
    }
   ],
@@ -244,9 +287,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler."
+       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler.",
+       "merknadEn": "The court treats the default agreements (Apple ISA, Android agreements, third-party browsers) as exclusive agreements."
       }
      },
      {
@@ -257,9 +302,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler."
+       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler.",
+       "merknadEn": "The court treats the default agreements (Apple ISA, Android agreements, third-party browsers) as exclusive agreements."
       }
      },
      {
@@ -270,9 +317,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler."
+       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler.",
+       "merknadEn": "The court treats the default agreements (Apple ISA, Android agreements, third-party browsers) as exclusive agreements."
       }
      },
      {
@@ -283,9 +332,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler."
+       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler.",
+       "merknadEn": "The court treats the default agreements (Apple ISA, Android agreements, third-party browsers) as exclusive agreements."
       }
      },
      {
@@ -296,9 +347,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler."
+       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler.",
+       "merknadEn": "The court treats the default agreements (Apple ISA, Android agreements, third-party browsers) as exclusive agreements."
       }
      },
      {
@@ -309,9 +362,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler."
+       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler.",
+       "merknadEn": "The court treats the default agreements (Apple ISA, Android agreements, third-party browsers) as exclusive agreements."
       }
      },
      {
@@ -322,9 +377,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler."
+       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler.",
+       "merknadEn": "The court treats the default agreements (Apple ISA, Android agreements, third-party browsers) as exclusive agreements."
       }
      },
      {
@@ -335,9 +392,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler."
+       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler.",
+       "merknadEn": "The court treats the default agreements (Apple ISA, Android agreements, third-party browsers) as exclusive agreements."
       }
      },
      {
@@ -348,9 +407,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler."
+       "merknad": "Standardavtalene (Apple ISA, Android-avtaler, tredjeparts nettlesere) behandles av retten som eksklusive avtaler.",
+       "merknadEn": "The court treats the default agreements (Apple ISA, Android agreements, third-party browsers) as exclusive agreements."
       }
      },
      {
@@ -361,9 +422,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Chrome er Googles egen nettleser med Google som standard."
+       "merknad": "Chrome er Googles egen nettleser med Google som standard.",
+       "merknadEn": "Chrome is Google’s own browser with Google as the default."
       }
      },
      {
@@ -374,9 +437,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Chrome har Google som standard."
+       "merknad": "Chrome har Google som standard.",
+       "merknadEn": "Chrome has Google as the default."
       }
      },
      {
@@ -387,9 +452,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Chrome har Google som standard."
+       "merknad": "Chrome har Google som standard.",
+       "merknadEn": "Chrome has Google as the default."
       }
      },
      {
@@ -400,9 +467,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
+       "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024",
        "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
        "dato": "2024-08-05",
-       "merknad": "Chrome har Google som standard."
+       "merknad": "Chrome har Google som standard.",
+       "merknadEn": "Chrome has Google as the default."
       }
      }
     ]
@@ -605,12 +674,14 @@
    {
     "id": "K3",
     "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (endelig dom), ECF 1461, 5. desember 2025",
+    "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (final judgment), ECF 1461, 5 December 2025",
     "url": "https://www.justice.gov/atr/media/1421681/dl",
     "dato": "2025-12-05"
    },
    {
     "id": "K4",
     "tekst": "U.S. Department of Justice og saksøkende delstater, Final Response Brief and Opening Brief on Cross-Appeal, United States v. Google LLC, D.C. Circuit nr. 26-5023, 26-5047, 26-5049",
+    "tekstEn": "U.S. Department of Justice and plaintiff states, Final Response Brief and Opening Brief on Cross-Appeal, United States v. Google LLC, D.C. Circuit Nos. 26-5023, 26-5047, 26-5049",
     "url": "https://www.justice.gov/atr/media/1454586/dl?inline=",
     "dato": "2026-10-21"
    }
@@ -651,31 +722,40 @@
    "id": "K1",
    "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024",
    "url": "https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf",
-   "dato": "2024-08-05"
+   "dato": "2024-08-05",
+   "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (liability), 5 August 2024"
   },
   {
    "id": "K2",
    "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, Memorandum Opinion (tiltak), ECF 1436, 2. september 2025",
    "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1436.0.pdf",
-   "dato": "2025-09-02"
+   "dato": "2025-09-02",
+   "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, Memorandum Opinion (remedies), ECF 1436, 2 September 2025"
   },
   {
    "id": "K3",
    "tekst": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (endelig dom), ECF 1461, 5. desember 2025",
    "url": "https://www.justice.gov/atr/media/1421681/dl",
-   "dato": "2025-12-05"
+   "dato": "2025-12-05",
+   "tekstEn": "United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (final judgment), ECF 1461, 5 December 2025"
   },
   {
    "id": "K4",
    "tekst": "U.S. Department of Justice og saksøkende delstater, Final Response Brief and Opening Brief on Cross-Appeal, United States v. Google LLC, D.C. Circuit nr. 26-5023, 26-5047, 26-5049",
    "url": "https://www.justice.gov/atr/media/1454586/dl?inline=",
-   "dato": "2026-10-21"
+   "dato": "2026-10-21",
+   "tekstEn": "U.S. Department of Justice and plaintiff states, Final Response Brief and Opening Brief on Cross-Appeal, United States v. Google LLC, D.C. Circuit Nos. 26-5023, 26-5047, 26-5049"
   }
  ],
  "antakelser": [
   "Standardavtalene er lagt inn som stengte lenker (eksklusive avtaler), og Chrome som eierbinding med Google som eneste søkemotor. I praksis kan brukere bytte søkemotor; Kindex ser bare strukturen.",
   "Tilgangspunktenes andeler er rettens grove oppdeling av søk etter tilgangspunkt; «andre» er satt til 30,3 % for å få summen 100 %.",
   "Konkurranseformen er ukjent; det simuleres ingen priser (søk er gratis for brukerne)."
+ ],
+ "antakelserEn": [
+  "The default agreements are entered as closed links (exclusive agreements), and Chrome as an ownership tie with Google as the only search engine. In practice users can switch search engine; Kindex sees only the structure.",
+  "The access points’ shares are the court’s rough breakdown of searches by access point; “others” is set to 30.3% to make the total 100%.",
+  "The form of competition is unknown; no prices are simulated (search is free for users)."
  ],
  "datakvalitet": {
   "nb": "Andelene er rettens egne [K1]. Oppdelingen etter tilgangspunkt er grov og overlapper ikke helt med søkemotorandelene, som gjelder 2020 [K1].",

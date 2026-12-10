@@ -30,9 +30,11 @@
     "en": "Market shares, HHI"
    },
    "verdi": "ikke oppgitt i den offentlige avgjørelsen",
+   "verdiEn": "not given in the public decision",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, avgjørelse A2025-2 Norgesgruppen ASA – McKesson Norway AS, underretning om at saken henlegges, 17. desember 2025",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision A2025-2 Norgesgruppen ASA – McKesson Norway AS, notice that the case is closed, 17 December 2025",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/12/2025_0484_87_A2025-2-Norgesgruppen-McKesson.pdf",
     "dato": "2025-12-17"
    }
@@ -43,24 +45,30 @@
     "en": "NMD pharmacies (owned, franchised and affiliated)"
    },
    "verdi": "386 steder",
+   "verdiEn": "386 locations",
    "kilde": {
     "id": "K4",
     "tekst": "Melding av foretakssammenslutning: NorgesGruppen ASAs erverv av enekontroll over McKesson Norway Holding AS (offentlig versjon), 31. august 2025",
+    "tekstEn": "Melding av foretakssammenslutning: NorgesGruppen ASAs erverv av enekontroll over McKesson Norway Holding AS (public version), 31 August 2025",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/09/OFF-2025_0484-1-NG-NMD.pdf",
     "dato": "2025-08-31",
-    "merknad": "avsn. (7), oppgitt av melder"
+    "merknad": "avsn. (7), oppgitt av melder",
+    "merknadEn": "para. (7), stated by the notifying party"
    }
   }
  ],
  "kjede": {
   "id": "lua-salg-2023",
   "navn": "Salg av reseptfrie legemidler (LUA) i apotek og dagligvare, Norge 2023/2024",
+  "navnEn": "Sales of non-prescription medicines (LUA) in pharmacies and grocery stores, Norway 2023/2024",
   "aar": 2023,
   "ledd": [
    {
     "id": "lua",
     "navn": "Salg av reseptfrie legemidler",
+    "navnEn": "Sales of non-prescription medicines",
     "marked": "De mest solgte reseptfrie legemidlene i LUA-ordningen, solgt i apotek og dagligvare, målt i DDD",
+    "markedEn": "The best-selling non-prescription medicines in the LUA scheme (sale outside pharmacies), sold in pharmacies and grocery stores, measured in DDD",
     "aktorer": [
      {
       "id": "nmd",
@@ -70,9 +78,11 @@
       "kilde": {
        "id": "K4",
        "tekst": "Melding av foretakssammenslutning: NorgesGruppen ASAs erverv av enekontroll over McKesson Norway Holding AS (offentlig versjon), 31. august 2025",
+       "tekstEn": "Melding av foretakssammenslutning: NorgesGruppen ASAs erverv av enekontroll over McKesson Norway Holding AS (public version), 31 August 2025",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/09/OFF-2025_0484-1-NG-NMD.pdf",
        "dato": "2025-08-31",
-       "merknad": "Anslag: apotekkanalens andel av LUA-salget i DDD 2023 (59,8 %, DMP figur 6) × NMDs andel av de 1051 apotekene per juli 2024 (386 apotek). Antar at LUA-salget i apotek fordeler seg som antall apotek."
+       "merknad": "Anslag: apotekkanalens andel av LUA-salget i DDD 2023 (59,8 %, DMP figur 6) × NMDs andel av de 1051 apotekene per juli 2024 (386 apotek). Antar at LUA-salget i apotek fordeler seg som antall apotek.",
+       "merknadEn": "Estimate: the pharmacy channel’s share of LUA sales in DDD 2023 (59.8%, DMP figure 6) × NMD’s share of the 1,051 pharmacies as of July 2024 (386 pharmacies). Assumes that LUA sales in pharmacies are distributed like the number of pharmacies."
       }
      },
      {
@@ -83,9 +93,11 @@
       "kilde": {
        "id": "K5",
        "tekst": "Direktoratet for medisinske produkter (DMP), «Evaluering av apotekavansen – med tilleggsoppdrag 2024», 1. desember 2024",
+       "tekstEn": "Direktoratet for medisinske produkter (DMP, Norwegian Medical Products Agency), “Evaluering av apotekavansen – med tilleggsoppdrag 2024”, 1 December 2024",
        "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
        "dato": "2024-12-01",
-       "merknad": "Anslag: apotekkanalens andel av LUA-salget i DDD 2023 (59,8 %, DMP figur 6) × Apotek 1s andel av de 1051 apotekene per juli 2024 (389 apotek). Antar at LUA-salget i apotek fordeler seg som antall apotek."
+       "merknad": "Anslag: apotekkanalens andel av LUA-salget i DDD 2023 (59,8 %, DMP figur 6) × Apotek 1s andel av de 1051 apotekene per juli 2024 (389 apotek). Antar at LUA-salget i apotek fordeler seg som antall apotek.",
+       "merknadEn": "Estimate: the pharmacy channel’s share of LUA sales in DDD 2023 (59.8%, DMP figure 6) × Apotek 1’s share of the 1,051 pharmacies as of July 2024 (389 pharmacies). Assumes that LUA sales in pharmacies are distributed like the number of pharmacies."
       }
      },
      {
@@ -96,9 +108,11 @@
       "kilde": {
        "id": "K5",
        "tekst": "Direktoratet for medisinske produkter (DMP), «Evaluering av apotekavansen – med tilleggsoppdrag 2024», 1. desember 2024",
+       "tekstEn": "Direktoratet for medisinske produkter (DMP, Norwegian Medical Products Agency), “Evaluering av apotekavansen – med tilleggsoppdrag 2024”, 1 December 2024",
        "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
        "dato": "2024-12-01",
-       "merknad": "Anslag: apotekkanalens andel av LUA-salget i DDD 2023 (59,8 %, DMP figur 6) × Boots Apoteks andel av de 1051 apotekene per juli 2024 (147 apotek). Antar at LUA-salget i apotek fordeler seg som antall apotek."
+       "merknad": "Anslag: apotekkanalens andel av LUA-salget i DDD 2023 (59,8 %, DMP figur 6) × Boots Apoteks andel av de 1051 apotekene per juli 2024 (147 apotek). Antar at LUA-salget i apotek fordeler seg som antall apotek.",
+       "merknadEn": "Estimate: the pharmacy channel’s share of LUA sales in DDD 2023 (59.8%, DMP figure 6) × Boots Apotek’s share of the 1,051 pharmacies as of July 2024 (147 pharmacies). Assumes that LUA sales in pharmacies are distributed like the number of pharmacies."
       }
      },
      {
@@ -109,9 +123,11 @@
       "kilde": {
        "id": "K6",
        "tekst": "Konkurransetilsynet, «Konkurransetilsynets dagligvarerapport 2024»",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), “Konkurransetilsynets dagligvarerapport 2024” (grocery report)",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/04/Konkurransetilsynets-Dagligvarerapport-2024-25.pdf",
        "dato": "2025-04",
-       "merknad": "Anslag: dagligvarekanalens andel av LUA-salget i DDD 2023 (40,2 %, DMP figur 6 [K5]) × NorgesGruppens andel av dagligvareomsetningen 2024 (43,5 %). Antar at LUA-salget i dagligvare fordeler seg som omsetningen."
+       "merknad": "Anslag: dagligvarekanalens andel av LUA-salget i DDD 2023 (40,2 %, DMP figur 6 [K5]) × NorgesGruppens andel av dagligvareomsetningen 2024 (43,5 %). Antar at LUA-salget i dagligvare fordeler seg som omsetningen.",
+       "merknadEn": "Estimate: the grocery channel’s share of LUA sales in DDD 2023 (40.2%, DMP figure 6 [K5]) × NorgesGruppen’s share of grocery sales 2024 (43.5%). Assumes that LUA sales in grocery stores are distributed like sales."
       }
      },
      {
@@ -122,9 +138,11 @@
       "kilde": {
        "id": "K7",
        "tekst": "Innst. 318 S (2024–2025) fra næringskomiteen, med vedlagt brev fra næringsministeren 30. april 2025 (markedsandeler fra Konkurransetilsynets dagligvarerapport 2024)",
+       "tekstEn": "Innst. 318 S (2024–2025) from the Standing Committee on Business and Industry, with an attached letter from the Minister of Trade and Industry of 30 April 2025 (market shares from Konkurransetilsynet’s grocery report 2024)",
        "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2024-2025/inns-202425-318s.pdf",
        "dato": "2025-05-15",
-       "merknad": "Anslag: dagligvarekanalens andel av LUA-salget i DDD 2023 (40,2 %, DMP figur 6 [K5]) × Coops andel av dagligvareomsetningen 2024 (29,2 %). Antar at LUA-salget i dagligvare fordeler seg som omsetningen."
+       "merknad": "Anslag: dagligvarekanalens andel av LUA-salget i DDD 2023 (40,2 %, DMP figur 6 [K5]) × Coops andel av dagligvareomsetningen 2024 (29,2 %). Antar at LUA-salget i dagligvare fordeler seg som omsetningen.",
+       "merknadEn": "Estimate: the grocery channel’s share of LUA sales in DDD 2023 (40.2%, DMP figure 6 [K5]) × Coop’s share of grocery sales 2024 (29.2%). Assumes that LUA sales in grocery stores are distributed like sales."
       }
      },
      {
@@ -135,9 +153,11 @@
       "kilde": {
        "id": "K7",
        "tekst": "Innst. 318 S (2024–2025) fra næringskomiteen, med vedlagt brev fra næringsministeren 30. april 2025 (markedsandeler fra Konkurransetilsynets dagligvarerapport 2024)",
+       "tekstEn": "Innst. 318 S (2024–2025) from the Standing Committee on Business and Industry, with an attached letter from the Minister of Trade and Industry of 30 April 2025 (market shares from Konkurransetilsynet’s grocery report 2024)",
        "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2024-2025/inns-202425-318s.pdf",
        "dato": "2025-05-15",
-       "merknad": "Anslag: dagligvarekanalens andel av LUA-salget i DDD 2023 (40,2 %, DMP figur 6 [K5]) × Rema 1000s andel av dagligvareomsetningen 2024 (23,9 %). Antar at LUA-salget i dagligvare fordeler seg som omsetningen."
+       "merknad": "Anslag: dagligvarekanalens andel av LUA-salget i DDD 2023 (40,2 %, DMP figur 6 [K5]) × Rema 1000s andel av dagligvareomsetningen 2024 (23,9 %). Antar at LUA-salget i dagligvare fordeler seg som omsetningen.",
+       "merknadEn": "Estimate: the grocery channel’s share of LUA sales in DDD 2023 (40.2%, DMP figure 6 [K5]) × Rema 1000’s share of grocery sales 2024 (23.9%). Assumes that LUA sales in grocery stores are distributed like sales."
       }
      }
     ],
@@ -160,9 +180,11 @@
     "kilde": {
      "id": "K5",
      "tekst": "Direktoratet for medisinske produkter (DMP), «Evaluering av apotekavansen – med tilleggsoppdrag 2024», 1. desember 2024",
+     "tekstEn": "Direktoratet for medisinske produkter (DMP, Norwegian Medical Products Agency), “Evaluering av apotekavansen – med tilleggsoppdrag 2024”, 1 December 2024",
      "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
      "dato": "2024-12-01",
-     "merknad": "figur 6 (kanalfordeling 2023) og tabell 1 (apotek per kjede, juli 2024)"
+     "merknad": "figur 6 (kanalfordeling 2023) og tabell 1 (apotek per kjede, juli 2024)",
+     "merknadEn": "figure 6 (channel split 2023) and table 1 (pharmacies per chain, July 2024)"
     }
    }
   ],
@@ -224,6 +246,7 @@
    {
     "id": "K8",
     "tekst": "NorgesGruppen ASA, halvårsrapport 2026 (note 6 om kjøpet av Norsk Medisinaldepot)",
+    "tekstEn": "NorgesGruppen ASA, half-year report 2026 (note 6 on the acquisition of Norsk Medisinaldepot)",
     "url": "https://www.norgesgruppen.no/globalassets/finansiell-informasjon/rapporter/2026/halvarsrapport_ngasa_2026..pdf",
     "dato": "2026"
    }
@@ -263,48 +286,56 @@
   {
    "id": "K1",
    "tekst": "Konkurransetilsynet, avgjørelse A2025-2 Norgesgruppen ASA – McKesson Norway AS, underretning om at saken henlegges, 17. desember 2025",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision A2025-2 Norgesgruppen ASA – McKesson Norway AS, notice that the case is closed, 17 December 2025",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/12/2025_0484_87_A2025-2-Norgesgruppen-McKesson.pdf",
    "dato": "2025-12-17"
   },
   {
    "id": "K2",
    "tekst": "Konkurransetilsynet, «Norgesgruppen’s acquisition of Vitusapotek requires closer assessment», nyhet",
+   "tekstEn": "Konkurransetilsynet, “Norgesgruppen’s acquisition of Vitusapotek requires closer assessment”, news item",
    "url": "https://konkurransetilsynet.no/norgesgruppens-acquisition-of-vitusapotek-requires-closer-assessment/?lang=en",
    "dato": "2025-10-15"
   },
   {
    "id": "K3",
    "tekst": "Konkurransetilsynet, «Norgesgruppen allowed to acquire Vitusapotek», nyhet",
+   "tekstEn": "Konkurransetilsynet, “Norgesgruppen allowed to acquire Vitusapotek”, news item",
    "url": "https://konkurransetilsynet.no/norgesgruppens-acquisition-of-vitusapotek/?lang=en",
    "dato": "2025-12-15"
   },
   {
    "id": "K4",
    "tekst": "Melding av foretakssammenslutning: NorgesGruppen ASAs erverv av enekontroll over McKesson Norway Holding AS (offentlig versjon), 31. august 2025",
+   "tekstEn": "Melding av foretakssammenslutning: NorgesGruppen ASAs erverv av enekontroll over McKesson Norway Holding AS (public version), 31 August 2025",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/09/OFF-2025_0484-1-NG-NMD.pdf",
    "dato": "2025-08-31"
   },
   {
    "id": "K5",
    "tekst": "Direktoratet for medisinske produkter (DMP), «Evaluering av apotekavansen – med tilleggsoppdrag 2024», 1. desember 2024",
+   "tekstEn": "Direktoratet for medisinske produkter (DMP, Norwegian Medical Products Agency), “Evaluering av apotekavansen – med tilleggsoppdrag 2024”, 1 December 2024",
    "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
    "dato": "2024-12-01"
   },
   {
    "id": "K6",
    "tekst": "Konkurransetilsynet, «Konkurransetilsynets dagligvarerapport 2024»",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), “Konkurransetilsynets dagligvarerapport 2024” (grocery report)",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/04/Konkurransetilsynets-Dagligvarerapport-2024-25.pdf",
    "dato": "2025-04"
   },
   {
    "id": "K7",
    "tekst": "Innst. 318 S (2024–2025) fra næringskomiteen, med vedlagt brev fra næringsministeren 30. april 2025 (markedsandeler fra Konkurransetilsynets dagligvarerapport 2024)",
+   "tekstEn": "Innst. 318 S (2024–2025) from the Standing Committee on Business and Industry, with an attached letter from the Minister of Trade and Industry of 30 April 2025 (market shares from Konkurransetilsynet’s grocery report 2024)",
    "url": "https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2024-2025/inns-202425-318s.pdf",
    "dato": "2025-05-15"
   },
   {
    "id": "K8",
    "tekst": "NorgesGruppen ASA, halvårsrapport 2026 (note 6 om kjøpet av Norsk Medisinaldepot)",
+   "tekstEn": "NorgesGruppen ASA, half-year report 2026 (note 6 on the acquisition of Norsk Medisinaldepot)",
    "url": "https://www.norgesgruppen.no/globalassets/finansiell-informasjon/rapporter/2026/halvarsrapport_ngasa_2026..pdf",
    "dato": "2026"
   }
@@ -314,6 +345,12 @@
   "Kanalfordelingen (apotek 59,8 %, dagligvare 40,2 %) er fra 2023; apotekene er fordelt etter antall apotek per kjede (juli 2024; NMDs 386 steder fra meldingen 2025), dagligvarekjedene etter omsetningsandel 2024.",
   "NMDs 386 steder omfatter franchise- og kjedetilknyttede apotek; tallene for Apotek 1 og Boots gjelder heleide apotek. Kjedetilknyttede apotek til Apotek 1 og Boots, sykehusapotek, frittstående apotek, Bunnpris og servicehandel er uobservert rest (8,7 %).",
   "Logit med ε 2–4 og utenforandel 2–30 %. Leietilgang (den vertikale skadeteorien) er ikke modellert, fordi ingen kilde gir andeler for utleie av næringseiendom til apotek."
+ ],
+ "antakelserEn": [
+  "The stage is sales of the best-selling non-prescription medicines in the LUA scheme, measured in DDD, with pharmacies and grocery stores as one competitive arena. The authority did not finally define the market.",
+  "The channel split (pharmacies 59.8%, grocery 40.2%) is from 2023; the pharmacies are allocated by the number of pharmacies per chain (July 2024; NMD’s 386 locations from the 2025 notification), the grocery chains by sales share 2024.",
+  "NMD’s 386 locations include franchised and chain-affiliated pharmacies; the figures for Apotek 1 and Boots are for wholly owned pharmacies. Chain-affiliated pharmacies of Apotek 1 and Boots, hospital pharmacies, independent pharmacies, Bunnpris and the convenience trade are the unobserved residual (8.7%).",
+  "Logit with ε 2–4 and outside share 2–30%. Access to leased premises (the vertical theory of harm) is not modelled, because no source gives shares for leasing commercial property to pharmacies."
  ],
  "datakvalitet": {
   "nb": "Svak. Tilsynet oppga ingen andeler [K1]. Andelene er anslag satt sammen av DMPs kanalfordeling og apotektall [K5], melderens tall for NMD [K4] og dagligvareandeler [K6, K7], fra ulike år. Logitmodellen behandler apotek og dagligvare som nære substitutter for reseptfrie legemidler, mens melder pekte på begrenset utvalg, kjøpsgrenser og manglende veiledning i dagligvare [K4], og tilsynet fant presset mellom partene for svakt til inngrep [K1].",

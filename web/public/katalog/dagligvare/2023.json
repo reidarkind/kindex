@@ -1,13 +1,17 @@
 {
  "id": "dagligvare",
  "navn": "Dagligvare: leverandør → grossist → kjede",
+ "navnEn": "Groceries: supplier → wholesaler → retail chain",
  "beskrivelse": "Norsk dagligvarehandel på kjedegruppenivå med grossistleddet bundet i siloer. Leverandørleddet er anslått fra regnskapene; grossistleddet er avledet.",
+ "beskrivelseEn": "Norwegian grocery retail at chain-group level with the wholesale stage tied in silos. The supplier stage is estimated from the accounts; the wholesale stage is derived.",
  "aar": 2023,
  "ledd": [
   {
    "id": "leverandor",
    "navn": "Leverandør",
+   "navnEn": "Supplier",
    "marked": "Salg fra leverandører (produsenter og importører) til dagligvarekjedene i Norge, i innkjøpspris. Andelene er anslått fra regnskapene",
+   "markedEn": "Sales from suppliers (manufacturers and importers) to the grocery chains in Norway, at purchase prices. The shares are estimated from the accounts",
    "aktorer": [
     {
      "id": "nortura",
@@ -16,9 +20,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Nortura SA",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Nortura SA",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/938752648",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 30786,0 mill. kr. × Norgesandel 0,690 (Nortura 2019–2022: linjen «dagligvare, storhusholdning, KBS og industrisalg» / driftsinntekter konsern, snitt 0,69 (0,68–0,70)). × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Inkluderer eksport, industrisalg, salg til datterselskaper, se rader fra årsmelding note 2/3."
+      "merknad": "ANSLAG. Andel = omsetning 30786,0 mill. kr. × Norgesandel 0,690 (Nortura 2019–2022: linjen «dagligvare, storhusholdning, KBS og industrisalg» / driftsinntekter konsern, snitt 0,69 (0,68–0,70)). × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Inkluderer eksport, industrisalg, salg til datterselskaper, se rader fra årsmelding note 2/3.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 30,786.0m. × Norway share 0.690 (Nortura 2019–2022: the line “dagligvare, storhusholdning, KBS og industrisalg” / group operating revenue, average 0.69 (0.68–0.70)). × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: Includes exports, industrial sales and sales to subsidiaries; see the rows from the annual report, notes 2/3."
      }
     },
     {
@@ -28,9 +34,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "TINE årsrapport 2023: Tine (konsern), salgsinntekt ferdigvarer Norge",
+      "tekstEn": "TINE årsrapport 2023 (annual report): Tine (konsern), salgsinntekt ferdigvarer Norge",
       "url": "https://www.tine.no/om-tine/arsrapporter/TINE%20%C3%85rsrapport%202023.pdf",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 19695,6 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+      "merknad": "ANSLAG. Andel = omsetning 19695,6 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 19,695.6m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30))."
      }
     },
     {
@@ -40,21 +48,26 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Bama Dagligvare AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Bama Dagligvare AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/995518015",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 8476,8 mill. kr. × dagligvareandel 1,00 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Bamas dagligvareselskap, Bama eid ca. 46 % NorgesGruppen, 20 % Reitan | Nivåhopp 2020 (omorganisering i Bama, ikke undersøkt)."
+      "merknad": "ANSLAG. Andel = omsetning 8476,8 mill. kr. × dagligvareandel 1,00 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Bamas dagligvareselskap, Bama eid ca. 46 % NorgesGruppen, 20 % Reitan | Nivåhopp 2020 (omorganisering i Bama, ikke undersøkt).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 8,476.8m. × grocery share 1.00 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: Bama’s grocery company; Bama is owned about 46% by NorgesGruppen, 20% by Reitan | Level jump 2020 (reorganisation in Bama, not investigated)."
      }
     },
     {
      "id": "orkla",
      "navn": "Orkla (Orkla Foods Norge og Orkla Snacks Norge)",
+     "navnEn": "Orkla (Orkla Foods Norge and Orkla Snacks Norge)",
      "andel": 0.043658,
      "anslatt": true,
      "kilde": {
       "tekst": "Regnskap for Orkla Foods Norge AS, Orkla Snacks Norge AS (tidl. Orkla Confectionery & Snacks Norge AS)",
+      "tekstEn": "Accounts for Orkla Foods Norge AS, Orkla Snacks Norge AS (tidl. Orkla Confectionery & Snacks Norge AS)",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/916170858",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 8213,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Stabburet AS t.o.m. 2012, Orkla Foods Norge AS fra 2013 (nivåhopp 2013 ved sammenslåing); Tidl. Orkla Confectionery & Snacks Norge AS, nå Orkla Snacks Norge AS, nivåhopp 2013 (omorganisering, ikke verifisert)."
+      "merknad": "ANSLAG. Andel = omsetning 8213,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Stabburet AS t.o.m. 2012, Orkla Foods Norge AS fra 2013 (nivåhopp 2013 ved sammenslåing); Tidl. Orkla Confectionery & Snacks Norge AS, nå Orkla Snacks Norge AS, nivåhopp 2013 (omorganisering, ikke verifisert).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 8,213.8m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: Stabburet AS up to 2012, Orkla Foods Norge AS from 2013 (level jump in 2013 on merger); Formerly Orkla Confectionery & Snacks Norge AS, now Orkla Snacks Norge AS, level jump in 2013 (reorganisation, not verified)."
      }
     },
     {
@@ -64,9 +77,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Fatland Gruppen AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Fatland Gruppen AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/912849880",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 6145,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Konsern, Fatland-gruppen (kjøtt). Selskapstall er holdingselskap."
+      "merknad": "ANSLAG. Andel = omsetning 6145,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Konsern, Fatland-gruppen (kjøtt). Selskapstall er holdingselskap.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 6,145.7m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: Group, the Fatland group (meat). Company figures are for the holding company."
      }
     },
     {
@@ -76,21 +91,26 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Ringnes AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Ringnes AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/914670705",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 6068,3 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Ingen særavgiftslinje i resultatregnskapet – trolig brutto inkl. avgifter (ikke verifisert), ikke direkte sammenlignbar med Hansa Borg."
+      "merknad": "ANSLAG. Andel = omsetning 6068,3 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Ingen særavgiftslinje i resultatregnskapet – trolig brutto inkl. avgifter (ikke verifisert), ikke direkte sammenlignbar med Hansa Borg.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 6,068.3m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: No excise duty line in the income statement – probably gross incl. duties (not verified), not directly comparable with Hansa Borg."
      }
     },
     {
      "id": "leroy",
      "navn": "Lerøy Seafood Group (salg i Norge)",
+     "navnEn": "Lerøy Seafood Group (sales in Norway)",
      "andel": 0.030092,
      "anslatt": true,
      "kilde": {
       "tekst": "Lerøy annual report 2024: Lerøy Seafood Group, salg til kunder i Norge",
+      "tekstEn": "Lerøy annual report 2024: Lerøy Seafood Group, salg til kunder i Norge",
       "url": "https://www.leroyseafood.com/globalassets/02--documents/english/annual-reports/lsg-annual-report-2024.pdf",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 5661,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Samme forbehold."
+      "merknad": "ANSLAG. Andel = omsetning 5661,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Samme forbehold.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 5,661.5m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: Same caveat."
      }
     },
     {
@@ -100,9 +120,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Coca-Cola Europacific Partners Norge AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Coca-Cola Europacific Partners Norge AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/976388097",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 3648,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+      "merknad": "ANSLAG. Andel = omsetning 3648,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 3,648.5m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30))."
      }
     },
     {
@@ -112,21 +134,26 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Nordfjord Kjøtt AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Nordfjord Kjøtt AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/981682912",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 2781,1 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+      "merknad": "ANSLAG. Andel = omsetning 2781,1 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 2,781.1m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30))."
      }
     },
     {
      "id": "kavli",
      "navn": "Kavli (O. Kavli og Q-Meieriene)",
+     "navnEn": "Kavli (O. Kavli and Q-Meieriene)",
      "andel": 0.014764,
      "anslatt": true,
      "kilde": {
       "tekst": "Regnskap for O. Kavli AS, Q-Meieriene AS",
+      "tekstEn": "Accounts for O. Kavli AS, Q-Meieriene AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/971142138",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 2777,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+      "merknad": "ANSLAG. Andel = omsetning 2777,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 2,777.8m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30))."
      }
     },
     {
@@ -136,9 +163,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Mondelez Norge AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Mondelez Norge AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/957720323",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 2409,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Het Kraft Foods Norge AS t.o.m. 2011/12 (Freia)."
+      "merknad": "ANSLAG. Andel = omsetning 2409,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Het Kraft Foods Norge AS t.o.m. 2011/12 (Freia).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 2,409.5m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: Named Kraft Foods Norge AS up to 2011/12 (Freia)."
      }
     },
     {
@@ -148,9 +177,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Mills AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Mills AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/916987110",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 2363,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Mills AS uten drift i 2016, virksomheten (tidl. Mills DA) i Mills AS fra 2017."
+      "merknad": "ANSLAG. Andel = omsetning 2363,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Mills AS uten drift i 2016, virksomheten (tidl. Mills DA) i Mills AS fra 2017.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 2,363.7m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: Mills AS had no operations in 2016; the business (formerly Mills DA) is in Mills AS from 2017."
      }
     },
     {
@@ -160,9 +191,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Bakehuset AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Bakehuset AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/914183332",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 2127,6 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Eid av NorgesGruppen."
+      "merknad": "ANSLAG. Andel = omsetning 2127,6 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Eid av NorgesGruppen.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 2,127.6m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: Owned by NorgesGruppen."
      },
      "konsern": "NorgesGruppen"
     },
@@ -173,9 +206,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Grilstad AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Grilstad AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/937070632",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 1861,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+      "merknad": "ANSLAG. Andel = omsetning 1861,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,861.5m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30))."
      }
     },
     {
@@ -185,9 +220,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Norsk Kylling AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Norsk Kylling AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/980411133",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 1800,1 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Eid av Rema/Reitan."
+      "merknad": "ANSLAG. Andel = omsetning 1800,1 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Eid av Rema/Reitan.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,800.1m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: Owned by Rema/Reitan."
      },
      "konsern": "Reitan"
     },
@@ -198,21 +235,26 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Synnøve Finden AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Synnøve Finden AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/875778722",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 1794,9 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+      "merknad": "ANSLAG. Andel = omsetning 1794,9 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,794.9m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30))."
      }
     },
     {
      "id": "coop-industri",
      "navn": "Coop industri (Goman, Røra, Coop Norge Industri)",
+     "navnEn": "Coop manufacturing (Goman, Røra, Coop Norge Industri)",
      "andel": 0.008953,
      "anslatt": true,
      "kilde": {
       "tekst": "Regnskap for A/S Røra Fabrikker, Coop Norge Industri AS, Goman AS",
+      "tekstEn": "Accounts for A/S Røra Fabrikker, Coop Norge Industri AS, Goman AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/863948592",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 1684,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Eid av Coop."
+      "merknad": "ANSLAG. Andel = omsetning 1684,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Eid av Coop.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,684.5m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: Owned by Coop."
      },
      "konsern": "Coop"
     },
@@ -223,9 +265,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: AS Nestlé Norge",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: AS Nestlé Norge",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/814576612",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 1595,1 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+      "merknad": "ANSLAG. Andel = omsetning 1595,1 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,595.1m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30))."
      }
     },
     {
@@ -235,9 +279,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Findus Norge AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Findus Norge AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/981279980",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 1424,4 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+      "merknad": "ANSLAG. Andel = omsetning 1424,4 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,424.4m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30))."
      }
     },
     {
@@ -247,9 +293,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Joh. Johannson Kaffe AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Joh. Johannson Kaffe AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/913283805",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 1327,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Eid av NorgesGruppen."
+      "merknad": "ANSLAG. Andel = omsetning 1327,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Eid av NorgesGruppen.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,327.7m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: Owned by NorgesGruppen."
      },
      "konsern": "NorgesGruppen"
     },
@@ -260,9 +308,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Norgesmøllene AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Norgesmøllene AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/885719422",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 1292,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+      "merknad": "ANSLAG. Andel = omsetning 1292,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,292.5m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30))."
      }
     },
     {
@@ -272,9 +322,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Hansa Borg AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Hansa Borg AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/876862522",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 1235,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: 2025-hopp kan skyldes fusjon/omorganisering – ikke undersøkt | Driftsinntekter er NETTO etter særavgifter til staten (brutto salgsinntekt ca. 2.3–3.1 mrd)."
+      "merknad": "ANSLAG. Andel = omsetning 1235,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: 2025-hopp kan skyldes fusjon/omorganisering – ikke undersøkt | Driftsinntekter er NETTO etter særavgifter til staten (brutto salgsinntekt ca. 2.3–3.1 mrd).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,235.5m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: the 2025 jump may be due to a merger/reorganisation – not investigated | Operating revenue is NET of excise duties to the state (gross sales revenue about NOK 2.3–3.1bn)."
      }
     },
     {
@@ -284,9 +336,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Diplom-Is AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Diplom-Is AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/984460198",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 1182,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Datterselskap av Tine (inngår i Tine konsern)."
+      "merknad": "ANSLAG. Andel = omsetning 1182,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Datterselskap av Tine (inngår i Tine konsern).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,182.8m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). Note on the source figure: Subsidiary of Tine (part of the Tine group)."
      }
     },
     {
@@ -296,9 +350,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Hennig-Olsen Is AS",
+      "tekstEn": "Brønnøysund Regnskapsregisteret (Register of Company Accounts), open API: Hennig-Olsen Is AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/987094753",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 1160,6 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+      "merknad": "ANSLAG. Andel = omsetning 1160,6 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,160.6m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30))."
      }
     }
    ],
@@ -309,16 +365,20 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "ANSLAG fra leverandørenes regnskap (data/dagligvare_leverandorer.csv); nevner: markedet eks. mva. × (1 − kjedenes bruttomargin)",
+    "tekstEn": "ESTIMATE from the suppliers’ accounts (data/dagligvare_leverandorer.csv); denominator: the market excl. VAT × (1 − the chains’ gross margin)",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2024/01/Konkurransetilsynets-dagligvarerapport-2023.pdf",
     "dato": "2023",
-    "merknad": "Bruttomargin 0,30 som i Konkurransetilsynets dagligvarerapport 2023, fotnote 31. Tak på antall aktører: 2 191 bedrifter i matindustrien i 2016 (NIBIO, Mat og industri 2018, sitert i Menon Economics, rapport 67/2022 «EMV og aktørene i dagligvareverdikjeden», s. 5–6)."
+    "merknad": "Bruttomargin 0,30 som i Konkurransetilsynets dagligvarerapport 2023, fotnote 31. Tak på antall aktører: 2 191 bedrifter i matindustrien i 2016 (NIBIO, Mat og industri 2018, sitert i Menon Economics, rapport 67/2022 «EMV og aktørene i dagligvareverdikjeden», s. 5–6).",
+    "merknadEn": "Gross margin 0.30 as in the grocery report 2023 of Konkurransetilsynet (Norwegian Competition Authority), footnote 31. Cap on the number of firms: 2,191 companies in the food industry in 2016 (NIBIO, Mat og industri 2018, cited in Menon Economics, report 67/2022 “EMV og aktørene i dagligvareverdikjeden”, pp. 5–6)."
    },
    "markedsstorrelseMnok": 150513.0
   },
   {
    "id": "grossist",
    "navn": "Grossist",
+   "navnEn": "Wholesaler",
    "marked": "Grossistleddet for dagligvarer til butikk, Norge",
+   "markedEn": "The wholesale stage for groceries to shops, Norway",
    "aktorer": [
     {
      "id": "asko",
@@ -328,9 +388,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Avledet fra kjedeandelene og silostrukturen",
+      "tekstEn": "Derived from the chain shares and the silo structure",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2023",
-      "merknad": "Anslag: grossistens andel = egen kjedes andel + Bunnpris. Ingen kilde oppgir grossistandeler i dagligvare."
+      "merknad": "Anslag: grossistens andel = egen kjedes andel + Bunnpris. Ingen kilde oppgir grossistandeler i dagligvare.",
+      "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share + Bunnpris. No source gives wholesaler shares in groceries."
      }
     },
     {
@@ -341,9 +403,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Avledet fra kjedeandelene og silostrukturen",
+      "tekstEn": "Derived from the chain shares and the silo structure",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2023",
-      "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+      "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare.",
+      "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share. No source gives wholesaler shares in groceries."
      }
     },
     {
@@ -354,9 +418,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Avledet fra kjedeandelene og silostrukturen",
+      "tekstEn": "Derived from the chain shares and the silo structure",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2023",
-      "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+      "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare.",
+      "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share. No source gives wholesaler shares in groceries."
      }
     }
    ],
@@ -366,15 +432,19 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "ANTAKELSE: avledet fra kjedeandelene (silostrukturen), ikke målt",
+    "tekstEn": "ASSUMPTION: derived from the chain shares (the silo structure), not measured",
     "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
     "dato": "2023",
-    "merknad": "Grossistens andel = egen kjedegruppes andel (+ Bunnpris for ASKO)."
+    "merknad": "Grossistens andel = egen kjedegruppes andel (+ Bunnpris for ASKO).",
+    "merknadEn": "The wholesaler’s share = its own chain group’s share (+ Bunnpris for ASKO)."
    }
   },
   {
    "id": "kjede",
    "navn": "Kjedegruppe (detalj)",
+   "navnEn": "Chain group (retail)",
    "marked": "Dagligvarehandel i butikk, Norge, kjedegruppenivå",
+   "markedEn": "Grocery retail in shops, Norway, chain-group level",
    "aktorer": [
     {
      "id": "ng",
@@ -382,9 +452,11 @@
      "andel": 0.437,
      "kilde": {
       "tekst": "Konkurransetilsynet Dagligvarerapport 2025, Figur 10 (s. 25) (Konkurransetilsynet (innhentede omsetningstall fra kjedene))",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority) Dagligvarerapport 2025, Figure 10 (p. 25) (Konkurransetilsynet (revenue figures collected from the chains))",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Dagligvarerapport-2025.pdf",
       "dato": "2023",
-      "merknad": "KT-def. (fysisk butikksalg, 4 kjeder), svart datalabel, 2022-24 identisk i KT-rapport 2024-25 Fig. 2"
+      "merknad": "KT-def. (fysisk butikksalg, 4 kjeder), svart datalabel, 2022-24 identisk i KT-rapport 2024-25 Fig. 2",
+      "merknadEn": "KT definition (physical store sales, 4 chains), black data label, 2022–24 identical in the KT report 2024-25 Fig. 2"
      },
      "konsern": "NorgesGruppen"
     },
@@ -394,9 +466,11 @@
      "andel": 0.291,
      "kilde": {
       "tekst": "Konkurransetilsynet Dagligvarerapport 2025, Figur 10 (s. 25) (Konkurransetilsynet (innhentede omsetningstall fra kjedene))",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority) Dagligvarerapport 2025, Figure 10 (p. 25) (Konkurransetilsynet (revenue figures collected from the chains))",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Dagligvarerapport-2025.pdf",
       "dato": "2023",
-      "merknad": "KT-def. (fysisk butikksalg, 4 kjeder), svart datalabel, 2022-24 identisk i KT-rapport 2024-25 Fig. 2"
+      "merknad": "KT-def. (fysisk butikksalg, 4 kjeder), svart datalabel, 2022-24 identisk i KT-rapport 2024-25 Fig. 2",
+      "merknadEn": "KT definition (physical store sales, 4 chains), black data label, 2022–24 identical in the KT report 2024-25 Fig. 2"
      },
      "konsern": "Coop"
     },
@@ -406,9 +480,11 @@
      "andel": 0.239,
      "kilde": {
       "tekst": "Konkurransetilsynet Dagligvarerapport 2025, Figur 10 (s. 25) (Konkurransetilsynet (innhentede omsetningstall fra kjedene))",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority) Dagligvarerapport 2025, Figure 10 (p. 25) (Konkurransetilsynet (revenue figures collected from the chains))",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Dagligvarerapport-2025.pdf",
       "dato": "2023",
-      "merknad": "KT-def. (fysisk butikksalg, 4 kjeder), svart datalabel, 2022-24 identisk i KT-rapport 2024-25 Fig. 2"
+      "merknad": "KT-def. (fysisk butikksalg, 4 kjeder), svart datalabel, 2022-24 identisk i KT-rapport 2024-25 Fig. 2",
+      "merknadEn": "KT definition (physical store sales, 4 chains), black data label, 2022–24 identical in the KT report 2024-25 Fig. 2"
      },
      "konsern": "Reitan"
     },
@@ -418,9 +494,11 @@
      "andel": 0.034,
      "kilde": {
       "tekst": "Konkurransetilsynet Dagligvarerapport 2025, Figur 10 (s. 25) (Konkurransetilsynet (innhentede omsetningstall fra kjedene))",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority) Dagligvarerapport 2025, Figure 10 (p. 25) (Konkurransetilsynet (revenue figures collected from the chains))",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Dagligvarerapport-2025.pdf",
       "dato": "2023",
-      "merknad": "KT-def. (fysisk butikksalg, 4 kjeder), svart datalabel, 2022-24 identisk i KT-rapport 2024-25 Fig. 2"
+      "merknad": "KT-def. (fysisk butikksalg, 4 kjeder), svart datalabel, 2022-24 identisk i KT-rapport 2024-25 Fig. 2",
+      "merknadEn": "KT definition (physical store sales, 4 chains), black data label, 2022–24 identical in the KT report 2024-25 Fig. 2"
      }
     }
    ],
@@ -441,9 +519,11 @@
    },
    "kilde": {
     "tekst": "Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (NIQ)",
+    "tekstEn": "Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NIQ)",
     "url": "https://www.dagligvarehandelen.no/files/2026/06/02/Dagligvarefasiten_2026.pdf",
     "dato": "2023",
-    "merknad": "siste reviderte NIQ-tall; markedsstørrelse; andelene har egen kilde per aktør"
+    "merknad": "siste reviderte NIQ-tall; markedsstørrelse; andelene har egen kilde per aktør",
+    "merknadEn": "latest revised NIQ figures; market size; the shares have their own source for each firm"
    },
    "markedsstorrelseMnok": 215019.0
   }
@@ -459,6 +539,7 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Rema 1000 kjøpte 84 % av Norsk Kylling i 2011 (senere heleid av Rema Industrier; SØA R15-2023); produktene «hovedsakelig selges hos REMA 1000 gjennom merkevarene Solvinge og Stange» (forenklet melding Stanges Gårdsprodukter/Spekeloftet til Konkurransetilsynet 14.6.2026, avsn. 21–33)",
+      "tekstEn": "Rema 1000 bought 84% of Norsk Kylling in 2011 (later wholly owned by Rema Industrier; SØA R15-2023); the products “are mainly sold at REMA 1000 under the brands Solvinge and Stange” (simplified notification Stanges Gårdsprodukter/Spekeloftet to Konkurransetilsynet (Norwegian Competition Authority) 14 June 2026, paras. 21–33)",
       "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
       "dato": "2023"
      }
@@ -470,6 +551,7 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Rema 1000 kjøpte 84 % av Norsk Kylling i 2011 (senere heleid av Rema Industrier; SØA R15-2023); produktene «hovedsakelig selges hos REMA 1000 gjennom merkevarene Solvinge og Stange» (forenklet melding Stanges Gårdsprodukter/Spekeloftet til Konkurransetilsynet 14.6.2026, avsn. 21–33)",
+      "tekstEn": "Rema 1000 bought 84% of Norsk Kylling in 2011 (later wholly owned by Rema Industrier; SØA R15-2023); the products “are mainly sold at REMA 1000 under the brands Solvinge and Stange” (simplified notification Stanges Gårdsprodukter/Spekeloftet to Konkurransetilsynet (Norwegian Competition Authority) 14 June 2026, paras. 21–33)",
       "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
       "dato": "2023"
      }
@@ -481,6 +563,7 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Rema 1000 kjøpte 84 % av Norsk Kylling i 2011 (senere heleid av Rema Industrier; SØA R15-2023); produktene «hovedsakelig selges hos REMA 1000 gjennom merkevarene Solvinge og Stange» (forenklet melding Stanges Gårdsprodukter/Spekeloftet til Konkurransetilsynet 14.6.2026, avsn. 21–33)",
+      "tekstEn": "Rema 1000 bought 84% of Norsk Kylling in 2011 (later wholly owned by Rema Industrier; SØA R15-2023); the products “are mainly sold at REMA 1000 under the brands Solvinge and Stange” (simplified notification Stanges Gårdsprodukter/Spekeloftet to Konkurransetilsynet (Norwegian Competition Authority) 14 June 2026, paras. 21–33)",
       "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
       "dato": "2023"
      }
@@ -492,6 +575,7 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "NorgesGruppen eier Bakehuset (Bakers kjøpt fra Orkla 2011); SØA R15-2023, kap. 7",
+      "tekstEn": "NorgesGruppen owns Bakehuset (Bakers bought from Orkla in 2011); SØA R15-2023, ch. 7",
       "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
       "dato": "2023"
      }
@@ -503,6 +587,7 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Joh. Johannson Kaffe er heleid av NorgesGruppen (SØA R15-2023, kap. 7); eid hele perioden (antakelse for årene før 2022)",
+      "tekstEn": "Joh. Johannson Kaffe is wholly owned by NorgesGruppen (SØA R15-2023, ch. 7); owned throughout the period (an assumption for the years before 2022)",
       "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
       "dato": "2023"
      }
@@ -514,6 +599,7 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Coop eier Coop Norge Industri, Goman og Røra Fabrikker (SØA R15-2023, figur 8.2; NOU 2011:4 særskilt vedlegg 11, s. 67 for Goman i 2010); eid hele perioden (antakelse)",
+      "tekstEn": "Coop owns Coop Norge Industri, Goman and Røra Fabrikker (SØA R15-2023, figure 8.2; NOU 2011:4 special annex 11, p. 67 for Goman in 2010); owned throughout the period (an assumption)",
       "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
       "dato": "2023"
      }
@@ -525,8 +611,10 @@
      "type": "annet",
      "kilde": {
       "tekst": "Menon Economics, rapport 67/2022 «EMV og aktørene i dagligvareverdikjeden»: Nordfjord Kjøtt leverer bare til Rema 1000 (eksklusiv avtale; Rema har en eierandel, NOU 2011:4 særskilt vedlegg 11, s. 67)",
+      "tekstEn": "Menon Economics, report 67/2022 “EMV og aktørene i dagligvareverdikjeden”: Nordfjord Kjøtt supplies only Rema 1000 (exclusive agreement; Rema has a stake, NOU 2011:4 special annex 11, p. 67)",
       "dato": "2023",
-      "merknad": "Eksklusiv avtale, ikke kontroll."
+      "merknad": "Eksklusiv avtale, ikke kontroll.",
+      "merknadEn": "Exclusive agreement, not control."
      }
     },
     {
@@ -536,8 +624,10 @@
      "type": "annet",
      "kilde": {
       "tekst": "Menon Economics, rapport 67/2022 «EMV og aktørene i dagligvareverdikjeden»: Nordfjord Kjøtt leverer bare til Rema 1000 (eksklusiv avtale; Rema har en eierandel, NOU 2011:4 særskilt vedlegg 11, s. 67)",
+      "tekstEn": "Menon Economics, report 67/2022 “EMV og aktørene i dagligvareverdikjeden”: Nordfjord Kjøtt supplies only Rema 1000 (exclusive agreement; Rema has a stake, NOU 2011:4 special annex 11, p. 67)",
       "dato": "2023",
-      "merknad": "Eksklusiv avtale, ikke kontroll."
+      "merknad": "Eksklusiv avtale, ikke kontroll.",
+      "merknadEn": "Exclusive agreement, not control."
      }
     }
    ]
@@ -552,9 +642,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -564,9 +656,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -576,9 +670,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -588,9 +684,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -600,9 +698,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -612,9 +712,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -624,9 +726,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -636,9 +740,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -648,9 +754,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -660,9 +768,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     }
    ]
@@ -671,26 +781,32 @@
  "kilder": [
   {
    "tekst": "Melding Coop/ICA 2014, tabell 4 (Nielsen)",
+   "tekstEn": "Notification Coop/ICA 2014, table 4 (Nielsen)",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
    "dato": "2014"
   },
   {
    "tekst": "Nielsen, pressenotat «Kjedenes markedsandeler, Dagligvarerapporten 2009» (19.3.2009), s. 2–3",
+   "tekstEn": "Nielsen, press note “Kjedenes markedsandeler, Dagligvarerapporten 2009” (19 March 2009), pp. 2–3",
    "url": "https://www.norgesgruppen.no/globalassets/nyhetsarkiv/dagligvarerapporten_132520a.pdf",
    "dato": "2009-03-19",
-   "merknad": "Andeler 2005–2008 og totalomsetning. Ingen lisens oppgitt; Nielsen ber om kildeangivelse."
+   "merknad": "Andeler 2005–2008 og totalomsetning. Ingen lisens oppgitt; Nielsen ber om kildeangivelse.",
+   "merknadEn": "Shares 2005–2008 and total revenue. No licence stated; Nielsen asks for attribution."
   },
   {
    "tekst": "NIQ/Nielsen, Dagligvarefasiten 2015–2022",
+   "tekstEn": "NIQ/Nielsen, Dagligvarefasiten 2015–2022",
    "url": "https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202022.pdf"
   },
   {
    "tekst": "Konkurransetilsynet, Dagligvarerapport 2025",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), Dagligvarerapport 2025",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Dagligvarerapport-2025.pdf",
    "dato": "2026-04"
   },
   {
    "tekst": "Menon for Virke (2018), vedlegg om dagligvaremarkedet",
+   "tekstEn": "Menon for Virke (2018), annex on the grocery market",
    "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
    "dato": "2018"
   }
@@ -706,5 +822,17 @@
   "Resten (dekningsgrad 0,585) er uobservert: mindre leverandører, importører og kjedenes egne importer. Restantakelse som_observert med tak N = 2191 (2 191 bedrifter i matindustrien i 2016 (NIBIO, Mat og industri 2018, sitert i Menon Economics, rapport 67/2022 «EMV og aktørene i dagligvareverdikjeden», s. 5–6)). Som_observert fordeler resten som de største og gir trolig for lav entropi; atomistisk med tak N gir øvre grense (N like store leverandører). Den sanne verdien ligger trolig mellom; intervallet vises.",
   "Tilgang leverandør → grossist: åpen, unntatt eierbindinger og eksklusive avtaler. Norsk Kylling (Reitan fra 2011) er stengt mot andre enn Rema Distribusjon. Bakehuset (NorgesGruppen fra 2011), Joh. Johannson Kaffe (NorgesGruppen) og Coops industri (Goman, Røra, Coop Norge Industri) har markert eierbinding til egen grossist, men lenkene til andre er åpne. Nordfjord Kjøtt (2023–2025) leverer bare til Rema (eksklusiv avtale). Egne merkevarer (EMV, 24,5 % av omsetningen i 2023–2025 etter Konkurransetilsynet) lages i hovedsak av uavhengige leverandører og er ikke regnet som integrasjon; Unil (NorgesGruppens EMV-selskap) er utelatt for ikke å telle samme vare to ganger. Bama (NorgesGruppen 46 %, Reitan 20 %) er ikke kontrollert av noen kjede og har ingen binding.",
   "Kontroll av nivået: Konkurransetilsynet anslår at varene fra 16 store merkevareleverandører utgjør om lag 30 % av kjedenes innkjøp i 2022 (dagligvarerapport 2023, s. 19–20). NOU 2011:4, særskilt vedlegg 12, viser at konsentrasjonen innen varegruppene er mye høyere (CR3 over 80 % i de fleste, HHI 1 800–7 700 i 2008–2010); leverandørleddet her er alle varegrupper samlet og ikke et relevant marked i konkurranserettslig forstand. Følsomheten står i docs/05_datakilder.md."
+ ],
+ "antakelserEn": [
+  "The shares are revenue shares at chain-group level, not volume.",
+  "Choice of series: 2004 and 2009–2013 from the Nielsen table in the Coop/ICA notification; 2005–2008 from Nielsen’s press note on Dagligvarerapporten 2009 (same source, Nielsen Dagligvareregister; checked against figure 3.6 in NOU 2011:4, deviation at most 0.2 percentage points); 2014–2021 from NIQ/Nielsen Dagligvarefasiten (traditional groceries); 2022–2025 from the own figures of Konkurransetilsynet (Norwegian Competition Authority) (physical store sales in the four chains). For 2022–2023 NIQ and the authority differ by at most 0.2 percentage points. The series have different definitions, so small jumps at 2014 and 2022 may be breaks in definition.",
+  "“Øvrige” (others) is not included as a firm; the rest is coverage below 1 with an atomistic residual. From 2020 the sources cover only the four chain groups.",
+  "ASSUMPTION: the wholesale stage is derived, not measured: each chain group owns its wholesaler (ASKO, Coop Norge Handel, Rema Distribusjon, ICA Norge), and the wholesaler’s share is set equal to its own chain’s share. Bunnpris has a purchasing agreement with ASKO (Dagligvarerapport 2025, p. 15) and is added to ASKO in all years, as in the Coop/ICA case.",
+  "Access: wholesaler → another chain group is closed (ownership tie). Bunnpris can buy from ASKO and Rema Distribusjon (open links, because Bunnpris has switched between them), not from Coop (supplies only its own shops) or ICA (an assumption).",
+  "Form of competition: the chain stage is logit with a chain-choice elasticity ε 2–4 (central 2.5) and outside share S₀ 2–30% (central 10%) as in the Coop/ICA case (docs/caser/Coop-ICA_K-analyse.md, table ch. 3 and ch. 11). The field parameter holds ε, not α. The wholesale stage is unknown.",
+  "ESTIMATE: the supplier stage is not observed (NielsenIQ’s supplier shares are not open). The share of each of the largest suppliers is the revenue from the accounts (Regnskapsregisteret, annual reports) × a grocery share of 0.80 (range 0.65–0.95; the rest is assumed to go to catering, industry and exports; Bama Dagligvare 1.0), divided by the market at purchase prices: the grocery market excl. VAT × (1 − gross margin 0.30). The gross margin of 30% is the own assumption of Konkurransetilsynet (Norwegian Competition Authority) (grocery report 2023, footnote 31); SSB (Statistics Norway) table 12938 gives 23–27% for shops and wholesalers together (range 0.23–0.30). Group revenue for Tine (2013–2015) and Nortura (2018, 2023–2025) is scaled to Norway with the share in years where both figures exist. Revenue 2010–2022 is mainly read with OCR from scanned annual accounts (Regnskapsregisteret); the check status of each figure is in data/dagligvare_leverandorer.csv.",
+  "The rest (coverage 0.585) is unobserved: smaller suppliers, importers and the chains’ own imports. Residual assumption som_observert with cap N = 2,191 (2,191 companies in the food industry in 2016 (NIBIO, Mat og industri 2018, cited in Menon Economics, report 67/2022 “EMV og aktørene i dagligvareverdikjeden”, pp. 5–6)). Som_observert (distributed like the observed) spreads the rest like the largest suppliers and probably gives too low entropy; atomistic with cap N gives an upper bound (N equally sized suppliers). The true value probably lies in between; the interval is shown.",
+  "Access supplier → wholesaler: open, except ownership ties and exclusive agreements. Norsk Kylling (Reitan from 2011) is closed to all but Rema Distribusjon. Bakehuset (NorgesGruppen from 2011), Joh. Johannson Kaffe (NorgesGruppen) and Coop’s manufacturing (Goman, Røra, Coop Norge Industri) have a marked ownership tie to their own wholesaler, but the links to the others are open. Nordfjord Kjøtt (2023–2025) supplies only Rema (exclusive agreement). Private labels (EMV, 24.5% of revenue in 2023–2025 according to Konkurransetilsynet) are mainly made by independent suppliers and are not counted as integration; Unil (NorgesGruppen’s private-label company) is left out so as not to count the same goods twice. Bama (NorgesGruppen 46%, Reitan 20%) is not controlled by any chain and has no tie.",
+  "Check of the level: Konkurransetilsynet estimates that the goods from 16 large brand suppliers make up about 30% of the chains’ purchases in 2022 (grocery report 2023, pp. 19–20). NOU 2011:4, special annex 12, shows that concentration within the product groups is much higher (CR3 above 80% in most, HHI 1,800–7,700 in 2008–2010); the supplier stage here is all product groups together and not a relevant market in the competition-law sense. The sensitivity is described in docs/05_datakilder.md."
  ]
 }

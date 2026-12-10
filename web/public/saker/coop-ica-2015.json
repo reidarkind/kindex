@@ -30,12 +30,15 @@
     "en": "National HHI before"
    },
    "verdi": "2 731",
+   "verdiEn": "2,731",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
     "dato": "2015-03-04",
-    "merknad": "avsn. 153"
+    "merknad": "avsn. 153",
+    "merknadEn": "para. 153"
    }
   },
   {
@@ -44,12 +47,15 @@
     "en": "Shares 2013 (NG / Coop / Rema / ICA / Bunnpris)"
    },
    "verdi": "39 / 22,9 / 23,7 / 10,4 / 3,6 %",
+   "verdiEn": "39 / 22.9 / 23.7 / 10.4 / 3.6%",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
     "dato": "2015-03-04",
-    "merknad": "avsn. 152"
+    "merknad": "avsn. 152",
+    "merknadEn": "para. 152"
    }
   },
   {
@@ -58,12 +64,15 @@
     "en": "Coop share after"
    },
    "verdi": "33,3 %",
+   "verdiEn": "33.3%",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
     "dato": "2015-03-04",
-    "merknad": "avsn. 154"
+    "merknad": "avsn. 154",
+    "merknadEn": "para. 154"
    }
   },
   {
@@ -72,12 +81,15 @@
     "en": "Local markets with significant lessening of competition"
    },
    "verdi": "90",
+   "verdiEn": "90",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
     "dato": "2015-03-04",
-    "merknad": "avsn. 228"
+    "merknad": "avsn. 228",
+    "merknadEn": "para. 228"
    }
   },
   {
@@ -86,25 +98,32 @@
     "en": "Stores to be sold"
    },
    "verdi": "93 (50 til NorgesGruppen, 43 til Bunnpris)",
+   "verdiEn": "93 (50 to NorgesGruppen, 43 to Bunnpris)",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
     "dato": "2015-03-04",
-    "merknad": "avsn. 1742"
+    "merknad": "avsn. 1742",
+    "merknadEn": "para. 1742"
    }
   }
  ],
  "kjede": {
   "id": "coop-ica-2013",
   "navn": "Dagligvare 2013: grossist → kjedegruppe",
+  "navnEn": "Groceries 2013: wholesaler → chain group",
   "beskrivelse": "Norsk dagligvarehandel på kjedegruppenivå med grossistleddet bundet i siloer, som i katalogkjeden «dagligvare».",
+  "beskrivelseEn": "Norwegian grocery retail at chain-group level with the wholesale stage tied in silos, as in the catalogue chain “dagligvare” (groceries).",
   "aar": 2013,
   "ledd": [
    {
     "id": "grossist",
     "navn": "Grossist (innkjøp og distribusjon)",
+    "navnEn": "Wholesaler (purchasing and distribution)",
     "marked": "Grossistleddet for dagligvarer til butikk, Norge",
+    "markedEn": "The wholesale stage for groceries to shops, Norway",
     "aktorer": [
      {
       "id": "asko",
@@ -115,9 +134,11 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018",
-       "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+       "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare.",
+       "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share. No source gives wholesaler shares in groceries."
       }
      },
      {
@@ -129,9 +150,11 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018",
-       "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+       "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare.",
+       "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share. No source gives wholesaler shares in groceries."
       }
      },
      {
@@ -143,23 +166,28 @@
       "kilde": {
        "id": "K2",
        "tekst": "Coop Norge Handel (Advokatfirmaet Wiersholm), melding om foretakssammenslutning Coop Norge Handel AS – ICA Norge AS, offentlig versjon (Nielsen-tall, tabell 4), 31. oktober 2014",
+       "tekstEn": "Coop Norge Handel (Advokatfirmaet Wiersholm), merger notification Coop Norge Handel AS – ICA Norge AS, public version (Nielsen figures, table 4), 31 October 2014",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
        "dato": "2014-10-31",
-       "merknad": "Anslag: Rema Distribusjons andel = Remas kjedeandel + Bunnpris, som kjøper gjennom Rema 1000. Ingen kilde oppgir grossistandeler i dagligvare."
+       "merknad": "Anslag: Rema Distribusjons andel = Remas kjedeandel + Bunnpris, som kjøper gjennom Rema 1000. Ingen kilde oppgir grossistandeler i dagligvare.",
+       "merknadEn": "Estimate: Rema Distribusjon’s share = Rema’s chain share + Bunnpris, which buys through Rema 1000. No source gives wholesaler shares in groceries."
       }
      },
      {
       "id": "ica-grossist",
       "navn": "ICA Norge (grossist)",
+      "navnEn": "ICA Norge (wholesaler)",
       "andel": 0.104,
       "konsern": "ICA",
       "anslatt": true,
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018",
-       "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+       "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare.",
+       "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share. No source gives wholesaler shares in groceries."
       }
      }
     ],
@@ -171,6 +199,7 @@
     "kilde": {
      "id": "K3",
      "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+     "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
      "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
      "dato": "2018"
     }
@@ -178,7 +207,9 @@
    {
     "id": "kjede",
     "navn": "Kjedegruppe (detalj)",
+    "navnEn": "Chain group (retail)",
     "marked": "Dagligvarehandel i butikk, Norge, kjedegruppenivå",
+    "markedEn": "Grocery retail in shops, Norway, chain-group level",
     "aktorer": [
      {
       "id": "ng",
@@ -188,9 +219,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
        "dato": "2015-03-04",
-       "merknad": "V2015-24 avsn. 152 og fotnote 104: nasjonale andeler 2013 etter butikkomsetning (Tradesolution butikkregister 29.11.2014)."
+       "merknad": "V2015-24 avsn. 152 og fotnote 104: nasjonale andeler 2013 etter butikkomsetning (Tradesolution butikkregister 29.11.2014).",
+       "merknadEn": "V2015-24 para. 152 and footnote 104: national shares 2013 by store revenue (Tradesolution store register 29 Nov 2014)."
       }
      },
      {
@@ -201,9 +234,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
        "dato": "2015-03-04",
-       "merknad": "V2015-24 avsn. 152 og fotnote 104: nasjonale andeler 2013 etter butikkomsetning (Tradesolution butikkregister 29.11.2014)."
+       "merknad": "V2015-24 avsn. 152 og fotnote 104: nasjonale andeler 2013 etter butikkomsetning (Tradesolution butikkregister 29.11.2014).",
+       "merknadEn": "V2015-24 para. 152 and footnote 104: national shares 2013 by store revenue (Tradesolution store register 29 Nov 2014)."
       }
      },
      {
@@ -214,9 +249,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
        "dato": "2015-03-04",
-       "merknad": "V2015-24 avsn. 152 og fotnote 104: nasjonale andeler 2013 etter butikkomsetning (Tradesolution butikkregister 29.11.2014)."
+       "merknad": "V2015-24 avsn. 152 og fotnote 104: nasjonale andeler 2013 etter butikkomsetning (Tradesolution butikkregister 29.11.2014).",
+       "merknadEn": "V2015-24 para. 152 and footnote 104: national shares 2013 by store revenue (Tradesolution store register 29 Nov 2014)."
       }
      },
      {
@@ -227,9 +264,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
        "dato": "2015-03-04",
-       "merknad": "V2015-24 avsn. 152 og fotnote 104: nasjonale andeler 2013 etter butikkomsetning (Tradesolution butikkregister 29.11.2014)."
+       "merknad": "V2015-24 avsn. 152 og fotnote 104: nasjonale andeler 2013 etter butikkomsetning (Tradesolution butikkregister 29.11.2014).",
+       "merknadEn": "V2015-24 para. 152 and footnote 104: national shares 2013 by store revenue (Tradesolution store register 29 Nov 2014)."
       }
      },
      {
@@ -239,9 +278,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
        "dato": "2015-03-04",
-       "merknad": "V2015-24 avsn. 152 og fotnote 104: nasjonale andeler 2013 etter butikkomsetning (Tradesolution butikkregister 29.11.2014)."
+       "merknad": "V2015-24 avsn. 152 og fotnote 104: nasjonale andeler 2013 etter butikkomsetning (Tradesolution butikkregister 29.11.2014).",
+       "merknadEn": "V2015-24 para. 152 and footnote 104: national shares 2013 by store revenue (Tradesolution store register 29 Nov 2014)."
       }
      }
     ],
@@ -265,9 +306,11 @@
     "kilde": {
      "id": "K2",
      "tekst": "Coop Norge Handel (Advokatfirmaet Wiersholm), melding om foretakssammenslutning Coop Norge Handel AS – ICA Norge AS, offentlig versjon (Nielsen-tall, tabell 4), 31. oktober 2014",
+     "tekstEn": "Coop Norge Handel (Advokatfirmaet Wiersholm), merger notification Coop Norge Handel AS – ICA Norge AS, public version (Nielsen figures, table 4), 31 October 2014",
      "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
      "dato": "2014-10-31",
-     "merknad": "Markedsstørrelse 153 506 mill. kr ekskl. mva. i 2013 (Nielsen), meldingen tabell 4."
+     "merknad": "Markedsstørrelse 153 506 mill. kr ekskl. mva. i 2013 (Nielsen), meldingen tabell 4.",
+     "merknadEn": "Market size NOK 153,506m excl. VAT in 2013 (Nielsen), the notification table 4."
     }
    }
   ],
@@ -283,6 +326,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -295,6 +339,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -307,6 +352,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -319,6 +365,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -331,6 +378,7 @@
       "kilde": {
        "id": "K2",
        "tekst": "Coop Norge Handel (Advokatfirmaet Wiersholm), melding om foretakssammenslutning Coop Norge Handel AS – ICA Norge AS, offentlig versjon (Nielsen-tall, tabell 4), 31. oktober 2014",
+       "tekstEn": "Coop Norge Handel (Advokatfirmaet Wiersholm), merger notification Coop Norge Handel AS – ICA Norge AS, public version (Nielsen figures, table 4), 31 October 2014",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
        "dato": "2014-10-31"
       }
@@ -343,6 +391,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -355,6 +404,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -367,6 +417,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -379,6 +430,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -391,6 +443,7 @@
       "kilde": {
        "id": "K2",
        "tekst": "Coop Norge Handel (Advokatfirmaet Wiersholm), melding om foretakssammenslutning Coop Norge Handel AS – ICA Norge AS, offentlig versjon (Nielsen-tall, tabell 4), 31. oktober 2014",
+       "tekstEn": "Coop Norge Handel (Advokatfirmaet Wiersholm), merger notification Coop Norge Handel AS – ICA Norge AS, public version (Nielsen figures, table 4), 31 October 2014",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
        "dato": "2014-10-31"
       }
@@ -403,6 +456,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -415,6 +469,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -427,6 +482,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -439,6 +495,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -451,6 +508,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -463,6 +521,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -475,6 +534,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -487,6 +547,7 @@
       "kilde": {
        "id": "K3",
        "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
+       "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)",
        "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
        "dato": "2018"
       }
@@ -499,6 +560,7 @@
       "kilde": {
        "id": "K2",
        "tekst": "Coop Norge Handel (Advokatfirmaet Wiersholm), melding om foretakssammenslutning Coop Norge Handel AS – ICA Norge AS, offentlig versjon (Nielsen-tall, tabell 4), 31. oktober 2014",
+       "tekstEn": "Coop Norge Handel (Advokatfirmaet Wiersholm), merger notification Coop Norge Handel AS – ICA Norge AS, public version (Nielsen figures, table 4), 31 October 2014",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
        "dato": "2014-10-31"
       }
@@ -512,6 +574,13 @@
    "Den uobserverte resten (under 0,5 %) har tak på 10 aktører totalt, slik at entropimålene får et punktanslag.",
    "Konkurranseformen på grossistleddet er ukjent (et innkjøpsledd); der simuleres ingenting.",
    "Logit med ε 2–4 (sentralt 2,5) og utenforandel 2–30 % (sentralt 10 %) på kjedeleddet, som i katalogen og Coop/ICA-casen."
+  ],
+  "antakelserEn": [
+   "The shares are revenue shares at chain-group level, not volume.",
+   "The wholesale stage is derived, not measured: each chain group owns its wholesaler, and the wholesaler’s share is set equal to its own chain’s share. Bunnpris has no wholesaler of its own and buys through Rema 1000.",
+   "The unobserved residual (under 0.5%) is capped at 10 firms in total, so that the entropy measures get a point estimate.",
+   "The form of competition at the wholesale stage is unknown (a purchasing stage); nothing is simulated there.",
+   "Logit with ε 2–4 (central 2.5) and outside share 2–30% (central 10%) at the chain stage, as in the catalogue and the Coop/ICA case."
   ]
  },
  "scenarier": [
@@ -616,24 +685,28 @@
    {
     "id": "K4",
     "tekst": "Dagligvarehandelen, Dagligvarefasiten 2017 (Nielsen), «Paraplykjedenes markedsandeler i 2016»",
+    "tekstEn": "Dagligvarehandelen, Dagligvarefasiten 2017 (Nielsen), “Paraplykjedenes markedsandeler i 2016” (the umbrella chains’ market shares in 2016)",
     "url": "https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202017.pdf",
     "dato": "2017"
    },
    {
     "id": "K5",
     "tekst": "Konkurransetilsynet, Dagligvarerapport 2024 (figur 2)",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), Dagligvarerapport 2024 (grocery report), figure 2",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/04/Konkurransetilsynets-Dagligvarerapport-2024-25.pdf",
     "dato": "2025-04"
    },
    {
     "id": "K6",
     "tekst": "NHH Bulletin, «Konkurransen i dagligvare ble avgjort for ti år siden», innlegg av Kurt R. Brekke (først i DN 22. mars 2026), 23. mars 2026",
+    "tekstEn": "NHH Bulletin, “Konkurransen i dagligvare ble avgjort for ti år siden”, opinion piece by Kurt R. Brekke (first in DN on 22 March 2026), 23 March 2026",
     "url": "https://www.nhh.no/nhh-bulletin/artikkelarkiv/2026/mars/konkurransen-i-dagligvare-ble-avgjort-for-ti-ar-siden/",
     "dato": "2026-03-23"
    },
    {
     "id": "K7",
     "tekst": "Konkurransetilsynet, «Daglegvare: Forskjellar i innkjøpsprisar nær uendra frå fjoråret» (kartlegging 2025), 17. juni 2026",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), “Daglegvare: Forskjellar i innkjøpsprisar nær uendra frå fjoråret” (survey 2025), 17 June 2026",
     "url": "https://konkurransetilsynet.no/daglegvare-forskjellar-i-innkjopsprisar-naer-uendra-fra-fjoraret/",
     "dato": "2026-06-17"
    }
@@ -674,55 +747,64 @@
    "id": "K1",
    "tekst": "Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
-   "dato": "2015-03-04"
+   "dato": "2015-03-04",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015"
   },
   {
    "id": "K2",
    "tekst": "Coop Norge Handel (Advokatfirmaet Wiersholm), melding om foretakssammenslutning Coop Norge Handel AS – ICA Norge AS, offentlig versjon (Nielsen-tall, tabell 4), 31. oktober 2014",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
-   "dato": "2014-10-31"
+   "dato": "2014-10-31",
+   "tekstEn": "Coop Norge Handel (Advokatfirmaet Wiersholm), merger notification Coop Norge Handel AS – ICA Norge AS, public version (Nielsen figures, table 4), 31 October 2014"
   },
   {
    "id": "K3",
    "tekst": "Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet",
    "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
-   "dato": "2018"
+   "dato": "2018",
+   "tekstEn": "Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)"
   },
   {
    "id": "K4",
    "tekst": "Dagligvarehandelen, Dagligvarefasiten 2017 (Nielsen), «Paraplykjedenes markedsandeler i 2016»",
    "url": "https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202017.pdf",
-   "dato": "2017"
+   "dato": "2017",
+   "tekstEn": "Dagligvarehandelen, Dagligvarefasiten 2017 (Nielsen), “Paraplykjedenes markedsandeler i 2016” (the umbrella chains’ market shares in 2016)"
   },
   {
    "id": "K5",
    "tekst": "Konkurransetilsynet, Dagligvarerapport 2024 (figur 2)",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/04/Konkurransetilsynets-Dagligvarerapport-2024-25.pdf",
-   "dato": "2025-04"
+   "dato": "2025-04",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), Dagligvarerapport 2024 (grocery report), figure 2"
   },
   {
    "id": "K6",
    "tekst": "NHH Bulletin, «Konkurransen i dagligvare ble avgjort for ti år siden», innlegg av Kurt R. Brekke (først i DN 22. mars 2026), 23. mars 2026",
    "url": "https://www.nhh.no/nhh-bulletin/artikkelarkiv/2026/mars/konkurransen-i-dagligvare-ble-avgjort-for-ti-ar-siden/",
-   "dato": "2026-03-23"
+   "dato": "2026-03-23",
+   "tekstEn": "NHH Bulletin, “Konkurransen i dagligvare ble avgjort for ti år siden”, opinion piece by Kurt R. Brekke (first in DN on 22 March 2026), 23 March 2026"
   },
   {
    "id": "K7",
    "tekst": "Konkurransetilsynet, «Daglegvare: Forskjellar i innkjøpsprisar nær uendra frå fjoråret» (kartlegging 2025), 17. juni 2026",
    "url": "https://konkurransetilsynet.no/daglegvare-forskjellar-i-innkjopsprisar-naer-uendra-fra-fjoraret/",
-   "dato": "2026-06-17"
+   "dato": "2026-06-17",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), “Daglegvare: Forskjellar i innkjøpsprisar nær uendra frå fjoråret” (survey 2025), 17 June 2026"
   },
   {
    "id": "K8",
    "tekst": "Kindex, «K-analyse av Coop/ICA-saken (V2015-24)», casenotat, kap. 5 og 9",
    "url": "https://github.com/reidarkind/kindex/blob/main/docs/caser/Coop-ICA_K-analyse.md",
-   "dato": "2026-11"
+   "dato": "2026-11",
+   "tekstEn": "Kindex, “K-analyse av Coop/ICA-saken (V2015-24)”, case note, ch. 5 and 9"
   },
   {
    "id": "K9",
    "tekst": "Konkurransetilsynet, «Coop’s acquisition of ICA Norge cleared with remedies», pressemelding",
    "url": "https://konkurransetilsynet.no/coops-acquisition-of-ica-norge-cleared-with-remedies/?lang=en",
-   "dato": "2015-03-04"
+   "dato": "2015-03-04",
+   "tekstEn": "Konkurransetilsynet, “Coop’s acquisition of ICA Norge cleared with remedies”, press release"
   }
  ],
  "antakelser": [
@@ -731,6 +813,13 @@
   "Den uobserverte resten (under 0,5 %) har tak på 10 aktører totalt, slik at entropimålene får et punktanslag.",
   "Konkurranseformen på grossistleddet er ukjent (et innkjøpsledd); der simuleres ingenting.",
   "Logit med ε 2–4 (sentralt 2,5) og utenforandel 2–30 % (sentralt 10 %) på kjedeleddet, som i katalogen og Coop/ICA-casen."
+ ],
+ "antakelserEn": [
+  "The shares are revenue shares at chain-group level, not volume.",
+  "The wholesale stage is derived, not measured: each chain group owns its wholesaler, and the wholesaler’s share is set equal to its own chain’s share. Bunnpris has no wholesaler of its own and buys through Rema 1000.",
+  "The unobserved residual (under 0.5%) is capped at 10 firms in total, so that the entropy measures get a point estimate.",
+  "The form of competition at the wholesale stage is unknown (a purchasing stage); nothing is simulated there.",
+  "Logit with ε 2–4 (central 2.5) and outside share 2–30% (central 10%) at the chain stage, as in the catalogue and the Coop/ICA case."
  ],
  "datakvalitet": {
   "nb": "Kjedeandelene er tilsynets egne (avsn. 152) [K1]. Grossistandelene er avledet fra silostrukturen og merket som anslått [K3]; Bunnpris kjøpte gjennom Rema 1000 fra januar 2012 [K2]. Markedsstørrelsen er Nielsens tall for 2013 [K2]. Salget av 93 butikker er lagt inn som andeler etter butikkantall, ikke omsetning [K8].",

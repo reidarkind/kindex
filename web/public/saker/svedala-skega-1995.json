@@ -30,12 +30,15 @@
     "en": "Shares, broad definition (Trellex / Skega)"
    },
    "verdi": "om lag 11 / 8 %",
+   "verdiEn": "about 11 / 8%",
    "kilde": {
     "id": "K1",
     "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+    "tekstEn": "Bengtsson, M., special study of the economic effects of the competition act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
     "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
     "dato": "1998-07",
-    "merknad": "bilaga s. 336–337, fra meldingen"
+    "merknad": "bilaga s. 336–337, fra meldingen",
+    "merknadEn": "annex pp. 336–337, from the notification"
    }
   },
   {
@@ -44,12 +47,15 @@
     "en": "Parties’ combined share, broad / narrow definition"
    },
    "verdi": "20 / 80 %",
+   "verdiEn": "20 / 80%",
    "kilde": {
     "id": "K1",
     "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+    "tekstEn": "Bengtsson, M., special study of the economic effects of the competition act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
     "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
     "dato": "1998-07",
-    "merknad": "bilaga s. 337"
+    "merknad": "bilaga s. 337",
+    "merknadEn": "annex p. 337"
    }
   },
   {
@@ -58,24 +64,30 @@
     "en": "Mines’ purchases of rubber linings from Skega and Trellex"
    },
    "verdi": "90 % eller mer (alle tre spurte gruver)",
+   "verdiEn": "90% or more (all three mines asked)",
    "kilde": {
     "id": "K1",
     "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+    "tekstEn": "Bengtsson, M., special study of the economic effects of the competition act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
     "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
     "dato": "1998-07",
-    "merknad": "bilaga s. 337"
+    "merknad": "bilaga s. 337",
+    "merknadEn": "annex p. 337"
    }
   }
  ],
  "kjede": {
   "id": "gummiforinger-1995",
   "navn": "Gummifôringer i Sverige 1995",
+  "navnEn": "Rubber linings in Sweden 1995",
   "aar": 1995,
   "ledd": [
    {
     "id": "lining",
     "navn": "Produsenter av gummifôringer",
+    "navnEn": "Rubber lining producers",
     "marked": "Slitefôringer i gummi, Sverige, 1995 (Konkurrensverkets smale avgrensning)",
+    "markedEn": "Rubber wear linings, Sweden, 1995 (the narrow market definition of Konkurrensverket, the Swedish Competition Authority)",
     "aktorer": [
      {
       "id": "trellex",
@@ -85,9 +97,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+       "tekstEn": "Bengtsson, M., special study of the economic effects of the competition act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
        "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
        "dato": "1998-07",
-       "merknad": "Bilaga s. 337: med avgrensningen til slitefôringer i gummi har partene til sammen 80 %. Fordelingen er anslått etter forholdet i den brede avgrensningen (11 mot 8)."
+       "merknad": "Bilaga s. 337: med avgrensningen til slitefôringer i gummi har partene til sammen 80 %. Fordelingen er anslått etter forholdet i den brede avgrensningen (11 mot 8).",
+       "merknadEn": "Annex p. 337: with the market defined as rubber wear linings, the parties together have 80%. The split is estimated from the ratio in the broad definition (11 to 8)."
       }
      },
      {
@@ -98,9 +112,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+       "tekstEn": "Bengtsson, M., special study of the economic effects of the competition act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
        "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
        "dato": "1998-07",
-       "merknad": "Bilaga s. 337: med avgrensningen til slitefôringer i gummi har partene til sammen 80 %. Fordelingen er anslått etter forholdet i den brede avgrensningen (11 mot 8)."
+       "merknad": "Bilaga s. 337: med avgrensningen til slitefôringer i gummi har partene til sammen 80 %. Fordelingen er anslått etter forholdet i den brede avgrensningen (11 mot 8).",
+       "merknadEn": "Annex p. 337: with the market defined as rubber wear linings, the parties together have 80%. The split is estimated from the ratio in the broad definition (11 to 8)."
       }
      }
     ],
@@ -122,9 +138,11 @@
     "kilde": {
      "id": "K1",
      "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+     "tekstEn": "Bengtsson, M., special study of the economic effects of the competition act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
      "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
      "dato": "1998-07",
-     "merknad": "bilaga s. 337: Konkurrensverket fant grunn til å avgrense produktmarkedet til slitefôringer i gummi, geografisk Sverige."
+     "merknad": "bilaga s. 337: Konkurrensverket fant grunn til å avgrense produktmarkedet til slitefôringer i gummi, geografisk Sverige.",
+     "merknadEn": "annex p. 337: Konkurrensverket (Swedish Competition Authority) found reason to define the product market as rubber wear linings, geographically Sweden."
     }
    }
   ],
@@ -185,9 +203,11 @@
    {
     "id": "K1",
     "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+    "tekstEn": "Bengtsson, M., special study of the economic effects of the competition act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
     "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
     "dato": "1998-07",
-    "merknad": "bilaga s. 343, 346–348"
+    "merknad": "bilaga s. 343, 346–348",
+    "merknadEn": "annex pp. 343, 346–348"
    }
   ],
   "utvikling": "uavklart",
@@ -227,7 +247,9 @@
    "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
    "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
    "dato": "1998-07",
-   "merknad": "Hoveddelen: https://regeringen.se/contentassets/52d82fcb68eb4717b097eff27bbd371b/del-1"
+   "merknad": "Hoveddelen: https://regeringen.se/contentassets/52d82fcb68eb4717b097eff27bbd371b/del-1",
+   "tekstEn": "Bengtsson, M., special study of the economic effects of the competition act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
+   "merknadEn": "Main volume: https://regeringen.se/contentassets/52d82fcb68eb4717b097eff27bbd371b/del-1"
   }
  ],
  "antakelser": [
@@ -235,6 +257,12 @@
   "Fordelingen av de 80 % mellom Trellex og Skega er anslått etter forholdet i den brede avgrensningen (11 mot 8). Kilden oppgir ikke andelene hver for seg i det smale markedet.",
   "Resten (20 %) er lagt inn som mange små aktører på høyst 1 % hver, selv om kundene sier at det ikke fantes alternativer i Sverige.",
   "Logit med ε 2–4 og utenforandel 2–30 %."
+ ],
+ "antakelserEn": [
+  "The chain is Konkurrensverket’s (Swedish Competition Authority) narrow definition: rubber wear linings in Sweden, where the parties had 80%. With the broad definition (11% and 8%) ΔHHI is about 176, within the EU safe harbours, and the rule would have given “no grounds for intervention”.",
+  "The split of the 80% between Trellex and Skega is estimated from the ratio in the broad definition (11 to 8). The source does not give the shares separately in the narrow market.",
+  "The rest (20%) is entered as many small firms of at most 1% each, even though the customers say there were no alternatives in Sweden.",
+  "Logit with ε 2–4 and outside share 2–30%."
  ],
  "datakvalitet": {
   "nb": "Lav. Andelene i den brede avgrensningen er partenes egne anslag gjengitt i evalueringen; den samlede andelen på 80 % er Konkurrensverkets, men fordelingen mellom partene er anslått [K1]. Konkurrensverkets beslutning er ikke lest direkte. Etterpå-vurderingen er kvalitativ og bygger på intervjuer med to kunder og ansatte i Skega [K1].",

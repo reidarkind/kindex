@@ -1,16 +1,22 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'U.S. Department of Justice, United States et al. v. Ticketmaster Entertainment, Inc. and Live Nation, Inc., No. 1:10-cv-00139 (D.D.C.): Complaint, Proposed Final Judgment og Competitive Impact Statement, 75 FR 6709–6728', url: 'https://www.govinfo.gov/content/pkg/FR-2010-02-10/html/2010-2754.htm', dato: '2010-02-10' },
-  K2: { tekst: 'U.S. Department of Justice, Motion to Modify Final Judgment (ECF 22), United States et al. v. Ticketmaster Entertainment, Inc. et al.', url: 'https://www.justice.gov/atr/case-document/file/1233396/dl', dato: '2020-01-08' },
-  K3: { tekst: 'U.S. Department of Justice m.fl., Complaint, United States et al. v. Live Nation Entertainment, Inc. and Ticketmaster L.L.C., No. 1:24-cv-03973 (S.D.N.Y.)', url: 'https://www.justice.gov/usdoj-media/atr/media/1353101/dl?inline=', dato: '2024-05-23' },
-  K4: { tekst: 'U.S. Department of Justice, Proposed Final Judgment and Competitive Impact Statement, United States et al. v. Live Nation Entertainment, Inc. et al., 91 FR 41330', url: 'https://www.govinfo.gov/content/pkg/FR-2026-07-06/html/2026-13623.htm', dato: '2026-07-06' },
-  K5: { tekst: 'Associated Press (Larry Neumeister) via WHYY, «Jury finds that Ticketmaster and Live Nation had an anticompetitive monopoly over big concert venues»', url: 'https://whyy.org/articles/ticketmaster-live-nation-anticompetitive-monopoly-jury-verdict/', dato: '2026-04-15' },
-  K6: { tekst: 'TicketNews (Alton Beall), «Judge Probes Evidence Behind Live Nation Monopoly Verdict, Leaves Ruling Pending»', url: 'https://www.ticketnews.com/2026/08/judge-probes-evidence-behind-live-nation-monopoly-verdict-leaves-ruling-pending/', dato: '2026-08-03' },
+  K1: { tekst: 'U.S. Department of Justice, United States et al. v. Ticketmaster Entertainment, Inc. and Live Nation, Inc., No. 1:10-cv-00139 (D.D.C.): Complaint, Proposed Final Judgment og Competitive Impact Statement, 75 FR 6709–6728', tekstEn: 'U.S. Department of Justice, United States et al. v. Ticketmaster Entertainment, Inc. and Live Nation, Inc., No. 1:10-cv-00139 (D.D.C.): Complaint, Proposed Final Judgment and Competitive Impact Statement, 75 FR 6709–6728', url: 'https://www.govinfo.gov/content/pkg/FR-2010-02-10/html/2010-2754.htm', dato: '2010-02-10' },
+  K2: { tekst: 'U.S. Department of Justice, Motion to Modify Final Judgment (ECF 22), United States et al. v. Ticketmaster Entertainment, Inc. et al.', tekstEn: 'U.S. Department of Justice, Motion to Modify Final Judgment (ECF 22), United States et al. v. Ticketmaster Entertainment, Inc. et al.', url: 'https://www.justice.gov/atr/case-document/file/1233396/dl', dato: '2020-01-08' },
+  K3: { tekst: 'U.S. Department of Justice m.fl., Complaint, United States et al. v. Live Nation Entertainment, Inc. and Ticketmaster L.L.C., No. 1:24-cv-03973 (S.D.N.Y.)', tekstEn: 'U.S. Department of Justice et al., Complaint, United States et al. v. Live Nation Entertainment, Inc. and Ticketmaster L.L.C., No. 1:24-cv-03973 (S.D.N.Y.)', url: 'https://www.justice.gov/usdoj-media/atr/media/1353101/dl?inline=', dato: '2024-05-23' },
+  K4: { tekst: 'U.S. Department of Justice, Proposed Final Judgment and Competitive Impact Statement, United States et al. v. Live Nation Entertainment, Inc. et al., 91 FR 41330', tekstEn: 'U.S. Department of Justice, Proposed Final Judgment and Competitive Impact Statement, United States et al. v. Live Nation Entertainment, Inc. et al., 91 FR 41330', url: 'https://www.govinfo.gov/content/pkg/FR-2026-07-06/html/2026-13623.htm', dato: '2026-07-06' },
+  K5: { tekst: 'Associated Press (Larry Neumeister) via WHYY, «Jury finds that Ticketmaster and Live Nation had an anticompetitive monopoly over big concert venues»', tekstEn: 'Associated Press (Larry Neumeister) via WHYY, “Jury finds that Ticketmaster and Live Nation had an anticompetitive monopoly over big concert venues”', url: 'https://whyy.org/articles/ticketmaster-live-nation-anticompetitive-monopoly-jury-verdict/', dato: '2026-04-15' },
+  K6: { tekst: 'TicketNews (Alton Beall), «Judge Probes Evidence Behind Live Nation Monopoly Verdict, Leaves Ruling Pending»', tekstEn: 'TicketNews (Alton Beall), “Judge Probes Evidence Behind Live Nation Monopoly Verdict, Leaves Ruling Pending”', url: 'https://www.ticketnews.com/2026/08/judge-probes-evidence-behind-live-nation-monopoly-verdict-leaves-ruling-pending/', dato: '2026-08-03' },
 });
 
-const a = ref(K.K1, 'Complaint avsn. 37: DOJs beregning av andelene etter at Live Nation begynte å selge billetter til egne og noen andre arenaer; store konsertarenaer i USA (de 500 største etter Pollstar).');
+const a = ref(
+  K.K1,
+  to(
+    'Complaint avsn. 37: DOJs beregning av andelene etter at Live Nation begynte å selge billetter til egne og noen andre arenaer; store konsertarenaer i USA (de 500 største etter Pollstar).',
+    'Complaint para. 37: the DOJ’s calculation of the shares after Live Nation began selling tickets for its own and some other venues; major concert venues in the USA (the 500 largest according to Pollstar).',
+  ),
+);
 
 export const sak: Sak = {
   id: 'ticketmaster-live-nation-2010',
@@ -35,19 +41,22 @@ export const sak: Sak = {
     'According to the DOJ, Ticketmaster had 82% of primary ticketing for major concert venues before Live Nation entered, and the next largest, Tickets.com, under 4% [K1]. With Live Nation ticketing, Ticketmaster’s share fell to 66%, and Live Nation became second with 16% [K1]. The merger would eliminate Live Nation as a competitor and raise the HHI by over 2,190 to over 6,900 [K1]. The DOJ considered that the AEG licence and the Paciolan sale would create two new competitors, and that the behavioural conditions would prevent retaliation against venues that chose other ticketing companies and tying of ticketing to concerts [K1].',
   ),
   myndighetensTall: [
-    { navn: to('Andeler: Ticketmaster / Live Nation (etter Live Nations inntreden)', 'Shares: Ticketmaster / Live Nation (after Live Nation’s entry)'), verdi: '66 / 16 %', kilde: ref(K.K1, 'Complaint avsn. 37') },
-    { navn: to('HHI etter / endring', 'HHI after / change'), verdi: 'over 6 900 / over 2 190', kilde: ref(K.K1, 'Complaint avsn. 39') },
-    { navn: to('Ticketmasters andel før Live Nation gikk inn', 'Ticketmaster’s share before Live Nation entered'), verdi: '82 %', kilde: ref(K.K1, 'Complaint avsn. 37') },
+    { navn: to('Andeler: Ticketmaster / Live Nation (etter Live Nations inntreden)', 'Shares: Ticketmaster / Live Nation (after Live Nation’s entry)'), verdi: '66 / 16 %', verdiEn: '66 / 16%', kilde: ref(K.K1, to('Complaint avsn. 37', 'Complaint para. 37')) },
+    { navn: to('HHI etter / endring', 'HHI after / change'), verdi: 'over 6 900 / over 2 190', verdiEn: 'over 6,900 / over 2,190', kilde: ref(K.K1, to('Complaint avsn. 39', 'Complaint para. 39')) },
+    { navn: to('Ticketmasters andel før Live Nation gikk inn', 'Ticketmaster’s share before Live Nation entered'), verdi: '82 %', verdiEn: '82%', kilde: ref(K.K1, to('Complaint avsn. 37', 'Complaint para. 37')) },
   ],
   kjede: {
     id: 'billetter-usa-2009',
     navn: 'Primærbillettsalg store konsertarenaer USA 2009',
+    navnEn: 'Primary ticketing, major concert venues USA 2009',
     aar: 2009,
     ledd: [
       {
         id: 'billett',
         navn: 'Billettselskaper',
+        navnEn: 'Ticketing companies',
         marked: 'Primær billettsalgstjeneste til store konsertarenaer i USA',
+        markedEn: 'Primary ticketing services to major concert venues in the USA',
         aktorer: [
           { id: 'ticketmaster', navn: 'Ticketmaster', andel: 0.66, kilde: a },
           { id: 'livenation', navn: 'Live Nation', andel: 0.16, kilde: a },
@@ -100,11 +109,20 @@ export const sak: Sak = {
     ),
   },
   kilder: K.alle,
-  antakelser: [
-    'Horisontal fusjon på billettleddet; den vertikale siden (Live Nation som arrangør og arenaeier) er ikke modellert.',
-    'Andelene er DOJs beregning etter Live Nations inntreden; resten (18 %) er mindre billettselskaper, høyst 30 i alt.',
-    'Logit med ε 2–4 og utenforandel 2–30 %.',
-  ],
+  ...antakelser([
+    to(
+      'Horisontal fusjon på billettleddet; den vertikale siden (Live Nation som arrangør og arenaeier) er ikke modellert.',
+      'Horizontal merger at the ticketing stage; the vertical side (Live Nation as promoter and venue owner) is not modelled.',
+    ),
+    to(
+      'Andelene er DOJs beregning etter Live Nations inntreden; resten (18 %) er mindre billettselskaper, høyst 30 i alt.',
+      'The shares are the DOJ’s calculation after Live Nation’s entry; the rest (18%) is smaller ticketing companies, at most 30 in total.',
+    ),
+    to(
+      'Logit med ε 2–4 og utenforandel 2–30 %.',
+      'Logit with ε 2–4 and outside share 2–30%.',
+    ),
+  ]),
   datakvalitet: to(
     'Andelene er DOJs egne tall i søksmålet fra 2010 [K1]. Andelene etter 2010 er saksøkernes påstander [K3].',
     'The shares are the DOJ’s own figures in the 2010 complaint [K1]. The shares after 2010 are the plaintiffs’ allegations [K3].',

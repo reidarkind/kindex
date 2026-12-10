@@ -1,6 +1,6 @@
 {
  "versjon": 1,
- "generert": "2026-12-10T14:12:21+00:00",
+ "generert": "2026-12-10T20:08:33+00:00",
  "kjeder": [
   {
    "id": "torsk",
@@ -10,8 +10,10 @@
     {
      "aar": 2016,
      "tekst": "Lerøy Seafood Group kjøper Havfisk (trålrederi) og Norway Seafoods (foredling). Vertikalt oppkjøp, klarert uten inngrep.",
+     "tekstEn": "Lerøy Seafood Group buys Havfisk (trawler company) and Norway Seafoods (processing). Vertical acquisition, cleared without intervention.",
      "kilde": {
       "tekst": "Melding Lerøy/Havfisk/Norway Seafoods 2016",
+      "tekstEn": "Notification Lerøy/Havfisk/Norway Seafoods 2016",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf",
       "dato": "2016"
      }
@@ -126,17 +128,22 @@
     {
      "aar": 2013,
      "tekst": "Konkurransetilsynet stanser ICA/NorgesGruppens samarbeid om innkjøp og distribusjon (V2013-6, 19. april 2013).",
+     "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority) stops the cooperation between ICA and NorgesGruppen on purchasing and distribution (V2013-6, 19 April 2013).",
      "kilde": {
       "tekst": "Coop/ICA-casen, kap. 2, med kilder K7–K9",
+      "tekstEn": "The Coop/ICA case, ch. 2, with sources K7–K9",
       "dato": "2013-04-19",
-      "merknad": "docs/caser/Coop-ICA_K-analyse.md"
+      "merknad": "docs/caser/Coop-ICA_K-analyse.md",
+      "merknadEn": "docs/caser/Coop-ICA_K-analyse.md"
      }
     },
     {
      "aar": 2015,
      "tekst": "Coop kjøper ICA Norge; godkjent med salg av 93 butikker (V2015-24).",
+     "tekstEn": "Coop buys ICA Norge; cleared with the sale of 93 shops (V2015-24).",
      "kilde": {
       "tekst": "Konkurransetilsynet, vedtak V2015-24",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf",
       "dato": "2015"
      }
@@ -243,8 +250,10 @@
     {
      "aar": 2014,
      "tekst": "Nortura kjøper Prima Slakt; godkjent på vilkår (V2014-13).",
+     "tekstEn": "Nortura buys Prima Slakt; cleared with conditions (V2014-13).",
      "kilde": {
       "tekst": "Konkurransetilsynet, vedtak V2014-13",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2014-13",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0073-204-offentlig-versjon-av-v2014-13.pdf",
       "dato": "2014-10-22"
      }
@@ -307,8 +316,10 @@
     {
      "aar": 2015,
      "tekst": "TeliaSonera kjøper Tele2 Norge (Network Norway); godkjent med tiltak (V2015-1).",
+     "tekstEn": "TeliaSonera buys Tele2 Norge (Network Norway); cleared with remedies (V2015-1).",
      "kilde": {
       "tekst": "Konkurransetilsynet, vedtak V2015-1",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-1",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf",
       "dato": "2015"
      }
@@ -316,8 +327,10 @@
     {
      "aar": 2022,
      "tekst": "Lyse kjøper Ice.",
+     "tekstEn": "Lyse buys Ice.",
      "kilde": {
       "tekst": "Melding Lyse/ICE 2022",
+      "tekstEn": "Notification Lyse/ICE 2022",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2022/02/2022_0108-3-OFF-Lyse-AS-ICE-Group-Scandinavia-Holdings-AS-Phonepartner-Norge-Holding-AS-og-ICE-Retail-Holding-AS.pdf",
       "dato": "2022"
      }
@@ -325,8 +338,10 @@
     {
      "aar": 2025,
      "tekst": "Ice flytter nasjonal gjesting fra Telias til Telenors nett (fra 1. januar 2025).",
+     "tekstEn": "Ice moves national roaming from Telia’s to Telenor’s network (from 1 January 2025).",
      "kilde": {
       "tekst": "Ice/Lyse, pressemelding 1. oktober 2024",
+      "tekstEn": "Ice/Lyse, press release 1 October 2024",
       "url": "https://kommunikasjon.ntb.no/pressemelding/18260628/ice-bytter-leverandor-av-nasjonal-gjesting",
       "dato": "2024-10-01"
      }
@@ -389,8 +404,10 @@
     {
      "aar": 2025,
      "tekst": "NorgesGruppen kjøper McKesson Norway (NMD med Vitusapotek og Ditt Apotek). Konkurransetilsynet varslet inngrep, men henla saken 15. desember 2025 (A2025-2).",
+     "tekstEn": "NorgesGruppen buys McKesson Norway (NMD with Vitusapotek and Ditt Apotek). Konkurransetilsynet (Norwegian Competition Authority) gave notice of intervention, but closed the case on 15 December 2025 (A2025-2).",
      "kilde": {
       "tekst": "Konkurransetilsynet, A2025-2 Norgesgruppen ASA/McKesson Norway AS",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), A2025-2 Norgesgruppen ASA/McKesson Norway AS",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/12/2025_0484_87_A2025-2-Norgesgruppen-McKesson.pdf",
       "dato": "2025-12-17"
      }
@@ -433,17 +450,22 @@
     {
      "aar": 2003,
      "tekst": "DnB og Gjensidige NOR fusjonerer; godkjent på vilkår (se saken DnB/Gjensidige NOR 2003).",
+     "tekstEn": "DnB and Gjensidige NOR merge; cleared with conditions (see the case DnB/Gjensidige NOR 2003).",
      "kilde": {
       "tekst": "Kindex, saken dnb-gjensidige-2003",
+      "tekstEn": "Kindex, the case dnb-gjensidige-2003",
       "dato": "2003",
-      "merknad": "data/saker/saker/dnb-gjensidige-2003.ts"
+      "merknad": "data/saker/saker/dnb-gjensidige-2003.ts",
+      "merknadEn": "data/saker/saker/dnb-gjensidige-2003.ts"
      }
     },
     {
      "aar": 2022,
      "tekst": "DNB kjøper Sbanken; fra 2022 er Sbanken med i DNBs andel.",
+     "tekstEn": "DNB buys Sbanken; from 2022 Sbanken is included in DNB’s share.",
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk 2022, tabell 6, fotnote 2",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk 2022, table 6, footnote 2",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-2022.xlsx",
       "dato": "2022"
      }
@@ -451,8 +473,10 @@
     {
      "aar": 2024,
      "tekst": "Nordea overtar Danske Banks personkundevirksomhet i Norge (sluttført rundt årsskiftet 2024/2025).",
+     "tekstEn": "Nordea takes over Danske Bank’s retail business in Norway (completed around the turn of the year 2024/2025).",
      "kilde": {
       "tekst": "Finanstilsynet, Konkurransen i det norske bankmarkedet (2024), fotnote 1",
+      "tekstEn": "Finanstilsynet (Financial Supervisory Authority of Norway), Konkurransen i det norske bankmarkedet (2024), footnote 1",
       "url": "https://www.finanstilsynet.no/494e0e/contentassets/57018beddcf64384ba0df63e5e00f992/finanstilsynets-rapport-om-konkurransen-i-det-norske-bankmarkedet.pdf",
       "dato": "2024-02-02"
      }
@@ -487,8 +511,10 @@
     {
      "aar": 2021,
      "tekst": "Gyldendal kjøper Aschehougs halvdel av Forlagssentralen og får enekontroll.",
+     "tekstEn": "Gyldendal buys Aschehoug’s half of Forlagssentralen and gains sole control.",
      "kilde": {
       "tekst": "Konkurransetilsynet, sak 2021/0103",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), case 2021/0103",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2021/02/2021_0103-1-OFF-Gyldendal-Norsk-Forlag-AS-Forlagssentralen-ANS.pdf",
       "dato": "2021-02"
      }
@@ -496,8 +522,10 @@
     {
      "aar": 2024,
      "tekst": "Norli kjøper Platekompaniet.",
+     "tekstEn": "Norli buys Platekompaniet.",
      "kilde": {
       "tekst": "Konkurransetilsynet, sak 2024/0375",
+      "tekstEn": "Konkurransetilsynet, case 2024/0375",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2024/07/2024_0375-1-OFF-Norli-AS-Platekompaniet-Holding-AS.pdf",
       "dato": "2024-07"
      }
@@ -505,8 +533,10 @@
     {
      "aar": 2026,
      "tekst": "Amediastiftelsen kjøper Aschehoug med eierandelene i Forlaget Oktober og Norli (kunngjort 3. september 2026; overtakelse ventet rundt årsskiftet 2026/2027).",
+     "tekstEn": "Amediastiftelsen buys Aschehoug with its stakes in Forlaget Oktober and Norli (announced 3 September 2026; completion expected around the turn of the year 2026/2027).",
      "kilde": {
       "tekst": "NTB Kommunikasjon, «Amediastiftelsen kjøper Aschehoug»",
+      "tekstEn": "NTB Kommunikasjon, press release “Amediastiftelsen kjøper Aschehoug”",
       "url": "https://kommunikasjon.ntb.no/pressemelding/19049712/amediastiftelsen-kjoper-aschehoug?lang=no",
       "dato": "2026-09-03"
      }

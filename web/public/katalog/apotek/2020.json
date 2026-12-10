@@ -1,13 +1,17 @@
 {
  "id": "apotek",
  "navn": "Apotek: grossist → apotekkjede",
+ "navnEn": "Pharmacy: wholesaler → pharmacy chain",
  "beskrivelse": "Legemiddelforsyningen i Norge: fullsortimentsgrossistene og apotekene, der hver grossist er vertikalt integrert med sin kjede.",
+ "beskrivelseEn": "The supply of medicines in Norway: the full-line wholesalers and the pharmacies, where each wholesaler is vertically integrated with its chain.",
  "aar": 2020,
  "ledd": [
   {
    "id": "grossist",
    "navn": "Legemiddelgrossist",
+   "navnEn": "Pharmaceutical wholesaler",
    "marked": "Fullsortimentsgrossister til apotek (AIP-salg av reseptpliktige og reseptfrie legemidler), Norge",
+   "markedEn": "Full-line wholesalers to pharmacies (AIP sales of prescription and non-prescription medicines), Norway",
    "aktorer": [
     {
      "id": "apokjeden",
@@ -17,9 +21,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, figur 1 (Oslo Economics, FHIs grossiststatistikk)",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, figure 1 (Oslo Economics, wholesaler statistics from FHI, the Norwegian Institute of Public Health)",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2020",
-      "merknad": "Anslag: dataetiketter i figuren, hele prosent (Apokjeden/Apotek 1 Gruppen 36 %, NMD 27 %, Alliance 36 %), avlesingsusikkerhet ±0,5 prosentpoeng per grossist. Etikettene summerer til 99 %; andelene er normert til sum 1."
+      "merknad": "Anslag: dataetiketter i figuren, hele prosent (Apokjeden/Apotek 1 Gruppen 36 %, NMD 27 %, Alliance 36 %), avlesingsusikkerhet ±0,5 prosentpoeng per grossist. Etikettene summerer til 99 %; andelene er normert til sum 1.",
+      "merknadEn": "Estimate: data labels in the figure, whole percent (Apokjeden/Apotek 1 Gruppen 36%, NMD 27%, Alliance 36%), reading uncertainty ±0.5 percentage points per wholesaler. The labels sum to 99%; the shares are normalised to sum to 1."
      }
     },
     {
@@ -30,9 +36,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, figur 1 (Oslo Economics, FHIs grossiststatistikk)",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, figure 1 (Oslo Economics, wholesaler statistics from FHI, the Norwegian Institute of Public Health)",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2020",
-      "merknad": "Anslag: dataetiketter i figuren, hele prosent (Apokjeden/Apotek 1 Gruppen 36 %, NMD 27 %, Alliance 36 %), avlesingsusikkerhet ±0,5 prosentpoeng per grossist. Etikettene summerer til 99 %; andelene er normert til sum 1."
+      "merknad": "Anslag: dataetiketter i figuren, hele prosent (Apokjeden/Apotek 1 Gruppen 36 %, NMD 27 %, Alliance 36 %), avlesingsusikkerhet ±0,5 prosentpoeng per grossist. Etikettene summerer til 99 %; andelene er normert til sum 1.",
+      "merknadEn": "Estimate: data labels in the figure, whole percent (Apokjeden/Apotek 1 Gruppen 36%, NMD 27%, Alliance 36%), reading uncertainty ±0.5 percentage points per wholesaler. The labels sum to 99%; the shares are normalised to sum to 1."
      }
     },
     {
@@ -43,9 +51,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, figur 1 (Oslo Economics, FHIs grossiststatistikk)",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, figure 1 (Oslo Economics, wholesaler statistics from FHI, the Norwegian Institute of Public Health)",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2020",
-      "merknad": "Anslag: dataetiketter i figuren, hele prosent (Apokjeden/Apotek 1 Gruppen 36 %, NMD 27 %, Alliance 36 %), avlesingsusikkerhet ±0,5 prosentpoeng per grossist. Etikettene summerer til 99 %; andelene er normert til sum 1."
+      "merknad": "Anslag: dataetiketter i figuren, hele prosent (Apokjeden/Apotek 1 Gruppen 36 %, NMD 27 %, Alliance 36 %), avlesingsusikkerhet ±0,5 prosentpoeng per grossist. Etikettene summerer til 99 %; andelene er normert til sum 1.",
+      "merknadEn": "Estimate: data labels in the figure, whole percent (Apokjeden/Apotek 1 Gruppen 36%, NMD 27%, Alliance 36%), reading uncertainty ±0.5 percentage points per wholesaler. The labels sum to 99%; the shares are normalised to sum to 1."
      }
     }
    ],
@@ -54,62 +64,78 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "DMP, Evaluering av apotekavansen 2024, figur 1 (Oslo Economics, FHIs grossiststatistikk)",
+    "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, figure 1 (Oslo Economics, wholesaler statistics from FHI, the Norwegian Institute of Public Health)",
     "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
     "dato": "2020",
-    "merknad": "Anslag: dataetiketter i figuren, hele prosent (Apokjeden/Apotek 1 Gruppen 36 %, NMD 27 %, Alliance 36 %), avlesingsusikkerhet ±0,5 prosentpoeng per grossist. Etikettene summerer til 99 %; andelene er normert til sum 1."
+    "merknad": "Anslag: dataetiketter i figuren, hele prosent (Apokjeden/Apotek 1 Gruppen 36 %, NMD 27 %, Alliance 36 %), avlesingsusikkerhet ±0,5 prosentpoeng per grossist. Etikettene summerer til 99 %; andelene er normert til sum 1.",
+    "merknadEn": "Estimate: data labels in the figure, whole percent (Apokjeden/Apotek 1 Gruppen 36%, NMD 27%, Alliance 36%), reading uncertainty ±0.5 percentage points per wholesaler. The labels sum to 99%; the shares are normalised to sum to 1."
    }
   },
   {
    "id": "apotek",
    "navn": "Apotekkjede",
+   "navnEn": "Pharmacy chain",
    "marked": "Apotek i Norge (primær- og sykehusapotek), konsernnivå",
+   "markedEn": "Pharmacies in Norway (community and hospital pharmacies), group level",
    "aktorer": [
     {
      "id": "apotek1",
      "navn": "Apotek 1 (heleide)",
+     "navnEn": "Apotek 1 (wholly owned)",
      "andel": 0.382915,
      "konsern": "Apotek 1 Gruppen",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, tabell 1 (DMPs apotekoversikt)",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, table 1 (DMP’s list of pharmacies)",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2020",
-      "merknad": "381 av 995 apotek. Antall apotek eid av kjedene, sykehusapotek, samarbeids-/medlemsapotek og frittstående."
+      "merknad": "381 av 995 apotek. Antall apotek eid av kjedene, sykehusapotek, samarbeids-/medlemsapotek og frittstående.",
+      "merknadEn": "381 of 995 pharmacies. Number of pharmacies owned by the chains, hospital pharmacies, partner/member pharmacies and independent pharmacies."
      }
     },
     {
      "id": "vitus",
      "navn": "Vitusapotek (heleide)",
+     "navnEn": "Vitusapotek (wholly owned)",
      "andel": 0.265327,
      "konsern": "McKesson",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, tabell 1 (DMPs apotekoversikt)",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, table 1 (DMP’s list of pharmacies)",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2020",
-      "merknad": "264 av 995 apotek. Antall apotek eid av kjedene, sykehusapotek, samarbeids-/medlemsapotek og frittstående."
+      "merknad": "264 av 995 apotek. Antall apotek eid av kjedene, sykehusapotek, samarbeids-/medlemsapotek og frittstående.",
+      "merknadEn": "264 of 995 pharmacies. Number of pharmacies owned by the chains, hospital pharmacies, partner/member pharmacies and independent pharmacies."
      }
     },
     {
      "id": "boots",
      "navn": "Boots apotek (heleide)",
+     "navnEn": "Boots apotek (wholly owned)",
      "andel": 0.151759,
      "konsern": "Alliance Healthcare (Boots)",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, tabell 1 (DMPs apotekoversikt)",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, table 1 (DMP’s list of pharmacies)",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2020",
-      "merknad": "151 av 995 apotek. Antall apotek eid av kjedene, sykehusapotek, samarbeids-/medlemsapotek og frittstående."
+      "merknad": "151 av 995 apotek. Antall apotek eid av kjedene, sykehusapotek, samarbeids-/medlemsapotek og frittstående.",
+      "merknadEn": "151 of 995 pharmacies. Number of pharmacies owned by the chains, hospital pharmacies, partner/member pharmacies and independent pharmacies."
      }
     },
     {
      "id": "sykehus",
      "navn": "Sykehusapotekene (helseforetakene)",
+     "navnEn": "Sykehusapotekene (hospital pharmacies, health trusts)",
      "andel": 0.032161,
      "konsern": "Helseforetakene (staten)",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, tabell 1 (DMPs apotekoversikt)",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, table 1 (DMP’s list of pharmacies)",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2020",
-      "merknad": "32 av 995 apotek. Antall apotek eid av kjedene, sykehusapotek, samarbeids-/medlemsapotek og frittstående."
+      "merknad": "32 av 995 apotek. Antall apotek eid av kjedene, sykehusapotek, samarbeids-/medlemsapotek og frittstående.",
+      "merknadEn": "32 of 995 pharmacies. Number of pharmacies owned by the chains, hospital pharmacies, partner/member pharmacies and independent pharmacies."
      }
     }
    ],
@@ -121,9 +147,11 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "DMP, Evaluering av apotekavansen 2024, tabell 1 (DMPs apotekoversikt)",
+    "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, table 1 (DMP’s list of pharmacies)",
     "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
     "dato": "2020",
-    "merknad": "Antall apotek. Uobservert rest: 167 samarbeids-/medlemsapotek og frittstående, hver for seg en egen eier (atomistisk rest med tak lik antallet)."
+    "merknad": "Antall apotek. Uobservert rest: 167 samarbeids-/medlemsapotek og frittstående, hver for seg en egen eier (atomistisk rest med tak lik antallet).",
+    "merknadEn": "Number of pharmacies. Unobserved residual: 167 partner/member pharmacies and independent pharmacies, each with its own owner (atomistic residual capped at that number)."
    }
   }
  ],
@@ -138,9 +166,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, avsnitt 2.1 og 2.1.1, s. 10–11",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, sections 2.1 and 2.1.1, pp. 10–11",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2024",
-      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene."
+      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene.",
+      "merknadEn": "“The wholesalers supply medicines mainly to the pharmacies within their own vertically integrated chain.” NMD is integrated with Vitusapotek and Ditt Apotek, Apokjeden Distribusjon with Apotek 1, Alliance Healthcare with Boots Apotek. Throughout 2020–2024 Alliance has been the wholesaler for the hospitals and the public departments of the hospital pharmacies."
      }
     },
     {
@@ -150,9 +180,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, avsnitt 2.1 og 2.1.1, s. 10–11",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, sections 2.1 and 2.1.1, pp. 10–11",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2024",
-      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene."
+      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene.",
+      "merknadEn": "“The wholesalers supply medicines mainly to the pharmacies within their own vertically integrated chain.” NMD is integrated with Vitusapotek and Ditt Apotek, Apokjeden Distribusjon with Apotek 1, Alliance Healthcare with Boots Apotek. Throughout 2020–2024 Alliance has been the wholesaler for the hospitals and the public departments of the hospital pharmacies."
      }
     },
     {
@@ -162,9 +194,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, avsnitt 2.1 og 2.1.1, s. 10–11",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, sections 2.1 and 2.1.1, pp. 10–11",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2024",
-      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene."
+      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene.",
+      "merknadEn": "“The wholesalers supply medicines mainly to the pharmacies within their own vertically integrated chain.” NMD is integrated with Vitusapotek and Ditt Apotek, Apokjeden Distribusjon with Apotek 1, Alliance Healthcare with Boots Apotek. Throughout 2020–2024 Alliance has been the wholesaler for the hospitals and the public departments of the hospital pharmacies."
      }
     },
     {
@@ -174,9 +208,11 @@
      "type": "annet",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, avsnitt 2.1 og 2.1.1, s. 10–11",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, sections 2.1 and 2.1.1, pp. 10–11",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2024",
-      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene."
+      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene.",
+      "merknadEn": "“The wholesalers supply medicines mainly to the pharmacies within their own vertically integrated chain.” NMD is integrated with Vitusapotek and Ditt Apotek, Apokjeden Distribusjon with Apotek 1, Alliance Healthcare with Boots Apotek. Throughout 2020–2024 Alliance has been the wholesaler for the hospitals and the public departments of the hospital pharmacies."
      }
     },
     {
@@ -186,9 +222,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, avsnitt 2.1 og 2.1.1, s. 10–11",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, sections 2.1 and 2.1.1, pp. 10–11",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2024",
-      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene."
+      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene.",
+      "merknadEn": "“The wholesalers supply medicines mainly to the pharmacies within their own vertically integrated chain.” NMD is integrated with Vitusapotek and Ditt Apotek, Apokjeden Distribusjon with Apotek 1, Alliance Healthcare with Boots Apotek. Throughout 2020–2024 Alliance has been the wholesaler for the hospitals and the public departments of the hospital pharmacies."
      }
     },
     {
@@ -198,9 +236,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, avsnitt 2.1 og 2.1.1, s. 10–11",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, sections 2.1 and 2.1.1, pp. 10–11",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2024",
-      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene."
+      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene.",
+      "merknadEn": "“The wholesalers supply medicines mainly to the pharmacies within their own vertically integrated chain.” NMD is integrated with Vitusapotek and Ditt Apotek, Apokjeden Distribusjon with Apotek 1, Alliance Healthcare with Boots Apotek. Throughout 2020–2024 Alliance has been the wholesaler for the hospitals and the public departments of the hospital pharmacies."
      }
     },
     {
@@ -210,9 +250,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, avsnitt 2.1 og 2.1.1, s. 10–11",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, sections 2.1 and 2.1.1, pp. 10–11",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2024",
-      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene."
+      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene.",
+      "merknadEn": "“The wholesalers supply medicines mainly to the pharmacies within their own vertically integrated chain.” NMD is integrated with Vitusapotek and Ditt Apotek, Apokjeden Distribusjon with Apotek 1, Alliance Healthcare with Boots Apotek. Throughout 2020–2024 Alliance has been the wholesaler for the hospitals and the public departments of the hospital pharmacies."
      }
     },
     {
@@ -222,9 +264,11 @@
      "type": "annet",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, avsnitt 2.1 og 2.1.1, s. 10–11",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, sections 2.1 and 2.1.1, pp. 10–11",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2024",
-      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene."
+      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene.",
+      "merknadEn": "“The wholesalers supply medicines mainly to the pharmacies within their own vertically integrated chain.” NMD is integrated with Vitusapotek and Ditt Apotek, Apokjeden Distribusjon with Apotek 1, Alliance Healthcare with Boots Apotek. Throughout 2020–2024 Alliance has been the wholesaler for the hospitals and the public departments of the hospital pharmacies."
      }
     },
     {
@@ -234,9 +278,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, avsnitt 2.1 og 2.1.1, s. 10–11",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, sections 2.1 and 2.1.1, pp. 10–11",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2024",
-      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene."
+      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene.",
+      "merknadEn": "“The wholesalers supply medicines mainly to the pharmacies within their own vertically integrated chain.” NMD is integrated with Vitusapotek and Ditt Apotek, Apokjeden Distribusjon with Apotek 1, Alliance Healthcare with Boots Apotek. Throughout 2020–2024 Alliance has been the wholesaler for the hospitals and the public departments of the hospital pharmacies."
      }
     },
     {
@@ -246,9 +292,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, avsnitt 2.1 og 2.1.1, s. 10–11",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, sections 2.1 and 2.1.1, pp. 10–11",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2024",
-      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene."
+      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene.",
+      "merknadEn": "“The wholesalers supply medicines mainly to the pharmacies within their own vertically integrated chain.” NMD is integrated with Vitusapotek and Ditt Apotek, Apokjeden Distribusjon with Apotek 1, Alliance Healthcare with Boots Apotek. Throughout 2020–2024 Alliance has been the wholesaler for the hospitals and the public departments of the hospital pharmacies."
      }
     },
     {
@@ -258,9 +306,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, avsnitt 2.1 og 2.1.1, s. 10–11",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, sections 2.1 and 2.1.1, pp. 10–11",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2024",
-      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene."
+      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene.",
+      "merknadEn": "“The wholesalers supply medicines mainly to the pharmacies within their own vertically integrated chain.” NMD is integrated with Vitusapotek and Ditt Apotek, Apokjeden Distribusjon with Apotek 1, Alliance Healthcare with Boots Apotek. Throughout 2020–2024 Alliance has been the wholesaler for the hospitals and the public departments of the hospital pharmacies."
      }
     },
     {
@@ -270,9 +320,11 @@
      "type": "annet",
      "kilde": {
       "tekst": "DMP, Evaluering av apotekavansen 2024, avsnitt 2.1 og 2.1.1, s. 10–11",
+      "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024, sections 2.1 and 2.1.1, pp. 10–11",
       "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
       "dato": "2024",
-      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene."
+      "merknad": "«Grossistene leverer legemidler i all hovedsak til apotekene innenfor sin egen vertikalt integrerte kjede». NMD er integrert med Vitusapotek og Ditt Apotek, Apokjeden Distribusjon med Apotek 1, Alliance Healthcare med Boots Apotek. Alliance har hele perioden 2020–2024 vært grossist for sykehusene og publikumsavdelingene i sykehusapotekene.",
+      "merknadEn": "“The wholesalers supply medicines mainly to the pharmacies within their own vertically integrated chain.” NMD is integrated with Vitusapotek and Ditt Apotek, Apokjeden Distribusjon with Apotek 1, Alliance Healthcare with Boots Apotek. Throughout 2020–2024 Alliance has been the wholesaler for the hospitals and the public departments of the hospital pharmacies."
      }
     }
    ]
@@ -281,21 +333,25 @@
  "kilder": [
   {
    "tekst": "DMP, Evaluering av apotekavansen 2024 (rapport 01.12.2024)",
+   "tekstEn": "DMP (Norwegian Medical Products Agency), Evaluering av apotekavansen 2024 (report, 1 December 2024)",
    "url": "https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf",
    "dato": "2024-12-01"
   },
   {
    "tekst": "DMP, Apotekstatistikk 2024 (08.04.2026)",
+   "tekstEn": "DMP, Apotekstatistikk 2024 (8 April 2026)",
    "url": "https://www.dmp.no/contentassets/d2d3c9392a5e469db5386b01ac666640/apotekstatistikk-2024.pdf",
    "dato": "2026-04-08"
   },
   {
    "tekst": "DMP, Landets apotek (xlsx, oppdatert 09.12.2026)",
+   "tekstEn": "DMP, Landets apotek (xlsx, updated 9 December 2026)",
    "url": "https://www.dmp.no/globalassets/documents/tilvirkning-import-og-salg/apotekdrift/apotektillatelser/landets-apotek-1.xlsx",
    "dato": "2026-12-09"
   },
   {
    "tekst": "Konkurransetilsynet, A2025-2 Norgesgruppen/McKesson Norway (17.12.2025)",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), A2025-2 Norgesgruppen/McKesson Norway (17 December 2025)",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/12/2025_0484_87_A2025-2-Norgesgruppen-McKesson.pdf",
    "dato": "2025-12-17"
   }
@@ -309,5 +365,15 @@
   "Restens lenker er åpne: medlemsapotekene handler med sin kjedes grossist, frittstående velger fritt, men motoren skiller ikke mellom dem.",
   "Konsern: NMD og Vitusapotek eies av McKesson til og med 2025 og av NorgesGruppen i 2026 (Konkurransetilsynet henla saken 15. desember 2025, A2025-2; tidspunktet for gjennomføringen er ikke kontrollert).",
   "Konkurranseform ukjent på begge ledd: priser og avanser på reseptpliktige legemidler er regulert av DMP."
+ ],
+ "antakelserEn": [
+  "Measurement basis: the wholesale stage in revenue (AIP sales), the pharmacy stage in number of pharmacies. DMP (Norwegian Medical Products Agency) does not give revenue per pharmacy chain (Apotekstatistikk 2024 has only totals and the wholesalers’ accounts), so the number of pharmacies is used. A hospital pharmacy has on average about seven times the turnover of a community pharmacy (Apotekstatistikk 2024, section 4.3), so the weight of the hospital pharmacies is understated, and the coupling between stages with different measurement bases is an approximation.",
+  "The wholesaler shares 2020–2023 are the data labels in figure 1 of the DMP report (whole percent, ±0.5 percentage points), normalised to sum to 1. 2024 is projected with the companies’ revenue growth in table 9; 2026 carries the 2024 estimate forward. All wholesaler shares are marked as estimated.",
+  "The wholesale stage covers the three full-line wholesalers. Smaller wholesalers and direct deliveries are not included.",
+  "Pharmacy stage: wholly owned chain pharmacies per group (Apotek 1, Vitusapotek, Boots) and the hospital pharmacies (four state-owned health trusts, combined as one firm). Partner/member pharmacies (including Ditt Apotek, Apotek 1 members and Apotekergruppen) and independent pharmacies have their own owners and are the unobserved residual. 2026 is grouped by pharmacy owner in DMP’s list, in the same way as table 1 separates wholly owned chain pharmacies from the rest.",
+  "Access: each wholesaler is open (1) to its own chain and impeded (0.1) to the other chains, because DMP writes that the wholesalers supply “mainly” within their own chain. Alliance is open to the hospital pharmacies, the others impeded. The value 0.1 is a convention, not estimated; with closed links (0) the coupling is impossible in every year (engine: ingen_tillatt_kobling, a shortfall of 2–2.5 percentage points), because the shares are measured in different units. The engine computes K at the friction level (impeded links) and at the structural level (all links with a value above 0 open). Sensitivity 2020: K is 2.82 with value 0.05, 2.97 with 0.1 and 3.13 with 0.2 (structural level 3.37).",
+  "The residual’s links are open: the member pharmacies buy from their chain’s wholesaler and independent pharmacies choose freely, but the engine does not distinguish between them.",
+  "Groups: NMD and Vitusapotek are owned by McKesson up to and including 2025 and by NorgesGruppen in 2026 (Konkurransetilsynet, the Norwegian Competition Authority, closed the case on 15 December 2025, A2025-2; the date of completion has not been checked).",
+  "Form of competition unknown at both stages: prices and margins on prescription medicines are regulated by DMP (Norwegian Medical Products Agency)."
  ]
 }

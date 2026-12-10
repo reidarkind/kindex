@@ -1,17 +1,18 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { kilder, ref, to } from '../hjelp.js';
+import { antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Federal Judicial Center, «The Breakup of “Ma Bell”: United States v. AT&T»', url: 'https://www.fjc.gov/history/spotlight-judicial-history/breakup-ma-bell', dato: '2026' },
-  K2: { tekst: 'FCC, Industry Analysis Division, «Long Distance Market Shares, Fourth Quarter 1998», mars 1999, tabell 3.2 (kopi i Missouri PSC EFIS)', url: 'https://efis.psc.mo.gov/Document/Display/96845', dato: '1999-03' },
-  K3: { tekst: 'Watzinger og Schnitzer, «The Breakup of the Bell System and its Impact on US Innovation», arbeidsnotat', url: 'https://www.monika-schnitzer.com/uploads/4/9/4/1/49415675/watzinger_schnitzer_breakup_of_bell.pdf', dato: '2022' },
+  K1: { tekst: 'Federal Judicial Center, «The Breakup of “Ma Bell”: United States v. AT&T»', url: 'https://www.fjc.gov/history/spotlight-judicial-history/breakup-ma-bell', dato: '2026', tekstEn: 'Federal Judicial Center, “The Breakup of ‘Ma Bell’: United States v. AT&T”' },
+  K2: { tekst: 'FCC, Industry Analysis Division, «Long Distance Market Shares, Fourth Quarter 1998», mars 1999, tabell 3.2 (kopi i Missouri PSC EFIS)', url: 'https://efis.psc.mo.gov/Document/Display/96845', dato: '1999-03', tekstEn: 'FCC, Industry Analysis Division, “Long Distance Market Shares, Fourth Quarter 1998”, March 1999, table 3.2 (copy in Missouri PSC EFIS)' },
+  K3: { tekst: 'Watzinger og Schnitzer, «The Breakup of the Bell System and its Impact on US Innovation», arbeidsnotat', url: 'https://www.monika-schnitzer.com/uploads/4/9/4/1/49415675/watzinger_schnitzer_breakup_of_bell.pdf', dato: '2022', tekstEn: 'Watzinger and Schnitzer, “The Breakup of the Bell System and its Impact on US Innovation”, working paper' },
   K4: {
     tekst: 'Gilroy, «The American Telephone and Telegraph Company Divestiture: Background, Provisions, and Restructuring», Congressional Research Service, rapport 84-58 E, vedlegg G (etter AT&Ts prospekt 8. november 1983)',
     url: 'https://www.everycrsreport.com/files/19840411_84-58E_38bc8504bffcea7c355ba91dc2211e7d398c8aaf.pdf',
     dato: '1984-04-11',
+    tekstEn: 'Gilroy, “The American Telephone and Telegraph Company Divestiture: Background, Provisions, and Restructuring”, Congressional Research Service, report 84-58 E, appendix G (based on AT&T’s prospectus of 8 November 1983)',
   },
 });
-const ld = ref(K.K2, 'Tabell 3.2: inntektsandeler blant fjernsambandsoperatører 1984, året etter at avtalen ble godkjent.');
+const ld = ref(K.K2, to('Tabell 3.2: inntektsandeler blant fjernsambandsoperatører 1984, året etter at avtalen ble godkjent.', 'Table 3.2: revenue shares among long-distance carriers 1984, the year after the settlement was approved.'));
 
 /**
  * Aksesslinjer (millioner, anslått for utgangen av 1984) for de sju regionale holdingselskapene,
@@ -20,7 +21,7 @@ const ld = ref(K.K2, 'Tabell 3.2: inntektsandeler blant fjernsambandsoperatører
 const LINJER = { ameritech: 14.2, bellatlantic: 14.6, bellsouth: 14.1, nynex: 13.1, pactel: 11.3, swb: 10.5, uswest: 10.9 } as const;
 const SUM_LINJER = Object.values(LINJER).reduce((a, b) => a + b, 0);
 const BELL = 0.85;
-const rboc = (id: keyof typeof LINJER, navn: string) => ({ id, navn, andel: (BELL * LINJER[id]) / SUM_LINJER });
+const rboc = (id: keyof typeof LINJER, navn: string) => ({ id, navn, navnEn: navn, andel: (BELL * LINJER[id]) / SUM_LINJER });
 const RBOC = [
   rboc('ameritech', 'Ameritech'),
   rboc('bellatlantic', 'Bell Atlantic'),
@@ -50,18 +51,21 @@ export const sak: Sak = {
     'AT&T owned Western Electric, Bell Labs, Long Lines and 22 local companies [K1]. Rivals such as MCI had to connect to AT&T’s local exchanges, but the local companies did not have to treat them on an equal basis with Long Lines and could charge them more for connection [K1]. Around 1974 the local Bell companies had over 85% of local service, Long Lines 85% of long distance and Western Electric 82% of equipment [K3].',
   ),
   myndighetensTall: [
-    { navn: to('Fjernsamband 1984: AT&T / MCI / Sprint (inntekt)', 'Long distance 1984: AT&T / MCI / Sprint (revenue)'), verdi: '90,1 / 4,5 / 2,7 %; HHI 8 155', kilde: ref(K.K2, 'tabell 3.2') },
-    { navn: to('Lokale Bell-selskaper, andel av lokal telefoni (ca. 1974)', 'Local Bell companies, share of local service (c. 1974)'), verdi: 'over 85 %', kilde: ref(K.K3, 's. 1 og 6') },
+    { navn: to('Fjernsamband 1984: AT&T / MCI / Sprint (inntekt)', 'Long distance 1984: AT&T / MCI / Sprint (revenue)'), verdi: '90,1 / 4,5 / 2,7 %; HHI 8 155', verdiEn: '90.1 / 4.5 / 2.7%; HHI 8,155', kilde: ref(K.K2, to('tabell 3.2', 'table 3.2')) },
+    { navn: to('Lokale Bell-selskaper, andel av lokal telefoni (ca. 1974)', 'Local Bell companies, share of local service (c. 1974)'), verdi: 'over 85 %', verdiEn: 'over 85%', kilde: ref(K.K3, to('s. 1 og 6', 'pp. 1 and 6')) },
   ],
   kjede: {
     id: 'telefoni-usa-1984',
     navn: 'Fjernsamband → lokal aksess, USA 1984',
+    navnEn: 'Long distance → local access, US 1984',
     aar: 1984,
     ledd: [
       {
         id: 'fjern',
         navn: 'Fjernsamband',
+        navnEn: 'Long distance',
         marked: 'Fjernsamband i USA',
+        markedEn: 'Long-distance telephony in the US',
         aktorer: [
           { id: 'att', navn: 'AT&T Long Lines', andel: 0.901, konsern: 'AT&T', kilde: ld },
           { id: 'mci', navn: 'MCI', andel: 0.045, kilde: ld },
@@ -77,8 +81,19 @@ export const sak: Sak = {
       {
         id: 'lokal',
         navn: 'Lokal aksess',
+        navnEn: 'Local access',
         marked: 'Lokale telefonnett i USA',
-        aktorer: [{ id: 'bell', navn: 'Lokale Bell-selskaper', andel: 0.85, konsern: 'AT&T', anslatt: true, kilde: ref(K.K3, 's. 6: «more than 85%» av lokal telefoni (1974-tall); satt til 85 %.') }],
+        markedEn: 'Local telephone networks in the US',
+        aktorer: [{
+            id: 'bell',
+            navn: 'Lokale Bell-selskaper',
+            navnEn: 'Local Bell companies',
+            andel: 0.85,
+            konsern: 'AT&T',
+            anslatt: true,
+            kilde: ref(K.K3, to('s. 6: «more than 85%» av lokal telefoni (1974-tall); satt til 85 %.', 'p. 6: “more than 85%” of local service (1974 figures); set to 85%.')),
+          },
+        ],
         malegrunnlag: 'annet',
         dekningsgrad: 0.85,
         restantakelse: 'atomistisk',
@@ -126,12 +141,21 @@ export const sak: Sak = {
     ),
    },
   kilder: K.alle,
-  antakelser: [
-    'To ledd: fjernsamband (inntektsandeler 1984) og lokal aksess (Bell-selskapenes andel rundt 1974). Årene er ulike fordi tallene før 1984 ikke er funnet i primærkilder.',
-    'Rivalenes lenker til Bell-selskapene er åpne (verdi 1): de kunne koble seg til, men til høyere pris. Den ulike prisingen er friksjon, ikke stengning.',
-    'Utstyrsleddet (Western Electric) er ikke modellert.',
-    'Etter oppsplittingen er de sju regionale holdingselskapene egne aktører på det nasjonale lokalleddet, med Bell-andelen på 85 % fordelt etter aksesslinjene ved utgangen av 1984 (anslag i AT&Ts prospekt). Hvert selskap har sin egen region; Kindex har ingen geografisk dimensjon innen et ledd, så lokalleddets HHI og K etter oppsplittingen er en sammenstilling av sju regionale monopoler.',
-  ],
+  ...antakelser([
+    to(
+      'To ledd: fjernsamband (inntektsandeler 1984) og lokal aksess (Bell-selskapenes andel rundt 1974). Årene er ulike fordi tallene før 1984 ikke er funnet i primærkilder.',
+      'Two stages: long distance (revenue shares 1984) and local access (the Bell companies’ share around 1974). The years differ because figures before 1984 have not been found in primary sources.',
+    ),
+    to(
+      'Rivalenes lenker til Bell-selskapene er åpne (verdi 1): de kunne koble seg til, men til høyere pris. Den ulike prisingen er friksjon, ikke stengning.',
+      'The rivals’ links to the Bell companies are open (value 1): they could connect, but at a higher price. The unequal pricing is friction, not closure.',
+    ),
+    to('Utstyrsleddet (Western Electric) er ikke modellert.', 'The equipment stage (Western Electric) is not modelled.'),
+    to(
+      'Etter oppsplittingen er de sju regionale holdingselskapene egne aktører på det nasjonale lokalleddet, med Bell-andelen på 85 % fordelt etter aksesslinjene ved utgangen av 1984 (anslag i AT&Ts prospekt). Hvert selskap har sin egen region; Kindex har ingen geografisk dimensjon innen et ledd, så lokalleddets HHI og K etter oppsplittingen er en sammenstilling av sju regionale monopoler.',
+      'After the breakup the seven regional holding companies are separate firms at the national local stage, with the 85% Bell share divided by access lines at the end of 1984 (estimate in AT&T’s prospectus). Each company has its own region; Kindex has no geographic dimension within a stage, so the local stage’s HHI and K after the breakup are a combination of seven regional monopolies.',
+    ),
+  ]),
   datakvalitet: to(
     'Fjernsambandsandelene er FCCs egne [K2]. Andelen for de lokale Bell-selskapene er et avrundet tall fra et arbeidsnotat [K3]. Fordelingen på de sju regionale selskapene bygger på aksesslinjene AT&T anslo for utgangen av 1984 [K4]. Domstolens egne tall er ikke hentet.',
     'The long-distance shares are the FCC’s own [K2]. The share for the local Bell companies is a rounded figure from a working paper [K3]. The split among the seven regional companies rests on the access lines AT&T estimated for the end of 1984 [K4]. The court’s own figures have not been retrieved.',

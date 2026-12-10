@@ -1,13 +1,16 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Konkurransetilsynet, vedtak V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (offentlig versjon), 5. februar 2015', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf', dato: '2015-02-05' },
-  K2: { tekst: 'Andersen m.fl. (Universitetet i Bergen), «Ex-post evaluering av Telia sitt oppkjøp av Tele2», praksisrapport ECON381 initiert av Konkurransetilsynet, 26. november 2018', url: 'https://konkurransetilsynet.no/wp-content/uploads/2024/12/2018_0231-2-Ex-post-evaluering-av-Telia-sitt-oppkjop-av-Tele2-940420_2_1.pdf', dato: '2018-11-26' },
-  K3: { tekst: 'Nkom, Ekomstatistikken 2025 – halvår, figur 7 (mobilabonnement, privat og bedrift), 12. november 2025', url: 'https://nkom.no/statistikk/statiske-rapporter-og-analyser/_/attachment/inline/5fa4c8ff-8ad8-4e34-b60b-52e0f27a4a6e:bd9d0a83cdb9e57fdb24c4c4b396f06ed44c20d0/Ekomstatistikken_halv%C3%A5r_2025.pdf', dato: '2025-11-12' },
+  K1: { tekst: 'Konkurransetilsynet, vedtak V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (offentlig versjon), 5. februar 2015', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), decision V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (public version), 5 February 2015', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf', dato: '2015-02-05' },
+  K2: { tekst: 'Andersen m.fl. (Universitetet i Bergen), «Ex-post evaluering av Telia sitt oppkjøp av Tele2», praksisrapport ECON381 initiert av Konkurransetilsynet, 26. november 2018', tekstEn: 'Andersen et al. (University of Bergen), “Ex-post evaluering av Telia sitt oppkjøp av Tele2”, practice report ECON381 commissioned by Konkurransetilsynet (Norwegian Competition Authority), 26 November 2018', url: 'https://konkurransetilsynet.no/wp-content/uploads/2024/12/2018_0231-2-Ex-post-evaluering-av-Telia-sitt-oppkjop-av-Tele2-940420_2_1.pdf', dato: '2018-11-26' },
+  K3: { tekst: 'Nkom, Ekomstatistikken 2025 – halvår, figur 7 (mobilabonnement, privat og bedrift), 12. november 2025', tekstEn: 'Nkom (Norwegian Communications Authority), Ekomstatistikken 2025 – halvår, figure 7 (mobile subscriptions, private and business), 12 November 2025', url: 'https://nkom.no/statistikk/statiske-rapporter-og-analyser/_/attachment/inline/5fa4c8ff-8ad8-4e34-b60b-52e0f27a4a6e:bd9d0a83cdb9e57fdb24c4c4b396f06ed44c20d0/Ekomstatistikken_halv%C3%A5r_2025.pdf', dato: '2025-11-12' },
 });
 
-const m = 'V2015-1 tabell 1 (avsn. 285–286): omsetningsandeler 2013 i sluttbrukermarkedet for mobil, inkl. tale, mobilt bredbånd og M2M (Nkom).';
+const m = to(
+  'V2015-1 tabell 1 (avsn. 285–286): omsetningsandeler 2013 i sluttbrukermarkedet for mobil, inkl. tale, mobilt bredbånd og M2M (Nkom).',
+  'V2015-1 table 1 (paras. 285–286): revenue shares 2013 in the retail mobile market, incl. voice, mobile broadband and M2M (Nkom).',
+);
 
 export const sak: Sak = {
   id: 'telia-tele2-2015',
@@ -32,21 +35,24 @@ export const sak: Sak = {
     'The authority computed the retail HHI (revenue) rising from 3,460 to 4,060 with the acquisition, an increase of 600; in the private segment from 3,373 to 4,699 [K1]. Diversion was 34% from TeliaSonera to Tele2 and 30% the other way, and the authority estimated price increases of [10–20]% for both parties without remedies [K1]. The remedies were designed to establish ICE as the third network operator [K1].',
   ),
   myndighetensTall: [
-    { navn: to('HHI sluttbruker før → etter (omsetning)', 'Retail HHI before → after (revenue)'), verdi: '3 460 → 4 060 (Δ 600)', kilde: ref(K.K1, 'avsn. 360') },
-    { navn: to('HHI privatsegmentet før → etter', 'Private-segment HHI before → after'), verdi: '3 373 → 4 699 (Δ 1 326)', kilde: ref(K.K1, 'avsn. 363') },
-    { navn: to('Andeler 2013, omsetning (Telenor / TeliaSonera / Tele2 / andre)', 'Shares 2013, revenue (Telenor / TeliaSonera / Tele2 / others)'), verdi: '51,7 / 21,8 / 17,0 / 9,5 %', kilde: ref(K.K1, 'tabell 1, avsn. 285–286') },
-    { navn: to('Anslått prisøkning uten tiltak', 'Estimated price increase without remedies'), verdi: '[10–20] % for begge partene', kilde: ref(K.K1, 'tabell 10, avsn. 395') },
-    { navn: to('Andeler med oppkjøpet (Telenor / Telia+Tele2 / ICE)', 'Shares with the acquisition (Telenor / Telia+Tele2 / ICE)'), verdi: '51,7 / 36,9 / 1,9 %', kilde: ref(K.K1, 'tabell 7, avsn. 359–360') },
+    { navn: to('HHI sluttbruker før → etter (omsetning)', 'Retail HHI before → after (revenue)'), verdi: '3 460 → 4 060 (Δ 600)', verdiEn: '3,460 → 4,060 (Δ 600)', kilde: ref(K.K1, to('avsn. 360', 'para. 360')) },
+    { navn: to('HHI privatsegmentet før → etter', 'Private-segment HHI before → after'), verdi: '3 373 → 4 699 (Δ 1 326)', verdiEn: '3,373 → 4,699 (Δ 1,326)', kilde: ref(K.K1, to('avsn. 363', 'para. 363')) },
+    { navn: to('Andeler 2013, omsetning (Telenor / TeliaSonera / Tele2 / andre)', 'Shares 2013, revenue (Telenor / TeliaSonera / Tele2 / others)'), verdi: '51,7 / 21,8 / 17,0 / 9,5 %', verdiEn: '51.7 / 21.8 / 17.0 / 9.5%', kilde: ref(K.K1, to('tabell 1, avsn. 285–286', 'table 1, paras. 285–286')) },
+    { navn: to('Anslått prisøkning uten tiltak', 'Estimated price increase without remedies'), verdi: '[10–20] % for begge partene', verdiEn: '[10–20]% for both parties', kilde: ref(K.K1, to('tabell 10, avsn. 395', 'table 10, para. 395')) },
+    { navn: to('Andeler med oppkjøpet (Telenor / Telia+Tele2 / ICE)', 'Shares with the acquisition (Telenor / Telia+Tele2 / ICE)'), verdi: '51,7 / 36,9 / 1,9 %', verdiEn: '51.7 / 36.9 / 1.9%', kilde: ref(K.K1, to('tabell 7, avsn. 359–360', 'table 7, paras. 359–360')) },
   ],
   kjede: {
     id: 'mobil-detalj-2013',
     navn: 'Mobil 2013: sluttbrukermarkedet',
+    navnEn: 'Mobile 2013: the retail market',
     aar: 2013,
     ledd: [
       {
         id: 'detalj',
         navn: 'Mobiltjenester til sluttbruker',
+        navnEn: 'Retail mobile services',
         marked: 'Sluttbrukermarkedet for mobilkommunikasjon, Norge',
+        markedEn: 'The retail market for mobile communications, Norway',
         aktorer: [
           { id: 'telenor', navn: 'Telenor', andel: 0.517, kilde: ref(K.K1, m) },
           { id: 'telia', navn: 'TeliaSonera', andel: 0.218, kilde: ref(K.K1, m) },
@@ -103,11 +109,20 @@ export const sak: Sak = {
     ),
    },
   kilder: K.alle,
-  antakelser: [
-    'Ett ledd: sluttbrukermarkedet, der tilsynet oppga HHI. Grossistleddet er ikke tatt med.',
-    '«Andre» (9,5 %, tjenesteleverandører) er uobservert rest med tak på 30 aktører.',
-    'Logit med ε 2–4 og utenforandel 2–30 %, som katalogens mobilkjede.',
-  ],
+  ...antakelser([
+    to(
+      'Ett ledd: sluttbrukermarkedet, der tilsynet oppga HHI. Grossistleddet er ikke tatt med.',
+      'One stage: the retail market, where the authority gave the HHI. The wholesale stage is not included.',
+    ),
+    to(
+      '«Andre» (9,5 %, tjenesteleverandører) er uobservert rest med tak på 30 aktører.',
+      '“Others” (9.5%, service providers) is the unobserved residual, with a cap of 30 firms.',
+    ),
+    to(
+      'Logit med ε 2–4 og utenforandel 2–30 %, som katalogens mobilkjede.',
+      'Logit with ε 2–4 and outside share 2–30%, as in the catalogue’s mobile chain.',
+    ),
+  ]),
   datakvalitet: to(
     'Andelene og HHI er tilsynets egne [K1]. Tilsynets HHI (3 460) er litt høyere enn Kindex’, som behandler resten (9,5 %) som mange små aktører; vedtaket viser ikke hvordan tilsynet fordelte resten [K1].',
     'Shares and HHI are the authority’s own [K1]. Its HHI (3,460) is slightly higher than Kindex’s, which treats the remainder (9.5%) as many small firms; the decision does not show how the authority split the remainder [K1].',

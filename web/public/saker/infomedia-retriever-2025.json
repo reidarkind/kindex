@@ -30,12 +30,15 @@
     "en": "HHI before and after, ΔHHI (2023)"
    },
    "verdi": "sladdet; «sterkt konsentrert»",
+   "verdiEn": "redacted; “highly concentrated”",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (public version), 16 July 2025",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
     "dato": "2025-07-16",
-    "merknad": "avsn. 389"
+    "merknad": "avsn. 389",
+    "merknadEn": "para. 389"
    }
   },
   {
@@ -44,24 +47,30 @@
     "en": "Norwegian revenue 2023: Retriever / Infomedia / Meltwater"
    },
    "verdi": "158 / 51 / 37,4 mill. kr",
+   "verdiEn": "NOK 158m / 51m / 37.4m",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (public version), 16 July 2025",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
     "dato": "2025-07-16",
-    "merknad": "avsn. 127, 122, 137"
+    "merknad": "avsn. 127, 122, 137",
+    "merknadEn": "paras. 127, 122, 137"
    }
   }
  ],
  "kjede": {
   "id": "medieovervaking-2023",
   "navn": "Medieovervåking Norge 2023",
+  "navnEn": "Media monitoring Norway 2023",
   "aar": 2023,
   "ledd": [
    {
     "id": "overvaking",
     "navn": "Medieovervåking",
+    "navnEn": "Media monitoring",
     "marked": "Medieovervåkingstjenester i Norge",
+    "markedEn": "Media monitoring services in Norway",
     "aktorer": [
      {
       "id": "retriever",
@@ -71,9 +80,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (public version), 16 July 2025",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
        "dato": "2025-07-16",
-       "merknad": "Anslag: norsk omsetning 2023 for hele selskapet, 158 mill. kr (avsn. 127), delt på summen for Retriever, Infomedia og Meltwater (246,4 mill. kr) og skalert til 90 %, fordi de tre andre tilbyderne i tilsynets tabell 2 (Mynewsdesk, Notified, Cision) antas å ha om lag 10 %. Tilsynets egne andeler er sladdet."
+       "merknad": "Anslag: norsk omsetning 2023 for hele selskapet, 158 mill. kr (avsn. 127), delt på summen for Retriever, Infomedia og Meltwater (246,4 mill. kr) og skalert til 90 %, fordi de tre andre tilbyderne i tilsynets tabell 2 (Mynewsdesk, Notified, Cision) antas å ha om lag 10 %. Tilsynets egne andeler er sladdet.",
+       "merknadEn": "Estimate: Norwegian revenue 2023 for the whole company, NOK 158m (para. 127), divided by the total for Retriever, Infomedia and Meltwater (NOK 246.4m) and scaled to 90%, because the three other providers in the authority’s table 2 (Mynewsdesk, Notified, Cision) are assumed to have about 10%. The authority’s own shares are redacted."
       }
      },
      {
@@ -84,9 +95,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (public version), 16 July 2025",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
        "dato": "2025-07-16",
-       "merknad": "Anslag: norsk omsetning 2023 for hele selskapet, 51 mill. kr (avsn. 122), delt på summen for Retriever, Infomedia og Meltwater (246,4 mill. kr) og skalert til 90 %, fordi de tre andre tilbyderne i tilsynets tabell 2 (Mynewsdesk, Notified, Cision) antas å ha om lag 10 %. Tilsynets egne andeler er sladdet."
+       "merknad": "Anslag: norsk omsetning 2023 for hele selskapet, 51 mill. kr (avsn. 122), delt på summen for Retriever, Infomedia og Meltwater (246,4 mill. kr) og skalert til 90 %, fordi de tre andre tilbyderne i tilsynets tabell 2 (Mynewsdesk, Notified, Cision) antas å ha om lag 10 %. Tilsynets egne andeler er sladdet.",
+       "merknadEn": "Estimate: Norwegian revenue 2023 for the whole company, NOK 51m (para. 122), divided by the total for Retriever, Infomedia and Meltwater (NOK 246.4m) and scaled to 90%, because the three other providers in the authority’s table 2 (Mynewsdesk, Notified, Cision) are assumed to have about 10%. The authority’s own shares are redacted."
       }
      },
      {
@@ -97,9 +110,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (public version), 16 July 2025",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
        "dato": "2025-07-16",
-       "merknad": "Anslag: norsk omsetning 2023 for hele selskapet, 37.4 mill. kr (avsn. 137), delt på summen for Retriever, Infomedia og Meltwater (246,4 mill. kr) og skalert til 90 %, fordi de tre andre tilbyderne i tilsynets tabell 2 (Mynewsdesk, Notified, Cision) antas å ha om lag 10 %. Tilsynets egne andeler er sladdet."
+       "merknad": "Anslag: norsk omsetning 2023 for hele selskapet, 37.4 mill. kr (avsn. 137), delt på summen for Retriever, Infomedia og Meltwater (246,4 mill. kr) og skalert til 90 %, fordi de tre andre tilbyderne i tilsynets tabell 2 (Mynewsdesk, Notified, Cision) antas å ha om lag 10 %. Tilsynets egne andeler er sladdet.",
+       "merknadEn": "Estimate: Norwegian revenue 2023 for the whole company, NOK 37.4m (para. 137), divided by the total for Retriever, Infomedia and Meltwater (NOK 246.4m) and scaled to 90%, because the three other providers in the authority’s table 2 (Mynewsdesk, Notified, Cision) are assumed to have about 10%. The authority’s own shares are redacted."
       }
      }
     ],
@@ -122,9 +137,11 @@
     "kilde": {
      "id": "K1",
      "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
+     "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (public version), 16 July 2025",
      "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
      "dato": "2025-07-16",
-     "merknad": "tabell 2 (sladdet) og avsn. 122–137"
+     "merknad": "tabell 2 (sladdet) og avsn. 122–137",
+     "merknadEn": "table 2 (redacted) and paras. 122–137"
     }
    }
   ],
@@ -175,12 +192,14 @@
    {
     "id": "K3",
     "tekst": "Kom24, «Hypefactors kjøper konkursrammede Infomedia Norge»",
+    "tekstEn": "Kom24, “Hypefactors kjøper konkursrammede Infomedia Norge” (Hypefactors buys bankrupt Infomedia Norge)",
     "url": "https://www.kom24.no/hypefactors-infomedia-infomedia-norge/hypefactors-kjoper-infomedia-norge/896260",
     "dato": "2026-02-24"
    },
    {
     "id": "K4",
     "tekst": "Kom24, «Konkurransetilsynet på banen igjen: – Markedet er sterkt konsentrert»",
+    "tekstEn": "Kom24, “Konkurransetilsynet på banen igjen: – Markedet er sterkt konsentrert” (the Competition Authority back in play: the market is highly concentrated)",
     "url": "https://www.kom24.no/infomedia-infomedia-norge-infomedia-konkursen/konkurransetilsynet-pa-banen-igjen-markedet-er-sterkt-konsentrert/909261",
     "dato": "2026-04-17"
    }
@@ -207,31 +226,40 @@
    "id": "K1",
    "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
-   "dato": "2025-07-16"
+   "dato": "2025-07-16",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (public version), 16 July 2025"
   },
   {
    "id": "K2",
    "tekst": "Konkurransetilsynet, «Retriever and Infomedia merger approved subject to divestment of Infomedia Norway», pressemelding",
    "url": "https://konkurransetilsynet.no/retriever-and-infomedia-merger-approved-subject-to-divestment-of-infomedia-norway/?lang=en",
-   "dato": "2025-07-16"
+   "dato": "2025-07-16",
+   "tekstEn": "Konkurransetilsynet, “Retriever and Infomedia merger approved subject to divestment of Infomedia Norway”, press release"
   },
   {
    "id": "K3",
    "tekst": "Kom24, «Hypefactors kjøper konkursrammede Infomedia Norge»",
    "url": "https://www.kom24.no/hypefactors-infomedia-infomedia-norge/hypefactors-kjoper-infomedia-norge/896260",
-   "dato": "2026-02-24"
+   "dato": "2026-02-24",
+   "tekstEn": "Kom24, “Hypefactors kjøper konkursrammede Infomedia Norge” (Hypefactors buys bankrupt Infomedia Norge)"
   },
   {
    "id": "K4",
    "tekst": "Kom24, «Konkurransetilsynet på banen igjen: – Markedet er sterkt konsentrert»",
    "url": "https://www.kom24.no/infomedia-infomedia-norge-infomedia-konkursen/konkurransetilsynet-pa-banen-igjen-markedet-er-sterkt-konsentrert/909261",
-   "dato": "2026-04-17"
+   "dato": "2026-04-17",
+   "tekstEn": "Kom24, “Konkurransetilsynet på banen igjen: – Markedet er sterkt konsentrert” (the Competition Authority back in play: the market is highly concentrated)"
   }
  ],
  "antakelser": [
   "Andelene er anslått fra selskapenes norske omsetning 2023, ikke fra tilsynets sladdede tabell.",
   "De tre øvrige tilbyderne i tilsynets tabell er antatt å ha om lag 10 % til sammen (uobservert rest, tak på 6 aktører).",
   "Logit med ε 2–4 og utenforandel 2–30 %."
+ ],
+ "antakelserEn": [
+  "The shares are estimated from the companies’ Norwegian revenue in 2023, not from the authority’s redacted table.",
+  "The three other providers in the authority’s table are assumed to have about 10% together (unobserved residual, capped at 6 firms).",
+  "Logit with ε 2–4 and outside share 2–30%."
  ],
  "datakvalitet": {
   "nb": "Svak. Tilsynets andeler og HHI er sladdet [K1]. Kindex bruker selskapenes norske omsetning, som kan omfatte mer enn medieovervåking, og en antatt rest på 10 % [K1]. Tallene er derfor anslag; retningen (sterkt konsentrert, stor økning) stemmer med tilsynets beskrivelse [K1].",

@@ -1,14 +1,20 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf', dato: '2025-07-16' },
-  K2: { tekst: 'Konkurransetilsynet, «Retriever and Infomedia merger approved subject to divestment of Infomedia Norway», pressemelding', url: 'https://konkurransetilsynet.no/retriever-and-infomedia-merger-approved-subject-to-divestment-of-infomedia-norway/?lang=en', dato: '2025-07-16' },
-  K3: { tekst: 'Kom24, «Hypefactors kjøper konkursrammede Infomedia Norge»', url: 'https://www.kom24.no/hypefactors-infomedia-infomedia-norge/hypefactors-kjoper-infomedia-norge/896260', dato: '2026-02-24' },
-  K4: { tekst: 'Kom24, «Konkurransetilsynet på banen igjen: – Markedet er sterkt konsentrert»', url: 'https://www.kom24.no/infomedia-infomedia-norge-infomedia-konkursen/konkurransetilsynet-pa-banen-igjen-markedet-er-sterkt-konsentrert/909261', dato: '2026-04-17' },
+  K1: { tekst: 'Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf', dato: '2025-07-16', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), decision V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (public version), 16 July 2025' },
+  K2: { tekst: 'Konkurransetilsynet, «Retriever and Infomedia merger approved subject to divestment of Infomedia Norway», pressemelding', url: 'https://konkurransetilsynet.no/retriever-and-infomedia-merger-approved-subject-to-divestment-of-infomedia-norway/?lang=en', dato: '2025-07-16', tekstEn: 'Konkurransetilsynet, “Retriever and Infomedia merger approved subject to divestment of Infomedia Norway”, press release' },
+  K3: { tekst: 'Kom24, «Hypefactors kjøper konkursrammede Infomedia Norge»', url: 'https://www.kom24.no/hypefactors-infomedia-infomedia-norge/hypefactors-kjoper-infomedia-norge/896260', dato: '2026-02-24', tekstEn: 'Kom24, “Hypefactors kjøper konkursrammede Infomedia Norge” (Hypefactors buys bankrupt Infomedia Norge)' },
+  K4: { tekst: 'Kom24, «Konkurransetilsynet på banen igjen: – Markedet er sterkt konsentrert»', url: 'https://www.kom24.no/infomedia-infomedia-norge-infomedia-konkursen/konkurransetilsynet-pa-banen-igjen-markedet-er-sterkt-konsentrert/909261', dato: '2026-04-17', tekstEn: 'Kom24, “Konkurransetilsynet på banen igjen: – Markedet er sterkt konsentrert” (the Competition Authority back in play: the market is highly concentrated)' },
 });
 const m = (avsn: string, mnok: number) =>
-  ref(K.K1, `Anslag: norsk omsetning 2023 for hele selskapet, ${mnok} mill. kr (${avsn}), delt på summen for Retriever, Infomedia og Meltwater (246,4 mill. kr) og skalert til 90 %, fordi de tre andre tilbyderne i tilsynets tabell 2 (Mynewsdesk, Notified, Cision) antas å ha om lag 10 %. Tilsynets egne andeler er sladdet.`);
+  ref(
+    K.K1,
+    to(
+      `Anslag: norsk omsetning 2023 for hele selskapet, ${mnok} mill. kr (${avsn}), delt på summen for Retriever, Infomedia og Meltwater (246,4 mill. kr) og skalert til 90 %, fordi de tre andre tilbyderne i tilsynets tabell 2 (Mynewsdesk, Notified, Cision) antas å ha om lag 10 %. Tilsynets egne andeler er sladdet.`,
+      `Estimate: Norwegian revenue 2023 for the whole company, NOK ${mnok}m (${avsn.replace('avsn.', 'para.')}), divided by the total for Retriever, Infomedia and Meltwater (NOK 246.4m) and scaled to 90%, because the three other providers in the authority’s table 2 (Mynewsdesk, Notified, Cision) are assumed to have about 10%. The authority’s own shares are redacted.`,
+    ),
+  );
 
 export const sak: Sak = {
   id: 'infomedia-retriever-2025',
@@ -30,18 +36,21 @@ export const sak: Sak = {
     'The authority described the market as highly concentrated, with a high combined share and a large increment; the figures are redacted [K1]. Public customers were a separate segment that could form an independent ground for intervention, and the authority found that the merger would significantly impede effective competition there too [K1]. The buyer was to get, on market terms, a right to use Opoint’s technical platform, a licence to the Infomedia trademark and support services, so that Infomedia could continue as an effective competitor for five years [K1].',
   ),
   myndighetensTall: [
-    { navn: to('HHI før og etter, ΔHHI (2023)', 'HHI before and after, ΔHHI (2023)'), verdi: 'sladdet; «sterkt konsentrert»', kilde: ref(K.K1, 'avsn. 389') },
-    { navn: to('Norsk omsetning 2023: Retriever / Infomedia / Meltwater', 'Norwegian revenue 2023: Retriever / Infomedia / Meltwater'), verdi: '158 / 51 / 37,4 mill. kr', kilde: ref(K.K1, 'avsn. 127, 122, 137') },
+    { navn: to('HHI før og etter, ΔHHI (2023)', 'HHI before and after, ΔHHI (2023)'), verdi: 'sladdet; «sterkt konsentrert»', verdiEn: 'redacted; “highly concentrated”', kilde: ref(K.K1, to('avsn. 389', 'para. 389')) },
+    { navn: to('Norsk omsetning 2023: Retriever / Infomedia / Meltwater', 'Norwegian revenue 2023: Retriever / Infomedia / Meltwater'), verdi: '158 / 51 / 37,4 mill. kr', verdiEn: 'NOK 158m / 51m / 37.4m', kilde: ref(K.K1, to('avsn. 127, 122, 137', 'paras. 127, 122, 137')) },
   ],
   kjede: {
     id: 'medieovervaking-2023',
     navn: 'Medieovervåking Norge 2023',
+    navnEn: 'Media monitoring Norway 2023',
     aar: 2023,
     ledd: [
       {
         id: 'overvaking',
         navn: 'Medieovervåking',
+        navnEn: 'Media monitoring',
         marked: 'Medieovervåkingstjenester i Norge',
+        markedEn: 'Media monitoring services in Norway',
         aktorer: [
           { id: 'retriever', navn: 'Retriever', andel: 0.577, anslatt: true, kilde: m('avsn. 127', 158) },
           { id: 'infomedia', navn: 'Infomedia', andel: 0.186, anslatt: true, kilde: m('avsn. 122', 51) },
@@ -54,7 +63,7 @@ export const sak: Sak = {
         konkurranseform: 'logit',
         parameter: LOGIT_EPS,
         utenforandel: S0_STANDARD,
-        kilde: ref(K.K1, 'tabell 2 (sladdet) og avsn. 122–137'),
+        kilde: ref(K.K1, to('tabell 2 (sladdet) og avsn. 122–137', 'table 2 (redacted) and paras. 122–137')),
       },
     ],
     leddpar: [],
@@ -86,11 +95,20 @@ export const sak: Sak = {
     ),
    },
   kilder: K.alle,
-  antakelser: [
-    'Andelene er anslått fra selskapenes norske omsetning 2023, ikke fra tilsynets sladdede tabell.',
-    'De tre øvrige tilbyderne i tilsynets tabell er antatt å ha om lag 10 % til sammen (uobservert rest, tak på 6 aktører).',
-    'Logit med ε 2–4 og utenforandel 2–30 %.',
-  ],
+  ...antakelser([
+    to(
+      'Andelene er anslått fra selskapenes norske omsetning 2023, ikke fra tilsynets sladdede tabell.',
+      'The shares are estimated from the companies’ Norwegian revenue in 2023, not from the authority’s redacted table.',
+    ),
+    to(
+      'De tre øvrige tilbyderne i tilsynets tabell er antatt å ha om lag 10 % til sammen (uobservert rest, tak på 6 aktører).',
+      'The three other providers in the authority’s table are assumed to have about 10% together (unobserved residual, capped at 6 firms).',
+    ),
+    to(
+      'Logit med ε 2–4 og utenforandel 2–30 %.',
+      'Logit with ε 2–4 and outside share 2–30%.',
+    ),
+  ]),
   datakvalitet: to(
     'Svak. Tilsynets andeler og HHI er sladdet [K1]. Kindex bruker selskapenes norske omsetning, som kan omfatte mer enn medieovervåking, og en antatt rest på 10 % [K1]. Tallene er derfor anslag; retningen (sterkt konsentrert, stor økning) stemmer med tilsynets beskrivelse [K1].',
     'Weak. The authority’s shares and HHI are redacted [K1]. Kindex uses the companies’ Norwegian revenue, which may include more than media monitoring, and an assumed remainder of 10% [K1]. The figures are therefore estimates; the direction (highly concentrated, large increment) matches the authority’s description [K1].',

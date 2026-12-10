@@ -29,12 +29,15 @@
     "en": "Shares, consumer milk Gävle–Stockholm (Arla / Gefleorten)"
    },
    "verdi": "90 / 10 %",
+   "verdiEn": "90 / 10%",
    "kilde": {
     "id": "K1",
     "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+    "tekstEn": "Bengtsson, M., special study of the economic effects of the Competition Act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
     "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
     "dato": "1998-07",
-    "merknad": "bilaga s. 208–209"
+    "merknad": "bilaga s. 208–209",
+    "merknadEn": "annex pp. 208–209"
    }
   },
   {
@@ -43,24 +46,30 @@
     "en": "Arla’s share of milk intake in Sweden"
    },
    "verdi": "drøyt 58 % (58,4 % i 1989)",
+   "verdiEn": "just over 58% (58.4% in 1989)",
    "kilde": {
     "id": "K1",
     "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+    "tekstEn": "Bengtsson, M., special study of the economic effects of the Competition Act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
     "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
     "dato": "1998-07",
-    "merknad": "bilaga s. 203, tabell 2.1"
+    "merknad": "bilaga s. 203, tabell 2.1",
+    "merknadEn": "annex p. 203, table 2.1"
    }
   }
  ],
  "kjede": {
   "id": "konsummelk-gavle-stockholm-1990",
   "navn": "Konsummelk Gävle–Stockholm 1990",
+  "navnEn": "Consumer milk Gävle–Stockholm 1990",
   "aar": 1990,
   "ledd": [
    {
     "id": "meieri",
     "navn": "Meierier",
+    "navnEn": "Dairies",
     "marked": "Konsummelk i Gävle–Stockholm-regionen",
+    "markedEn": "Consumer milk in the Gävle–Stockholm region",
     "aktorer": [
      {
       "id": "arla",
@@ -69,9 +78,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+       "tekstEn": "Bengtsson, M., special study of the economic effects of the Competition Act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
        "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
        "dato": "1998-07",
-       "merknad": "Bilaga s. 209: «Innan fusionen hade Gefle 10 procent och Arla 90 procent.»"
+       "merknad": "Bilaga s. 209: «Innan fusionen hade Gefle 10 procent och Arla 90 procent.»",
+       "merknadEn": "Annex p. 209: “Innan fusionen hade Gefle 10 procent och Arla 90 procent.” (Before the merger Gefle had 10 per cent and Arla 90 per cent.)"
       }
      },
      {
@@ -81,9 +92,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+       "tekstEn": "Bengtsson, M., special study of the economic effects of the Competition Act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
        "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
        "dato": "1998-07",
-       "merknad": "Bilaga s. 209."
+       "merknad": "Bilaga s. 209.",
+       "merknadEn": "Annex p. 209."
       }
      }
     ],
@@ -104,9 +117,11 @@
     "kilde": {
      "id": "K1",
      "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+     "tekstEn": "Bengtsson, M., special study of the economic effects of the Competition Act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
      "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
      "dato": "1998-07",
-     "merknad": "bilaga s. 208–209: den relevante markedet var Gävle–Stockholm-regionen."
+     "merknad": "bilaga s. 208–209: den relevante markedet var Gävle–Stockholm-regionen.",
+     "merknadEn": "annex pp. 208–209: the relevant market was the Gävle–Stockholm region."
     }
    }
   ],
@@ -157,9 +172,11 @@
    {
     "id": "K1",
     "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
+    "tekstEn": "Bengtsson, M., special study of the economic effects of the Competition Act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
     "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
     "dato": "1998-07",
-    "merknad": "bilaga s. 218–219, 223, 233–235, 238 og 373"
+    "merknad": "bilaga s. 218–219, 223, 233–235, 238 og 373",
+    "merknadEn": "annex pp. 218–219, 223, 233–235, 238 and 373"
    }
   ],
   "utvikling": "uavklart",
@@ -199,7 +216,9 @@
    "tekst": "Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)",
    "url": "https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6",
    "dato": "1998-07",
-   "merknad": "Hoveddelen: https://regeringen.se/contentassets/52d82fcb68eb4717b097eff27bbd371b/del-1"
+   "merknad": "Hoveddelen: https://regeringen.se/contentassets/52d82fcb68eb4717b097eff27bbd371b/del-1",
+   "tekstEn": "Bengtsson, M., special study of the economic effects of the Competition Act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)",
+   "merknadEn": "Main volume: https://regeringen.se/contentassets/52d82fcb68eb4717b097eff27bbd371b/del-1"
   }
  ],
  "antakelser": [
@@ -207,6 +226,12 @@
   "Andelene er rundet (90/10) i kilden; målegrunnlaget er ikke oppgitt.",
   "Logit med ε 2–4 og utenforandel 2–30 %. Prisene var regulert da saken ble avgjort; simuleringen antar fri prissetting, som kom med avreguleringen fra 1991–1992.",
   "Myndigheten er ført som domstol (Marknadsdomstolen); saken ble ført av Näringsfrihetsombudsmannen, forløperen til Konkurrensverket."
+ ],
+ "antakelserEn": [
+  "The chain is the market Marknadsdomstolen (the Swedish Market Court) based its ruling on: consumer milk in Gävle–Stockholm, with only Arla and Gefleorten.",
+  "The shares are rounded (90/10) in the source; the measurement basis is not stated.",
+  "Logit with ε 2–4 and outside share 2–30%. Prices were regulated when the case was decided; the simulation assumes free pricing, which came with deregulation from 1991–1992.",
+  "The authority is recorded as a court (Marknadsdomstolen); the case was brought by Näringsfrihetsombudsmannen (the Swedish Competition Ombudsman), the predecessor of Konkurrensverket (Swedish Competition Authority)."
  ],
  "datakvalitet": {
   "nb": "Lav. Andelene er rundede tall fra saken, gjengitt i evalueringen [K1]. Etterpå-vurderingen er kvalitativ og bygger på intervjuer med meieriene i 1997 og prisindekser som ikke skiller ut virkningen av saken [K1]. Marknadsdomstolens avgjørelse er ikke lest direkte.",

@@ -29,9 +29,11 @@
     "en": "DOJ conclusion"
    },
    "verdi": "neppe vesentlig konkurransebegrensning; store besparelser; ingen tall publisert",
+   "verdiEn": "unlikely to substantially lessen competition; large savings; no figures published",
    "kilde": {
     "id": "K1",
     "tekst": "U.S. Department of Justice, «Statement of the Department of Justice’s Antitrust Division on Its Decision to Close Its Investigation of the Joint Venture Between SABMiller plc and Molson Coors Brewing Company», pressemelding 08-503",
+    "tekstEn": "U.S. Department of Justice, “Statement of the Department of Justice’s Antitrust Division on Its Decision to Close Its Investigation of the Joint Venture Between SABMiller plc and Molson Coors Brewing Company”, press release 08-503",
     "url": "https://www.justice.gov/archive/opa/pr/2008/June/08-ag-503.html",
     "dato": "2008-06-05"
    }
@@ -42,24 +44,30 @@
     "en": "Shares before (research): ABI / Miller / Coors / Modelo / Heineken"
    },
    "verdi": "36,52 / 17,45 / 10,95 / 9,94 / 8,68 %",
+   "verdiEn": "36.52 / 17.45 / 10.95 / 9.94 / 8.68%",
    "kilde": {
     "id": "K2",
     "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)",
+    "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)",
     "url": "https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf",
     "dato": "2013-08-14",
-    "merknad": "tabell 1"
+    "merknad": "tabell 1",
+    "merknadEn": "table 1"
    }
   }
  ],
  "kjede": {
   "id": "ol-usa-2008",
   "navn": "Øl USA 2008",
+  "navnEn": "Beer USA 2008",
   "aar": 2008,
   "ledd": [
    {
     "id": "ol",
     "navn": "Bryggerier",
+    "navnEn": "Brewers",
     "marked": "Øl i USA, nasjonalt, omsetning i dagligvare",
+    "markedEn": "Beer in the USA, national, grocery sales",
     "aktorer": [
      {
       "id": "abi",
@@ -68,9 +76,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)",
        "url": "https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf",
        "dato": "2013-08-14",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser.",
+       "merknadEn": "Table 1: national revenue shares for beer in the grocery channel (IRI scanner data, 48 regions), January–May 2008. Estimates from scanner data, not shipments."
       }
      },
      {
@@ -80,9 +90,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)",
        "url": "https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf",
        "dato": "2013-08-14",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser.",
+       "merknadEn": "Table 1: national revenue shares for beer in the grocery channel (IRI scanner data, 48 regions), January–May 2008. Estimates from scanner data, not shipments."
       }
      },
      {
@@ -92,9 +104,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)",
        "url": "https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf",
        "dato": "2013-08-14",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser.",
+       "merknadEn": "Table 1: national revenue shares for beer in the grocery channel (IRI scanner data, 48 regions), January–May 2008. Estimates from scanner data, not shipments."
       }
      },
      {
@@ -104,9 +118,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)",
        "url": "https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf",
        "dato": "2013-08-14",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser.",
+       "merknadEn": "Table 1: national revenue shares for beer in the grocery channel (IRI scanner data, 48 regions), January–May 2008. Estimates from scanner data, not shipments."
       }
      },
      {
@@ -116,9 +132,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)",
        "url": "https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf",
        "dato": "2013-08-14",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser.",
+       "merknadEn": "Table 1: national revenue shares for beer in the grocery channel (IRI scanner data, 48 regions), January–May 2008. Estimates from scanner data, not shipments."
       }
      },
      {
@@ -128,9 +146,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)",
        "url": "https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf",
        "dato": "2013-08-14",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser.",
+       "merknadEn": "Table 1: national revenue shares for beer in the grocery channel (IRI scanner data, 48 regions), January–May 2008. Estimates from scanner data, not shipments."
       }
      },
      {
@@ -140,9 +160,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)",
        "url": "https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf",
        "dato": "2013-08-14",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser.",
+       "merknadEn": "Table 1: national revenue shares for beer in the grocery channel (IRI scanner data, 48 regions), January–May 2008. Estimates from scanner data, not shipments."
       }
      },
      {
@@ -152,9 +174,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)",
        "url": "https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf",
        "dato": "2013-08-14",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser.",
+       "merknadEn": "Table 1: national revenue shares for beer in the grocery channel (IRI scanner data, 48 regions), January–May 2008. Estimates from scanner data, not shipments."
       }
      },
      {
@@ -164,9 +188,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)",
        "url": "https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf",
        "dato": "2013-08-14",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser.",
+       "merknadEn": "Table 1: national revenue shares for beer in the grocery channel (IRI scanner data, 48 regions), January–May 2008. Estimates from scanner data, not shipments."
       }
      }
     ],
@@ -189,9 +215,11 @@
     "kilde": {
      "id": "K2",
      "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)",
+     "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)",
      "url": "https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf",
      "dato": "2013-08-14",
-     "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser."
+     "merknad": "Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser.",
+     "merknadEn": "Table 1: national revenue shares for beer in the grocery channel (IRI scanner data, 48 regions), January–May 2008. Estimates from scanner data, not shipments."
     }
    }
   ],
@@ -252,12 +280,14 @@
    {
     "id": "K3",
     "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the US Beer Industry», RAND Journal of Economics 46(2), 328–361 (fagfellevurdert)",
+    "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the US Beer Industry”, RAND Journal of Economics 46(2), 328–361 (peer-reviewed)",
     "url": "https://doi.org/10.1111/1756-2171.12092",
     "dato": "2015"
    },
    {
     "id": "K4",
     "tekst": "Miller, N. H. og Weinberg, M. C., «Understanding the Price Effects of the MillerCoors Joint Venture», Econometrica 85(6), 1763–1791 (fagfellevurdert)",
+    "tekstEn": "Miller, N. H. and Weinberg, M. C., “Understanding the Price Effects of the MillerCoors Joint Venture”, Econometrica 85(6), 1763–1791 (peer-reviewed)",
     "url": "https://doi.org/10.3982/ECTA13333",
     "dato": "2017-11"
    }
@@ -293,24 +323,28 @@
   {
    "id": "K1",
    "tekst": "U.S. Department of Justice, «Statement of the Department of Justice’s Antitrust Division on Its Decision to Close Its Investigation of the Joint Venture Between SABMiller plc and Molson Coors Brewing Company», pressemelding 08-503",
+   "tekstEn": "U.S. Department of Justice, “Statement of the Department of Justice’s Antitrust Division on Its Decision to Close Its Investigation of the Joint Venture Between SABMiller plc and Molson Coors Brewing Company”, press release 08-503",
    "url": "https://www.justice.gov/archive/opa/pr/2008/June/08-ag-503.html",
    "dato": "2008-06-05"
   },
   {
    "id": "K2",
    "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)",
+   "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)",
    "url": "https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf",
    "dato": "2013-08-14"
   },
   {
    "id": "K3",
    "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the US Beer Industry», RAND Journal of Economics 46(2), 328–361 (fagfellevurdert)",
+   "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the US Beer Industry”, RAND Journal of Economics 46(2), 328–361 (peer-reviewed)",
    "url": "https://doi.org/10.1111/1756-2171.12092",
    "dato": "2015"
   },
   {
    "id": "K4",
    "tekst": "Miller, N. H. og Weinberg, M. C., «Understanding the Price Effects of the MillerCoors Joint Venture», Econometrica 85(6), 1763–1791 (fagfellevurdert)",
+   "tekstEn": "Miller, N. H. and Weinberg, M. C., “Understanding the Price Effects of the MillerCoors Joint Venture”, Econometrica 85(6), 1763–1791 (peer-reviewed)",
    "url": "https://doi.org/10.3982/ECTA13333",
    "dato": "2017-11"
   }
@@ -320,6 +354,12 @@
   "Andelene er omsetning i dagligvare fra skannerdata, ikke alle salgskanaler.",
   "Resten (8,2 %) er mange små bryggerier, høyst 500 aktører i alt.",
   "Logit med ε 2–4 og utenforandel 2–30 %. Simuleringen er ensidig og fanger ikke samordning, som var funnet i ettertid."
+ ],
+ "antakelserEn": [
+  "National market; regional markets (48 and 39 regions in the studies) are not modelled.",
+  "The shares are grocery sales from scanner data, not all sales channels.",
+  "The rest (8.2%) is many small brewers, at most 500 firms in total.",
+  "Logit with ε 2–4 and outside share 2–30%. The simulation is unilateral and does not capture coordination, which was found afterwards."
  ],
  "datakvalitet": {
   "nb": "DOJ publiserte ingen tall [K1]. Andelene er forskernes anslag fra skannerdata i dagligvare [K2].",

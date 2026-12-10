@@ -1,6 +1,6 @@
 {
  "versjon": 1,
- "generert": "2026-12-10T14:13:33+00:00",
+ "generert": "2026-12-10T20:08:39+00:00",
  "saker": [
   {
    "id": "att-1982",
@@ -20,6 +20,7 @@
    "kindexIEttertid": "traff",
    "kjede": {
     "navn": "Fjernsamband → lokal aksess, USA 1984",
+    "navnEn": "Long distance → local access, US 1984",
     "ledd": 2,
     "aktorer": 4,
     "storsteAndel": 0.901,
@@ -44,6 +45,7 @@
    "kindexIEttertid": "uavklart",
    "kjede": {
     "navn": "Konsummelk Gävle–Stockholm 1990",
+    "navnEn": "Consumer milk Gävle–Stockholm 1990",
     "ledd": 1,
     "aktorer": 2,
     "storsteAndel": 0.9
@@ -67,6 +69,7 @@
    "kindexIEttertid": "uavklart",
    "kjede": {
     "navn": "Gummifôringer i Sverige 1995",
+    "navnEn": "Rubber linings in Sweden 1995",
     "ledd": 1,
     "aktorer": 2,
     "storsteAndel": 0.463,
@@ -91,6 +94,7 @@
    "kindexIEttertid": "uavklart",
    "kjede": {
     "navn": "Ferjer fra Sør- og Østlandet 1996",
+    "navnEn": "Ferries from Southern and Eastern Norway 1996",
     "ledd": 1,
     "aktorer": 5,
     "storsteAndel": 0.4
@@ -115,6 +119,7 @@
    "kindexIEttertid": "uavklart",
    "kjede": {
     "navn": "Pakkereiser Storbritannia 1998",
+    "navnEn": "Package holidays United Kingdom 1998",
     "ledd": 1,
     "aktorer": 7,
     "storsteAndel": 0.307
@@ -138,6 +143,7 @@
    "kindexIEttertid": "traff",
    "kjede": {
     "navn": "Sykehus, Chicago North Shore 1999",
+    "navnEn": "Hospitals, Chicago North Shore 1999",
     "ledd": 1,
     "aktorer": 6,
     "storsteAndel": 0.3448
@@ -161,6 +167,7 @@
    "kindexIEttertid": "uavklart",
    "kjede": {
     "navn": "Operativsystem → nettleser, 1998",
+    "navnEn": "Operating system → browser, 1998",
     "ledd": 2,
     "aktorer": 3,
     "storsteAndel": 0.95
@@ -184,6 +191,7 @@
    "kindexIEttertid": "traff",
    "kjede": {
     "navn": "Norsk innenriksluftfart 2001",
+    "navnEn": "Norwegian domestic aviation 2001",
     "ledd": 1,
     "aktorer": 2,
     "storsteAndel": 0.5,
@@ -209,6 +217,7 @@
    "katalogkjede": "bank",
    "kjede": {
     "navn": "Utlån til personkunder på Østlandet 2002",
+    "navnEn": "Household lending in Eastern Norway 2002",
     "ledd": 1,
     "aktorer": 10,
     "storsteAndel": 0.276
@@ -233,6 +242,7 @@
    "kindexIEttertid": "delvis",
    "kjede": {
     "navn": "Foredlede fjørfeprodukter 2005",
+    "navnEn": "Processed poultry products 2005",
     "ledd": 1,
     "aktorer": 4,
     "storsteAndel": 0.58,
@@ -257,6 +267,7 @@
    "kindexIEttertid": "uavklart",
    "kjede": {
     "navn": "Tørketromler USA 2006",
+    "navnEn": "Dryers USA 2006",
     "ledd": 1,
     "aktorer": 7,
     "storsteAndel": 0.488
@@ -280,6 +291,7 @@
    "kindexIEttertid": "traff",
    "kjede": {
     "navn": "Annonseteknologi 2006",
+    "navnEn": "Ad technology 2006",
     "ledd": 2,
     "aktorer": 5,
     "storsteAndel": 0.45,
@@ -304,6 +316,7 @@
    "kindexIEttertid": "traff",
    "kjede": {
     "navn": "Øl USA 2008",
+    "navnEn": "Beer USA 2008",
     "ledd": 1,
     "aktorer": 9,
     "storsteAndel": 0.3652
@@ -327,6 +340,7 @@
    "kindexIEttertid": "uavklart",
    "kjede": {
     "navn": "Drivstoff Fåvang 2007",
+    "navnEn": "Fuel Fåvang 2007",
     "ledd": 1,
     "aktorer": 2,
     "storsteAndel": 0.55,
@@ -351,6 +365,7 @@
    "kindexIEttertid": "uavklart",
    "kjede": {
     "navn": "Digitale kart → bærbare navigasjonsenheter, EØS 2006",
+    "navnEn": "Digital maps → portable navigation devices, EEA 2006",
     "ledd": 2,
     "aktorer": 7,
     "storsteAndel": 0.6,
@@ -375,6 +390,7 @@
    "kindexIEttertid": "traff",
    "kjede": {
     "navn": "Primærbillettsalg store konsertarenaer USA 2009",
+    "navnEn": "Primary ticketing, major concert venues USA 2009",
     "ledd": 1,
     "aktorer": 2,
     "storsteAndel": 0.66
@@ -399,6 +415,7 @@
    "katalogkjede": "dagligvare",
    "kjede": {
     "navn": "Dagligvare 2012: grossist → kjedegruppe",
+    "navnEn": "Groceries 2012: wholesaler → chain group",
     "ledd": 2,
     "aktorer": 9,
     "storsteAndel": 0.385,
@@ -423,6 +440,7 @@
    "kindexIEttertid": "traff",
    "kjede": {
     "navn": "Treningssentre Stavanger/Sandnes 2012",
+    "navnEn": "Gyms Stavanger/Sandnes 2012",
     "ledd": 1,
     "aktorer": 7,
     "storsteAndel": 0.45,
@@ -448,6 +466,7 @@
    "katalogkjede": "dagligvare",
    "kjede": {
     "navn": "Dagligvare 2013: grossist → kjedegruppe",
+    "navnEn": "Groceries 2013: wholesaler → chain group",
     "ledd": 2,
     "aktorer": 9,
     "storsteAndel": 0.39,
@@ -473,6 +492,7 @@
    "katalogkjede": "mobil",
    "kjede": {
     "navn": "Mobil 2013: sluttbrukermarkedet",
+    "navnEn": "Mobile 2013: the retail market",
     "ledd": 1,
     "aktorer": 3,
     "storsteAndel": 0.517
@@ -497,6 +517,7 @@
    "katalogkjede": "torsk",
    "kjede": {
     "navn": "Torsk 2015: fartøy → kjøper (katalogkjeden)",
+    "navnEn": "Cod 2015: vessel → buyer (the catalogue chain)",
     "ledd": 2,
     "aktorer": 319,
     "storsteAndel": 0.221847
@@ -520,6 +541,7 @@
    "kindexIEttertid": "traff",
    "kjede": {
     "navn": "Dagligvare USA 2017",
+    "navnEn": "Groceries US 2017",
     "ledd": 1,
     "aktorer": 4,
     "storsteAndel": 0.145
@@ -543,6 +565,7 @@
    "kindexIEttertid": "uavklart",
    "kjede": {
     "navn": "Svært høyhastighetstog, EØS og Sveits, 2008–2018",
+    "navnEn": "Very high-speed trains, EEA and Switzerland, 2008–2018",
     "ledd": 1,
     "aktorer": 8,
     "storsteAndel": 0.55,
@@ -567,6 +590,7 @@
    "kindexIEttertid": "uavklart",
    "kjede": {
     "navn": "Søkemotor → tilgangspunkt, USA 2020",
+    "navnEn": "Search engine → access point, US 2020",
     "ledd": 2,
     "aktorer": 9,
     "storsteAndel": 0.892
@@ -590,6 +614,7 @@
    "kindexIEttertid": "traff",
    "kjede": {
     "navn": "Medieovervåking Norge 2023",
+    "navnEn": "Media monitoring Norway 2023",
     "ledd": 1,
     "aktorer": 3,
     "storsteAndel": 0.577,
@@ -615,6 +640,7 @@
    "katalogkjede": "apotek",
    "kjede": {
     "navn": "Salg av reseptfrie legemidler (LUA) i apotek og dagligvare, Norge 2023/2024",
+    "navnEn": "Sales of non-prescription medicines (LUA) in pharmacies and grocery stores, Norway 2023/2024",
     "ledd": 1,
     "aktorer": 6,
     "storsteAndel": 0.221,
@@ -639,6 +665,7 @@
    "kindexIEttertid": "uavklart",
    "kjede": {
     "navn": "Kvartssensorer → retningsboring på norsk sokkel",
+    "navnEn": "Quartz transducers → directional drilling on the Norwegian continental shelf",
     "ledd": 2,
     "aktorer": 4,
     "storsteAndel": 0.95,

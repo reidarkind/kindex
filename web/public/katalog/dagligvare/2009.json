@@ -1,13 +1,17 @@
 {
  "id": "dagligvare",
  "navn": "Dagligvare: leverandør → grossist → kjede",
+ "navnEn": "Groceries: supplier → wholesaler → retail chain",
  "beskrivelse": "Norsk dagligvarehandel på kjedegruppenivå med grossistleddet bundet i siloer. Leverandørleddet er anslått fra regnskapene; grossistleddet er avledet.",
+ "beskrivelseEn": "Norwegian grocery retail at chain-group level with the wholesale stage tied in silos. The supplier stage is estimated from the accounts; the wholesale stage is derived.",
  "aar": 2009,
  "ledd": [
   {
    "id": "leverandor",
    "navn": "Leverandør",
+   "navnEn": "Supplier",
    "marked": "Salg fra leverandører (produsenter og importører) til dagligvarekjedene i Norge, i innkjøpspris. Andelene er anslått fra regnskapene",
+   "markedEn": "Sales from suppliers (manufacturers and importers) to the grocery chains in Norway, at purchase prices. The shares are estimated from the accounts",
    "aktorer": [
     {
      "id": "tine",
@@ -16,9 +20,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "TINE årsrapport 2017: Tine (konsern), sum driftsinntekter",
+      "tekstEn": "TINE årsrapport 2017 (annual report): Tine (konsern), sum driftsinntekter",
       "url": "https://www.tine.no/presserom/_/attachment/download/7d7ddcac-c0c6-4e54-a666-b6817adb6552:b8c7921bdfe40d962e6f969442a8e19b1cbbdac8/TINE%20arsrapport%202017_HELE_lav.pdf",
       "dato": "2013",
-      "merknad": "ANSLAG. Andel = omsetning 20429,0 mill. kr. × Norgesandel 0,785 (Tine 2016: salg ferdigvarer Norge 17 727,8 / driftsinntekter konsern 22 569 mill. kr). × dagligvareandel 0,80 / marked i innkjøpspris 107454 mill. kr (Melding Coop/ICA 2014, tabell 4 (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2013, fordi regnskap for 2009 mangler. Merknad til kildetallet: Inkl. Tine Internasjonal (Norseland, Wernersson m.m.) – ikke kun Norge."
+      "merknad": "ANSLAG. Andel = omsetning 20429,0 mill. kr. × Norgesandel 0,785 (Tine 2016: salg ferdigvarer Norge 17 727,8 / driftsinntekter konsern 22 569 mill. kr). × dagligvareandel 0,80 / marked i innkjøpspris 107454 mill. kr (Melding Coop/ICA 2014, tabell 4 (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2013, fordi regnskap for 2009 mangler. Merknad til kildetallet: Inkl. Tine Internasjonal (Norseland, Wernersson m.m.) – ikke kun Norge.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 20,429.0m. × Norway share 0.785 (Tine 2016: sales of finished goods in Norway 17,727.8 / group operating revenue NOK 22,569m). × grocery share 0.80 / market at purchase prices NOK 107,454m (Notification Coop/ICA 2014, table 4 (NOK m excl. VAT) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2013, because the accounts for 2009 are missing. Note on the source figure: Incl. Tine Internasjonal (Norseland, Wernersson etc.) – not only Norway."
      }
     },
     {
@@ -28,21 +34,26 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Nortura annual report 2019: Nortura (konsern), sum driftsinntekter",
+      "tekstEn": "Nortura annual report 2019: Nortura (konsern), sum driftsinntekter",
       "url": "https://www.nortura.no/attachments/Annual-report/Nortura_annual_report_2019.pdf",
       "dato": "2018",
-      "merknad": "ANSLAG. Andel = omsetning 23449,3 mill. kr. × Norgesandel 0,690 (Nortura 2019–2022: linjen «dagligvare, storhusholdning, KBS og industrisalg» / driftsinntekter konsern, snitt 0,69 (0,68–0,70)). × dagligvareandel 0,80 / marked i innkjøpspris 123245 mill. kr (Dagligvarefasiten 2019, 'Netto omsetning' (søylediagram, s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2018, fordi regnskap for 2009 mangler. Merknad til kildetallet: Inkl. eksport/internasjonal handel. Morselskap 2018: 18 923,8."
+      "merknad": "ANSLAG. Andel = omsetning 23449,3 mill. kr. × Norgesandel 0,690 (Nortura 2019–2022: linjen «dagligvare, storhusholdning, KBS og industrisalg» / driftsinntekter konsern, snitt 0,69 (0,68–0,70)). × dagligvareandel 0,80 / marked i innkjøpspris 123245 mill. kr (Dagligvarefasiten 2019, 'Netto omsetning' (søylediagram, s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2018, fordi regnskap for 2009 mangler. Merknad til kildetallet: Inkl. eksport/internasjonal handel. Morselskap 2018: 18 923,8.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 23,449.3m. × Norway share 0.690 (Nortura 2019–2022: the line “dagligvare, storhusholdning, KBS og industrisalg” / group operating revenue, average 0.69 (0.68–0.70)). × grocery share 0.80 / market at purchase prices NOK 123,245m (Dagligvarefasiten 2019, “Netto omsetning” (bar chart, p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2018, because the accounts for 2009 are missing. Note on the source figure: Incl. exports/international trade. Parent company 2018: 18,923.8."
      }
     },
     {
      "id": "orkla",
      "navn": "Orkla (Orkla Foods Norge og Orkla Snacks Norge)",
+     "navnEn": "Orkla (Orkla Foods Norge and Orkla Snacks Norge)",
      "andel": 0.034235,
      "anslatt": true,
      "kilde": {
       "tekst": "Regnskap for Orkla Foods Norge AS, Orkla Snacks Norge AS (tidl. Orkla Confectionery & Snacks Norge AS)",
+      "tekstEn": "Accounts for Orkla Foods Norge AS, Orkla Snacks Norge AS (tidl. Orkla Confectionery & Snacks Norge AS)",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/916170858/2011",
       "dato": "2011",
-      "merknad": "ANSLAG. Andel = omsetning 4254,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 99426 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2011, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent) | Tidl. Orkla Confectionery & Snacks Norge AS, nå Orkla Snacks Norge AS, nivåhopp 2013 (omorganisering, ikke verifisert); visuelt kontrollert, Stabburet AS | Stabburet AS t.o.m. 2012, Orkla Foods Norge AS fra 2013 (nivåhopp 2013 ved sammenslåing)."
+      "merknad": "ANSLAG. Andel = omsetning 4254,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 99426 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2011, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent) | Tidl. Orkla Confectionery & Snacks Norge AS, nå Orkla Snacks Norge AS, nivåhopp 2013 (omorganisering, ikke verifisert); visuelt kontrollert, Stabburet AS | Stabburet AS t.o.m. 2012, Orkla Foods Norge AS fra 2013 (nivåhopp 2013 ved sammenslåing).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 4,254.8m. × grocery share 0.80 / market at purchase prices NOK 99,426m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2011, because the accounts for 2009 are missing. Note on the source figure: OCR: total = sales + other (OCR consistent) | Formerly Orkla Confectionery & Snacks Norge AS, now Orkla Snacks Norge AS, level jump in 2013 (reorganisation, not verified); visually checked, Stabburet AS | Stabburet AS up to 2012, Orkla Foods Norge AS from 2013 (level jump in 2013 on merger)."
      }
     },
     {
@@ -52,9 +63,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2011 (kopi) fra Regnskapsregisteret: Bama Dagligvare AS",
+      "tekstEn": "Annual accounts 2011 (copy) from Regnskapsregisteret: Bama Dagligvare AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/995518015/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 2755,9 mill. kr. × dagligvareandel 1,00 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: UTLEDET: 2 755 522 832 + 411 417 lest fra bilde | Nivåhopp 2020 (omorganisering i Bama, ikke undersøkt)."
+      "merknad": "ANSLAG. Andel = omsetning 2755,9 mill. kr. × dagligvareandel 1,00 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: UTLEDET: 2 755 522 832 + 411 417 lest fra bilde | Nivåhopp 2020 (omorganisering i Bama, ikke undersøkt).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 2,755.9m. × grocery share 1.00 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: DERIVED: 2,755,522,832 + 411,417 read from image | Level jump 2020 (reorganisation in Bama, not investigated)."
      }
     },
     {
@@ -64,9 +77,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2011 (kopi) fra Regnskapsregisteret: Ringnes AS",
+      "tekstEn": "Annual accounts 2011 (copy) from Regnskapsregisteret: Ringnes AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/914670705/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 2960,4 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: visuelt kontrollert | Ingen særavgiftslinje i resultatregnskapet – trolig brutto inkl. avgifter (ikke verifisert), ikke direkte sammenlignbar med Hansa Borg."
+      "merknad": "ANSLAG. Andel = omsetning 2960,4 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: visuelt kontrollert | Ingen særavgiftslinje i resultatregnskapet – trolig brutto inkl. avgifter (ikke verifisert), ikke direkte sammenlignbar med Hansa Borg.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 2,960.4m. × grocery share 0.80 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: visually checked | No excise duty line in the income statement – probably gross incl. duties (not verified), not directly comparable with Hansa Borg."
      }
     },
     {
@@ -76,9 +91,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2011 (kopi) fra Regnskapsregisteret: Coca-Cola Europacific Partners Norge AS",
+      "tekstEn": "Annual accounts 2011 (copy) from Regnskapsregisteret: Coca-Cola Europacific Partners Norge AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/976388097/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 2318,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: visuelt kontrollert."
+      "merknad": "ANSLAG. Andel = omsetning 2318,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: visuelt kontrollert.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 2,318.7m. × grocery share 0.80 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: visually checked."
      }
     },
     {
@@ -88,9 +105,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2011 (kopi) fra Regnskapsregisteret: Mondelez Norge AS",
+      "tekstEn": "Annual accounts 2011 (copy) from Regnskapsregisteret: Mondelez Norge AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/957720323/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 1767,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: visuelt kontrollert, Kraft Foods Norge AS | Het Kraft Foods Norge AS t.o.m. 2011/12 (Freia)."
+      "merknad": "ANSLAG. Andel = omsetning 1767,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: visuelt kontrollert, Kraft Foods Norge AS | Het Kraft Foods Norge AS t.o.m. 2011/12 (Freia).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,767.8m. × grocery share 0.80 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: visually checked, Kraft Foods Norge AS | Named Kraft Foods Norge AS up to 2011/12 (Freia)."
      }
     },
     {
@@ -100,9 +119,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2011 (kopi) fra Regnskapsregisteret, OCR: Grilstad AS",
+      "tekstEn": "Annual accounts 2011 (copy) from Regnskapsregisteret, OCR: Grilstad AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/937070632/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 1665,0 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent)."
+      "merknad": "ANSLAG. Andel = omsetning 1665,0 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,665.0m. × grocery share 0.80 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: OCR: total = sales + other (OCR consistent)."
      }
     },
     {
@@ -112,9 +133,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2018 (kopi) fra Regnskapsregisteret, OCR: Mills AS",
+      "tekstEn": "Annual accounts 2018 (copy) from Regnskapsregisteret, OCR: Mills AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/916987110/2018",
       "dato": "2017",
-      "merknad": "ANSLAG. Andel = omsetning 2057,2 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 119932 mill. kr (Dagligvarefasiten 2018, 'Netto omsetning' (søylediagram, s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2017, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent) | Mills AS uten drift i 2016, virksomheten (tidl. Mills DA) i Mills AS fra 2017."
+      "merknad": "ANSLAG. Andel = omsetning 2057,2 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 119932 mill. kr (Dagligvarefasiten 2018, 'Netto omsetning' (søylediagram, s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2017, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent) | Mills AS uten drift i 2016, virksomheten (tidl. Mills DA) i Mills AS fra 2017.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 2,057.2m. × grocery share 0.80 / market at purchase prices NOK 119,932m (Dagligvarefasiten 2018, “Netto omsetning” (bar chart, p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2017, because the accounts for 2009 are missing. Note on the source figure: OCR: total = sales + other (OCR consistent) | Mills AS had no operations in 2016; the business (formerly Mills DA) is in Mills AS from 2017."
      }
     },
     {
@@ -124,21 +147,26 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2011 (kopi) fra Regnskapsregisteret, OCR: AS Nestlé Norge",
+      "tekstEn": "Annual accounts 2011 (copy) from Regnskapsregisteret, OCR: AS Nestlé Norge",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/814576612/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 1265,9 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent)."
+      "merknad": "ANSLAG. Andel = omsetning 1265,9 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,265.9m. × grocery share 0.80 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: OCR: total = sales + other (OCR consistent)."
      }
     },
     {
      "id": "kavli",
      "navn": "Kavli (O. Kavli og Q-Meieriene)",
+     "navnEn": "Kavli (O. Kavli and Q-Meieriene)",
      "andel": 0.010109,
      "anslatt": true,
      "kilde": {
       "tekst": "Regnskap for O. Kavli AS, Q-Meieriene AS",
+      "tekstEn": "Accounts for O. Kavli AS, Q-Meieriene AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/971142138/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 1208,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent); visuelt kontrollert."
+      "merknad": "ANSLAG. Andel = omsetning 1208,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent); visuelt kontrollert.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,208.5m. × grocery share 0.80 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: OCR: total = sales + other (OCR consistent); visually checked."
      }
     },
     {
@@ -148,9 +176,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2011 (kopi) fra Regnskapsregisteret: Hansa Borg AS",
+      "tekstEn": "Annual accounts 2011 (copy) from Regnskapsregisteret: Hansa Borg AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/876862522/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 1166,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: visuelt kontrollert (TNOK i kilden) | Driftsinntekter er NETTO etter særavgifter til staten (brutto salgsinntekt ca. 2.3–3.1 mrd)."
+      "merknad": "ANSLAG. Andel = omsetning 1166,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: visuelt kontrollert (TNOK i kilden) | Driftsinntekter er NETTO etter særavgifter til staten (brutto salgsinntekt ca. 2.3–3.1 mrd).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,166.8m. × grocery share 0.80 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: visually checked (NOK thousand in the source) | Operating revenue is NET of excise duties to the state (gross sales revenue about NOK 2.3–3.1bn)."
      }
     },
     {
@@ -160,21 +190,26 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2011 (kopi) fra Regnskapsregisteret, OCR: Norgesmøllene AS",
+      "tekstEn": "Annual accounts 2011 (copy) from Regnskapsregisteret, OCR: Norgesmøllene AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/885719422/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 1082,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent)."
+      "merknad": "ANSLAG. Andel = omsetning 1082,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,082.7m. × grocery share 0.80 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: OCR: total = sales + other (OCR consistent)."
      }
     },
     {
      "id": "coop-industri",
      "navn": "Coop industri (Goman, Røra, Coop Norge Industri)",
+     "navnEn": "Coop manufacturing (Goman, Røra, Coop Norge Industri)",
      "andel": 0.008953,
      "anslatt": true,
      "kilde": {
       "tekst": "Regnskap for A/S Røra Fabrikker, Coop Norge Industri AS, Goman AS",
+      "tekstEn": "Accounts for A/S Røra Fabrikker, Coop Norge Industri AS, Goman AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/863948592",
       "dato": "2023",
-      "merknad": "ANSLAG. Andel = omsetning 1684,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2023, fordi regnskap for 2009 mangler. Merknad til kildetallet: Eid av Coop."
+      "merknad": "ANSLAG. Andel = omsetning 1684,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 150513 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2023, fordi regnskap for 2009 mangler. Merknad til kildetallet: Eid av Coop.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 1,684.5m. × grocery share 0.80 / market at purchase prices NOK 150,513m (Dagligvarefasiten 2026, “Tradisjonell dagligvare - Nettoomsetning” (p. 1) (NOK m excl. VAT) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2023, because the accounts for 2009 are missing. Note on the source figure: Owned by Coop."
      },
      "konsern": "Coop"
     },
@@ -185,9 +220,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2011 (kopi) fra Regnskapsregisteret, OCR: Synnøve Finden AS",
+      "tekstEn": "Annual accounts 2011 (copy) from Regnskapsregisteret, OCR: Synnøve Finden AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/875778722/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 956,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent)."
+      "merknad": "ANSLAG. Andel = omsetning 956,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 956.7m. × grocery share 0.80 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: OCR: total = sales + other (OCR consistent)."
      }
     },
     {
@@ -197,9 +234,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2012 (kopi) fra Regnskapsregisteret, OCR: Bakehuset AS",
+      "tekstEn": "Annual accounts 2012 (copy) from Regnskapsregisteret, OCR: Bakehuset AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/914183332/2012",
       "dato": "2011",
-      "merknad": "ANSLAG. Andel = omsetning 945,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 99426 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2011, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent)."
+      "merknad": "ANSLAG. Andel = omsetning 945,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 99426 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2011, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 945.5m. × grocery share 0.80 / market at purchase prices NOK 99,426m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2011, because the accounts for 2009 are missing. Note on the source figure: OCR: total = sales + other (OCR consistent)."
      }
     },
     {
@@ -209,9 +248,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2011 (kopi) fra Regnskapsregisteret, OCR: Diplom-Is AS",
+      "tekstEn": "Annual accounts 2011 (copy) from Regnskapsregisteret, OCR: Diplom-Is AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/984460198/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 903,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent)."
+      "merknad": "ANSLAG. Andel = omsetning 903,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 903.5m. × grocery share 0.80 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: OCR: total = sales + other (OCR consistent)."
      }
     },
     {
@@ -221,9 +262,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2011 (kopi) fra Regnskapsregisteret: Norsk Kylling AS",
+      "tekstEn": "Annual accounts 2011 (copy) from Regnskapsregisteret: Norsk Kylling AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/980411133/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 833,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: UTLEDET: 833 403 518 + 133 913 lest fra bilde."
+      "merknad": "ANSLAG. Andel = omsetning 833,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: UTLEDET: 833 403 518 + 133 913 lest fra bilde.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 833.5m. × grocery share 0.80 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: DERIVED: 833,403,518 + 133,913 read from image."
      }
     },
     {
@@ -233,9 +276,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2011 (kopi) fra Regnskapsregisteret: Joh. Johannson Kaffe AS",
+      "tekstEn": "Annual accounts 2011 (copy) from Regnskapsregisteret: Joh. Johannson Kaffe AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/913283805/2011",
       "dato": "2010",
-      "merknad": "ANSLAG. Andel = omsetning 666,9 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: visuelt kontrollert."
+      "merknad": "ANSLAG. Andel = omsetning 666,9 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 95640 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2010, fordi regnskap for 2009 mangler. Merknad til kildetallet: visuelt kontrollert.",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 666.9m. × grocery share 0.80 / market at purchase prices NOK 95,640m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2010, because the accounts for 2009 are missing. Note on the source figure: visually checked."
      },
      "konsern": "NorgesGruppen"
     },
@@ -246,9 +291,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Årsregnskap 2012 (kopi) fra Regnskapsregisteret, OCR: Hennig-Olsen Is AS",
+      "tekstEn": "Annual accounts 2012 (copy) from Regnskapsregisteret, OCR: Hennig-Olsen Is AS",
       "url": "https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/987094753/2012",
       "dato": "2011",
-      "merknad": "ANSLAG. Andel = omsetning 674,9 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 99426 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2011, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent)."
+      "merknad": "ANSLAG. Andel = omsetning 674,9 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 99426 mill. kr (interpolert geometrisk mellom 2008 og 2013 (anslag) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2011, fordi regnskap for 2009 mangler. Merknad til kildetallet: OCR: sum = salg + annen (OCR konsistent).",
+      "merknadEn": "ESTIMATE. Share = revenue NOK 674.9m. × grocery share 0.80 / market at purchase prices NOK 99,426m (interpolated geometrically between 2008 and 2013 (estimate) × (1 − gross margin 0.30)). HELD CONSTANT: the share is from 2011, because the accounts for 2009 are missing. Note on the source figure: OCR: total = sales + other (OCR consistent)."
      }
     }
    ],
@@ -259,16 +306,20 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "ANSLAG fra leverandørenes regnskap (data/dagligvare_leverandorer.csv); nevner: markedet eks. mva. × (1 − kjedenes bruttomargin)",
+    "tekstEn": "ESTIMATE from the suppliers’ accounts (data/dagligvare_leverandorer.csv); denominator: the market excl. VAT × (1 − the chains’ gross margin)",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2024/01/Konkurransetilsynets-dagligvarerapport-2023.pdf",
     "dato": "2009",
-    "merknad": "Bruttomargin 0,30 som i Konkurransetilsynets dagligvarerapport 2023, fotnote 31. Tak på antall aktører: 1 414 registrerte bedrifter i matindustrien i 2008 (NOU 2011:4, kap. 3.5, s. 43)."
+    "merknad": "Bruttomargin 0,30 som i Konkurransetilsynets dagligvarerapport 2023, fotnote 31. Tak på antall aktører: 1 414 registrerte bedrifter i matindustrien i 2008 (NOU 2011:4, kap. 3.5, s. 43).",
+    "merknadEn": "Gross margin 0.30 as in the grocery report 2023 of Konkurransetilsynet (Norwegian Competition Authority), footnote 31. Cap on the number of firms: 1,414 registered companies in the food industry in 2008 (NOU 2011:4, ch. 3.5, p. 43)."
    },
    "markedsstorrelseMnok": 91997.0
   },
   {
    "id": "grossist",
    "navn": "Grossist",
+   "navnEn": "Wholesaler",
    "marked": "Grossistleddet for dagligvarer til butikk, Norge",
+   "markedEn": "The wholesale stage for groceries to shops, Norway",
    "aktorer": [
     {
      "id": "asko",
@@ -278,9 +329,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Avledet fra kjedeandelene og silostrukturen",
+      "tekstEn": "Derived from the chain shares and the silo structure",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2009",
-      "merknad": "Anslag: grossistens andel = egen kjedes andel + Bunnpris. Ingen kilde oppgir grossistandeler i dagligvare."
+      "merknad": "Anslag: grossistens andel = egen kjedes andel + Bunnpris. Ingen kilde oppgir grossistandeler i dagligvare.",
+      "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share + Bunnpris. No source gives wholesaler shares in groceries."
      }
     },
     {
@@ -291,9 +344,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Avledet fra kjedeandelene og silostrukturen",
+      "tekstEn": "Derived from the chain shares and the silo structure",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2009",
-      "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+      "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare.",
+      "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share. No source gives wholesaler shares in groceries."
      }
     },
     {
@@ -304,22 +359,27 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Avledet fra kjedeandelene og silostrukturen",
+      "tekstEn": "Derived from the chain shares and the silo structure",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2009",
-      "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+      "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare.",
+      "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share. No source gives wholesaler shares in groceries."
      }
     },
     {
      "id": "ica-grossist",
      "navn": "ICA Norge (grossist)",
+     "navnEn": "ICA Norge (wholesaler)",
      "andel": 0.157,
      "konsern": "ICA",
      "anslatt": true,
      "kilde": {
       "tekst": "Avledet fra kjedeandelene og silostrukturen",
+      "tekstEn": "Derived from the chain shares and the silo structure",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2009",
-      "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare."
+      "merknad": "Anslag: grossistens andel = egen kjedes andel. Ingen kilde oppgir grossistandeler i dagligvare.",
+      "merknadEn": "Estimate: the wholesaler’s share = its own chain’s share. No source gives wholesaler shares in groceries."
      }
     }
    ],
@@ -329,15 +389,19 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "ANTAKELSE: avledet fra kjedeandelene (silostrukturen), ikke målt",
+    "tekstEn": "ASSUMPTION: derived from the chain shares (the silo structure), not measured",
     "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
     "dato": "2009",
-    "merknad": "Grossistens andel = egen kjedegruppes andel (+ Bunnpris for ASKO)."
+    "merknad": "Grossistens andel = egen kjedegruppes andel (+ Bunnpris for ASKO).",
+    "merknadEn": "The wholesaler’s share = its own chain group’s share (+ Bunnpris for ASKO)."
    }
   },
   {
    "id": "kjede",
    "navn": "Kjedegruppe (detalj)",
+   "navnEn": "Chain group (retail)",
    "marked": "Dagligvarehandel i butikk, Norge, kjedegruppenivå",
+   "markedEn": "Grocery retail in shops, Norway, chain-group level",
    "aktorer": [
     {
      "id": "ng",
@@ -345,6 +409,7 @@
      "andel": 0.363,
      "kilde": {
       "tekst": "Melding Coop/ICA 2014, tabell 4 (Nielsen)",
+      "tekstEn": "Notification Coop/ICA 2014, table 4 (Nielsen)",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
       "dato": "2009"
      },
@@ -356,6 +421,7 @@
      "andel": 0.24,
      "kilde": {
       "tekst": "Melding Coop/ICA 2014, tabell 4 (Nielsen)",
+      "tekstEn": "Notification Coop/ICA 2014, table 4 (Nielsen)",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
       "dato": "2009"
      },
@@ -367,6 +433,7 @@
      "andel": 0.203,
      "kilde": {
       "tekst": "Melding Coop/ICA 2014, tabell 4 (Nielsen)",
+      "tekstEn": "Notification Coop/ICA 2014, table 4 (Nielsen)",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
       "dato": "2009"
      },
@@ -378,6 +445,7 @@
      "andel": 0.157,
      "kilde": {
       "tekst": "Melding Coop/ICA 2014, tabell 4 (Nielsen)",
+      "tekstEn": "Notification Coop/ICA 2014, table 4 (Nielsen)",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
       "dato": "2009"
      },
@@ -389,6 +457,7 @@
      "andel": 0.037,
      "kilde": {
       "tekst": "Melding Coop/ICA 2014, tabell 4 (Nielsen)",
+      "tekstEn": "Notification Coop/ICA 2014, table 4 (Nielsen)",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
       "dato": "2009"
      }
@@ -411,6 +480,7 @@
    },
    "kilde": {
     "tekst": "Se kilde per aktør",
+    "tekstEn": "See the source for each firm",
     "dato": "2009"
    }
   }
@@ -426,6 +496,7 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Joh. Johannson Kaffe er heleid av NorgesGruppen (SØA R15-2023, kap. 7); eid hele perioden (antakelse for årene før 2022)",
+      "tekstEn": "Joh. Johannson Kaffe is wholly owned by NorgesGruppen (SØA R15-2023, ch. 7); owned throughout the period (an assumption for the years before 2022)",
       "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
       "dato": "2009"
      }
@@ -437,6 +508,7 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Coop eier Coop Norge Industri, Goman og Røra Fabrikker (SØA R15-2023, figur 8.2; NOU 2011:4 særskilt vedlegg 11, s. 67 for Goman i 2010); eid hele perioden (antakelse)",
+      "tekstEn": "Coop owns Coop Norge Industri, Goman and Røra Fabrikker (SØA R15-2023, figure 8.2; NOU 2011:4 special annex 11, p. 67 for Goman in 2010); owned throughout the period (an assumption)",
       "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
       "dato": "2009"
      }
@@ -453,9 +525,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -465,9 +539,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -477,9 +553,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -489,9 +567,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -501,9 +581,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -513,9 +595,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -525,9 +609,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -537,9 +623,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -549,9 +637,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -561,9 +651,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -573,9 +665,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -585,9 +679,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -597,9 +693,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -609,9 +707,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -621,9 +721,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -633,9 +735,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -645,9 +749,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     },
     {
@@ -657,9 +763,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Menon for Virke (2018), vedlegg, avsnitt 2.1.2 Grossistleddet, s. 10–11",
+      "tekstEn": "Menon for Virke (2018), annex, section 2.1.2 Grossistleddet, pp. 10–11",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
       "dato": "2018",
-      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»"
+      "merknad": "«grossistleddet i Norge [er] en integrert del av paraplyorganisasjonene … Coop Norge kun leverer varer til egne butikker»",
+      "merknadEn": "“the wholesale stage in Norway [is] an integrated part of the umbrella organisations … Coop Norge only supplies goods to its own shops”"
      }
     }
    ]
@@ -668,26 +776,32 @@
  "kilder": [
   {
    "tekst": "Melding Coop/ICA 2014, tabell 4 (Nielsen)",
+   "tekstEn": "Notification Coop/ICA 2014, table 4 (Nielsen)",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf",
    "dato": "2014"
   },
   {
    "tekst": "Nielsen, pressenotat «Kjedenes markedsandeler, Dagligvarerapporten 2009» (19.3.2009), s. 2–3",
+   "tekstEn": "Nielsen, press note “Kjedenes markedsandeler, Dagligvarerapporten 2009” (19 March 2009), pp. 2–3",
    "url": "https://www.norgesgruppen.no/globalassets/nyhetsarkiv/dagligvarerapporten_132520a.pdf",
    "dato": "2009-03-19",
-   "merknad": "Andeler 2005–2008 og totalomsetning. Ingen lisens oppgitt; Nielsen ber om kildeangivelse."
+   "merknad": "Andeler 2005–2008 og totalomsetning. Ingen lisens oppgitt; Nielsen ber om kildeangivelse.",
+   "merknadEn": "Shares 2005–2008 and total revenue. No licence stated; Nielsen asks for attribution."
   },
   {
    "tekst": "NIQ/Nielsen, Dagligvarefasiten 2015–2022",
+   "tekstEn": "NIQ/Nielsen, Dagligvarefasiten 2015–2022",
    "url": "https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202022.pdf"
   },
   {
    "tekst": "Konkurransetilsynet, Dagligvarerapport 2025",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), Dagligvarerapport 2025",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2026/04/Dagligvarerapport-2025.pdf",
    "dato": "2026-04"
   },
   {
    "tekst": "Menon for Virke (2018), vedlegg om dagligvaremarkedet",
+   "tekstEn": "Menon for Virke (2018), annex on the grocery market",
    "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
    "dato": "2018"
   }
@@ -705,5 +819,19 @@
   "Kontroll av nivået: Konkurransetilsynet anslår at varene fra 16 store merkevareleverandører utgjør om lag 30 % av kjedenes innkjøp i 2022 (dagligvarerapport 2023, s. 19–20). NOU 2011:4, særskilt vedlegg 12, viser at konsentrasjonen innen varegruppene er mye høyere (CR3 over 80 % i de fleste, HHI 1 800–7 700 i 2008–2010); leverandørleddet her er alle varegrupper samlet og ikke et relevant marked i konkurranserettslig forstand. Følsomheten står i docs/05_datakilder.md.",
   "HOLDT KONSTANT i år (regnskap mangler; andelen er fra nærmeste år med regnskap): Tine (2013); Nortura (2018); Orkla (Orkla Foods Norge og Orkla Snacks Norge) (2011); Coca-Cola Europacific Partners Norge (2010); Ringnes (Carlsberg) (2010); Mondelez Norge (Freia) (2010); Mills (2017); Kavli (O. Kavli og Q-Meieriene) (2010); Synnøve Finden (2010); Hansa Borg (2010); Nestlé Norge (2010); Grilstad (2010); Diplom-Is (2010); Hennig-Olsen Is (2011); Norgesmøllene (2010); Bama (Bama Dagligvare) (2010); Norsk Kylling (2010); Bakehuset (2011); Joh. Johannson Kaffe (2010); Coop industri (Goman, Røra, Coop Norge Industri) (2023).",
   "Markedet eks. mva. i 2009 er interpolert geometrisk mellom 2008 og 2013 (anslag)."
+ ],
+ "antakelserEn": [
+  "The shares are revenue shares at chain-group level, not volume.",
+  "Choice of series: 2004 and 2009–2013 from the Nielsen table in the Coop/ICA notification; 2005–2008 from Nielsen’s press note on Dagligvarerapporten 2009 (same source, Nielsen Dagligvareregister; checked against figure 3.6 in NOU 2011:4, deviation at most 0.2 percentage points); 2014–2021 from NIQ/Nielsen Dagligvarefasiten (traditional groceries); 2022–2025 from the own figures of Konkurransetilsynet (Norwegian Competition Authority) (physical store sales in the four chains). For 2022–2023 NIQ and the authority differ by at most 0.2 percentage points. The series have different definitions, so small jumps at 2014 and 2022 may be breaks in definition.",
+  "“Øvrige” (others) is not included as a firm; the rest is coverage below 1 with an atomistic residual. From 2020 the sources cover only the four chain groups.",
+  "ASSUMPTION: the wholesale stage is derived, not measured: each chain group owns its wholesaler (ASKO, Coop Norge Handel, Rema Distribusjon, ICA Norge), and the wholesaler’s share is set equal to its own chain’s share. Bunnpris has a purchasing agreement with ASKO (Dagligvarerapport 2025, p. 15) and is added to ASKO in all years, as in the Coop/ICA case.",
+  "Access: wholesaler → another chain group is closed (ownership tie). Bunnpris can buy from ASKO and Rema Distribusjon (open links, because Bunnpris has switched between them), not from Coop (supplies only its own shops) or ICA (an assumption).",
+  "Form of competition: the chain stage is logit with a chain-choice elasticity ε 2–4 (central 2.5) and outside share S₀ 2–30% (central 10%) as in the Coop/ICA case (docs/caser/Coop-ICA_K-analyse.md, table ch. 3 and ch. 11). The field parameter holds ε, not α. The wholesale stage is unknown.",
+  "ESTIMATE: the supplier stage is not observed (NielsenIQ’s supplier shares are not open). The share of each of the largest suppliers is the revenue from the accounts (Regnskapsregisteret, annual reports) × a grocery share of 0.80 (range 0.65–0.95; the rest is assumed to go to catering, industry and exports; Bama Dagligvare 1.0), divided by the market at purchase prices: the grocery market excl. VAT × (1 − gross margin 0.30). The gross margin of 30% is the own assumption of Konkurransetilsynet (Norwegian Competition Authority) (grocery report 2023, footnote 31); SSB (Statistics Norway) table 12938 gives 23–27% for shops and wholesalers together (range 0.23–0.30). Group revenue for Tine (2013–2015) and Nortura (2018, 2023–2025) is scaled to Norway with the share in years where both figures exist. Revenue 2010–2022 is mainly read with OCR from scanned annual accounts (Regnskapsregisteret); the check status of each figure is in data/dagligvare_leverandorer.csv.",
+  "The rest (coverage 0.464) is unobserved: smaller suppliers, importers and the chains’ own imports. Residual assumption som_observert with cap N = 1,414 (1,414 registered companies in the food industry in 2008 (NOU 2011:4, ch. 3.5, p. 43)). Som_observert (distributed like the observed) spreads the rest like the largest suppliers and probably gives too low entropy; atomistic with cap N gives an upper bound (N equally sized suppliers). The true value probably lies in between; the interval is shown.",
+  "Access supplier → wholesaler: open, except ownership ties and exclusive agreements. Norsk Kylling (Reitan from 2011) is closed to all but Rema Distribusjon. Bakehuset (NorgesGruppen from 2011), Joh. Johannson Kaffe (NorgesGruppen) and Coop’s manufacturing (Goman, Røra, Coop Norge Industri) have a marked ownership tie to their own wholesaler, but the links to the others are open. Nordfjord Kjøtt (2023–2025) supplies only Rema (exclusive agreement). Private labels (EMV, 24.5% of revenue in 2023–2025 according to Konkurransetilsynet) are mainly made by independent suppliers and are not counted as integration; Unil (NorgesGruppen’s private-label company) is left out so as not to count the same goods twice. Bama (NorgesGruppen 46%, Reitan 20%) is not controlled by any chain and has no tie.",
+  "Check of the level: Konkurransetilsynet estimates that the goods from 16 large brand suppliers make up about 30% of the chains’ purchases in 2022 (grocery report 2023, pp. 19–20). NOU 2011:4, special annex 12, shows that concentration within the product groups is much higher (CR3 above 80% in most, HHI 1,800–7,700 in 2008–2010); the supplier stage here is all product groups together and not a relevant market in the competition-law sense. The sensitivity is described in docs/05_datakilder.md.",
+  "HELD CONSTANT this year (accounts missing; the share is from the nearest year with accounts): Tine (2013); Nortura (2018); Orkla (Orkla Foods Norge and Orkla Snacks Norge) (2011); Coca-Cola Europacific Partners Norge (2010); Ringnes (Carlsberg) (2010); Mondelez Norge (Freia) (2010); Mills (2017); Kavli (O. Kavli and Q-Meieriene) (2010); Synnøve Finden (2010); Hansa Borg (2010); Nestlé Norge (2010); Grilstad (2010); Diplom-Is (2010); Hennig-Olsen Is (2011); Norgesmøllene (2010); Bama (Bama Dagligvare) (2010); Norsk Kylling (2010); Bakehuset (2011); Joh. Johannson Kaffe (2010); Coop manufacturing (Goman, Røra, Coop Norge Industri) (2023).",
+  "The market excl. VAT in 2009 is interpolated geometrically between 2008 and 2013 (estimate)."
  ]
 }

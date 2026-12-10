@@ -4,8 +4,8 @@
  * kjøper gjennom grossisten den har innkjøpssamarbeid med (Rema 1000 fra januar 2012 til og med 2016,
  * NorgesGruppen/ASKO før og etter), oppgitt med `bunnprisGrossist`.
  */
-import type { Aktor, Kilde, Kjede, Tilgang } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, ref } from '../hjelp.js';
+import type { Aktor, Kilde, Kjede, Tilgang, Tospraklig } from '../../../motor/src/modell.js';
+import { LOGIT_EPS, S0_STANDARD, ref, to } from '../hjelp.js';
 
 export interface Kjedeandeler {
   ng: number;
@@ -22,20 +22,22 @@ export function dagligvarekjede(
   aar: number,
   s: Kjedeandeler,
   andelskilde: Kilde,
-  andelsmerknad: string,
+  andelsmerknad: Tospraklig,
   silokilde: Kilde,
   bunnprisGrossist: BunnprisGrossist,
   bunnpriskilde: Kilde,
   markedsstorrelseMnok?: number,
 ): Kjede {
   const sum = s.ng + s.coop + s.rema + s.ica + s.bunnpris;
-  const avledet = (merknad: string, kilde: Kilde = silokilde): Kilde => ref(kilde, `Anslag: ${merknad} Ingen kilde oppgir grossistandeler i dagligvare.`);
+  const avledet = (m: Tospraklig, kilde: Kilde = silokilde): Kilde =>
+    ref(kilde, to(`Anslag: ${m.nb} Ingen kilde oppgir grossistandeler i dagligvare.`, `Estimate: ${m.en} No source gives wholesaler shares in groceries.`));
+  const egenAndel = to('grossistens andel = egen kjedes andel.', 'the wholesaler’s share = its own chain’s share.');
   const bpAsko = bunnprisGrossist === 'asko';
   const grossister: Aktor[] = [
-    { id: 'asko', navn: 'ASKO', andel: s.ng + (bpAsko ? s.bunnpris : 0), konsern: 'NorgesGruppen', anslatt: true, kilde: bpAsko ? avledet('ASKOs andel = NorgesGruppens kjedeandel + Bunnpris, som kjøper gjennom ASKO.', bunnpriskilde) : avledet('grossistens andel = egen kjedes andel.') },
-    { id: 'coop-grossist', navn: 'Coop Norge Handel', andel: s.coop, konsern: 'Coop', anslatt: true, kilde: avledet('grossistens andel = egen kjedes andel.') },
-    { id: 'rema-distribusjon', navn: 'Rema Distribusjon', andel: s.rema + (bpAsko ? 0 : s.bunnpris), konsern: 'Reitan', anslatt: true, kilde: bpAsko ? avledet('grossistens andel = egen kjedes andel.') : avledet('Rema Distribusjons andel = Remas kjedeandel + Bunnpris, som kjøper gjennom Rema 1000.', bunnpriskilde) },
-    { id: 'ica-grossist', navn: 'ICA Norge (grossist)', andel: s.ica, konsern: 'ICA', anslatt: true, kilde: avledet('grossistens andel = egen kjedes andel.') },
+    { id: 'asko', navn: 'ASKO', andel: s.ng + (bpAsko ? s.bunnpris : 0), konsern: 'NorgesGruppen', anslatt: true, kilde: bpAsko ? avledet(to('ASKOs andel = NorgesGruppens kjedeandel + Bunnpris, som kjøper gjennom ASKO.', 'ASKO’s share = NorgesGruppen’s chain share + Bunnpris, which buys through ASKO.'), bunnpriskilde) : avledet(egenAndel) },
+    { id: 'coop-grossist', navn: 'Coop Norge Handel', andel: s.coop, konsern: 'Coop', anslatt: true, kilde: avledet(egenAndel) },
+    { id: 'rema-distribusjon', navn: 'Rema Distribusjon', andel: s.rema + (bpAsko ? 0 : s.bunnpris), konsern: 'Reitan', anslatt: true, kilde: bpAsko ? avledet(egenAndel) : avledet(to('Rema Distribusjons andel = Remas kjedeandel + Bunnpris, som kjøper gjennom Rema 1000.', 'Rema Distribusjon’s share = Rema’s chain share + Bunnpris, which buys through Rema 1000.'), bunnpriskilde) },
+    { id: 'ica-grossist', navn: 'ICA Norge (grossist)', navnEn: 'ICA Norge (wholesaler)', andel: s.ica, konsern: 'ICA', anslatt: true, kilde: avledet(egenAndel) },
   ];
   const kjeder: Aktor[] = [
     { id: 'ng', navn: 'NorgesGruppen', andel: s.ng, konsern: 'NorgesGruppen', kilde: ref(andelskilde, andelsmerknad) },
@@ -61,13 +63,17 @@ export function dagligvarekjede(
   return {
     id,
     navn: `Dagligvare ${aar}: grossist → kjedegruppe`,
+    navnEn: `Groceries ${aar}: wholesaler → chain group`,
     beskrivelse: 'Norsk dagligvarehandel på kjedegruppenivå med grossistleddet bundet i siloer, som i katalogkjeden «dagligvare».',
+    beskrivelseEn: 'Norwegian grocery retail at chain-group level with the wholesale stage tied in silos, as in the catalogue chain “dagligvare” (groceries).',
     aar,
     ledd: [
       {
         id: 'grossist',
         navn: 'Grossist (innkjøp og distribusjon)',
+        navnEn: 'Wholesaler (purchasing and distribution)',
         marked: 'Grossistleddet for dagligvarer til butikk, Norge',
+        markedEn: 'The wholesale stage for groceries to shops, Norway',
         aktorer: grossister,
         malegrunnlag: 'omsetning',
         dekningsgrad: r(sum),
@@ -79,7 +85,9 @@ export function dagligvarekjede(
       {
         id: 'kjede',
         navn: 'Kjedegruppe (detalj)',
+        navnEn: 'Chain group (retail)',
         marked: 'Dagligvarehandel i butikk, Norge, kjedegruppenivå',
+        markedEn: 'Grocery retail in shops, Norway, chain-group level',
         aktorer: kjeder,
         malegrunnlag: 'omsetning',
         dekningsgrad: r(sum),
@@ -99,6 +107,13 @@ export function dagligvarekjede(
       'Den uobserverte resten (under 0,5 %) har tak på 10 aktører totalt, slik at entropimålene får et punktanslag.',
       'Konkurranseformen på grossistleddet er ukjent (et innkjøpsledd); der simuleres ingenting.',
       'Logit med ε 2–4 (sentralt 2,5) og utenforandel 2–30 % (sentralt 10 %) på kjedeleddet, som i katalogen og Coop/ICA-casen.',
+    ],
+    antakelserEn: [
+      'The shares are revenue shares at chain-group level, not volume.',
+      `The wholesale stage is derived, not measured: each chain group owns its wholesaler, and the wholesaler’s share is set equal to its own chain’s share. Bunnpris has no wholesaler of its own and buys through ${bpAsko ? 'ASKO (NorgesGruppen)' : 'Rema 1000'}.`,
+      'The unobserved residual (under 0.5%) is capped at 10 firms in total, so that the entropy measures get a point estimate.',
+      'The form of competition at the wholesale stage is unknown (a purchasing stage); nothing is simulated there.',
+      'Logit with ε 2–4 (central 2.5) and outside share 2–30% (central 10%) at the chain stage, as in the catalogue and the Coop/ICA case.',
     ],
   };
 }

@@ -30,12 +30,15 @@
     "en": "Retail HHI before → after (revenue)"
    },
    "verdi": "3 460 → 4 060 (Δ 600)",
+   "verdiEn": "3,460 → 4,060 (Δ 600)",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (offentlig versjon), 5. februar 2015",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (public version), 5 February 2015",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf",
     "dato": "2015-02-05",
-    "merknad": "avsn. 360"
+    "merknad": "avsn. 360",
+    "merknadEn": "para. 360"
    }
   },
   {
@@ -44,12 +47,15 @@
     "en": "Private-segment HHI before → after"
    },
    "verdi": "3 373 → 4 699 (Δ 1 326)",
+   "verdiEn": "3,373 → 4,699 (Δ 1,326)",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (offentlig versjon), 5. februar 2015",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (public version), 5 February 2015",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf",
     "dato": "2015-02-05",
-    "merknad": "avsn. 363"
+    "merknad": "avsn. 363",
+    "merknadEn": "para. 363"
    }
   },
   {
@@ -58,12 +64,15 @@
     "en": "Shares 2013, revenue (Telenor / TeliaSonera / Tele2 / others)"
    },
    "verdi": "51,7 / 21,8 / 17,0 / 9,5 %",
+   "verdiEn": "51.7 / 21.8 / 17.0 / 9.5%",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (offentlig versjon), 5. februar 2015",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (public version), 5 February 2015",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf",
     "dato": "2015-02-05",
-    "merknad": "tabell 1, avsn. 285–286"
+    "merknad": "tabell 1, avsn. 285–286",
+    "merknadEn": "table 1, paras. 285–286"
    }
   },
   {
@@ -72,12 +81,15 @@
     "en": "Estimated price increase without remedies"
    },
    "verdi": "[10–20] % for begge partene",
+   "verdiEn": "[10–20]% for both parties",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (offentlig versjon), 5. februar 2015",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (public version), 5 February 2015",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf",
     "dato": "2015-02-05",
-    "merknad": "tabell 10, avsn. 395"
+    "merknad": "tabell 10, avsn. 395",
+    "merknadEn": "table 10, para. 395"
    }
   },
   {
@@ -86,24 +98,30 @@
     "en": "Shares with the acquisition (Telenor / Telia+Tele2 / ICE)"
    },
    "verdi": "51,7 / 36,9 / 1,9 %",
+   "verdiEn": "51.7 / 36.9 / 1.9%",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (offentlig versjon), 5. februar 2015",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (public version), 5 February 2015",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf",
     "dato": "2015-02-05",
-    "merknad": "tabell 7, avsn. 359–360"
+    "merknad": "tabell 7, avsn. 359–360",
+    "merknadEn": "table 7, paras. 359–360"
    }
   }
  ],
  "kjede": {
   "id": "mobil-detalj-2013",
   "navn": "Mobil 2013: sluttbrukermarkedet",
+  "navnEn": "Mobile 2013: the retail market",
   "aar": 2013,
   "ledd": [
    {
     "id": "detalj",
     "navn": "Mobiltjenester til sluttbruker",
+    "navnEn": "Retail mobile services",
     "marked": "Sluttbrukermarkedet for mobilkommunikasjon, Norge",
+    "markedEn": "The retail market for mobile communications, Norway",
     "aktorer": [
      {
       "id": "telenor",
@@ -112,9 +130,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (offentlig versjon), 5. februar 2015",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (public version), 5 February 2015",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf",
        "dato": "2015-02-05",
-       "merknad": "V2015-1 tabell 1 (avsn. 285–286): omsetningsandeler 2013 i sluttbrukermarkedet for mobil, inkl. tale, mobilt bredbånd og M2M (Nkom)."
+       "merknad": "V2015-1 tabell 1 (avsn. 285–286): omsetningsandeler 2013 i sluttbrukermarkedet for mobil, inkl. tale, mobilt bredbånd og M2M (Nkom).",
+       "merknadEn": "V2015-1 table 1 (paras. 285–286): revenue shares 2013 in the retail mobile market, incl. voice, mobile broadband and M2M (Nkom)."
       }
      },
      {
@@ -124,9 +144,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (offentlig versjon), 5. februar 2015",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (public version), 5 February 2015",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf",
        "dato": "2015-02-05",
-       "merknad": "V2015-1 tabell 1 (avsn. 285–286): omsetningsandeler 2013 i sluttbrukermarkedet for mobil, inkl. tale, mobilt bredbånd og M2M (Nkom)."
+       "merknad": "V2015-1 tabell 1 (avsn. 285–286): omsetningsandeler 2013 i sluttbrukermarkedet for mobil, inkl. tale, mobilt bredbånd og M2M (Nkom).",
+       "merknadEn": "V2015-1 table 1 (paras. 285–286): revenue shares 2013 in the retail mobile market, incl. voice, mobile broadband and M2M (Nkom)."
       }
      },
      {
@@ -136,9 +158,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (offentlig versjon), 5. februar 2015",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (public version), 5 February 2015",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf",
        "dato": "2015-02-05",
-       "merknad": "V2015-1 tabell 1 (avsn. 285–286): omsetningsandeler 2013 i sluttbrukermarkedet for mobil, inkl. tale, mobilt bredbånd og M2M (Nkom)."
+       "merknad": "V2015-1 tabell 1 (avsn. 285–286): omsetningsandeler 2013 i sluttbrukermarkedet for mobil, inkl. tale, mobilt bredbånd og M2M (Nkom).",
+       "merknadEn": "V2015-1 table 1 (paras. 285–286): revenue shares 2013 in the retail mobile market, incl. voice, mobile broadband and M2M (Nkom)."
       }
      }
     ],
@@ -161,9 +185,11 @@
     "kilde": {
      "id": "K1",
      "tekst": "Konkurransetilsynet, vedtak V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (offentlig versjon), 5. februar 2015",
+     "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (public version), 5 February 2015",
      "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf",
      "dato": "2015-02-05",
-     "merknad": "V2015-1 tabell 1 (avsn. 285–286): omsetningsandeler 2013 i sluttbrukermarkedet for mobil, inkl. tale, mobilt bredbånd og M2M (Nkom)."
+     "merknad": "V2015-1 tabell 1 (avsn. 285–286): omsetningsandeler 2013 i sluttbrukermarkedet for mobil, inkl. tale, mobilt bredbånd og M2M (Nkom).",
+     "merknadEn": "V2015-1 table 1 (paras. 285–286): revenue shares 2013 in the retail mobile market, incl. voice, mobile broadband and M2M (Nkom)."
     }
    }
   ],
@@ -233,12 +259,14 @@
    {
     "id": "K2",
     "tekst": "Andersen m.fl. (Universitetet i Bergen), «Ex-post evaluering av Telia sitt oppkjøp av Tele2», praksisrapport ECON381 initiert av Konkurransetilsynet, 26. november 2018",
+    "tekstEn": "Andersen et al. (University of Bergen), “Ex-post evaluering av Telia sitt oppkjøp av Tele2”, practice report ECON381 commissioned by Konkurransetilsynet (Norwegian Competition Authority), 26 November 2018",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2024/12/2018_0231-2-Ex-post-evaluering-av-Telia-sitt-oppkjop-av-Tele2-940420_2_1.pdf",
     "dato": "2018-11-26"
    },
    {
     "id": "K3",
     "tekst": "Nkom, Ekomstatistikken 2025 – halvår, figur 7 (mobilabonnement, privat og bedrift), 12. november 2025",
+    "tekstEn": "Nkom (Norwegian Communications Authority), Ekomstatistikken 2025 – halvår, figure 7 (mobile subscriptions, private and business), 12 November 2025",
     "url": "https://nkom.no/statistikk/statiske-rapporter-og-analyser/_/attachment/inline/5fa4c8ff-8ad8-4e34-b60b-52e0f27a4a6e:bd9d0a83cdb9e57fdb24c4c4b396f06ed44c20d0/Ekomstatistikken_halv%C3%A5r_2025.pdf",
     "dato": "2025-11-12"
    }
@@ -264,18 +292,21 @@
   {
    "id": "K1",
    "tekst": "Konkurransetilsynet, vedtak V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (offentlig versjon), 5. februar 2015",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2015-1 TeliaSonera AB – Tele2 Norge AS og Network Norway AS (public version), 5 February 2015",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0289-355-vedtak-v2015-1-offentlig-versjon.pdf",
    "dato": "2015-02-05"
   },
   {
    "id": "K2",
    "tekst": "Andersen m.fl. (Universitetet i Bergen), «Ex-post evaluering av Telia sitt oppkjøp av Tele2», praksisrapport ECON381 initiert av Konkurransetilsynet, 26. november 2018",
+   "tekstEn": "Andersen et al. (University of Bergen), “Ex-post evaluering av Telia sitt oppkjøp av Tele2”, practice report ECON381 commissioned by Konkurransetilsynet (Norwegian Competition Authority), 26 November 2018",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2024/12/2018_0231-2-Ex-post-evaluering-av-Telia-sitt-oppkjop-av-Tele2-940420_2_1.pdf",
    "dato": "2018-11-26"
   },
   {
    "id": "K3",
    "tekst": "Nkom, Ekomstatistikken 2025 – halvår, figur 7 (mobilabonnement, privat og bedrift), 12. november 2025",
+   "tekstEn": "Nkom (Norwegian Communications Authority), Ekomstatistikken 2025 – halvår, figure 7 (mobile subscriptions, private and business), 12 November 2025",
    "url": "https://nkom.no/statistikk/statiske-rapporter-og-analyser/_/attachment/inline/5fa4c8ff-8ad8-4e34-b60b-52e0f27a4a6e:bd9d0a83cdb9e57fdb24c4c4b396f06ed44c20d0/Ekomstatistikken_halv%C3%A5r_2025.pdf",
    "dato": "2025-11-12"
   }
@@ -284,6 +315,11 @@
   "Ett ledd: sluttbrukermarkedet, der tilsynet oppga HHI. Grossistleddet er ikke tatt med.",
   "«Andre» (9,5 %, tjenesteleverandører) er uobservert rest med tak på 30 aktører.",
   "Logit med ε 2–4 og utenforandel 2–30 %, som katalogens mobilkjede."
+ ],
+ "antakelserEn": [
+  "One stage: the retail market, where the authority gave the HHI. The wholesale stage is not included.",
+  "“Others” (9.5%, service providers) is the unobserved residual, with a cap of 30 firms.",
+  "Logit with ε 2–4 and outside share 2–30%, as in the catalogue’s mobile chain."
  ],
  "datakvalitet": {
   "nb": "Andelene og HHI er tilsynets egne [K1]. Tilsynets HHI (3 460) er litt høyere enn Kindex’, som behandler resten (9,5 %) som mange små aktører; vedtaket viser ikke hvordan tilsynet fordelte resten [K1].",

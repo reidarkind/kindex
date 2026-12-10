@@ -1,14 +1,20 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'U.S. Department of Justice, «Statement of the Department of Justice’s Antitrust Division on Its Decision to Close Its Investigation of the Joint Venture Between SABMiller plc and Molson Coors Brewing Company», pressemelding 08-503', url: 'https://www.justice.gov/archive/opa/pr/2008/June/08-ag-503.html', dato: '2008-06-05' },
-  K2: { tekst: 'Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)', url: 'https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf', dato: '2013-08-14' },
-  K3: { tekst: 'Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the US Beer Industry», RAND Journal of Economics 46(2), 328–361 (fagfellevurdert)', url: 'https://doi.org/10.1111/1756-2171.12092', dato: '2015' },
-  K4: { tekst: 'Miller, N. H. og Weinberg, M. C., «Understanding the Price Effects of the MillerCoors Joint Venture», Econometrica 85(6), 1763–1791 (fagfellevurdert)', url: 'https://doi.org/10.3982/ECTA13333', dato: '2017-11' },
+  K1: { tekst: 'U.S. Department of Justice, «Statement of the Department of Justice’s Antitrust Division on Its Decision to Close Its Investigation of the Joint Venture Between SABMiller plc and Molson Coors Brewing Company», pressemelding 08-503', tekstEn: 'U.S. Department of Justice, “Statement of the Department of Justice’s Antitrust Division on Its Decision to Close Its Investigation of the Joint Venture Between SABMiller plc and Molson Coors Brewing Company”, press release 08-503', url: 'https://www.justice.gov/archive/opa/pr/2008/June/08-ag-503.html', dato: '2008-06-05' },
+  K2: { tekst: 'Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry», arbeidspapir 14. august 2013, også utgitt som NBER Working Paper 19353 (tabell 1)', tekstEn: 'Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the U.S. Beer Industry”, working paper 14 August 2013, also published as NBER Working Paper 19353 (table 1)', url: 'https://www.ftc.gov/sites/default/files/documents/public_events/Federal%20Trade%20Commission%20Microeconomics%20Conference/weinberg.pdf', dato: '2013-08-14' },
+  K3: { tekst: 'Ashenfelter, O., Hosken, D. og Weinberg, M., «Efficiencies Brewed: Pricing and Consolidation in the US Beer Industry», RAND Journal of Economics 46(2), 328–361 (fagfellevurdert)', tekstEn: 'Ashenfelter, O., Hosken, D. and Weinberg, M., “Efficiencies Brewed: Pricing and Consolidation in the US Beer Industry”, RAND Journal of Economics 46(2), 328–361 (peer-reviewed)', url: 'https://doi.org/10.1111/1756-2171.12092', dato: '2015' },
+  K4: { tekst: 'Miller, N. H. og Weinberg, M. C., «Understanding the Price Effects of the MillerCoors Joint Venture», Econometrica 85(6), 1763–1791 (fagfellevurdert)', tekstEn: 'Miller, N. H. and Weinberg, M. C., “Understanding the Price Effects of the MillerCoors Joint Venture”, Econometrica 85(6), 1763–1791 (peer-reviewed)', url: 'https://doi.org/10.3982/ECTA13333', dato: '2017-11' },
 });
 
-const a = ref(K.K2, 'Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser.');
+const a = ref(
+  K.K2,
+  to(
+    'Tabell 1: nasjonale omsetningsandeler for øl i dagligvarekanalen (IRI-skannerdata, 48 regioner), januar–mai 2008. Anslag fra skannerdata, ikke leveranser.',
+    'Table 1: national revenue shares for beer in the grocery channel (IRI scanner data, 48 regions), January–May 2008. Estimates from scanner data, not shipments.',
+  ),
+);
 
 export const sak: Sak = {
   id: 'miller-coors-2008',
@@ -32,18 +38,21 @@ export const sak: Sak = {
     'After an eight-month investigation the DOJ found that the joint venture was not likely to lessen competition substantially [K1]. The main reason was large, verified cost savings in production and distribution, including variable costs, that would make MillerCoors a more effective competitor [K1]. The DOJ published no shares [K1]. According to later research, Anheuser-Busch had 36.5%, Miller 17.5% and Coors 11.0% of grocery revenue before the merger; the HHI was 1,953 (about 2,000), and the predicted increase 382 [K2].',
   ),
   myndighetensTall: [
-    { navn: to('DOJs konklusjon', 'DOJ conclusion'), verdi: 'neppe vesentlig konkurransebegrensning; store besparelser; ingen tall publisert', kilde: ref(K.K1) },
-    { navn: to('Andeler før (forskning): ABI / Miller / Coors / Modelo / Heineken', 'Shares before (research): ABI / Miller / Coors / Modelo / Heineken'), verdi: '36,52 / 17,45 / 10,95 / 9,94 / 8,68 %', kilde: ref(K.K2, 'tabell 1') },
+    { navn: to('DOJs konklusjon', 'DOJ conclusion'), verdi: 'neppe vesentlig konkurransebegrensning; store besparelser; ingen tall publisert', verdiEn: 'unlikely to substantially lessen competition; large savings; no figures published', kilde: ref(K.K1) },
+    { navn: to('Andeler før (forskning): ABI / Miller / Coors / Modelo / Heineken', 'Shares before (research): ABI / Miller / Coors / Modelo / Heineken'), verdi: '36,52 / 17,45 / 10,95 / 9,94 / 8,68 %', verdiEn: '36.52 / 17.45 / 10.95 / 9.94 / 8.68%', kilde: ref(K.K2, to('tabell 1', 'table 1')) },
   ],
   kjede: {
     id: 'ol-usa-2008',
     navn: 'Øl USA 2008',
+    navnEn: 'Beer USA 2008',
     aar: 2008,
     ledd: [
       {
         id: 'ol',
         navn: 'Bryggerier',
+        navnEn: 'Brewers',
         marked: 'Øl i USA, nasjonalt, omsetning i dagligvare',
+        markedEn: 'Beer in the USA, national, grocery sales',
         aktorer: [
           { id: 'abi', navn: 'Anheuser-Busch', andel: 0.3652, kilde: a },
           { id: 'miller', navn: 'Miller (SABMiller)', andel: 0.1745, kilde: a },
@@ -105,12 +114,24 @@ export const sak: Sak = {
     ),
   },
   kilder: K.alle,
-  antakelser: [
-    'Nasjonalt marked; regionale markeder (48 og 39 regioner i studiene) er ikke modellert.',
-    'Andelene er omsetning i dagligvare fra skannerdata, ikke alle salgskanaler.',
-    'Resten (8,2 %) er mange små bryggerier, høyst 500 aktører i alt.',
-    'Logit med ε 2–4 og utenforandel 2–30 %. Simuleringen er ensidig og fanger ikke samordning, som var funnet i ettertid.',
-  ],
+  ...antakelser([
+    to(
+      'Nasjonalt marked; regionale markeder (48 og 39 regioner i studiene) er ikke modellert.',
+      'National market; regional markets (48 and 39 regions in the studies) are not modelled.',
+    ),
+    to(
+      'Andelene er omsetning i dagligvare fra skannerdata, ikke alle salgskanaler.',
+      'The shares are grocery sales from scanner data, not all sales channels.',
+    ),
+    to(
+      'Resten (8,2 %) er mange små bryggerier, høyst 500 aktører i alt.',
+      'The rest (8.2%) is many small brewers, at most 500 firms in total.',
+    ),
+    to(
+      'Logit med ε 2–4 og utenforandel 2–30 %. Simuleringen er ensidig og fanger ikke samordning, som var funnet i ettertid.',
+      'Logit with ε 2–4 and outside share 2–30%. The simulation is unilateral and does not capture coordination, which was found afterwards.',
+    ),
+  ]),
   datakvalitet: to(
     'DOJ publiserte ingen tall [K1]. Andelene er forskernes anslag fra skannerdata i dagligvare [K2].',
     'The DOJ published no figures [K1]. The shares are the researchers’ estimates from grocery scanner data [K2].',

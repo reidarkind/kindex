@@ -1,14 +1,20 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'U.S. Department of Justice, «Department of Justice Antitrust Division Statement on the Closing of Its Investigation of Whirlpool’s Acquisition of Maytag», pressemelding 06-187', url: 'https://www.justice.gov/archive/atr/public/press_releases/2006/215326.htm', dato: '2006-03-29' },
-  K2: { tekst: 'Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)', url: 'https://www.nber.org/papers/w17476', dato: '2011-10' },
-  K4: { tekst: 'Montag, F., «Mergers, Foreign Competition, and Jobs: Evidence from the U.S. Appliance Industry», Discussion Paper 413, CRC TRR 190 (LMU München og HU Berlin), arbeidspapir (avsnitt 2–3, tabell 1–2 og note 22)', url: 'https://www.econstor.eu/bitstream/10419/282105/1/413.pdf', dato: '2023' },
-  K3: { tekst: 'Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», American Economic Journal: Economic Policy 5(1), 239–261 (fagfellevurdert)', url: 'https://doi.org/10.1257/pol.5.1.239', dato: '2013' },
+  K1: { tekst: 'U.S. Department of Justice, «Department of Justice Antitrust Division Statement on the Closing of Its Investigation of Whirlpool’s Acquisition of Maytag», pressemelding 06-187', tekstEn: 'U.S. Department of Justice, “Department of Justice Antitrust Division Statement on the Closing of Its Investigation of Whirlpool’s Acquisition of Maytag”, press release 06-187', url: 'https://www.justice.gov/archive/atr/public/press_releases/2006/215326.htm', dato: '2006-03-29' },
+  K2: { tekst: 'Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)', tekstEn: 'Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, NBER Working Paper 17476 (table 1)', url: 'https://www.nber.org/papers/w17476', dato: '2011-10' },
+  K4: { tekst: 'Montag, F., «Mergers, Foreign Competition, and Jobs: Evidence from the U.S. Appliance Industry», Discussion Paper 413, CRC TRR 190 (LMU München og HU Berlin), arbeidspapir (avsnitt 2–3, tabell 1–2 og note 22)', tekstEn: 'Montag, F., “Mergers, Foreign Competition, and Jobs: Evidence from the U.S. Appliance Industry”, Discussion Paper 413, CRC TRR 190 (LMU Munich and HU Berlin), working paper (sections 2–3, tables 1–2 and note 22)', url: 'https://www.econstor.eu/bitstream/10419/282105/1/413.pdf', dato: '2023' },
+  K3: { tekst: 'Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», American Economic Journal: Economic Policy 5(1), 239–261 (fagfellevurdert)', tekstEn: 'Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, American Economic Journal: Economic Policy 5(1), 239–261 (peer-reviewed)', url: 'https://doi.org/10.1257/pol.5.1.239', dato: '2013' },
 });
 
-const a = ref(K.K2, 'Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene.');
+const a = ref(
+  K.K2,
+  to(
+    'Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene.',
+    'Table 1: national revenue shares for dryers before the merger, estimated by the authors from NPD retail data. Kenmore (Sears) is not in the data.',
+  ),
+);
 
 export const sak: Sak = {
   id: 'whirlpool-maytag-2006',
@@ -32,19 +38,22 @@ export const sak: Sak = {
     'The DOJ acknowledged that the parties had a relatively high share of laundry sales, but found that a price increase would likely fail: Kenmore, GE and Frigidaire were established brands, LG and Samsung had grown quickly and could import more, US manufacturers had spare capacity, and the large retailers had alternatives [K1]. The parties also substantiated large cost savings [K1]. The DOJ gave no shares [K1]. According to the researchers’ estimates Whirlpool had 48.8% and Maytag 16.6% of dryers, and 44.0% and 16.8% of washers [K2].',
   ),
   myndighetensTall: [
-    { navn: to('DOJs konklusjon', 'DOJ conclusion'), verdi: 'neppe vesentlig konkurransebegrensning; ingen tall publisert', kilde: ref(K.K1) },
-    { navn: to('Tørketromler før (forskning): Whirlpool / Maytag / GE / LG / Electrolux', 'Dryers before (research): Whirlpool / Maytag / GE / LG / Electrolux'), verdi: '48,8 / 16,6 / 12,2 / 9,6 / 8,9 %', kilde: ref(K.K2, 'tabell 1') },
-    { navn: to('Vaskemaskiner før (forskning): Whirlpool / Maytag / Electrolux / GE / LG', 'Washers before (research): Whirlpool / Maytag / Electrolux / GE / LG'), verdi: '44,0 / 16,8 / 13,8 / 10,5 / 10,2 %', kilde: ref(K.K2, 'tabell 1') },
+    { navn: to('DOJs konklusjon', 'DOJ conclusion'), verdi: 'neppe vesentlig konkurransebegrensning; ingen tall publisert', verdiEn: 'unlikely to substantially lessen competition; no figures published', kilde: ref(K.K1) },
+    { navn: to('Tørketromler før (forskning): Whirlpool / Maytag / GE / LG / Electrolux', 'Dryers before (research): Whirlpool / Maytag / GE / LG / Electrolux'), verdi: '48,8 / 16,6 / 12,2 / 9,6 / 8,9 %', verdiEn: '48.8 / 16.6 / 12.2 / 9.6 / 8.9%', kilde: ref(K.K2, to('tabell 1', 'table 1')) },
+    { navn: to('Vaskemaskiner før (forskning): Whirlpool / Maytag / Electrolux / GE / LG', 'Washers before (research): Whirlpool / Maytag / Electrolux / GE / LG'), verdi: '44,0 / 16,8 / 13,8 / 10,5 / 10,2 %', verdiEn: '44.0 / 16.8 / 13.8 / 10.5 / 10.2%', kilde: ref(K.K2, to('tabell 1', 'table 1')) },
   ],
   kjede: {
     id: 'torketromler-usa-2006',
     navn: 'Tørketromler USA 2006',
+    navnEn: 'Dryers USA 2006',
     aar: 2006,
     ledd: [
       {
         id: 'torketromler',
         navn: 'Produsenter av tørketromler',
+        navnEn: 'Dryer manufacturers',
         marked: 'Tørketromler for husholdninger i USA, nasjonalt',
+        markedEn: 'Household dryers in the USA, national',
         aktorer: [
           { id: 'whirlpool', navn: 'Whirlpool', andel: 0.488, kilde: a },
           { id: 'maytag', navn: 'Maytag', andel: 0.166, kilde: a },
@@ -108,11 +117,20 @@ export const sak: Sak = {
     ),
   },
   kilder: K.alle,
-  antakelser: [
-    'Ett marked: tørketromler i USA. Vaskemaskiner har nesten samme struktur (Whirlpool 44,0 %, Maytag 16,8 %).',
-    'Andelene er omsetning i butikkdata uten Sears og merket Kenmore. Sears produserte ikke selv, men kjøpte fra produsenter (OEM-er); regnet som eget merke ville Kenmore senket partenes andel, regnet på produsentnivå kan konsentrasjonen være høyere.',
-    'Logit med ε 2–4 og utenforandel 2–30 %.',
-  ],
+  ...antakelser([
+    to(
+      'Ett marked: tørketromler i USA. Vaskemaskiner har nesten samme struktur (Whirlpool 44,0 %, Maytag 16,8 %).',
+      'One market: dryers in the USA. Washers have almost the same structure (Whirlpool 44.0%, Maytag 16.8%).',
+    ),
+    to(
+      'Andelene er omsetning i butikkdata uten Sears og merket Kenmore. Sears produserte ikke selv, men kjøpte fra produsenter (OEM-er); regnet som eget merke ville Kenmore senket partenes andel, regnet på produsentnivå kan konsentrasjonen være høyere.',
+      'The shares are revenue in retail data without Sears and the Kenmore brand. Sears did not manufacture itself, but bought from manufacturers (OEMs); counted as a separate brand, Kenmore would have lowered the parties’ share, counted at manufacturer level the concentration may be higher.',
+    ),
+    to(
+      'Logit med ε 2–4 og utenforandel 2–30 %.',
+      'Logit with ε 2–4 and outside share 2–30%.',
+    ),
+  ]),
   datakvalitet: to(
     'DOJ publiserte ingen tall [K1]. Andelene er forskernes anslag fra butikkdata uten Sears og Kenmore [K2, K4]. Med Sears som eget merke (volum, 2005) hadde Whirlpool 27 %, Maytag 21 % og Sears 25 % av tørketromlene [K4].',
     'The DOJ published no figures [K1]. The shares are the researchers’ estimates from retail data without Sears and Kenmore [K2, K4]. With Sears as a separate brand (volume, 2005), Whirlpool had 27%, Maytag 21% and Sears 25% of dryers [K4].',

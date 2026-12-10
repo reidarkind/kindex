@@ -30,12 +30,15 @@
     "en": "Actors of competitive significance on domestic routes"
    },
    "verdi": "SAS (med Widerøe) og Braathens",
+   "verdiEn": "SAS (with Widerøe) and Braathens",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, A2001-21 SAS’ erverv av 68,8 prosent av aksjene i Braathens ASA – konkurranseloven § 3-11 – avgjørelse om ikke å gripe inn",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), A2001-21 SAS’ erverv av 68,8 prosent av aksjene i Braathens ASA – konkurranseloven § 3-11 – decision not to intervene",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/a2001-21.pdf",
     "dato": "2001-10-23",
-    "merknad": "pkt. 3.3"
+    "merknad": "pkt. 3.3",
+    "merknadEn": "section 3.3"
    }
   },
   {
@@ -44,9 +47,11 @@
     "en": "Share of the stock SAS bought"
    },
    "verdi": "68,8 %",
+   "verdiEn": "68.8%",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, A2001-21 SAS’ erverv av 68,8 prosent av aksjene i Braathens ASA – konkurranseloven § 3-11 – avgjørelse om ikke å gripe inn",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), A2001-21 SAS’ erverv av 68,8 prosent av aksjene i Braathens ASA – konkurranseloven § 3-11 – decision not to intervene",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/a2001-21.pdf",
     "dato": "2001-10-23"
    }
@@ -55,24 +60,30 @@
  "kjede": {
   "id": "innenriksfly-2001",
   "navn": "Norsk innenriksluftfart 2001",
+  "navnEn": "Norwegian domestic aviation 2001",
   "aar": 2001,
   "ledd": [
    {
     "id": "fly",
     "navn": "Flyselskaper",
+    "navnEn": "Airlines",
     "marked": "Passasjertransport på norske innenlandsruter, nasjonalt",
+    "markedEn": "Passenger transport on Norwegian domestic routes, national",
     "aktorer": [
      {
       "id": "sas",
       "navn": "SAS (med Widerøe)",
+      "navnEn": "SAS (with Widerøe)",
       "andel": 0.5,
       "anslatt": true,
       "kilde": {
        "id": "K2",
        "tekst": "Steen, F. og Sørgard, L., «From a regulated duopoly to a private monopoly; The deregulation of the Norwegian airline industry», SNF Working Paper 40/02",
+       "tekstEn": "Steen, F. and Sørgard, L., “From a regulated duopoly to a private monopoly; The deregulation of the Norwegian airline industry”, SNF Working Paper 40/02",
        "url": "https://snf.no/media/e4te15ur/a40_02.pdf",
        "dato": "2002-07",
-       "merknad": "S. 3: «almost equal market shares in the domestic market». Lik deling anslått; nøyaktige andeler er ikke publisert."
+       "merknad": "S. 3: «almost equal market shares in the domestic market». Lik deling anslått; nøyaktige andeler er ikke publisert.",
+       "merknadEn": "P. 3: “almost equal market shares in the domestic market”. Equal split estimated; exact shares are not published."
       }
      },
      {
@@ -83,9 +94,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Steen, F. og Sørgard, L., «From a regulated duopoly to a private monopoly; The deregulation of the Norwegian airline industry», SNF Working Paper 40/02",
+       "tekstEn": "Steen, F. and Sørgard, L., “From a regulated duopoly to a private monopoly; The deregulation of the Norwegian airline industry”, SNF Working Paper 40/02",
        "url": "https://snf.no/media/e4te15ur/a40_02.pdf",
        "dato": "2002-07",
-       "merknad": "S. 3: «almost equal market shares in the domestic market». Lik deling anslått; nøyaktige andeler er ikke publisert."
+       "merknad": "S. 3: «almost equal market shares in the domestic market». Lik deling anslått; nøyaktige andeler er ikke publisert.",
+       "merknadEn": "P. 3: “almost equal market shares in the domestic market”. Equal split estimated; exact shares are not published."
       }
      }
     ],
@@ -106,9 +119,11 @@
     "kilde": {
      "id": "K1",
      "tekst": "Konkurransetilsynet, A2001-21 SAS’ erverv av 68,8 prosent av aksjene i Braathens ASA – konkurranseloven § 3-11 – avgjørelse om ikke å gripe inn",
+     "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), A2001-21 SAS’ erverv av 68,8 prosent av aksjene i Braathens ASA – konkurranseloven § 3-11 – decision not to intervene",
      "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/a2001-21.pdf",
      "dato": "2001-10-23",
-     "merknad": "pkt. 3.3: ingen andre aktører av konkurransemessig betydning"
+     "merknad": "pkt. 3.3: ingen andre aktører av konkurransemessig betydning",
+     "merknadEn": "section 3.3: no other firms of competitive significance"
     }
    }
   ],
@@ -169,25 +184,30 @@
    {
     "id": "K2",
     "tekst": "Steen, F. og Sørgard, L., «From a regulated duopoly to a private monopoly; The deregulation of the Norwegian airline industry», SNF Working Paper 40/02",
+    "tekstEn": "Steen, F. and Sørgard, L., “From a regulated duopoly to a private monopoly; The deregulation of the Norwegian airline industry”, SNF Working Paper 40/02",
     "url": "https://snf.no/media/e4te15ur/a40_02.pdf",
     "dato": "2002-07"
    },
    {
     "id": "K3",
     "tekst": "Lian, J. I., Eriksen, K. S., Lauridsen, H. og Rideng, A., «Norsk innenlandsk luftfart – konkurranse og monopol», TØI rapport 586/2002",
+    "tekstEn": "Lian, J. I., Eriksen, K. S., Lauridsen, H. and Rideng, A., “Norsk innenlandsk luftfart – konkurranse og monopol”, TØI (Institute of Transport Economics) report 586/2002",
     "url": "https://toi.no/getfile.php/Publikasjoner/T%C3%98I%20rapporter/2002/586-2002/Rapport%20586-2008-el.pdf",
     "dato": "2002-08"
    },
    {
     "id": "K4",
     "tekst": "Steen, F. og Sørgard, L., «From a regulated duopoly to a private monopoly: The deregulation of the Norwegian airline industry», Swedish Economic Policy Review 9(2), 2002, s. 191–222 (forfatternes manus; sidetall i manuset)",
+    "tekstEn": "Steen, F. and Sørgard, L., “From a regulated duopoly to a private monopoly: The deregulation of the Norwegian airline industry”, Swedish Economic Policy Review 9(2), 2002, pp. 191–222 (the authors’ manuscript; page numbers in the manuscript)",
     "url": "https://akkonkstrat.portfolio.no/data/980db3e8-9cfe-4d2d-9fa7-49d5bc26fe4d",
     "dato": "2002",
-    "merknad": "manus s. 23, 26 og 40"
+    "merknad": "manus s. 23, 26 og 40",
+    "merknadEn": "manuscript pp. 23, 26 and 40"
    },
    {
     "id": "K5",
     "tekst": "Larsen, T., «SAS kutter prisene», Dagens Næringsliv 11. september 2003, s. 8",
+    "tekstEn": "Larsen, T., “SAS kutter prisene”, Dagens Næringsliv 11 September 2003, p. 8",
     "url": "https://akkonkstrat.portfolio.no/data/15370dd0-bdc5-4575-9319-4c4817723209",
     "dato": "2003-09-11"
    }
@@ -213,30 +233,35 @@
   {
    "id": "K1",
    "tekst": "Konkurransetilsynet, A2001-21 SAS’ erverv av 68,8 prosent av aksjene i Braathens ASA – konkurranseloven § 3-11 – avgjørelse om ikke å gripe inn",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), A2001-21 SAS’ erverv av 68,8 prosent av aksjene i Braathens ASA – konkurranseloven § 3-11 – decision not to intervene",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/a2001-21.pdf",
    "dato": "2001-10-23"
   },
   {
    "id": "K2",
    "tekst": "Steen, F. og Sørgard, L., «From a regulated duopoly to a private monopoly; The deregulation of the Norwegian airline industry», SNF Working Paper 40/02",
+   "tekstEn": "Steen, F. and Sørgard, L., “From a regulated duopoly to a private monopoly; The deregulation of the Norwegian airline industry”, SNF Working Paper 40/02",
    "url": "https://snf.no/media/e4te15ur/a40_02.pdf",
    "dato": "2002-07"
   },
   {
    "id": "K3",
    "tekst": "Lian, J. I., Eriksen, K. S., Lauridsen, H. og Rideng, A., «Norsk innenlandsk luftfart – konkurranse og monopol», TØI rapport 586/2002",
+   "tekstEn": "Lian, J. I., Eriksen, K. S., Lauridsen, H. and Rideng, A., “Norsk innenlandsk luftfart – konkurranse og monopol”, TØI (Institute of Transport Economics) report 586/2002",
    "url": "https://toi.no/getfile.php/Publikasjoner/T%C3%98I%20rapporter/2002/586-2002/Rapport%20586-2008-el.pdf",
    "dato": "2002-08"
   },
   {
    "id": "K4",
    "tekst": "Steen, F. og Sørgard, L., «From a regulated duopoly to a private monopoly: The deregulation of the Norwegian airline industry», Swedish Economic Policy Review 9(2), 2002, s. 191–222 (forfatternes manus; sidetall i manuset)",
+   "tekstEn": "Steen, F. and Sørgard, L., “From a regulated duopoly to a private monopoly: The deregulation of the Norwegian airline industry”, Swedish Economic Policy Review 9(2), 2002, pp. 191–222 (the authors’ manuscript; page numbers in the manuscript)",
    "url": "https://akkonkstrat.portfolio.no/data/980db3e8-9cfe-4d2d-9fa7-49d5bc26fe4d",
    "dato": "2002"
   },
   {
    "id": "K5",
    "tekst": "Larsen, T., «SAS kutter prisene», Dagens Næringsliv 11. september 2003, s. 8",
+   "tekstEn": "Larsen, T., “SAS kutter prisene”, Dagens Næringsliv 11 September 2003, p. 8",
    "url": "https://akkonkstrat.portfolio.no/data/15370dd0-bdc5-4575-9319-4c4817723209",
    "dato": "2003-09-11"
   }
@@ -246,6 +271,12 @@
   "Andelene er anslått til 50/50 ut fra at selskapene hadde om lag like store andeler innenlands.",
   "Logit med ε 2–4 og utenforandel 2–30 % (tog, bil og buss som utenforalternativ).",
   "Fallittbedriftsforsvaret er ikke modellert: regelen sammenligner med markedet før, ikke med en konkurs."
+ ],
+ "antakelserEn": [
+  "One national market; the authority and the research look at routes, where each airline was alone on many of them.",
+  "The shares are estimated at 50/50 because the airlines had roughly equal shares on domestic routes.",
+  "Logit with ε 2–4 and outside share 2–30% (train, car and bus as the outside option).",
+  "The failing firm defence is not modelled: the rule compares with the market before, not with a bankruptcy."
  ],
  "datakvalitet": {
   "nb": "Vedtaket oppgir ingen andeler [K1]. Kindex bruker en lik deling, anslått fra forskningen [K2], og merker andelene som anslått.",

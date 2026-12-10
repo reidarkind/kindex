@@ -1,15 +1,15 @@
 import type { Kilde, Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Konkurransetilsynet, avgjørelse A2025-2 Norgesgruppen ASA – McKesson Norway AS, underretning om at saken henlegges, 17. desember 2025', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/12/2025_0484_87_A2025-2-Norgesgruppen-McKesson.pdf', dato: '2025-12-17' },
-  K2: { tekst: 'Konkurransetilsynet, «Norgesgruppen’s acquisition of Vitusapotek requires closer assessment», nyhet', url: 'https://konkurransetilsynet.no/norgesgruppens-acquisition-of-vitusapotek-requires-closer-assessment/?lang=en', dato: '2025-10-15' },
-  K3: { tekst: 'Konkurransetilsynet, «Norgesgruppen allowed to acquire Vitusapotek», nyhet', url: 'https://konkurransetilsynet.no/norgesgruppens-acquisition-of-vitusapotek/?lang=en', dato: '2025-12-15' },
-  K4: { tekst: 'Melding av foretakssammenslutning: NorgesGruppen ASAs erverv av enekontroll over McKesson Norway Holding AS (offentlig versjon), 31. august 2025', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/09/OFF-2025_0484-1-NG-NMD.pdf', dato: '2025-08-31' },
-  K5: { tekst: 'Direktoratet for medisinske produkter (DMP), «Evaluering av apotekavansen – med tilleggsoppdrag 2024», 1. desember 2024', url: 'https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf', dato: '2024-12-01' },
-  K6: { tekst: 'Konkurransetilsynet, «Konkurransetilsynets dagligvarerapport 2024»', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/04/Konkurransetilsynets-Dagligvarerapport-2024-25.pdf', dato: '2025-04' },
-  K7: { tekst: 'Innst. 318 S (2024–2025) fra næringskomiteen, med vedlagt brev fra næringsministeren 30. april 2025 (markedsandeler fra Konkurransetilsynets dagligvarerapport 2024)', url: 'https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2024-2025/inns-202425-318s.pdf', dato: '2025-05-15' },
-  K8: { tekst: 'NorgesGruppen ASA, halvårsrapport 2026 (note 6 om kjøpet av Norsk Medisinaldepot)', url: 'https://www.norgesgruppen.no/globalassets/finansiell-informasjon/rapporter/2026/halvarsrapport_ngasa_2026..pdf', dato: '2026' },
+  K1: { tekst: 'Konkurransetilsynet, avgjørelse A2025-2 Norgesgruppen ASA – McKesson Norway AS, underretning om at saken henlegges, 17. desember 2025', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), decision A2025-2 Norgesgruppen ASA – McKesson Norway AS, notice that the case is closed, 17 December 2025', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/12/2025_0484_87_A2025-2-Norgesgruppen-McKesson.pdf', dato: '2025-12-17' },
+  K2: { tekst: 'Konkurransetilsynet, «Norgesgruppen’s acquisition of Vitusapotek requires closer assessment», nyhet', tekstEn: 'Konkurransetilsynet, “Norgesgruppen’s acquisition of Vitusapotek requires closer assessment”, news item', url: 'https://konkurransetilsynet.no/norgesgruppens-acquisition-of-vitusapotek-requires-closer-assessment/?lang=en', dato: '2025-10-15' },
+  K3: { tekst: 'Konkurransetilsynet, «Norgesgruppen allowed to acquire Vitusapotek», nyhet', tekstEn: 'Konkurransetilsynet, “Norgesgruppen allowed to acquire Vitusapotek”, news item', url: 'https://konkurransetilsynet.no/norgesgruppens-acquisition-of-vitusapotek/?lang=en', dato: '2025-12-15' },
+  K4: { tekst: 'Melding av foretakssammenslutning: NorgesGruppen ASAs erverv av enekontroll over McKesson Norway Holding AS (offentlig versjon), 31. august 2025', tekstEn: 'Melding av foretakssammenslutning: NorgesGruppen ASAs erverv av enekontroll over McKesson Norway Holding AS (public version), 31 August 2025', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/09/OFF-2025_0484-1-NG-NMD.pdf', dato: '2025-08-31' },
+  K5: { tekst: 'Direktoratet for medisinske produkter (DMP), «Evaluering av apotekavansen – med tilleggsoppdrag 2024», 1. desember 2024', tekstEn: 'Direktoratet for medisinske produkter (DMP, Norwegian Medical Products Agency), “Evaluering av apotekavansen – med tilleggsoppdrag 2024”, 1 December 2024', url: 'https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf', dato: '2024-12-01' },
+  K6: { tekst: 'Konkurransetilsynet, «Konkurransetilsynets dagligvarerapport 2024»', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), “Konkurransetilsynets dagligvarerapport 2024” (grocery report)', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/04/Konkurransetilsynets-Dagligvarerapport-2024-25.pdf', dato: '2025-04' },
+  K7: { tekst: 'Innst. 318 S (2024–2025) fra næringskomiteen, med vedlagt brev fra næringsministeren 30. april 2025 (markedsandeler fra Konkurransetilsynets dagligvarerapport 2024)', tekstEn: 'Innst. 318 S (2024–2025) from the Standing Committee on Business and Industry, with an attached letter from the Minister of Trade and Industry of 30 April 2025 (market shares from Konkurransetilsynet’s grocery report 2024)', url: 'https://www.stortinget.no/globalassets/pdf/innstillinger/stortinget/2024-2025/inns-202425-318s.pdf', dato: '2025-05-15' },
+  K8: { tekst: 'NorgesGruppen ASA, halvårsrapport 2026 (note 6 om kjøpet av Norsk Medisinaldepot)', tekstEn: 'NorgesGruppen ASA, half-year report 2026 (note 6 on the acquisition of Norsk Medisinaldepot)', url: 'https://www.norgesgruppen.no/globalassets/finansiell-informasjon/rapporter/2026/halvarsrapport_ngasa_2026..pdf', dato: '2026' },
 });
 
 // Leddet er salg av reseptfrie legemidler (LUA-varer) i apotek og dagligvare, målt i DDD.
@@ -18,9 +18,21 @@ const APOTEK = 0.598;
 const DAGLIGVARE = 0.402;
 const APOTEK_I_ALT = 1051;
 const apotek = (navn: string, antall: number, kilde: Kilde) =>
-  ref(kilde, `Anslag: apotekkanalens andel av LUA-salget i DDD 2023 (59,8 %, DMP figur 6) × ${navn}s andel av de ${APOTEK_I_ALT} apotekene per juli 2024 (${antall} apotek). Antar at LUA-salget i apotek fordeler seg som antall apotek.`);
+  ref(
+    kilde,
+    to(
+      `Anslag: apotekkanalens andel av LUA-salget i DDD 2023 (59,8 %, DMP figur 6) × ${navn}s andel av de ${APOTEK_I_ALT} apotekene per juli 2024 (${antall} apotek). Antar at LUA-salget i apotek fordeler seg som antall apotek.`,
+      `Estimate: the pharmacy channel’s share of LUA sales in DDD 2023 (59.8%, DMP figure 6) × ${navn}’s share of the ${APOTEK_I_ALT.toLocaleString('en-GB')} pharmacies as of July 2024 (${antall} pharmacies). Assumes that LUA sales in pharmacies are distributed like the number of pharmacies.`,
+    ),
+  );
 const dagligvare = (navn: string, andel: string, kilde: Kilde) =>
-  ref(kilde, `Anslag: dagligvarekanalens andel av LUA-salget i DDD 2023 (40,2 %, DMP figur 6 [K5]) × ${navn}s andel av dagligvareomsetningen 2024 (${andel}). Antar at LUA-salget i dagligvare fordeler seg som omsetningen.`);
+  ref(
+    kilde,
+    to(
+      `Anslag: dagligvarekanalens andel av LUA-salget i DDD 2023 (40,2 %, DMP figur 6 [K5]) × ${navn}s andel av dagligvareomsetningen 2024 (${andel}). Antar at LUA-salget i dagligvare fordeler seg som omsetningen.`,
+      `Estimate: the grocery channel’s share of LUA sales in DDD 2023 (40.2%, DMP figure 6 [K5]) × ${navn}’s share of grocery sales 2024 (${andel.replace(',', '.').replace(' %', '%')}). Assumes that LUA sales in grocery stores are distributed like sales.`,
+    ),
+  );
 const r = (x: number) => Math.round(x * 1000) / 1000;
 
 export const sak: Sak = {
@@ -46,18 +58,21 @@ export const sak: Sak = {
     'The authority examined two theories of harm [K1, K2]. The first was horizontal: over-the-counter medicines (LUA products) and health and beauty products are sold in both pharmacies and grocery stores, the parties overlapped in most local areas where NMD was present, and the competitive pressure between them could disappear [K1]. After the warning, the authority found no concrete evidence that this pressure was strong enough to meet the threshold for intervention [K1]. The second was vertical: NorgesGruppen owns and part-owns many commercial properties leased to pharmacies and is a strong tenant, and could deny other pharmacies access to attractive premises [K1]. On an overall assessment the authority found that this would not significantly impede effective competition either [K1]. The notifying party argued that grocery accounted for only about 35% of sales of non-prescription medicines in 2024 measured in DDD, that sales per customer are limited and store staff may not give advice, and that ASKO does not supply pharmacies and NMD does not supply grocery stores [K4]. The authority gave no shares [K1]. At the wholesale level NMD had 24% of sales to pharmacies in 2023, against 40% for Apotek 1 Gruppen and 36% for Alliance Healthcare (Boots); each wholesaler is vertically integrated with its pharmacy chain [K5]. The wholesale level was not part of the theories of harm [K1].',
   ),
   myndighetensTall: [
-    { navn: to('Markedsandeler, HHI', 'Market shares, HHI'), verdi: 'ikke oppgitt i den offentlige avgjørelsen', kilde: ref(K.K1) },
-    { navn: to('NMDs apotek (egeneide, franchise og kjedetilknyttede)', 'NMD pharmacies (owned, franchised and affiliated)'), verdi: '386 steder', kilde: ref(K.K4, 'avsn. (7), oppgitt av melder') },
+    { navn: to('Markedsandeler, HHI', 'Market shares, HHI'), verdi: 'ikke oppgitt i den offentlige avgjørelsen', verdiEn: 'not given in the public decision', kilde: ref(K.K1) },
+    { navn: to('NMDs apotek (egeneide, franchise og kjedetilknyttede)', 'NMD pharmacies (owned, franchised and affiliated)'), verdi: '386 steder', verdiEn: '386 locations', kilde: ref(K.K4, to('avsn. (7), oppgitt av melder', 'para. (7), stated by the notifying party')) },
   ],
   kjede: {
     id: 'lua-salg-2023',
     navn: 'Salg av reseptfrie legemidler (LUA) i apotek og dagligvare, Norge 2023/2024',
+    navnEn: 'Sales of non-prescription medicines (LUA) in pharmacies and grocery stores, Norway 2023/2024',
     aar: 2023,
     ledd: [
       {
         id: 'lua',
         navn: 'Salg av reseptfrie legemidler',
+        navnEn: 'Sales of non-prescription medicines',
         marked: 'De mest solgte reseptfrie legemidlene i LUA-ordningen, solgt i apotek og dagligvare, målt i DDD',
+        markedEn: 'The best-selling non-prescription medicines in the LUA scheme (sale outside pharmacies), sold in pharmacies and grocery stores, measured in DDD',
         aktorer: [
           { id: 'nmd', navn: 'NMD (Vitusapotek, Ditt Apotek)', andel: r((APOTEK * 386) / APOTEK_I_ALT), anslatt: true, kilde: apotek('NMD', 386, K.K4) },
           { id: 'apotek1', navn: 'Apotek 1', andel: r((APOTEK * 389) / APOTEK_I_ALT), anslatt: true, kilde: apotek('Apotek 1', 389, K.K5) },
@@ -73,7 +88,7 @@ export const sak: Sak = {
         konkurranseform: 'logit',
         parameter: LOGIT_EPS,
         utenforandel: S0_STANDARD,
-        kilde: ref(K.K5, 'figur 6 (kanalfordeling 2023) og tabell 1 (apotek per kjede, juli 2024)'),
+        kilde: ref(K.K5, to('figur 6 (kanalfordeling 2023) og tabell 1 (apotek per kjede, juli 2024)', 'figure 6 (channel split 2023) and table 1 (pharmacies per chain, July 2024)')),
       },
     ],
     leddpar: [],
@@ -131,12 +146,24 @@ export const sak: Sak = {
     ),
   },
   kilder: K.alle,
-  antakelser: [
-    'Leddet er salg av de mest solgte reseptfrie legemidlene i LUA-ordningen, målt i DDD, med apotek og dagligvare som én konkurranseflate. Tilsynet avgrenset ikke markedet endelig.',
-    'Kanalfordelingen (apotek 59,8 %, dagligvare 40,2 %) er fra 2023; apotekene er fordelt etter antall apotek per kjede (juli 2024; NMDs 386 steder fra meldingen 2025), dagligvarekjedene etter omsetningsandel 2024.',
-    'NMDs 386 steder omfatter franchise- og kjedetilknyttede apotek; tallene for Apotek 1 og Boots gjelder heleide apotek. Kjedetilknyttede apotek til Apotek 1 og Boots, sykehusapotek, frittstående apotek, Bunnpris og servicehandel er uobservert rest (8,7 %).',
-    'Logit med ε 2–4 og utenforandel 2–30 %. Leietilgang (den vertikale skadeteorien) er ikke modellert, fordi ingen kilde gir andeler for utleie av næringseiendom til apotek.',
-  ],
+  ...antakelser([
+    to(
+      'Leddet er salg av de mest solgte reseptfrie legemidlene i LUA-ordningen, målt i DDD, med apotek og dagligvare som én konkurranseflate. Tilsynet avgrenset ikke markedet endelig.',
+      'The stage is sales of the best-selling non-prescription medicines in the LUA scheme, measured in DDD, with pharmacies and grocery stores as one competitive arena. The authority did not finally define the market.',
+    ),
+    to(
+      'Kanalfordelingen (apotek 59,8 %, dagligvare 40,2 %) er fra 2023; apotekene er fordelt etter antall apotek per kjede (juli 2024; NMDs 386 steder fra meldingen 2025), dagligvarekjedene etter omsetningsandel 2024.',
+      'The channel split (pharmacies 59.8%, grocery 40.2%) is from 2023; the pharmacies are allocated by the number of pharmacies per chain (July 2024; NMD’s 386 locations from the 2025 notification), the grocery chains by sales share 2024.',
+    ),
+    to(
+      'NMDs 386 steder omfatter franchise- og kjedetilknyttede apotek; tallene for Apotek 1 og Boots gjelder heleide apotek. Kjedetilknyttede apotek til Apotek 1 og Boots, sykehusapotek, frittstående apotek, Bunnpris og servicehandel er uobservert rest (8,7 %).',
+      'NMD’s 386 locations include franchised and chain-affiliated pharmacies; the figures for Apotek 1 and Boots are for wholly owned pharmacies. Chain-affiliated pharmacies of Apotek 1 and Boots, hospital pharmacies, independent pharmacies, Bunnpris and the convenience trade are the unobserved residual (8.7%).',
+    ),
+    to(
+      'Logit med ε 2–4 og utenforandel 2–30 %. Leietilgang (den vertikale skadeteorien) er ikke modellert, fordi ingen kilde gir andeler for utleie av næringseiendom til apotek.',
+      'Logit with ε 2–4 and outside share 2–30%. Access to leased premises (the vertical theory of harm) is not modelled, because no source gives shares for leasing commercial property to pharmacies.',
+    ),
+  ]),
   datakvalitet: to(
     'Svak. Tilsynet oppga ingen andeler [K1]. Andelene er anslag satt sammen av DMPs kanalfordeling og apotektall [K5], melderens tall for NMD [K4] og dagligvareandeler [K6, K7], fra ulike år. Logitmodellen behandler apotek og dagligvare som nære substitutter for reseptfrie legemidler, mens melder pekte på begrenset utvalg, kjøpsgrenser og manglende veiledning i dagligvare [K4], og tilsynet fant presset mellom partene for svakt til inngrep [K1].',
     'Weak. The authority gave no shares [K1]. The shares are estimates combining DMP’s channel split and pharmacy counts [K5], the notifying party’s figure for NMD [K4] and grocery shares [K6, K7], from different years. The logit model treats pharmacies and grocery stores as close substitutes for non-prescription medicines, whereas the notifying party pointed to limited range, purchase limits and no advice in grocery stores [K4], and the authority found the pressure between the parties too weak for intervention [K1].',

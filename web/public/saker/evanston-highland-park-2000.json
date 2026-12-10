@@ -30,12 +30,15 @@
     "en": "Shares 1999: ENH / Highland Park / Lutheran General / St. Francis / Rush North Shore / Lake Forest"
    },
    "verdi": "28,20 / 6,82 / 34,48 / 12,11 / 11,21 / 7,19 %",
+   "verdiEn": "28.20 / 6.82 / 34.48 / 12.11 / 11.21 / 7.19%",
    "kilde": {
     "id": "K2",
     "tekst": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, avsagt 17. oktober 2005, offentlig versjon datert 20. oktober 2005",
+    "tekstEn": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, issued 17 October 2005, public version dated 20 October 2005",
     "url": "https://www.ftc.gov/sites/default/files/documents/cases/2005/10/051021idtextversion.pdf",
     "dato": "2005-10-17",
-    "merknad": "funn 322"
+    "merknad": "funn 322",
+    "merknadEn": "finding 322"
    }
   },
   {
@@ -44,12 +47,15 @@
     "en": "HHI before / after / change (the judge’s market)"
    },
    "verdi": "2 355 / 2 739 / +384",
+   "verdiEn": "2,355 / 2,739 / +384",
    "kilde": {
     "id": "K2",
     "tekst": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, avsagt 17. oktober 2005, offentlig versjon datert 20. oktober 2005",
+    "tekstEn": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, issued 17 October 2005, public version dated 20 October 2005",
     "url": "https://www.ftc.gov/sites/default/files/documents/cases/2005/10/051021idtextversion.pdf",
     "dato": "2005-10-17",
-    "merknad": "funn 316–319"
+    "merknad": "funn 316–319",
+    "merknadEn": "findings 316–319"
    }
   },
   {
@@ -58,35 +64,44 @@
     "en": "Price increase to insurers after the merger (Commission)"
    },
    "verdi": "minst 9–10 %",
+   "verdiEn": "at least 9–10%",
    "kilde": {
     "id": "K1",
     "tekst": "Federal Trade Commission, Opinion of the Commission, In the Matter of Evanston Northwestern Healthcare Corporation, Docket No. 9315",
+    "tekstEn": "Federal Trade Commission, Opinion of the Commission, In the Matter of Evanston Northwestern Healthcare Corporation, Docket No. 9315",
     "url": "https://www.ftc.gov/sites/default/files/documents/cases/2007/08/070806opinion.pdf",
     "dato": "2007-08-06",
-    "merknad": "s. 78"
+    "merknad": "s. 78",
+    "merknadEn": "p. 78"
    }
   }
  ],
  "kjede": {
   "id": "sykehus-north-shore-1999",
   "navn": "Sykehus, Chicago North Shore 1999",
+  "navnEn": "Hospitals, Chicago North Shore 1999",
   "aar": 1999,
   "ledd": [
    {
     "id": "sykehus",
     "navn": "Sykehustjenester",
+    "navnEn": "Hospital services",
     "marked": "Akutte sykehustjenester med innleggelse til forsikrere, dommerens marked med sju sykehus",
+    "markedEn": "Acute inpatient hospital services sold to insurers, the judge’s market with seven hospitals",
     "aktorer": [
      {
       "id": "enh",
       "navn": "ENH (Evanston og Glenbrook)",
+      "navnEn": "ENH (Evanston and Glenbrook)",
       "andel": 0.282,
       "kilde": {
        "id": "K2",
        "tekst": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, avsagt 17. oktober 2005, offentlig versjon datert 20. oktober 2005",
+       "tekstEn": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, issued 17 October 2005, public version dated 20 October 2005",
        "url": "https://www.ftc.gov/sites/default/files/documents/cases/2005/10/051021idtextversion.pdf",
        "dato": "2005-10-17",
-       "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus."
+       "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus.",
+       "merknadEn": "Initial Decision, finding 322 (p. 43): share of net inpatient revenue 1999 (Medicare Cost Reports) in the judge’s market with seven hospitals."
       }
      },
      {
@@ -96,9 +111,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, avsagt 17. oktober 2005, offentlig versjon datert 20. oktober 2005",
+       "tekstEn": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, issued 17 October 2005, public version dated 20 October 2005",
        "url": "https://www.ftc.gov/sites/default/files/documents/cases/2005/10/051021idtextversion.pdf",
        "dato": "2005-10-17",
-       "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus."
+       "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus.",
+       "merknadEn": "Initial Decision, finding 322 (p. 43): share of net inpatient revenue 1999 (Medicare Cost Reports) in the judge’s market with seven hospitals."
       }
      },
      {
@@ -108,9 +125,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, avsagt 17. oktober 2005, offentlig versjon datert 20. oktober 2005",
+       "tekstEn": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, issued 17 October 2005, public version dated 20 October 2005",
        "url": "https://www.ftc.gov/sites/default/files/documents/cases/2005/10/051021idtextversion.pdf",
        "dato": "2005-10-17",
-       "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus."
+       "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus.",
+       "merknadEn": "Initial Decision, finding 322 (p. 43): share of net inpatient revenue 1999 (Medicare Cost Reports) in the judge’s market with seven hospitals."
       }
      },
      {
@@ -120,9 +139,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, avsagt 17. oktober 2005, offentlig versjon datert 20. oktober 2005",
+       "tekstEn": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, issued 17 October 2005, public version dated 20 October 2005",
        "url": "https://www.ftc.gov/sites/default/files/documents/cases/2005/10/051021idtextversion.pdf",
        "dato": "2005-10-17",
-       "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus."
+       "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus.",
+       "merknadEn": "Initial Decision, finding 322 (p. 43): share of net inpatient revenue 1999 (Medicare Cost Reports) in the judge’s market with seven hospitals."
       }
      },
      {
@@ -132,9 +153,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, avsagt 17. oktober 2005, offentlig versjon datert 20. oktober 2005",
+       "tekstEn": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, issued 17 October 2005, public version dated 20 October 2005",
        "url": "https://www.ftc.gov/sites/default/files/documents/cases/2005/10/051021idtextversion.pdf",
        "dato": "2005-10-17",
-       "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus."
+       "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus.",
+       "merknadEn": "Initial Decision, finding 322 (p. 43): share of net inpatient revenue 1999 (Medicare Cost Reports) in the judge’s market with seven hospitals."
       }
      },
      {
@@ -144,9 +167,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, avsagt 17. oktober 2005, offentlig versjon datert 20. oktober 2005",
+       "tekstEn": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, issued 17 October 2005, public version dated 20 October 2005",
        "url": "https://www.ftc.gov/sites/default/files/documents/cases/2005/10/051021idtextversion.pdf",
        "dato": "2005-10-17",
-       "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus."
+       "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus.",
+       "merknadEn": "Initial Decision, finding 322 (p. 43): share of net inpatient revenue 1999 (Medicare Cost Reports) in the judge’s market with seven hospitals."
       }
      }
     ],
@@ -167,9 +192,11 @@
     "kilde": {
      "id": "K2",
      "tekst": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, avsagt 17. oktober 2005, offentlig versjon datert 20. oktober 2005",
+     "tekstEn": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, issued 17 October 2005, public version dated 20 October 2005",
      "url": "https://www.ftc.gov/sites/default/files/documents/cases/2005/10/051021idtextversion.pdf",
      "dato": "2005-10-17",
-     "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus."
+     "merknad": "Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus.",
+     "merknadEn": "Initial Decision, finding 322 (p. 43): share of net inpatient revenue 1999 (Medicare Cost Reports) in the judge’s market with seven hospitals."
     }
    }
   ],
@@ -230,24 +257,28 @@
    {
     "id": "K1",
     "tekst": "Federal Trade Commission, Opinion of the Commission, In the Matter of Evanston Northwestern Healthcare Corporation, Docket No. 9315",
+    "tekstEn": "Federal Trade Commission, Opinion of the Commission, In the Matter of Evanston Northwestern Healthcare Corporation, Docket No. 9315",
     "url": "https://www.ftc.gov/sites/default/files/documents/cases/2007/08/070806opinion.pdf",
     "dato": "2007-08-06"
    },
    {
     "id": "K3",
     "tekst": "Federal Trade Commission, Final Order, Docket No. 9315",
+    "tekstEn": "Federal Trade Commission, Final Order, Docket No. 9315",
     "url": "https://www.ftc.gov/sites/default/files/documents/cases/2008/04/080424finalorder.pdf",
     "dato": "2008-04-24"
    },
    {
     "id": "K4",
     "tekst": "Haas-Wilson, D. og Garmon, C., «Hospital Mergers and Competitive Effects: Two Retrospective Analyses», International Journal of the Economics of Business 18(1), 17–32 (fagfellevurdert)",
+    "tekstEn": "Haas-Wilson, D. and Garmon, C., “Hospital Mergers and Competitive Effects: Two Retrospective Analyses”, International Journal of the Economics of Business 18(1), 17–32 (peer-reviewed)",
     "url": "https://doi.org/10.1080/13571516.2011.542952",
     "dato": "2011"
    },
    {
     "id": "K5",
     "tekst": "Haas-Wilson, D. og Garmon, C., «Two Hospital Mergers on Chicago’s North Shore: A Retrospective Study», FTC Bureau of Economics Working Paper 294",
+    "tekstEn": "Haas-Wilson, D. and Garmon, C., “Two Hospital Mergers on Chicago’s North Shore: A Retrospective Study”, FTC Bureau of Economics Working Paper 294",
     "url": "https://www.ftc.gov/sites/default/files/documents/reports/two-hospital-mergers-chicago%E2%80%99s-north-shore-retrospective-study/wp294_0.pdf",
     "dato": "2009-01"
    }
@@ -274,37 +305,47 @@
    "id": "K1",
    "tekst": "Federal Trade Commission, Opinion of the Commission, In the Matter of Evanston Northwestern Healthcare Corporation, Docket No. 9315",
    "url": "https://www.ftc.gov/sites/default/files/documents/cases/2007/08/070806opinion.pdf",
-   "dato": "2007-08-06"
+   "dato": "2007-08-06",
+   "tekstEn": "Federal Trade Commission, Opinion of the Commission, In the Matter of Evanston Northwestern Healthcare Corporation, Docket No. 9315"
   },
   {
    "id": "K2",
    "tekst": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, avsagt 17. oktober 2005, offentlig versjon datert 20. oktober 2005",
    "url": "https://www.ftc.gov/sites/default/files/documents/cases/2005/10/051021idtextversion.pdf",
-   "dato": "2005-10-17"
+   "dato": "2005-10-17",
+   "tekstEn": "Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, issued 17 October 2005, public version dated 20 October 2005"
   },
   {
    "id": "K3",
    "tekst": "Federal Trade Commission, Final Order, Docket No. 9315",
    "url": "https://www.ftc.gov/sites/default/files/documents/cases/2008/04/080424finalorder.pdf",
-   "dato": "2008-04-24"
+   "dato": "2008-04-24",
+   "tekstEn": "Federal Trade Commission, Final Order, Docket No. 9315"
   },
   {
    "id": "K4",
    "tekst": "Haas-Wilson, D. og Garmon, C., «Hospital Mergers and Competitive Effects: Two Retrospective Analyses», International Journal of the Economics of Business 18(1), 17–32 (fagfellevurdert)",
    "url": "https://doi.org/10.1080/13571516.2011.542952",
-   "dato": "2011"
+   "dato": "2011",
+   "tekstEn": "Haas-Wilson, D. and Garmon, C., “Hospital Mergers and Competitive Effects: Two Retrospective Analyses”, International Journal of the Economics of Business 18(1), 17–32 (peer-reviewed)"
   },
   {
    "id": "K5",
    "tekst": "Haas-Wilson, D. og Garmon, C., «Two Hospital Mergers on Chicago’s North Shore: A Retrospective Study», FTC Bureau of Economics Working Paper 294",
    "url": "https://www.ftc.gov/sites/default/files/documents/reports/two-hospital-mergers-chicago%E2%80%99s-north-shore-retrospective-study/wp294_0.pdf",
-   "dato": "2009-01"
+   "dato": "2009-01",
+   "tekstEn": "Haas-Wilson, D. and Garmon, C., “Two Hospital Mergers on Chicago’s North Shore: A Retrospective Study”, FTC Bureau of Economics Working Paper 294"
   }
  ],
  "antakelser": [
   "Dommerens marked med sju sykehus; Kommisjonens mindre marked har ingen offentlige andeler.",
   "Andelene er netto inntekt fra innleggelser i 1999, ikke volum.",
   "Logit med ε 2–4 og utenforandel 2–30 %; forhandlinger mellom sykehus og forsikrere er ikke modellert."
+ ],
+ "antakelserEn": [
+  "The judge’s market with seven hospitals; the Commission’s smaller market has no public shares.",
+  "The shares are net inpatient revenue in 1999, not volume.",
+  "Logit with ε 2–4 and outside share 2–30%; negotiations between hospitals and insurers are not modelled."
  ],
  "datakvalitet": {
   "nb": "Andelene er inntektsandeler fra offentlige kostnadsrapporter, regnet av dommeren [K2]. Kommisjonen fant markedet ved hjelp av prisdataene og oppga ingen andeler [K1].",

@@ -1,15 +1,15 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)', url: 'https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf', dato: '1999-09-22' },
-  K2: { tekst: 'EF-domstolen, pressemelding 50/02: Rettens dom i sak T-342/99 Airtours mot Kommisjonen', url: 'https://curia.europa.eu/en/actu/communiques/cp02/aff/cp0250en.htm', dato: '2002-06-06' },
-  K3: { tekst: 'Europakommisjonen, sak COMP/M.4600 TUI/First Choice, vedtak etter artikkel 6(1)(b) med tilsagn etter artikkel 6(2)', url: 'https://ec.europa.eu/competition/mergers/cases/decisions/m4600_20070604_20212_en.pdf', dato: '2007-06-04' },
-  K4: { tekst: 'Europakommisjonen, sak COMP/M.4601 KarstadtQuelle/MyTravel, vedtak etter artikkel 6(1)(b)', url: 'https://ec.europa.eu/competition/mergers/cases/decisions/m4601_20070504_20310_en.pdf', dato: '2007-05-04' },
-  K5: { tekst: 'Financial Services Authority, Final Notice til MyTravel Group plc', url: 'https://www.fca.org.uk/publication/final-notices/mytravel_14jul05.pdf', dato: '2005-07-14' },
+  K1: { tekst: 'Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)', url: 'https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf', dato: '1999-09-22', tekstEn: 'European Commission, case IV/M.1524 Airtours/First Choice, decision under Article 8(3)' },
+  K2: { tekst: 'EF-domstolen, pressemelding 50/02: Rettens dom i sak T-342/99 Airtours mot Kommisjonen', url: 'https://curia.europa.eu/en/actu/communiques/cp02/aff/cp0250en.htm', dato: '2002-06-06', tekstEn: 'Court of Justice of the European Communities, press release 50/02: judgment of the Court of First Instance in case T-342/99 Airtours v Commission' },
+  K3: { tekst: 'Europakommisjonen, sak COMP/M.4600 TUI/First Choice, vedtak etter artikkel 6(1)(b) med tilsagn etter artikkel 6(2)', url: 'https://ec.europa.eu/competition/mergers/cases/decisions/m4600_20070604_20212_en.pdf', dato: '2007-06-04', tekstEn: 'European Commission, case COMP/M.4600 TUI/First Choice, decision under Article 6(1)(b) with commitments under Article 6(2)' },
+  K4: { tekst: 'Europakommisjonen, sak COMP/M.4601 KarstadtQuelle/MyTravel, vedtak etter artikkel 6(1)(b)', url: 'https://ec.europa.eu/competition/mergers/cases/decisions/m4601_20070504_20310_en.pdf', dato: '2007-05-04', tekstEn: 'European Commission, case COMP/M.4601 KarstadtQuelle/MyTravel, decision under Article 6(1)(b)' },
+  K5: { tekst: 'Financial Services Authority, Final Notice til MyTravel Group plc', url: 'https://www.fca.org.uk/publication/final-notices/mytravel_14jul05.pdf', dato: '2005-07-14', tekstEn: 'Financial Services Authority, Final Notice to MyTravel Group plc' },
 });
 
-const a = ref(K.K1, 'Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998.');
+const a = ref(K.K1, to('Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998.', 'Table 1 (para. 72): AC Nielsen, “short haul beach”, volume, summer 1998.'));
 
 export const sak: Sak = {
   id: 'airtours-first-choice-1999',
@@ -34,18 +34,21 @@ export const sak: Sak = {
     'The Commission considered that after the merger the big three would have an incentive to restrict capacity and so raise prices, without any agreement, and that small tour operators would be further marginalised [K1, K2]. On Nielsen figures Airtours had 19.4%, First Choice 15.0%, Thomson 30.7% and Thomas Cook 20.4% in summer 1998 [K1]. The Commission calculated that the three largest would go from about 70% to 83%, and that the HHI would rise from about 1,700 to over 2,150 [K1]. The case concerned coordinated effects, not a unilateral price rise by the parties [K1].',
   ),
   myndighetensTall: [
-    { navn: to('Andeler sommeren 1998 (Nielsen): Thomson / Thomas Cook / Airtours / First Choice', 'Shares summer 1998 (Nielsen): Thomson / Thomas Cook / Airtours / First Choice'), verdi: '30,7 / 20,4 / 19,4 / 15,0 %', kilde: ref(K.K1, 'tabell 1, avsn. 72') },
-    { navn: to('De tre største før / etter; HHI før / etter', 'Top three before / after; HHI before / after'), verdi: 'ca. 70 / 83 %; ca. 1 700 / over 2 150', kilde: ref(K.K1, 'avsn. 139') },
+    { navn: to('Andeler sommeren 1998 (Nielsen): Thomson / Thomas Cook / Airtours / First Choice', 'Shares summer 1998 (Nielsen): Thomson / Thomas Cook / Airtours / First Choice'), verdi: '30,7 / 20,4 / 19,4 / 15,0 %', verdiEn: '30.7 / 20.4 / 19.4 / 15.0%', kilde: ref(K.K1, to('tabell 1, avsn. 72', 'table 1, para. 72')) },
+    { navn: to('De tre største før / etter; HHI før / etter', 'Top three before / after; HHI before / after'), verdi: 'ca. 70 / 83 %; ca. 1 700 / over 2 150', verdiEn: 'about 70 / 83%; about 1,700 / over 2,150', kilde: ref(K.K1, to('avsn. 139', 'para. 139')) },
   ],
   kjede: {
     id: 'pakkereiser-uk-1998',
     navn: 'Pakkereiser Storbritannia 1998',
+    navnEn: 'Package holidays United Kingdom 1998',
     aar: 1998,
     ledd: [
       {
         id: 'turoperatorer',
         navn: 'Turoperatører',
+        navnEn: 'Tour operators',
         marked: 'Pakkereiser til kortreisemål i utlandet, Storbritannia',
+        markedEn: 'Package holidays to short-haul destinations abroad, United Kingdom',
         aktorer: [
           { id: 'thomson', navn: 'Thomson', andel: 0.307, kilde: a },
           { id: 'thomascook', navn: 'Thomas Cook', andel: 0.204, kilde: a },
@@ -118,11 +121,17 @@ export const sak: Sak = {
     ),
   },
   kilder: K.alle,
-  antakelser: [
-    'Kortreiser fra Storbritannia, Nielsens tall for sommeren 1998; Kommisjonens egne anslag i avsn. 72 er litt annerledes (Airtours 21 %, First Choice 11 %).',
-    'Resten (8,2 %) er små turoperatører, høyst 200 i alt.',
-    'Logit med ε 2–4 og utenforandel 2–30 %. Simuleringen er ensidig; samordnede virkninger, som saken gjaldt, er ikke modellert.',
-  ],
+  ...antakelser([
+    to(
+      'Kortreiser fra Storbritannia, Nielsens tall for sommeren 1998; Kommisjonens egne anslag i avsn. 72 er litt annerledes (Airtours 21 %, First Choice 11 %).',
+      'Short-haul holidays from the United Kingdom, Nielsen’s figures for summer 1998; the Commission’s own estimates in para. 72 are slightly different (Airtours 21%, First Choice 11%).',
+    ),
+    to('Resten (8,2 %) er små turoperatører, høyst 200 i alt.', 'The rest (8.2%) is small tour operators, at most 200 in all.'),
+    to(
+      'Logit med ε 2–4 og utenforandel 2–30 %. Simuleringen er ensidig; samordnede virkninger, som saken gjaldt, er ikke modellert.',
+      'Logit with ε 2–4 and outside share 2–30%. The simulation is unilateral; coordinated effects, which the case was about, are not modelled.',
+    ),
+  ]),
   datakvalitet: to(
     'Andelene er Nielsens volumtall for sommeren 1998, gjengitt i vedtaket [K1]. Pressemeldingen om dommen gir litt andre tall for de tre største (68 % til 79 %) [K2].',
     'The shares are Nielsen volume figures for summer 1998, reproduced in the decision [K1]. The press release on the judgment gives slightly different figures for the top three (68% to 79%) [K2].',

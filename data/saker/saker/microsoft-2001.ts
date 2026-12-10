@@ -1,12 +1,12 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { kilder, ref, to } from '../hjelp.js';
+import { antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'United States District Court for the District of Columbia, United States v. Microsoft Corp., Findings of Fact, 5. november 1999', url: 'https://www.justice.gov/atr/cases/f3800/msjudge.pdf', dato: '1999-11-05' },
-  K2: { tekst: 'United States Court of Appeals for the District of Columbia Circuit (en banc), United States v. Microsoft Corp., 253 F.3d 34, 28. juni 2001', url: 'https://www.justice.gov/atr/case-document/file/504276/dl', dato: '2001-06-28' },
-  K3: { tekst: 'Europakommisjonen, pressemelding IP/09/1941 «Antitrust: Commission accepts Microsoft commitments to give users browser choice»', url: 'https://ec.europa.eu/commission/presscorner/detail/en/IP_09_1941', dato: '2009-12-16' },
-  K4: { tekst: 'Europakommisjonen, pressemelding IP/13/196 «Antitrust: Commission fines Microsoft for non-compliance with browser choice commitments»', url: 'https://ec.europa.eu/commission/presscorner/detail/en/IP_13_196', dato: '2013-03-06' },
-  K5: { tekst: 'United States District Court for the District of Columbia, United States v. Microsoft Corp., Civil Action No. 98-1232 (CKK), Final Judgment, 12. november 2002', url: 'https://www.justice.gov/atr/case-document/file/503541/dl', dato: '2002-11-12' },
+  K1: { tekst: 'United States District Court for the District of Columbia, United States v. Microsoft Corp., Findings of Fact, 5. november 1999', tekstEn: 'United States District Court for the District of Columbia, United States v. Microsoft Corp., Findings of Fact, 5 November 1999', url: 'https://www.justice.gov/atr/cases/f3800/msjudge.pdf', dato: '1999-11-05' },
+  K2: { tekst: 'United States Court of Appeals for the District of Columbia Circuit (en banc), United States v. Microsoft Corp., 253 F.3d 34, 28. juni 2001', tekstEn: 'United States Court of Appeals for the District of Columbia Circuit (en banc), United States v. Microsoft Corp., 253 F.3d 34, 28 June 2001', url: 'https://www.justice.gov/atr/case-document/file/504276/dl', dato: '2001-06-28' },
+  K3: { tekst: 'Europakommisjonen, pressemelding IP/09/1941 «Antitrust: Commission accepts Microsoft commitments to give users browser choice»', tekstEn: 'European Commission, press release IP/09/1941 “Antitrust: Commission accepts Microsoft commitments to give users browser choice”', url: 'https://ec.europa.eu/commission/presscorner/detail/en/IP_09_1941', dato: '2009-12-16' },
+  K4: { tekst: 'Europakommisjonen, pressemelding IP/13/196 «Antitrust: Commission fines Microsoft for non-compliance with browser choice commitments»', tekstEn: 'European Commission, press release IP/13/196 “Antitrust: Commission fines Microsoft for non-compliance with browser choice commitments”', url: 'https://ec.europa.eu/commission/presscorner/detail/en/IP_13_196', dato: '2013-03-06' },
+  K5: { tekst: 'United States District Court for the District of Columbia, United States v. Microsoft Corp., Civil Action No. 98-1232 (CKK), Final Judgment, 12. november 2002', tekstEn: 'United States District Court for the District of Columbia, United States v. Microsoft Corp., Civil Action No. 98-1232 (CKK), Final Judgment, 12 November 2002', url: 'https://www.justice.gov/atr/case-document/file/503541/dl', dato: '2002-11-12' },
 });
 
 export const sak: Sak = {
@@ -29,40 +29,45 @@ export const sak: Sak = {
     'Microsoft had over 90% of operating systems for Intel-compatible PCs every year for a decade and at least 95% in the last years [K1]. Browser usage flipped: Navigator fell from 77% to 48% and Internet Explorer rose from 20% to 49% of hits from January 1997 to August 1998 [K1]. The appeals court vacated the breakup partly because the district court had held no evidentiary hearing on the remedy and because parts of the liability findings were reversed [K2].',
   ),
   myndighetensTall: [
-    { navn: to('Microsofts andel av PC-operativsystemer', 'Microsoft share of PC operating systems'), verdi: 'over 90 %; minst 95 % de siste årene', kilde: ref(K.K1, '¶35') },
-    { navn: to('Nettlesertreff jan. 1997 → aug. 1998: IE / Navigator', 'Browser hits Jan 1997 → Aug 1998: IE / Navigator'), verdi: '20 → 49 % / 77 → 48 %', kilde: ref(K.K1, '¶364') },
+    { navn: to('Microsofts andel av PC-operativsystemer', 'Microsoft share of PC operating systems'), verdi: 'over 90 %; minst 95 % de siste årene', verdiEn: 'over 90%; at least 95% in recent years', kilde: ref(K.K1, to('¶35', '¶35')) },
+    { navn: to('Nettlesertreff jan. 1997 → aug. 1998: IE / Navigator', 'Browser hits Jan 1997 → Aug 1998: IE / Navigator'), verdi: '20 → 49 % / 77 → 48 %', verdiEn: '20 → 49% / 77 → 48%', kilde: ref(K.K1, to('¶364', '¶364')) },
   ],
   kjede: {
     id: 'pc-nettleser-1998',
     navn: 'Operativsystem → nettleser, 1998',
+    navnEn: 'Operating system → browser, 1998',
     aar: 1998,
     ledd: [
       {
         id: 'os',
         navn: 'PC-operativsystemer',
+        navnEn: 'PC operating systems',
         marked: 'Operativsystemer for Intel-kompatible PC-er',
-        aktorer: [{ id: 'windows', navn: 'Microsoft Windows', andel: 0.95, konsern: 'Microsoft', kilde: ref(K.K1, '¶35: «minst 95 %».') }],
+        markedEn: 'Operating systems for Intel-compatible PCs',
+        aktorer: [{ id: 'windows', navn: 'Microsoft Windows', andel: 0.95, konsern: 'Microsoft', kilde: ref(K.K1, to('¶35: «minst 95 %».', '¶35: “at least 95%”.')) }],
         malegrunnlag: 'volum',
         dekningsgrad: 0.95,
         restantakelse: 'atomistisk',
         antallTak: 5,
         konkurranseform: 'ukjent',
-        kilde: ref(K.K1, '¶35'),
+        kilde: ref(K.K1, to('¶35', '¶35')),
       },
       {
         id: 'nettleser',
         navn: 'Nettlesere',
+        navnEn: 'Browsers',
         marked: 'Nettleserbruk',
+        markedEn: 'Browser usage',
         aktorer: [
-          { id: 'ie', navn: 'Internet Explorer', andel: 0.49, konsern: 'Microsoft', kilde: ref(K.K1, '¶364: AdKnowledge, august 1998.') },
-          { id: 'navigator', navn: 'Netscape Navigator', andel: 0.48, kilde: ref(K.K1, '¶364: AdKnowledge, august 1998.') },
+          { id: 'ie', navn: 'Internet Explorer', andel: 0.49, konsern: 'Microsoft', kilde: ref(K.K1, to('¶364: AdKnowledge, august 1998.', '¶364: AdKnowledge, August 1998.')) },
+          { id: 'navigator', navn: 'Netscape Navigator', andel: 0.48, kilde: ref(K.K1, to('¶364: AdKnowledge, august 1998.', '¶364: AdKnowledge, August 1998.')) },
         ],
         malegrunnlag: 'trafikk',
         dekningsgrad: 0.97,
         restantakelse: 'atomistisk',
         antallTak: 5,
         konkurranseform: 'ukjent',
-        kilde: ref(K.K1, '¶364'),
+        kilde: ref(K.K1, to('¶364', '¶364')),
       },
     ],
     leddpar: [{ t: 0, tilgang: [{ fra: 'windows', til: 'ie', verdi: 1, type: 'eierbinding', kilde: ref(K.K1) }] }],
@@ -72,7 +77,7 @@ export const sak: Sak = {
     {
       id: 'oppsplitting',
       navn: to('Oppsplitting (pålagt 2000, opphevet 2001)', 'Breakup (ordered 2000, vacated 2001)'),
-      steg: [{ type: 'oppsplitting', ledd: 'nettleser', aktor: 'ie', t: 0, nye: [{ id: 'ie', navn: 'Internet Explorer (applikasjonsselskapet)', andel: 0.49 }] }],
+      steg: [{ type: 'oppsplitting', ledd: 'nettleser', aktor: 'ie', t: 0, nye: [{ id: 'ie', navn: 'Internet Explorer (applikasjonsselskapet)', navnEn: 'Internet Explorer (the applications company)', andel: 0.49 }] }],
       beskrivelse: to(
         'Windows og applikasjonene (med Internet Explorer) i hvert sitt selskap [K2]. Oppsplittingssteget skiller Internet Explorer ut av Microsoft-konsernet, så internvolumet mellom Windows og egen nettleser (om lag 47 % av volumet) forsvinner. Lenkene var formelt åpne, så HHI og K er uendret.',
         'Windows and the applications (with Internet Explorer) in separate companies [K2]. The breakup step moves Internet Explorer out of the Microsoft group, so the internal volume between Windows and its own browser (about 47% of volume) disappears. The links were formally open, so HHI and K are unchanged.',
@@ -116,10 +121,16 @@ export const sak: Sak = {
     ),
    },
   kilder: K.alle,
-  antakelser: [
-    'To ledd: operativsystem og nettleser. Lenkene er åpne: Navigator kunne installeres på Windows. Bindingen gjennom forhåndsinstallasjon og avtaler med PC-produsenter og nettleverandører er friksjon, ikke stengning, og er ikke kvantifisert i dommen.',
-    'Nettleserandelene er treffandeler fra AdKnowledge i august 1998, slik tingretten gjengir dem.',
-  ],
+  ...antakelser([
+    to(
+      'To ledd: operativsystem og nettleser. Lenkene er åpne: Navigator kunne installeres på Windows. Bindingen gjennom forhåndsinstallasjon og avtaler med PC-produsenter og nettleverandører er friksjon, ikke stengning, og er ikke kvantifisert i dommen.',
+      'Two stages: operating system and browser. The links are open: Navigator could be installed on Windows. The tie through pre-installation and agreements with PC makers and internet service providers is friction, not closure, and is not quantified in the judgment.',
+    ),
+    to(
+      'Nettleserandelene er treffandeler fra AdKnowledge i august 1998, slik tingretten gjengir dem.',
+      'The browser shares are hit shares from AdKnowledge in August 1998, as the district court reports them.',
+    ),
+  ]),
   datakvalitet: to(
     'Andelene er tingrettens egne [K1]. Nettleserandelene varierer med kilde og måned; tingretten gjengir flere serier [K1].',
     'The shares are the district court’s own [K1]. Browser shares vary by source and month; the court cites several series [K1].',

@@ -29,9 +29,11 @@
     "en": "DOJ conclusion"
    },
    "verdi": "neppe vesentlig konkurransebegrensning; ingen tall publisert",
+   "verdiEn": "unlikely to substantially lessen competition; no figures published",
    "kilde": {
     "id": "K1",
     "tekst": "U.S. Department of Justice, «Department of Justice Antitrust Division Statement on the Closing of Its Investigation of Whirlpool’s Acquisition of Maytag», pressemelding 06-187",
+    "tekstEn": "U.S. Department of Justice, “Department of Justice Antitrust Division Statement on the Closing of Its Investigation of Whirlpool’s Acquisition of Maytag”, press release 06-187",
     "url": "https://www.justice.gov/archive/atr/public/press_releases/2006/215326.htm",
     "dato": "2006-03-29"
    }
@@ -42,12 +44,15 @@
     "en": "Dryers before (research): Whirlpool / Maytag / GE / LG / Electrolux"
    },
    "verdi": "48,8 / 16,6 / 12,2 / 9,6 / 8,9 %",
+   "verdiEn": "48.8 / 16.6 / 12.2 / 9.6 / 8.9%",
    "kilde": {
     "id": "K2",
     "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)",
+    "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, NBER Working Paper 17476 (table 1)",
     "url": "https://www.nber.org/papers/w17476",
     "dato": "2011-10",
-    "merknad": "tabell 1"
+    "merknad": "tabell 1",
+    "merknadEn": "table 1"
    }
   },
   {
@@ -56,24 +61,30 @@
     "en": "Washers before (research): Whirlpool / Maytag / Electrolux / GE / LG"
    },
    "verdi": "44,0 / 16,8 / 13,8 / 10,5 / 10,2 %",
+   "verdiEn": "44.0 / 16.8 / 13.8 / 10.5 / 10.2%",
    "kilde": {
     "id": "K2",
     "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)",
+    "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, NBER Working Paper 17476 (table 1)",
     "url": "https://www.nber.org/papers/w17476",
     "dato": "2011-10",
-    "merknad": "tabell 1"
+    "merknad": "tabell 1",
+    "merknadEn": "table 1"
    }
   }
  ],
  "kjede": {
   "id": "torketromler-usa-2006",
   "navn": "Tørketromler USA 2006",
+  "navnEn": "Dryers USA 2006",
   "aar": 2006,
   "ledd": [
    {
     "id": "torketromler",
     "navn": "Produsenter av tørketromler",
+    "navnEn": "Dryer manufacturers",
     "marked": "Tørketromler for husholdninger i USA, nasjonalt",
+    "markedEn": "Household dryers in the USA, national",
     "aktorer": [
      {
       "id": "whirlpool",
@@ -82,9 +93,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, NBER Working Paper 17476 (table 1)",
        "url": "https://www.nber.org/papers/w17476",
        "dato": "2011-10",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene.",
+       "merknadEn": "Table 1: national revenue shares for dryers before the merger, estimated by the authors from NPD retail data. Kenmore (Sears) is not in the data."
       }
      },
      {
@@ -94,9 +107,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, NBER Working Paper 17476 (table 1)",
        "url": "https://www.nber.org/papers/w17476",
        "dato": "2011-10",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene.",
+       "merknadEn": "Table 1: national revenue shares for dryers before the merger, estimated by the authors from NPD retail data. Kenmore (Sears) is not in the data."
       }
      },
      {
@@ -106,9 +121,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, NBER Working Paper 17476 (table 1)",
        "url": "https://www.nber.org/papers/w17476",
        "dato": "2011-10",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene.",
+       "merknadEn": "Table 1: national revenue shares for dryers before the merger, estimated by the authors from NPD retail data. Kenmore (Sears) is not in the data."
       }
      },
      {
@@ -118,9 +135,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, NBER Working Paper 17476 (table 1)",
        "url": "https://www.nber.org/papers/w17476",
        "dato": "2011-10",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene.",
+       "merknadEn": "Table 1: national revenue shares for dryers before the merger, estimated by the authors from NPD retail data. Kenmore (Sears) is not in the data."
       }
      },
      {
@@ -130,9 +149,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, NBER Working Paper 17476 (table 1)",
        "url": "https://www.nber.org/papers/w17476",
        "dato": "2011-10",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene.",
+       "merknadEn": "Table 1: national revenue shares for dryers before the merger, estimated by the authors from NPD retail data. Kenmore (Sears) is not in the data."
       }
      },
      {
@@ -142,9 +163,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, NBER Working Paper 17476 (table 1)",
        "url": "https://www.nber.org/papers/w17476",
        "dato": "2011-10",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene.",
+       "merknadEn": "Table 1: national revenue shares for dryers before the merger, estimated by the authors from NPD retail data. Kenmore (Sears) is not in the data."
       }
      },
      {
@@ -154,9 +177,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)",
+       "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, NBER Working Paper 17476 (table 1)",
        "url": "https://www.nber.org/papers/w17476",
        "dato": "2011-10",
-       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene."
+       "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene.",
+       "merknadEn": "Table 1: national revenue shares for dryers before the merger, estimated by the authors from NPD retail data. Kenmore (Sears) is not in the data."
       }
      }
     ],
@@ -179,9 +204,11 @@
     "kilde": {
      "id": "K2",
      "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)",
+     "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, NBER Working Paper 17476 (table 1)",
      "url": "https://www.nber.org/papers/w17476",
      "dato": "2011-10",
-     "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene."
+     "merknad": "Tabell 1: nasjonale omsetningsandeler for tørketromler før fusjonen, anslått av forfatterne fra NPDs butikkdata. Kenmore (Sears) er ikke med i dataene.",
+     "merknadEn": "Table 1: national revenue shares for dryers before the merger, estimated by the authors from NPD retail data. Kenmore (Sears) is not in the data."
     }
    }
   ],
@@ -242,12 +269,14 @@
    {
     "id": "K3",
     "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», American Economic Journal: Economic Policy 5(1), 239–261 (fagfellevurdert)",
+    "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, American Economic Journal: Economic Policy 5(1), 239–261 (peer-reviewed)",
     "url": "https://doi.org/10.1257/pol.5.1.239",
     "dato": "2013"
    },
    {
     "id": "K4",
     "tekst": "Montag, F., «Mergers, Foreign Competition, and Jobs: Evidence from the U.S. Appliance Industry», Discussion Paper 413, CRC TRR 190 (LMU München og HU Berlin), arbeidspapir (avsnitt 2–3, tabell 1–2 og note 22)",
+    "tekstEn": "Montag, F., “Mergers, Foreign Competition, and Jobs: Evidence from the U.S. Appliance Industry”, Discussion Paper 413, CRC TRR 190 (LMU Munich and HU Berlin), working paper (sections 2–3, tables 1–2 and note 22)",
     "url": "https://www.econstor.eu/bitstream/10419/282105/1/413.pdf",
     "dato": "2023"
    }
@@ -287,24 +316,28 @@
   {
    "id": "K1",
    "tekst": "U.S. Department of Justice, «Department of Justice Antitrust Division Statement on the Closing of Its Investigation of Whirlpool’s Acquisition of Maytag», pressemelding 06-187",
+   "tekstEn": "U.S. Department of Justice, “Department of Justice Antitrust Division Statement on the Closing of Its Investigation of Whirlpool’s Acquisition of Maytag”, press release 06-187",
    "url": "https://www.justice.gov/archive/atr/public/press_releases/2006/215326.htm",
    "dato": "2006-03-29"
   },
   {
    "id": "K2",
    "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», NBER Working Paper 17476 (tabell 1)",
+   "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, NBER Working Paper 17476 (table 1)",
    "url": "https://www.nber.org/papers/w17476",
    "dato": "2011-10"
   },
   {
    "id": "K4",
    "tekst": "Montag, F., «Mergers, Foreign Competition, and Jobs: Evidence from the U.S. Appliance Industry», Discussion Paper 413, CRC TRR 190 (LMU München og HU Berlin), arbeidspapir (avsnitt 2–3, tabell 1–2 og note 22)",
+   "tekstEn": "Montag, F., “Mergers, Foreign Competition, and Jobs: Evidence from the U.S. Appliance Industry”, Discussion Paper 413, CRC TRR 190 (LMU Munich and HU Berlin), working paper (sections 2–3, tables 1–2 and note 22)",
    "url": "https://www.econstor.eu/bitstream/10419/282105/1/413.pdf",
    "dato": "2023"
   },
   {
    "id": "K3",
    "tekst": "Ashenfelter, O., Hosken, D. og Weinberg, M., «The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool», American Economic Journal: Economic Policy 5(1), 239–261 (fagfellevurdert)",
+   "tekstEn": "Ashenfelter, O., Hosken, D. and Weinberg, M., “The Price Effects of a Large Merger of Manufacturers: A Case Study of Maytag-Whirlpool”, American Economic Journal: Economic Policy 5(1), 239–261 (peer-reviewed)",
    "url": "https://doi.org/10.1257/pol.5.1.239",
    "dato": "2013"
   }
@@ -313,6 +346,11 @@
   "Ett marked: tørketromler i USA. Vaskemaskiner har nesten samme struktur (Whirlpool 44,0 %, Maytag 16,8 %).",
   "Andelene er omsetning i butikkdata uten Sears og merket Kenmore. Sears produserte ikke selv, men kjøpte fra produsenter (OEM-er); regnet som eget merke ville Kenmore senket partenes andel, regnet på produsentnivå kan konsentrasjonen være høyere.",
   "Logit med ε 2–4 og utenforandel 2–30 %."
+ ],
+ "antakelserEn": [
+  "One market: dryers in the USA. Washers have almost the same structure (Whirlpool 44.0%, Maytag 16.8%).",
+  "The shares are revenue in retail data without Sears and the Kenmore brand. Sears did not manufacture itself, but bought from manufacturers (OEMs); counted as a separate brand, Kenmore would have lowered the parties’ share, counted at manufacturer level the concentration may be higher.",
+  "Logit with ε 2–4 and outside share 2–30%."
  ],
  "datakvalitet": {
   "nb": "DOJ publiserte ingen tall [K1]. Andelene er forskernes anslag fra butikkdata uten Sears og Kenmore [K2, K4]. Med Sears som eget merke (volum, 2005) hadde Whirlpool 27 %, Maytag 21 % og Sears 25 % av tørketromlene [K4].",

@@ -216,7 +216,7 @@ function sjekkSak(s: Sak, fil: string): string[] {
   sjekkHenvisninger(f, s);
   const tillatt = new Set([
     'id', 'tittel', 'myndighet', 'saksnummer', 'aar', 'dato', 'land', 'sakstype', 'utfall', 'marked', 'sammendrag', 'vurdering',
-    'myndighetensTall', 'kjede', 'scenarier', 'etterpa', 'kindex', 'kilder', 'antakelser', 'datakvalitet',
+    'myndighetensTall', 'kjede', 'scenarier', 'etterpa', 'kindex', 'kilder', 'antakelser', 'antakelserEn', 'datakvalitet',
   ]);
   for (const k of Object.keys(s)) if (!tillatt.has(k)) f.push(`ukjent felt ${k}`);
   return f;

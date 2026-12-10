@@ -1,13 +1,17 @@
 {
  "id": "kjott",
  "navn": "Kjøtt: bonde → slakteri → foredling → dagligvarekjede",
+ "navnEn": "Meat: farmer → slaughterhouse → processing → retail chain",
  "beskrivelse": "Rødt kjøtt og gris i Norge: søylene Nortura, Fatland, Furuseth og Nordfjord Kjøtt, de mindre private slakteriene, import, og bindingene til dagligvarekjedene.",
+ "beskrivelseEn": "Red meat and pork in Norway: the Nortura, Fatland, Furuseth and Nordfjord Kjøtt pillars, the smaller private slaughterhouses, imports, and the ties to the grocery chains.",
  "aar": 2015,
  "ledd": [
   {
    "id": "bonde",
    "navn": "Bonde",
+   "navnEn": "Farmer",
    "marked": "Husdyrprodusenter (storfe, småfe, gris), Norge",
+   "markedEn": "Livestock producers (cattle, sheep and goats, pigs), Norway",
    "aktorer": [],
    "malegrunnlag": "volum",
    "dekningsgrad": 0.0,
@@ -16,15 +20,19 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "Ruralis arbeidsnotat 1, s. 12 (SSB)",
+    "tekstEn": "Ruralis arbeidsnotat 1 (working paper), p. 12 (SSB (Statistics Norway))",
     "url": "https://ruralis.no/wp-content/uploads/2025/07/arbeidsnotat-1-kjottsektor-i-endring-1.pdf",
     "dato": "2024",
-    "merknad": "«vel 26 000»"
+    "merknad": "«vel 26 000»",
+    "merknadEn": "“just over 26,000”"
    }
   },
   {
    "id": "slakteri",
    "navn": "Slakteri og import",
+   "navnEn": "Slaughterhouse and imports",
    "marked": "Tilført kjøtt av storfe, småfe og gris i Norge: innenlands slakt (avregnet) og import",
+   "markedEn": "Supplied meat from cattle, sheep and goats, and pigs in Norway: domestic slaughter (settled) and imports",
    "aktorer": [
     {
      "id": "nortura",
@@ -33,9 +41,11 @@
      "konsern": "Nortura",
      "kilde": {
       "tekst": "Animalia, Kjøttets tilstand 2017, tabell 5.1.2",
+      "tekstEn": "Animalia, Kjøttets tilstand 2017, table 5.1.2",
       "url": "https://animalia.no/statistikk/kjottets-tilstand",
       "dato": "2015",
-      "merknad": "kilde i tabellen: Norsk egg- og kjøttråvare / Nortura Totalmarked, ref. Landbruksdirektoratet; Andel av innenlands slakt (67.4%) ganget med norsk andel av tilført volum (89.9%)."
+      "merknad": "kilde i tabellen: Norsk egg- og kjøttråvare / Nortura Totalmarked, ref. Landbruksdirektoratet; Andel av innenlands slakt (67.4%) ganget med norsk andel av tilført volum (89.9%).",
+      "merknadEn": "source in the table: Norsk egg- og kjøttråvare / Nortura Totalmarked, ref. Landbruksdirektoratet; Share of domestic slaughter (67.4%) multiplied by the Norwegian share of supplied volume (89.9%)."
      }
     },
     {
@@ -45,22 +55,27 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Animalia, Kjøttets tilstand 2016, s. 98, «Oversikt over slakting (antall) ved slakterier»",
+      "tekstEn": "Animalia, Kjøttets tilstand 2016, p. 98, “Oversikt over slakting (antall) ved slakterier”",
       "url": "https://animalia.no/statistikk/kjottets-tilstand",
       "dato": "2015",
-      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 10.0%, gris 17.5%, sau 15.4%."
+      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 10.0%, gris 17.5%, sau 15.4%.",
+      "merknadEn": "Estimate: share of the number of animals per species weighted by Norwegian production per species (Ldir, Norwegian Agriculture Agency), multiplied by the Norwegian share of supplied volume. Share of animals: cattle 10.0%, pigs 17.5%, sheep 15.4%."
      },
      "konsern": "Fatland"
     },
     {
      "id": "import",
      "navn": "Import (kjøtt, tolltariffens kap. 2)",
+     "navnEn": "Imports (meat, customs tariff chapter 2)",
      "andel": 0.100532,
      "import": true,
      "kilde": {
       "tekst": "Landbruksdirektoratet, markedsrapport: produksjon og handel av storfe-, svine- og sau/lammekjøtt",
+      "tekstEn": "Landbruksdirektoratet (Norwegian Agriculture Agency), market report: production and trade of beef, pork and mutton/lamb",
       "url": "https://www.landbruksdirektoratet.no/nb/nyhetsrom/rapporter",
       "dato": "2015",
-      "merknad": "Import i produktvekt delt på totalt tilført (produksjon + import − eksport) summert over storfe, gris og sau/lam: storfe 22 366 av 101 785 t, gris 2 523 av 134 603 t, sau 1 605 av 27 151 t."
+      "merknad": "Import i produktvekt delt på totalt tilført (produksjon + import − eksport) summert over storfe, gris og sau/lam: storfe 22 366 av 101 785 t, gris 2 523 av 134 603 t, sau 1 605 av 27 151 t.",
+      "merknadEn": "Imports in product weight divided by total supplied (production + imports − exports) summed over cattle, pigs and sheep/lamb: cattle 22,366 of 101,785 t, pigs 2,523 of 134,603 t, sheep 1,605 of 27,151 t."
      }
     },
     {
@@ -70,9 +85,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Animalia, Kjøttets tilstand 2016, s. 98, «Oversikt over slakting (antall) ved slakterier»",
+      "tekstEn": "Animalia, Kjøttets tilstand 2016, p. 98, “Oversikt over slakting (antall) ved slakterier”",
       "url": "https://animalia.no/statistikk/kjottets-tilstand",
       "dato": "2015",
-      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 3.9%, gris 8.0%, sau 4.0%."
+      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 3.9%, gris 8.0%, sau 4.0%.",
+      "merknadEn": "Estimate: share of the number of animals per species weighted by Norwegian production per species (Ldir, Norwegian Agriculture Agency), multiplied by the Norwegian share of supplied volume. Share of animals: cattle 3.9%, pigs 8.0%, sheep 4.0%."
      },
      "konsern": "Furuseth"
     },
@@ -83,9 +100,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Animalia, Kjøttets tilstand 2016, s. 98, «Oversikt over slakting (antall) ved slakterier»",
+      "tekstEn": "Animalia, Kjøttets tilstand 2016, p. 98, “Oversikt over slakting (antall) ved slakterier”",
       "url": "https://animalia.no/statistikk/kjottets-tilstand",
       "dato": "2015",
-      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 2.6%, gris 4.7%, sau 1.4%."
+      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 2.6%, gris 4.7%, sau 1.4%.",
+      "merknadEn": "Estimate: share of the number of animals per species weighted by Norwegian production per species (Ldir, Norwegian Agriculture Agency), multiplied by the Norwegian share of supplied volume. Share of animals: cattle 2.6%, pigs 4.7%, sheep 1.4%."
      }
     },
     {
@@ -95,9 +114,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Animalia, Kjøttets tilstand 2016, s. 98, «Oversikt over slakting (antall) ved slakterier»",
+      "tekstEn": "Animalia, Kjøttets tilstand 2016, p. 98, “Oversikt over slakting (antall) ved slakterier”",
       "url": "https://animalia.no/statistikk/kjottets-tilstand",
       "dato": "2015",
-      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 3.5%, gris 3.4%, sau 1.6%."
+      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 3.5%, gris 3.4%, sau 1.6%.",
+      "merknadEn": "Estimate: share of the number of animals per species weighted by Norwegian production per species (Ldir, Norwegian Agriculture Agency), multiplied by the Norwegian share of supplied volume. Share of animals: cattle 3.5%, pigs 3.4%, sheep 1.6%."
      }
     },
     {
@@ -107,9 +128,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Animalia, Kjøttets tilstand 2016, s. 98, «Oversikt over slakting (antall) ved slakterier»",
+      "tekstEn": "Animalia, Kjøttets tilstand 2016, p. 98, “Oversikt over slakting (antall) ved slakterier”",
       "url": "https://animalia.no/statistikk/kjottets-tilstand",
       "dato": "2015",
-      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 1.5%, gris 0.8%, sau 2.0%."
+      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 1.5%, gris 0.8%, sau 2.0%.",
+      "merknadEn": "Estimate: share of the number of animals per species weighted by Norwegian production per species (Ldir, Norwegian Agriculture Agency), multiplied by the Norwegian share of supplied volume. Share of animals: cattle 1.5%, pigs 0.8%, sheep 2.0%."
      },
      "konsern": "Nordfjord Kjøtt"
     },
@@ -120,9 +143,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Animalia, Kjøttets tilstand 2016, s. 98, «Oversikt over slakting (antall) ved slakterier»",
+      "tekstEn": "Animalia, Kjøttets tilstand 2016, p. 98, “Oversikt over slakting (antall) ved slakterier”",
       "url": "https://animalia.no/statistikk/kjottets-tilstand",
       "dato": "2015",
-      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 2.5%, gris 0.0%, sau 2.4%."
+      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 2.5%, gris 0.0%, sau 2.4%.",
+      "merknadEn": "Estimate: share of the number of animals per species weighted by Norwegian production per species (Ldir, Norwegian Agriculture Agency), multiplied by the Norwegian share of supplied volume. Share of animals: cattle 2.5%, pigs 0.0%, sheep 2.4%."
      }
     },
     {
@@ -132,9 +157,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Animalia, Kjøttets tilstand 2016, s. 98, «Oversikt over slakting (antall) ved slakterier»",
+      "tekstEn": "Animalia, Kjøttets tilstand 2016, p. 98, “Oversikt over slakting (antall) ved slakterier”",
       "url": "https://animalia.no/statistikk/kjottets-tilstand",
       "dato": "2015",
-      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 1.2%, gris 0.5%, sau 2.7%."
+      "merknad": "Anslag: andel av antall dyr per dyreslag vektet med norsk produksjon per dyreslag (Ldir), ganget med norsk andel av tilført volum. Andel dyr: storfe 1.2%, gris 0.5%, sau 2.7%.",
+      "merknadEn": "Estimate: share of the number of animals per species weighted by Norwegian production per species (Ldir, Norwegian Agriculture Agency), multiplied by the Norwegian share of supplied volume. Share of animals: cattle 1.2%, pigs 0.5%, sheep 2.7%."
      }
     }
    ],
@@ -145,15 +172,19 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "Kjøttets tilstand (Animalia) og Landbruksdirektoratets markedsrapport",
+    "tekstEn": "Kjøttets tilstand (Animalia) and the market report of Landbruksdirektoratet (Norwegian Agriculture Agency)",
     "url": "https://animalia.no/statistikk/kjottets-tilstand",
     "dato": "2015",
-    "merknad": "Norsk andel av tilført volum 89.9%, import 10.1%. Uobservert rest: 5 mindre slakterier («Andre» hos Animalia); antallTak = aktører + 5."
+    "merknad": "Norsk andel av tilført volum 89.9%, import 10.1%. Uobservert rest: 5 mindre slakterier («Andre» hos Animalia); antallTak = aktører + 5.",
+    "merknadEn": "Norwegian share of supplied volume 89.9%, imports 10.1%. Unobserved residual: 5 smaller slaughterhouses (“Andre” in Animalia); antallTak = firms + 5."
    }
   },
   {
    "id": "foredling",
    "navn": "Foredling",
+   "navnEn": "Processing",
    "marked": "Nedskjæring og foredling av rødt kjøtt og gris, Norge",
+   "markedEn": "Cutting and processing of red meat and pork, Norway",
    "aktorer": [
     {
      "id": "nortura",
@@ -163,9 +194,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Ruralis arbeidsnotat 8/2025 (Ruralis)",
+      "tekstEn": "Ruralis arbeidsnotat 8/2025 (working paper) (Ruralis)",
       "url": "https://ruralis.no/wp-content/uploads/2025/07/arbeidsnotat-1-kjottsektor-i-endring-1.pdf",
       "dato": "2024",
-      "merknad": "omtrentlig, årstall ikke presist oppgitt; omtrentlig tall for om lag 2024, brukt for alle år"
+      "merknad": "omtrentlig, årstall ikke presist oppgitt; omtrentlig tall for om lag 2024, brukt for alle år",
+      "merknadEn": "approximate, year not stated precisely; approximate figure for around 2024, used for all years"
      }
     },
     {
@@ -176,9 +209,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Anslag fra slakteandelen (14.8% av innenlands slakt)",
+      "tekstEn": "Estimate from the slaughter share (14.8% of domestic slaughter)",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0073-204-offentlig-versjon-av-v2014-13.pdf",
       "dato": "2015",
-      "merknad": "Anslag: Fatland antas å foredle sitt eget slakt og ikke mer, slik at foredlingsandelen settes lik andelen av innenlands slakt. Furuseth beskrives som vertikalt integrert i slakting, nedskjæring og konsumentpakking (V2014-13, avsn. 170); Fatland driver tilsvarende. Ingen kilde oppgir andeler."
+      "merknad": "Anslag: Fatland antas å foredle sitt eget slakt og ikke mer, slik at foredlingsandelen settes lik andelen av innenlands slakt. Furuseth beskrives som vertikalt integrert i slakting, nedskjæring og konsumentpakking (V2014-13, avsn. 170); Fatland driver tilsvarende. Ingen kilde oppgir andeler.",
+      "merknadEn": "Estimate: Fatland is assumed to process its own slaughter and no more, so the processing share is set equal to the share of domestic slaughter. Furuseth is described as vertically integrated in slaughtering, cutting and consumer packing (V2014-13, para. 170); Fatland operates in the same way. No source states shares."
      }
     },
     {
@@ -189,9 +224,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Anslag fra slakteandelen (6.2% av innenlands slakt)",
+      "tekstEn": "Estimate from the slaughter share (6.2% of domestic slaughter)",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0073-204-offentlig-versjon-av-v2014-13.pdf",
       "dato": "2015",
-      "merknad": "Anslag: Furuseth antas å foredle sitt eget slakt og ikke mer, slik at foredlingsandelen settes lik andelen av innenlands slakt. Furuseth beskrives som vertikalt integrert i slakting, nedskjæring og konsumentpakking (V2014-13, avsn. 170); Fatland driver tilsvarende. Ingen kilde oppgir andeler."
+      "merknad": "Anslag: Furuseth antas å foredle sitt eget slakt og ikke mer, slik at foredlingsandelen settes lik andelen av innenlands slakt. Furuseth beskrives som vertikalt integrert i slakting, nedskjæring og konsumentpakking (V2014-13, avsn. 170); Fatland driver tilsvarende. Ingen kilde oppgir andeler.",
+      "merknadEn": "Estimate: Furuseth is assumed to process its own slaughter and no more, so the processing share is set equal to the share of domestic slaughter. Furuseth is described as vertically integrated in slaughtering, cutting and consumer packing (V2014-13, para. 170); Fatland operates in the same way. No source states shares."
      }
     },
     {
@@ -202,9 +239,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Nordfjord Kjøtts omsetning delt på omsetningen i kjøttindustrien (SN 10.1), 2024",
+      "tekstEn": "Nordfjord Kjøtt’s revenue divided by the revenue of the meat industry (SN 10.1), 2024",
       "url": "https://www.nettavisen.no/okonomi/nordfjord-kjott-okte-resultatet-med-76-prosent-tjener-ratt-pa-kjott/s/80-95-5168",
       "dato": "2024",
-      "merknad": "Anslag: 2800 mill. kr / 69488 mill. kr (SSB tabell 12910). Omsetningsandel, ikke volum; nevneren inkluderer slakting og fjørfe. 2024-tallet er brukt for alle år."
+      "merknad": "Anslag: 2800 mill. kr / 69488 mill. kr (SSB tabell 12910). Omsetningsandel, ikke volum; nevneren inkluderer slakting og fjørfe. 2024-tallet er brukt for alle år.",
+      "merknadEn": "Estimate: NOK 2,800m / NOK 69,488m (SSB, Statistics Norway, table 12910). Revenue share, not volume; the denominator includes slaughtering and poultry. The 2024 figure is used for all years."
      }
     }
    ],
@@ -215,15 +254,19 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "Ruralis 2025; anslag fra slakteandeler; SSB tabell 12910",
+    "tekstEn": "Ruralis 2025; estimates from slaughter shares; SSB (Statistics Norway) table 12910",
     "url": "https://ruralis.no/wp-content/uploads/2025/07/arbeidsnotat-1-kjottsektor-i-endring-1.pdf",
     "dato": "2015",
-    "merknad": "Blandet målegrunnlag: Nortura volum (ca., om lag 2024), Fatland og Furuseth anslått fra slakt i året, Nordfjord omsetning (2024)."
+    "merknad": "Blandet målegrunnlag: Nortura volum (ca., om lag 2024), Fatland og Furuseth anslått fra slakt i året, Nordfjord omsetning (2024).",
+    "merknadEn": "Mixed measurement basis: Nortura volume (approx., around 2024), Fatland and Furuseth estimated from slaughter in the year, Nordfjord revenue (2024)."
    }
   },
   {
    "id": "kjede",
    "navn": "Dagligvarekjede",
+   "navnEn": "Retail chain",
    "marked": "Dagligvarehandel i butikk, Norge",
+   "markedEn": "Grocery retail in stores, Norway",
    "aktorer": [
     {
      "id": "ng",
@@ -231,9 +274,11 @@
      "andel": 0.412,
      "kilde": {
       "tekst": "Dagligvarefasiten 2016, kakediagram 'Paraplykjedenes markedsandeler i 2015' (Nielsen/NIQ)",
+      "tekstEn": "Dagligvarefasiten 2016, pie chart “Paraplykjedenes markedsandeler i 2015” (Nielsen/NIQ)",
       "url": "https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202016.pdf",
       "dato": "2015",
-      "merknad": "NIQ-def. (tradisjonell dagligvarebutikk), trykt datalabel; kjedeandel av all dagligvare, brukt som andel av kjøttsalget"
+      "merknad": "NIQ-def. (tradisjonell dagligvarebutikk), trykt datalabel; kjedeandel av all dagligvare, brukt som andel av kjøttsalget",
+      "merknadEn": "NIQ definition (traditional grocery store), printed data label; chain share of all groceries, used as share of meat sales"
      }
     },
     {
@@ -242,9 +287,11 @@
      "andel": 0.279,
      "kilde": {
       "tekst": "Dagligvarefasiten 2016, kakediagram 'Paraplykjedenes markedsandeler i 2015' (Nielsen/NIQ)",
+      "tekstEn": "Dagligvarefasiten 2016, pie chart “Paraplykjedenes markedsandeler i 2015” (Nielsen/NIQ)",
       "url": "https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202016.pdf",
       "dato": "2015",
-      "merknad": "NIQ-def. (tradisjonell dagligvarebutikk), trykt datalabel; kjedeandel av all dagligvare, brukt som andel av kjøttsalget"
+      "merknad": "NIQ-def. (tradisjonell dagligvarebutikk), trykt datalabel; kjedeandel av all dagligvare, brukt som andel av kjøttsalget",
+      "merknadEn": "NIQ definition (traditional grocery store), printed data label; chain share of all groceries, used as share of meat sales"
      }
     },
     {
@@ -253,9 +300,11 @@
      "andel": 0.242,
      "kilde": {
       "tekst": "Dagligvarefasiten 2016, kakediagram 'Paraplykjedenes markedsandeler i 2015' (Nielsen/NIQ)",
+      "tekstEn": "Dagligvarefasiten 2016, pie chart “Paraplykjedenes markedsandeler i 2015” (Nielsen/NIQ)",
       "url": "https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202016.pdf",
       "dato": "2015",
-      "merknad": "NIQ-def. (tradisjonell dagligvarebutikk), trykt datalabel; kjedeandel av all dagligvare, brukt som andel av kjøttsalget"
+      "merknad": "NIQ-def. (tradisjonell dagligvarebutikk), trykt datalabel; kjedeandel av all dagligvare, brukt som andel av kjøttsalget",
+      "merknadEn": "NIQ definition (traditional grocery store), printed data label; chain share of all groceries, used as share of meat sales"
      }
     },
     {
@@ -264,9 +313,11 @@
      "andel": 0.039,
      "kilde": {
       "tekst": "Dagligvarefasiten 2016, kakediagram 'Paraplykjedenes markedsandeler i 2015' (Nielsen/NIQ)",
+      "tekstEn": "Dagligvarefasiten 2016, pie chart “Paraplykjedenes markedsandeler i 2015” (Nielsen/NIQ)",
       "url": "https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202016.pdf",
       "dato": "2015",
-      "merknad": "NIQ-def. (tradisjonell dagligvarebutikk), trykt datalabel; kjedeandel av all dagligvare, brukt som andel av kjøttsalget"
+      "merknad": "NIQ-def. (tradisjonell dagligvarebutikk), trykt datalabel; kjedeandel av all dagligvare, brukt som andel av kjøttsalget",
+      "merknadEn": "NIQ definition (traditional grocery store), printed data label; chain share of all groceries, used as share of meat sales"
      }
     },
     {
@@ -275,9 +326,11 @@
      "andel": 0.027,
      "kilde": {
       "tekst": "Dagligvarefasiten 2016, kakediagram 'Paraplykjedenes markedsandeler i 2015' (Nielsen/NIQ)",
+      "tekstEn": "Dagligvarefasiten 2016, pie chart “Paraplykjedenes markedsandeler i 2015” (Nielsen/NIQ)",
       "url": "https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202016.pdf",
       "dato": "2015",
-      "merknad": "NIQ-def. (tradisjonell dagligvarebutikk), trykt datalabel, ICA kjøpt av Coop 2015, restandel; kjedeandel av all dagligvare, brukt som andel av kjøttsalget"
+      "merknad": "NIQ-def. (tradisjonell dagligvarebutikk), trykt datalabel, ICA kjøpt av Coop 2015, restandel; kjedeandel av all dagligvare, brukt som andel av kjøttsalget",
+      "merknadEn": "NIQ definition (traditional grocery store), printed data label, ICA bought by Coop in 2015, residual share; chain share of all groceries, used as share of meat sales"
      }
     }
    ],
@@ -298,6 +351,7 @@
    },
    "kilde": {
     "tekst": "Dagligvarekjeden i katalogen, samme år (se kilde per aktør)",
+    "tekstEn": "The grocery chain in the catalogue, same year (see source per firm)",
     "dato": "2015"
    }
   }
@@ -317,9 +371,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme konsern slakter og foredler (søylestruktur)",
+      "tekstEn": "The same group slaughters and processes (pillar structure)",
       "url": "https://ruralis.no/wp-content/uploads/2025/07/arbeidsnotat-1-kjottsektor-i-endring-1.pdf",
       "dato": "2025",
-      "merknad": "Nortura skar selv om lag 70 % av eget slakt i 2019 (Ruralis, figur 5); lenken er markert, ikke stengt mot andre."
+      "merknad": "Nortura skar selv om lag 70 % av eget slakt i 2019 (Ruralis, figur 5); lenken er markert, ikke stengt mot andre.",
+      "merknadEn": "Nortura itself cut about 70% of its own slaughter in 2019 (Ruralis, figure 5); the link is marked, not closed to others."
      }
     },
     {
@@ -329,9 +385,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme konsern slakter og foredler (søylestruktur)",
+      "tekstEn": "The same group slaughters and processes (pillar structure)",
       "url": "https://ruralis.no/wp-content/uploads/2025/07/arbeidsnotat-1-kjottsektor-i-endring-1.pdf",
       "dato": "2025",
-      "merknad": "Nortura skar selv om lag 70 % av eget slakt i 2019 (Ruralis, figur 5); lenken er markert, ikke stengt mot andre."
+      "merknad": "Nortura skar selv om lag 70 % av eget slakt i 2019 (Ruralis, figur 5); lenken er markert, ikke stengt mot andre.",
+      "merknadEn": "Nortura itself cut about 70% of its own slaughter in 2019 (Ruralis, figure 5); the link is marked, not closed to others."
      }
     },
     {
@@ -341,9 +399,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme konsern slakter og foredler (søylestruktur)",
+      "tekstEn": "The same group slaughters and processes (pillar structure)",
       "url": "https://ruralis.no/wp-content/uploads/2025/07/arbeidsnotat-1-kjottsektor-i-endring-1.pdf",
       "dato": "2025",
-      "merknad": "Nortura skar selv om lag 70 % av eget slakt i 2019 (Ruralis, figur 5); lenken er markert, ikke stengt mot andre."
+      "merknad": "Nortura skar selv om lag 70 % av eget slakt i 2019 (Ruralis, figur 5); lenken er markert, ikke stengt mot andre.",
+      "merknadEn": "Nortura itself cut about 70% of its own slaughter in 2019 (Ruralis, figure 5); the link is marked, not closed to others."
      }
     },
     {
@@ -353,9 +413,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme konsern slakter og foredler (søylestruktur)",
+      "tekstEn": "The same group slaughters and processes (pillar structure)",
       "url": "https://ruralis.no/wp-content/uploads/2025/07/arbeidsnotat-1-kjottsektor-i-endring-1.pdf",
       "dato": "2025",
-      "merknad": "Nortura skar selv om lag 70 % av eget slakt i 2019 (Ruralis, figur 5); lenken er markert, ikke stengt mot andre."
+      "merknad": "Nortura skar selv om lag 70 % av eget slakt i 2019 (Ruralis, figur 5); lenken er markert, ikke stengt mot andre.",
+      "merknadEn": "Nortura itself cut about 70% of its own slaughter in 2019 (Ruralis, figure 5); the link is marked, not closed to others."
      }
     }
    ]
@@ -370,9 +432,11 @@
      "type": "eksklusiv_kjoperkrav",
      "kilde": {
       "tekst": "Menon 67/2022, s. 13",
+      "tekstEn": "Menon 67/2022, p. 13",
       "url": "https://menon.no/uploads/images/2022-67-EMV-og-aktorene-i-dagligvareverdikjeden-2.pdf",
       "dato": "2022",
-      "merknad": "«Nordfjord produserer kjøttprodukter eksklusivt for Rema 1000» og «leverer i dag sine produkter kun til REMA 1000». Eksklusiv leveringsavtale; Rema eier ikke Nordfjord. Antatt å gjelde hele perioden."
+      "merknad": "«Nordfjord produserer kjøttprodukter eksklusivt for Rema 1000» og «leverer i dag sine produkter kun til REMA 1000». Eksklusiv leveringsavtale; Rema eier ikke Nordfjord. Antatt å gjelde hele perioden.",
+      "merknadEn": "“Nordfjord produces meat products exclusively for Rema 1000” and “today delivers its products only to REMA 1000”. Exclusive supply agreement; Rema does not own Nordfjord. Assumed to apply for the whole period."
      }
     },
     {
@@ -382,9 +446,11 @@
      "type": "eksklusiv_kjoperkrav",
      "kilde": {
       "tekst": "Menon 67/2022, s. 13",
+      "tekstEn": "Menon 67/2022, p. 13",
       "url": "https://menon.no/uploads/images/2022-67-EMV-og-aktorene-i-dagligvareverdikjeden-2.pdf",
       "dato": "2022",
-      "merknad": "«Nordfjord produserer kjøttprodukter eksklusivt for Rema 1000» og «leverer i dag sine produkter kun til REMA 1000». Eksklusiv leveringsavtale; Rema eier ikke Nordfjord. Antatt å gjelde hele perioden."
+      "merknad": "«Nordfjord produserer kjøttprodukter eksklusivt for Rema 1000» og «leverer i dag sine produkter kun til REMA 1000». Eksklusiv leveringsavtale; Rema eier ikke Nordfjord. Antatt å gjelde hele perioden.",
+      "merknadEn": "“Nordfjord produces meat products exclusively for Rema 1000” and “today delivers its products only to REMA 1000”. Exclusive supply agreement; Rema does not own Nordfjord. Assumed to apply for the whole period."
      }
     },
     {
@@ -394,9 +460,11 @@
      "type": "eksklusiv_kjoperkrav",
      "kilde": {
       "tekst": "Menon 67/2022, s. 13",
+      "tekstEn": "Menon 67/2022, p. 13",
       "url": "https://menon.no/uploads/images/2022-67-EMV-og-aktorene-i-dagligvareverdikjeden-2.pdf",
       "dato": "2022",
-      "merknad": "«Nordfjord produserer kjøttprodukter eksklusivt for Rema 1000» og «leverer i dag sine produkter kun til REMA 1000». Eksklusiv leveringsavtale; Rema eier ikke Nordfjord. Antatt å gjelde hele perioden."
+      "merknad": "«Nordfjord produserer kjøttprodukter eksklusivt for Rema 1000» og «leverer i dag sine produkter kun til REMA 1000». Eksklusiv leveringsavtale; Rema eier ikke Nordfjord. Antatt å gjelde hele perioden.",
+      "merknadEn": "“Nordfjord produces meat products exclusively for Rema 1000” and “today delivers its products only to REMA 1000”. Exclusive supply agreement; Rema does not own Nordfjord. Assumed to apply for the whole period."
      }
     },
     {
@@ -406,9 +474,11 @@
      "type": "eksklusiv_kjoperkrav",
      "kilde": {
       "tekst": "Menon 67/2022, s. 13",
+      "tekstEn": "Menon 67/2022, p. 13",
       "url": "https://menon.no/uploads/images/2022-67-EMV-og-aktorene-i-dagligvareverdikjeden-2.pdf",
       "dato": "2022",
-      "merknad": "«Nordfjord produserer kjøttprodukter eksklusivt for Rema 1000» og «leverer i dag sine produkter kun til REMA 1000». Eksklusiv leveringsavtale; Rema eier ikke Nordfjord. Antatt å gjelde hele perioden."
+      "merknad": "«Nordfjord produserer kjøttprodukter eksklusivt for Rema 1000» og «leverer i dag sine produkter kun til REMA 1000». Eksklusiv leveringsavtale; Rema eier ikke Nordfjord. Antatt å gjelde hele perioden.",
+      "merknadEn": "“Nordfjord produces meat products exclusively for Rema 1000” and “today delivers its products only to REMA 1000”. Exclusive supply agreement; Rema does not own Nordfjord. Assumed to apply for the whole period."
      }
     },
     {
@@ -418,9 +488,11 @@
      "type": "eksklusiv_kjoperkrav",
      "kilde": {
       "tekst": "Menon 67/2022, s. 13",
+      "tekstEn": "Menon 67/2022, p. 13",
       "url": "https://menon.no/uploads/images/2022-67-EMV-og-aktorene-i-dagligvareverdikjeden-2.pdf",
       "dato": "2022",
-      "merknad": "«Nordfjord produserer kjøttprodukter eksklusivt for Rema 1000» og «leverer i dag sine produkter kun til REMA 1000». Eksklusiv leveringsavtale; Rema eier ikke Nordfjord. Antatt å gjelde hele perioden."
+      "merknad": "«Nordfjord produserer kjøttprodukter eksklusivt for Rema 1000» og «leverer i dag sine produkter kun til REMA 1000». Eksklusiv leveringsavtale; Rema eier ikke Nordfjord. Antatt å gjelde hele perioden.",
+      "merknadEn": "“Nordfjord produces meat products exclusively for Rema 1000” and “today delivers its products only to REMA 1000”. Exclusive supply agreement; Rema does not own Nordfjord. Assumed to apply for the whole period."
      }
     },
     {
@@ -430,9 +502,11 @@
      "type": "annet",
      "kilde": {
       "tekst": "Ruralis arbeidsnotat 1 (2025), s. 6; Menon 67/2022, s. 13",
+      "tekstEn": "Ruralis arbeidsnotat 1 (2025), p. 6; Menon 67/2022, p. 13",
       "url": "https://ruralis.no/wp-content/uploads/2025/07/arbeidsnotat-1-kjottsektor-i-endring-1.pdf",
       "dato": "2025",
-      "merknad": "«Nordfjordkjøtt og Fatland er i noe ulik grad knyttet til hver sin dagligvarekjede, hhv. Rema og Coop». Fatland lager også egne merkevarer for NorgesGruppen (Menon), så lenkene er ikke stengt."
+      "merknad": "«Nordfjordkjøtt og Fatland er i noe ulik grad knyttet til hver sin dagligvarekjede, hhv. Rema og Coop». Fatland lager også egne merkevarer for NorgesGruppen (Menon), så lenkene er ikke stengt.",
+      "merknadEn": "“Nordfjordkjøtt and Fatland are, to somewhat different degrees, tied to one grocery chain each, Rema and Coop respectively”. Fatland also makes private labels for NorgesGruppen (Menon), so the links are not closed."
      }
     },
     {
@@ -442,9 +516,11 @@
      "type": "annet",
      "kilde": {
       "tekst": "Menon 67/2022, s. 13–14; Ruralis arbeidsnotat 1 (2025), s. 6",
+      "tekstEn": "Menon 67/2022, pp. 13–14; Ruralis arbeidsnotat 1 (2025), p. 6",
       "url": "https://menon.no/uploads/images/2022-67-EMV-og-aktorene-i-dagligvareverdikjeden-2.pdf",
       "dato": "2022",
-      "merknad": "Nortura leverer ferskt kjøtt eksklusivt for NorgesGruppen gjennom Norfersk, men «betjener alle kjeder på like vilkår» (Ruralis). Markert, ikke stengt."
+      "merknad": "Nortura leverer ferskt kjøtt eksklusivt for NorgesGruppen gjennom Norfersk, men «betjener alle kjeder på like vilkår» (Ruralis). Markert, ikke stengt.",
+      "merknadEn": "Nortura supplies fresh meat exclusively for NorgesGruppen through Norfersk, but “serves all chains on equal terms” (Ruralis). Marked, not closed."
      }
     }
    ]
@@ -453,28 +529,35 @@
  "kilder": [
   {
    "tekst": "Animalia, Kjøttets tilstand (utgavene 2016–2026)",
+   "tekstEn": "Animalia, Kjøttets tilstand (editions 2016–2026)",
    "url": "https://animalia.no/statistikk/kjottets-tilstand",
    "dato": "2016–2026",
-   "merknad": "Utgavene 2021–2026 ligger på animalia.no; 2016–2020 er hentet fra Internet Archive fordi de gamle lenkene gir 404. Ingen lisens oppgitt."
+   "merknad": "Utgavene 2021–2026 ligger på animalia.no; 2016–2020 er hentet fra Internet Archive fordi de gamle lenkene gir 404. Ingen lisens oppgitt.",
+   "merknadEn": "The 2021–2026 editions are on animalia.no; 2016–2020 were retrieved from the Internet Archive because the old links return 404. No licence stated."
   },
   {
    "tekst": "Landbruksdirektoratet, Markedsrapport (2018–2025)",
+   "tekstEn": "Landbruksdirektoratet (Norwegian Agriculture Agency), Markedsrapport (2018–2025)",
    "url": "https://www.landbruksdirektoratet.no/nb/nyhetsrom/rapporter",
    "dato": "2018–2026",
-   "merknad": "Ingen lisens oppgitt."
+   "merknad": "Ingen lisens oppgitt.",
+   "merknadEn": "No licence stated."
   },
   {
    "tekst": "Ruralis arbeidsnotat 1: Kjøttsektor i endring (Pettersen og Mittenzwei 2025)",
+   "tekstEn": "Ruralis arbeidsnotat 1 (working paper): Kjøttsektor i endring (Pettersen and Mittenzwei 2025)",
    "url": "https://ruralis.no/wp-content/uploads/2025/07/arbeidsnotat-1-kjottsektor-i-endring-1.pdf",
    "dato": "2025"
   },
   {
    "tekst": "Menon 67/2022: EMV og aktørene i dagligvareverdikjeden",
+   "tekstEn": "Menon 67/2022: EMV og aktørene i dagligvareverdikjeden",
    "url": "https://menon.no/uploads/images/2022-67-EMV-og-aktorene-i-dagligvareverdikjeden-2.pdf",
    "dato": "2022"
   },
   {
    "tekst": "Konkurransetilsynet, vedtak V2014-13 Nortura/Prima",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2014-13 Nortura/Prima",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/2014-0073-204-offentlig-versjon-av-v2014-13.pdf",
    "dato": "2014"
   }
@@ -491,5 +574,18 @@
   "Bindinger: Nordfjord Kjøtt leverer bare til Rema 1000 (eksklusiv avtale, Menon 2022) – lenkene til andre kjeder er stengt; dette er antatt for hele perioden. Fatland–Coop og Nortura–NorgesGruppen (Norfersk) er markert, men åpne. Ruralis anslår at kanskje bare 10 % av skåret vare handles på tvers av søylene; det er ikke regnet om til hemmede lenker. Import → foredling er åpen.",
   "Slakteri → foredling: samme konsern på begge ledd er markert som eierbinding (åpen). Nortura har forsyningsplikt som markedsregulator og selger helt slakt til andre, så lenkene ut av Nortura er åpne.",
   "Konkurranseform: bonde, slakteri og foredling er satt til ukjent (målpriser i jordbruksavtalen og Norturas rolle som markedsregulator gjør standardmodellene lite treffende). Kjedeleddet logit med ε 2–4 og S₀ 2–30 % som i Coop/ICA-casen. Feltet parameter inneholder ε, ikke α."
+ ],
+ "antakelserEn": [
+  "Scope: red meat and pork (cattle, sheep and goats, pigs). Chicken and eggs are excluded; there Rema owns Norsk Kylling, which would be an ownership tie in a separate chicken chain.",
+  "The slaughterhouse stage is supplied volume in Norway: domestic slaughter plus imports. Nortura has its official share of settled slaughter (Animalia, source Nortura Totalmarked ref. Landbruksdirektoratet, the Norwegian Agriculture Agency). Fatland, Furuseth, Prima, Midt-Norge Slakteri, Kvål/Eidsmo Dullum, Horns and Nordfjord Kjøtt are estimated from their share of the number of animals per species at the slaughterhouses, weighted by Norwegian production per species. The method is checked on Nortura: it gives 61.6% against the official 61.4% in 2025 and is 0–1.4 percentage points higher in 2015–2024. The domestic shares are multiplied by the Norwegian share of supplied volume.",
+  "Prima Slakt is owned by Nortura after V2014-13 (Nortura took over 100% of the shares), but slaughters for Prima (contract slaughter) and is listed as a separate unit by Animalia. Nortura’s official share excludes Prima (the pig share calculated from animal numbers without Prima is 57.9% against the official 57.7% in 2025). Prima is therefore a separate firm, not merged with Nortura.",
+  "Imports are the trade figures of Landbruksdirektoratet (Norwegian Agriculture Agency) under chapter 2 of the customs tariff (meat and offal, except liver) in product weight, while Norwegian production is carcass weight. Processed meat products (chapter 16) are not included. The import share is therefore somewhat too low measured in carcass weight. Imports of pork also include offal and bacon (headings 2.06, 2.09, 2.10), not just 02.03.",
+  "Norwegian pork production in 2015 is taken from Animalia (135,355 t), because Markedsrapport 2025 gives 122,665 t for 2015, which resembles the 2008 figure (122,685 t). Imports for 2015 are from Ldir.",
+  "The farmer stage has no observed shares: just over 26,000 livestock farms (2024, used for all years) as an atomistic residual. The farmers’ membership of Nortura (cooperative, obligation to accept deliveries) is not modelled as a tie.",
+  "Processing: mixed measurement basis (set to ‘other’). Nortura’s share (approx. 45%, Ruralis, around 2024) and Nordfjord Kjøtt’s revenue share (2024) are used for all years and marked as estimated. Fatland and Furuseth are assumed to process their own slaughter (processing share = share of domestic slaughter in the year). Grilstad, Grøstadgris (owned by NorgesGruppen), Prima Kjøtt and others lack shares and are in the residual.",
+  "The retail chain stage uses the chains’ share of all groceries (the grocery chain in the catalogue, same year and same choice of source) as their share of meat sales. When the shares sum to at least 0.99, the rest is rounding in the sources and is treated as one firm (residual assumption en_aktor), otherwise as an atomistic residual.",
+  "Ties: Nordfjord Kjøtt supplies only Rema 1000 (exclusive agreement, Menon 2022) – the links to other chains are closed; this is assumed for the whole period. Fatland–Coop and Nortura–NorgesGruppen (Norfersk) are marked, but open. Ruralis estimates that perhaps only 10% of cut meat is traded across the pillars; this is not converted into impeded links. Imports → processing is open.",
+  "Slaughterhouse → processing: the same group at both stages is marked as an ownership tie (open). Nortura has a supply obligation as market regulator and sells whole carcasses to others, so the links out of Nortura are open.",
+  "Form of competition: farmer, slaughterhouse and processing are set to unknown (target prices in the agricultural agreement and Nortura’s role as market regulator make the standard models a poor fit). The retail chain stage logit with ε 2–4 and S₀ 2–30% as in the Coop/ICA case. The parameter field contains ε, not α."
  ]
 }

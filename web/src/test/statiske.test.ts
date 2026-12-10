@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { lagSider, type Resultat } from '../../scripts/statiske-sider';
 import { lesGrunnlag } from '../../scripts/bygg-statiske';
+import { esc } from '../../scripts/statiske-sider';
 
 const base = '/kindex/';
 const opphav = 'https://reidarkind.github.io';
@@ -94,6 +95,38 @@ describe('statiske sider', () => {
     expect(coop.beskrivelse).toContain('frasalg');
     expect(finn('sak/att-1982/').tittel).toContain('fisjon');
     expect(finn('en/case/att-1982/').tittel).toContain('demerger');
+  });
+
+  it('de engelske sakssidene og kjedesidene viser ikke norske datatekster som har engelsk utgave, og merker ikke datatekstene lang="nb"', () => {
+    // Parene (norsk, engelsk) i dataene; norske tekster som står i en engelsk tekst (egennavn), er utelatt.
+    const norske = (data: unknown): string[] => {
+      const par: [string, string][] = [];
+      const gå = (x: unknown): void => {
+        if (Array.isArray(x)) return x.forEach(gå);
+        if (!x || typeof x !== 'object') return;
+        const r = x as Record<string, unknown>;
+        for (const [k, v] of Object.entries(r)) {
+          const en = r[`${k}En`];
+          if (typeof v === 'string' && typeof en === 'string') par.push([v, en]);
+          if (Array.isArray(v) && Array.isArray(en)) v.forEach((a, i) => typeof a === 'string' && typeof en[i] === 'string' && par.push([a, en[i] as string]));
+          gå(v);
+        }
+      };
+      gå(data);
+      const engelske = par.map(([, en]) => esc(en));
+      return [...new Set(par.map(([nb, en]) => [esc(nb), esc(en)] as const).filter(([nb, en]) => nb !== en && nb.length >= 4 && !engelske.some((e) => e.includes(nb))).map(([nb]) => nb))];
+    };
+    for (const sak of grunnlag.saker) {
+      const side = finn(`en/case/${sak.id}/`);
+      expect(norske(sak).filter((x) => side.html.includes(x)), sak.id).toEqual([]);
+      expect(side.html, sak.id).not.toMatch(/\slang="nb">(?!Norsk<)/); // språkvelgeren «Norsk» er norsk
+    }
+    for (const k of grunnlag.katalog.kjeder) {
+      const side = r.sider.find((s) => s.sprak === 'en' && s.alternativ === `katalog/${k.id}/`)!;
+      const siste = grunnlag.kjedefiler[[...k.aar].sort((a, b) => b.aar - a.aar)[0]!.fil]!;
+      expect(norske([k, siste]).filter((x) => side.html.includes(x)), k.id).toEqual([]);
+      expect(side.html, k.id).not.toMatch(/\slang="nb">(?!Norsk<)/); // språkvelgeren «Norsk» er norsk
+    }
   });
 
   it('metodesiden har artikkelen med ankre og matematikk som MathML', () => {

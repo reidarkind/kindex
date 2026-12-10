@@ -7,13 +7,14 @@ const K = kilder({
     tekst: 'Konkurransetilsynet, vedtak V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd, 19. april 2013',
     url: encodeURI('https://konkurransetilsynet.no/wp-content/uploads/2018/11/V2013-06-–-NorgesGruppen-ASA-–-ICA-Norge-AS-–-midlertidig-pålegg-om-opphør-etter-konkurranseloven-§-12-fjerde-ledd.pdf'),
     dato: '2013-04-19',
+    tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), decision V2013-6 NorgesGruppen ASA – ICA Norge AS – midlertidig pålegg om opphør etter konkurranseloven § 12 fjerde ledd (interim cease order), 19 April 2013',
   },
-  K2: { tekst: 'Fornyings-, administrasjons- og kirkedepartementet, klagevedtak i saken NorgesGruppen/ICA Norge (V2013-6), vedtaksdelen, juli 2013', url: 'https://regjeringen.no/link/85e68a63ef2a4c369fc537fa4892ecb0.aspx?id=2150636', dato: '2013-07' },
-  K3: { tekst: 'Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf', dato: '2015-03-04' },
-  K4: { tekst: 'Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet', url: 'https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf', dato: '2018' },
-  K5: { tekst: 'Konkurransetilsynet, Dagligvarerapport 2024', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/04/Konkurransetilsynets-Dagligvarerapport-2024-25.pdf', dato: '2025-04' },
-  K6: { tekst: 'NHH Bulletin, «Konkurransen i dagligvare ble avgjort for ti år siden», innlegg av Kurt R. Brekke (først i DN 22. mars 2026), 23. mars 2026', url: 'https://www.nhh.no/nhh-bulletin/artikkelarkiv/2026/mars/konkurransen-i-dagligvare-ble-avgjort-for-ti-ar-siden/', dato: '2026-03-23' },
-  K7: { tekst: 'Konkurransetilsynet, Årsrapport 2014', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/arsrapport-2014-konkurransetilsynet.pdf', dato: '2015' },
+  K2: { tekst: 'Fornyings-, administrasjons- og kirkedepartementet, klagevedtak i saken NorgesGruppen/ICA Norge (V2013-6), vedtaksdelen, juli 2013', url: 'https://regjeringen.no/link/85e68a63ef2a4c369fc537fa4892ecb0.aspx?id=2150636', dato: '2013-07', tekstEn: 'Fornyings-, administrasjons- og kirkedepartementet (Ministry of Government Administration, Reform and Church Affairs), appeal decision in the case NorgesGruppen/ICA Norge (V2013-6), operative part, July 2013' },
+  K3: { tekst: 'Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf', dato: '2015-03-04', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015' },
+  K4: { tekst: 'Menon Economics for Virke, «Konkurranse i dagligvaremarkedet», vedlegg, avsnitt 2.1.2 Grossistleddet', url: 'https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf', dato: '2018', tekstEn: 'Menon Economics for Virke, “Konkurranse i dagligvaremarkedet”, annex, section 2.1.2 Grossistleddet (the wholesale stage)' },
+  K5: { tekst: 'Konkurransetilsynet, Dagligvarerapport 2024', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/04/Konkurransetilsynets-Dagligvarerapport-2024-25.pdf', dato: '2025-04', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), Dagligvarerapport 2024 (grocery report)' },
+  K6: { tekst: 'NHH Bulletin, «Konkurransen i dagligvare ble avgjort for ti år siden», innlegg av Kurt R. Brekke (først i DN 22. mars 2026), 23. mars 2026', url: 'https://www.nhh.no/nhh-bulletin/artikkelarkiv/2026/mars/konkurransen-i-dagligvare-ble-avgjort-for-ti-ar-siden/', dato: '2026-03-23', tekstEn: 'NHH Bulletin, “Konkurransen i dagligvare ble avgjort for ti år siden”, opinion piece by Kurt R. Brekke (first in DN on 22 March 2026), 23 March 2026' },
+  K7: { tekst: 'Konkurransetilsynet, Årsrapport 2014', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/arsrapport-2014-konkurransetilsynet.pdf', dato: '2015', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), Årsrapport 2014 (annual report)' },
 });
 
 const kjede = dagligvarekjede(
@@ -21,10 +22,13 @@ const kjede = dagligvarekjede(
   2012,
   { ng: 0.385, coop: 0.233, rema: 0.222, ica: 0.123, bunnpris: 0.037 },
   K.K1,
-  'V2013-6 avsn. 13: nasjonale andeler 2012 (kilde i vedtaket: NorgesGruppens Dagligvarerapporten 2013).',
+  to(
+    'V2013-6 avsn. 13: nasjonale andeler 2012 (kilde i vedtaket: NorgesGruppens Dagligvarerapporten 2013).',
+    'V2013-6 para. 13: national shares 2012 (source in the decision: NorgesGruppen’s Dagligvarerapporten 2013).',
+  ),
   K.K4,
   'rema-distribusjon',
-  ref(K.K1, 'avsn. 11 og 17: Bunnpris har ingen egen grossistvirksomhet og har inngått et grossistsamarbeid med Rema.'),
+  ref(K.K1, to('avsn. 11 og 17: Bunnpris har ingen egen grossistvirksomhet og har inngått et grossistsamarbeid med Rema.', 'paras. 11 and 17: Bunnpris has no wholesale business of its own and has entered a wholesale cooperation with Rema.')),
 );
 
 export const sak: Sak = {
@@ -50,8 +54,8 @@ export const sak: Sak = {
     'The authority feared weaker competition between NorgesGruppen and ICA, because NorgesGruppen would see ICA’s business and set ICA’s purchasing terms, and stronger buyer power for NorgesGruppen [K1]. Together the parties had more than 50% of grocery sales (38.5% and 12.3% in 2012) [K1]. In 2012 Bunnpris bought through Rema, not NorgesGruppen [K1]. The efficiency defence under section 10(3) was rejected [K1]. The decision gave no HHI [K1].',
   ),
   myndighetensTall: [
-    { navn: to('Andeler 2012 (NG / Coop / Rema / ICA / Bunnpris)', 'Shares 2012 (NG / Coop / Rema / ICA / Bunnpris)'), verdi: '38,5 / 23,3 / 22,2 / 12,3 / 3,7 %', kilde: ref(K.K1, 'avsn. 13') },
-    { navn: to('NorgesGruppen og ICA samlet', 'NorgesGruppen and ICA combined'), verdi: 'over 50 %', kilde: ref(K.K1, 'avsn. 104') },
+    { navn: to('Andeler 2012 (NG / Coop / Rema / ICA / Bunnpris)', 'Shares 2012 (NG / Coop / Rema / ICA / Bunnpris)'), verdi: '38,5 / 23,3 / 22,2 / 12,3 / 3,7 %', verdiEn: '38.5 / 23.3 / 22.2 / 12.3 / 3.7%', kilde: ref(K.K1, to('avsn. 13', 'para. 13')) },
+    { navn: to('NorgesGruppen og ICA samlet', 'NorgesGruppen and ICA combined'), verdi: 'over 50 %', verdiEn: 'over 50%', kilde: ref(K.K1, to('avsn. 104', 'para. 104')) },
   ],
   kjede,
   scenarier: [
@@ -110,6 +114,7 @@ export const sak: Sak = {
    },
   kilder: K.alle,
   antakelser: kjede.antakelser,
+  antakelserEn: kjede.antakelserEn,
   datakvalitet: to(
     'Kjedeandelene er fra vedtaket (avsn. 13) [K1]. Grossistandelene er avledet fra silostrukturen og merket som anslått [K4]. Innkjøpsandeler per leverandørmarked er ikke oppgitt [K1], så grossistleddet står for innkjøpssiden.',
     'The chain shares are from the decision (para. 13) [K1]. The wholesale shares are derived from the silo structure and marked as estimates [K4]. Purchasing shares per supplier market are not given [K1], so the wholesale stage stands in for the purchasing side.',

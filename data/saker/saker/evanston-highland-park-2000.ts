@@ -1,15 +1,21 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Federal Trade Commission, Opinion of the Commission, In the Matter of Evanston Northwestern Healthcare Corporation, Docket No. 9315', url: 'https://www.ftc.gov/sites/default/files/documents/cases/2007/08/070806opinion.pdf', dato: '2007-08-06' },
-  K2: { tekst: 'Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, avsagt 17. oktober 2005, offentlig versjon datert 20. oktober 2005', url: 'https://www.ftc.gov/sites/default/files/documents/cases/2005/10/051021idtextversion.pdf', dato: '2005-10-17' },
-  K3: { tekst: 'Federal Trade Commission, Final Order, Docket No. 9315', url: 'https://www.ftc.gov/sites/default/files/documents/cases/2008/04/080424finalorder.pdf', dato: '2008-04-24' },
-  K4: { tekst: 'Haas-Wilson, D. og Garmon, C., «Hospital Mergers and Competitive Effects: Two Retrospective Analyses», International Journal of the Economics of Business 18(1), 17–32 (fagfellevurdert)', url: 'https://doi.org/10.1080/13571516.2011.542952', dato: '2011' },
-  K5: { tekst: 'Haas-Wilson, D. og Garmon, C., «Two Hospital Mergers on Chicago’s North Shore: A Retrospective Study», FTC Bureau of Economics Working Paper 294', url: 'https://www.ftc.gov/sites/default/files/documents/reports/two-hospital-mergers-chicago%E2%80%99s-north-shore-retrospective-study/wp294_0.pdf', dato: '2009-01' },
+  K1: { tekst: 'Federal Trade Commission, Opinion of the Commission, In the Matter of Evanston Northwestern Healthcare Corporation, Docket No. 9315', url: 'https://www.ftc.gov/sites/default/files/documents/cases/2007/08/070806opinion.pdf', dato: '2007-08-06', tekstEn: 'Federal Trade Commission, Opinion of the Commission, In the Matter of Evanston Northwestern Healthcare Corporation, Docket No. 9315' },
+  K2: { tekst: 'Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, avsagt 17. oktober 2005, offentlig versjon datert 20. oktober 2005', url: 'https://www.ftc.gov/sites/default/files/documents/cases/2005/10/051021idtextversion.pdf', dato: '2005-10-17', tekstEn: 'Federal Trade Commission, Initial Decision (Administrative Law Judge Stephen J. McGuire), Docket No. 9315, issued 17 October 2005, public version dated 20 October 2005' },
+  K3: { tekst: 'Federal Trade Commission, Final Order, Docket No. 9315', url: 'https://www.ftc.gov/sites/default/files/documents/cases/2008/04/080424finalorder.pdf', dato: '2008-04-24', tekstEn: 'Federal Trade Commission, Final Order, Docket No. 9315' },
+  K4: { tekst: 'Haas-Wilson, D. og Garmon, C., «Hospital Mergers and Competitive Effects: Two Retrospective Analyses», International Journal of the Economics of Business 18(1), 17–32 (fagfellevurdert)', url: 'https://doi.org/10.1080/13571516.2011.542952', dato: '2011', tekstEn: 'Haas-Wilson, D. and Garmon, C., “Hospital Mergers and Competitive Effects: Two Retrospective Analyses”, International Journal of the Economics of Business 18(1), 17–32 (peer-reviewed)' },
+  K5: { tekst: 'Haas-Wilson, D. og Garmon, C., «Two Hospital Mergers on Chicago’s North Shore: A Retrospective Study», FTC Bureau of Economics Working Paper 294', url: 'https://www.ftc.gov/sites/default/files/documents/reports/two-hospital-mergers-chicago%E2%80%99s-north-shore-retrospective-study/wp294_0.pdf', dato: '2009-01', tekstEn: 'Haas-Wilson, D. and Garmon, C., “Two Hospital Mergers on Chicago’s North Shore: A Retrospective Study”, FTC Bureau of Economics Working Paper 294' },
 });
 
-const a = ref(K.K2, 'Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus.');
+const a = ref(
+  K.K2,
+  to(
+    'Initial Decision, funn 322 (s. 43): andel av netto inntekt fra innleggelser 1999 (Medicare Cost Reports) i dommerens marked med sju sykehus.',
+    'Initial Decision, finding 322 (p. 43): share of net inpatient revenue 1999 (Medicare Cost Reports) in the judge’s market with seven hospitals.',
+  ),
+);
 
 export const sak: Sak = {
   id: 'evanston-highland-park-2000',
@@ -34,21 +40,24 @@ export const sak: Sak = {
     'The merger closed without intervention; the Commission issued its complaint only four years after the transaction closed [K1]. In the judge’s seven-hospital market ENH had 28.2% and Highland Park 6.8% in 1999; the HHI was 2,355 before and 2,739 after, an increase of 384 [K2]. In 2007 the Commission found that the merger had given ENH market power and that prices to insurers rose by at least 9–10% [K1]. The remedy was behavioural: separate negotiating teams for Highland Park and the other hospitals [K3].',
   ),
   myndighetensTall: [
-    { navn: to('Andeler 1999: ENH / Highland Park / Lutheran General / St. Francis / Rush North Shore / Lake Forest', 'Shares 1999: ENH / Highland Park / Lutheran General / St. Francis / Rush North Shore / Lake Forest'), verdi: '28,20 / 6,82 / 34,48 / 12,11 / 11,21 / 7,19 %', kilde: ref(K.K2, 'funn 322') },
-    { navn: to('HHI før / etter / endring (dommerens marked)', 'HHI before / after / change (the judge’s market)'), verdi: '2 355 / 2 739 / +384', kilde: ref(K.K2, 'funn 316–319') },
-    { navn: to('Prisøkning til forsikrerne etter fusjonen (Kommisjonen)', 'Price increase to insurers after the merger (Commission)'), verdi: 'minst 9–10 %', kilde: ref(K.K1, 's. 78') },
+    { navn: to('Andeler 1999: ENH / Highland Park / Lutheran General / St. Francis / Rush North Shore / Lake Forest', 'Shares 1999: ENH / Highland Park / Lutheran General / St. Francis / Rush North Shore / Lake Forest'), verdi: '28,20 / 6,82 / 34,48 / 12,11 / 11,21 / 7,19 %', verdiEn: '28.20 / 6.82 / 34.48 / 12.11 / 11.21 / 7.19%', kilde: ref(K.K2, to('funn 322', 'finding 322')) },
+    { navn: to('HHI før / etter / endring (dommerens marked)', 'HHI before / after / change (the judge’s market)'), verdi: '2 355 / 2 739 / +384', verdiEn: '2,355 / 2,739 / +384', kilde: ref(K.K2, to('funn 316–319', 'findings 316–319')) },
+    { navn: to('Prisøkning til forsikrerne etter fusjonen (Kommisjonen)', 'Price increase to insurers after the merger (Commission)'), verdi: 'minst 9–10 %', verdiEn: 'at least 9–10%', kilde: ref(K.K1, to('s. 78', 'p. 78')) },
   ],
   kjede: {
     id: 'sykehus-north-shore-1999',
     navn: 'Sykehus, Chicago North Shore 1999',
+    navnEn: 'Hospitals, Chicago North Shore 1999',
     aar: 1999,
     ledd: [
       {
         id: 'sykehus',
         navn: 'Sykehustjenester',
+        navnEn: 'Hospital services',
         marked: 'Akutte sykehustjenester med innleggelse til forsikrere, dommerens marked med sju sykehus',
+        markedEn: 'Acute inpatient hospital services sold to insurers, the judge’s market with seven hospitals',
         aktorer: [
-          { id: 'enh', navn: 'ENH (Evanston og Glenbrook)', andel: 0.282, kilde: a },
+          { id: 'enh', navn: 'ENH (Evanston og Glenbrook)', navnEn: 'ENH (Evanston and Glenbrook)', andel: 0.282, kilde: a },
           { id: 'hph', navn: 'Highland Park Hospital', andel: 0.0682, kilde: a },
           { id: 'alg', navn: 'Advocate Lutheran General', andel: 0.3448, kilde: a },
           { id: 'stf', navn: 'St. Francis', andel: 0.1211, kilde: a },
@@ -101,11 +110,20 @@ export const sak: Sak = {
     ),
   },
   kilder: K.alle,
-  antakelser: [
-    'Dommerens marked med sju sykehus; Kommisjonens mindre marked har ingen offentlige andeler.',
-    'Andelene er netto inntekt fra innleggelser i 1999, ikke volum.',
-    'Logit med ε 2–4 og utenforandel 2–30 %; forhandlinger mellom sykehus og forsikrere er ikke modellert.',
-  ],
+  ...antakelser([
+    to(
+      'Dommerens marked med sju sykehus; Kommisjonens mindre marked har ingen offentlige andeler.',
+      'The judge’s market with seven hospitals; the Commission’s smaller market has no public shares.',
+    ),
+    to(
+      'Andelene er netto inntekt fra innleggelser i 1999, ikke volum.',
+      'The shares are net inpatient revenue in 1999, not volume.',
+    ),
+    to(
+      'Logit med ε 2–4 og utenforandel 2–30 %; forhandlinger mellom sykehus og forsikrere er ikke modellert.',
+      'Logit with ε 2–4 and outside share 2–30%; negotiations between hospitals and insurers are not modelled.',
+    ),
+  ]),
   datakvalitet: to(
     'Andelene er inntektsandeler fra offentlige kostnadsrapporter, regnet av dommeren [K2]. Kommisjonen fant markedet ved hjelp av prisdataene og oppga ingen andeler [K1].',
     'The shares are revenue shares from public cost reports, computed by the judge [K2]. The Commission defined the market using the price data and gave no shares [K1].',

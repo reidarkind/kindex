@@ -30,12 +30,15 @@
     "en": "Quartzdyne, share of quartz transducers globally (2023)"
    },
    "verdi": "[90–100] % (CMAs anslag)",
+   "verdiEn": "[90–100]% (CMA estimate)",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (conditions), public version, 26 May 2025",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-%C2%A7-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf",
     "dato": "2025-05-26",
-    "merknad": "avsn. 304–305"
+    "merknad": "avsn. 304–305",
+    "merknadEn": "paras. 304–305"
    }
   },
   {
@@ -44,12 +47,15 @@
     "en": "US Synthetic, share of diamond bearings globally"
    },
    "verdi": "[90–100] % (CMAs anslag)",
+   "verdiEn": "[90–100]% (CMA estimate)",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (conditions), public version, 26 May 2025",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-%C2%A7-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf",
     "dato": "2025-05-26",
-    "merknad": "avsn. 545"
+    "merknad": "avsn. 545",
+    "merknadEn": "para. 545"
    }
   },
   {
@@ -58,24 +64,30 @@
     "en": "Directional drilling NCS: shares and HHI 2024"
    },
    "verdi": "sladdet; «sterkt konsentrert»",
+   "verdiEn": "redacted; “highly concentrated”",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (conditions), public version, 26 May 2025",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-%C2%A7-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf",
     "dato": "2025-05-26",
-    "merknad": "avsn. 369–370, 602"
+    "merknad": "avsn. 369–370, 602",
+    "merknadEn": "paras. 369–370, 602"
    }
   }
  ],
  "kjede": {
   "id": "retningsboring-2024",
   "navn": "Kvartssensorer → retningsboring på norsk sokkel",
+  "navnEn": "Quartz transducers → directional drilling on the Norwegian continental shelf",
   "aar": 2024,
   "ledd": [
    {
     "id": "sensor",
     "navn": "Kvartsbaserte trykksensorer",
+    "navnEn": "Quartz pressure transducers",
     "marked": "Kvartsbaserte trykksensorer, globalt",
+    "markedEn": "Quartz-based pressure transducers, global",
     "aktorer": [
      {
       "id": "quartzdyne",
@@ -86,9 +98,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (conditions), public version, 26 May 2025",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-%C2%A7-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf",
        "dato": "2025-05-26",
-       "merknad": "Midtpunkt i CMAs intervall [90–100] %, avsn. 304."
+       "merknad": "Midtpunkt i CMAs intervall [90–100] %, avsn. 304.",
+       "merknadEn": "Midpoint of the CMA’s range [90–100]%, para. 304."
       }
      }
     ],
@@ -100,15 +114,19 @@
     "kilde": {
      "id": "K1",
      "tekst": "Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025",
+     "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (conditions), public version, 26 May 2025",
      "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-%C2%A7-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf",
      "dato": "2025-05-26",
-     "merknad": "avsn. 304–306"
+     "merknad": "avsn. 304–306",
+     "merknadEn": "paras. 304–306"
     }
    },
    {
     "id": "boring",
     "navn": "Retningsboring",
+    "navnEn": "Directional drilling",
     "marked": "Retningsboring på norsk kontinentalsokkel",
+    "markedEn": "Directional drilling on the Norwegian continental shelf",
     "aktorer": [
      {
       "id": "slb",
@@ -119,9 +137,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (conditions), public version, 26 May 2025",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-%C2%A7-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf",
        "dato": "2025-05-26",
-       "merknad": "Anslag: tilsynets tabell 2 (avsn. 369–370) har bare SLB, Halliburton og Baker Hughes, men alle andeler og HHI er sladdet. Like andeler (1/3) er en nøytral antakelse, ikke et tall fra vedtaket."
+       "merknad": "Anslag: tilsynets tabell 2 (avsn. 369–370) har bare SLB, Halliburton og Baker Hughes, men alle andeler og HHI er sladdet. Like andeler (1/3) er en nøytral antakelse, ikke et tall fra vedtaket.",
+       "merknadEn": "Estimate: the authority’s table 2 (paras. 369–370) has only SLB, Halliburton and Baker Hughes, but all shares and the HHI are redacted. Equal shares (1/3) are a neutral assumption, not a figure from the decision."
       }
      },
      {
@@ -132,9 +152,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (conditions), public version, 26 May 2025",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-%C2%A7-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf",
        "dato": "2025-05-26",
-       "merknad": "Anslag: tilsynets tabell 2 (avsn. 369–370) har bare SLB, Halliburton og Baker Hughes, men alle andeler og HHI er sladdet. Like andeler (1/3) er en nøytral antakelse, ikke et tall fra vedtaket."
+       "merknad": "Anslag: tilsynets tabell 2 (avsn. 369–370) har bare SLB, Halliburton og Baker Hughes, men alle andeler og HHI er sladdet. Like andeler (1/3) er en nøytral antakelse, ikke et tall fra vedtaket.",
+       "merknadEn": "Estimate: the authority’s table 2 (paras. 369–370) has only SLB, Halliburton and Baker Hughes, but all shares and the HHI are redacted. Equal shares (1/3) are a neutral assumption, not a figure from the decision."
       }
      },
      {
@@ -145,9 +167,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (conditions), public version, 26 May 2025",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-%C2%A7-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf",
        "dato": "2025-05-26",
-       "merknad": "Anslag: tilsynets tabell 2 (avsn. 369–370) har bare SLB, Halliburton og Baker Hughes, men alle andeler og HHI er sladdet. Like andeler (1/3) er en nøytral antakelse, ikke et tall fra vedtaket."
+       "merknad": "Anslag: tilsynets tabell 2 (avsn. 369–370) har bare SLB, Halliburton og Baker Hughes, men alle andeler og HHI er sladdet. Like andeler (1/3) er en nøytral antakelse, ikke et tall fra vedtaket.",
+       "merknadEn": "Estimate: the authority’s table 2 (paras. 369–370) has only SLB, Halliburton and Baker Hughes, but all shares and the HHI are redacted. Equal shares (1/3) are a neutral assumption, not a figure from the decision."
       }
      }
     ],
@@ -156,9 +180,11 @@
     "kilde": {
      "id": "K1",
      "tekst": "Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025",
+     "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (conditions), public version, 26 May 2025",
      "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-%C2%A7-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf",
      "dato": "2025-05-26",
-     "merknad": "tabell 2"
+     "merknad": "tabell 2",
+     "merknadEn": "table 2"
     }
    }
   ],
@@ -222,18 +248,21 @@
    {
     "id": "K2",
     "tekst": "Konkurransetilsynet, vedtak V2025-10 (godkjenning av leveringsavtaler, lisensavtale og lisenstaker), offentlig versjon, 14. juli 2025",
+    "tekstEn": "Konkurransetilsynet, decision V2025-10 (approval of supply agreements, licence agreement and licensee), public version, 14 July 2025",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-10-Offentlig-versjon-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-%C2%A7-16-godkjenning-av-leveringsavtaler-lisensavtale-og-lisens-1.pdf",
     "dato": "2025-07-14"
    },
    {
     "id": "K3",
     "tekst": "SLB, «SLB completes acquisition of ChampionX», pressemelding",
+    "tekstEn": "SLB, “SLB completes acquisition of ChampionX”, press release",
     "url": "https://www.slb.com/news-and-insights/newsroom/press-release/2025/slb-completes-acquisition-of-championx",
     "dato": "2025-07-16"
    },
    {
     "id": "K4",
     "tekst": "LongRange Capital, «LongRange Capital Completes Acquisition of US Synthetic», pressemelding via Business Wire (kopi hos FinancialContent)",
+    "tekstEn": "LongRange Capital, “LongRange Capital Completes Acquisition of US Synthetic”, press release via Business Wire (copy at FinancialContent)",
     "url": "https://markets.financialcontent.com/wral/article/bizwire-2025-7-21-longrange-capital-completes-acquisition-of-us-synthetic",
     "dato": "2025-07-21"
    }
@@ -273,30 +302,35 @@
   {
    "id": "K1",
    "tekst": "Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (conditions), public version, 26 May 2025",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-%C2%A7-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf",
    "dato": "2025-05-26"
   },
   {
    "id": "K2",
    "tekst": "Konkurransetilsynet, vedtak V2025-10 (godkjenning av leveringsavtaler, lisensavtale og lisenstaker), offentlig versjon, 14. juli 2025",
+   "tekstEn": "Konkurransetilsynet, decision V2025-10 (approval of supply agreements, licence agreement and licensee), public version, 14 July 2025",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-10-Offentlig-versjon-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-%C2%A7-16-godkjenning-av-leveringsavtaler-lisensavtale-og-lisens-1.pdf",
    "dato": "2025-07-14"
   },
   {
    "id": "K3",
    "tekst": "SLB, «SLB completes acquisition of ChampionX», pressemelding",
+   "tekstEn": "SLB, “SLB completes acquisition of ChampionX”, press release",
    "url": "https://www.slb.com/news-and-insights/newsroom/press-release/2025/slb-completes-acquisition-of-championx",
    "dato": "2025-07-16"
   },
   {
    "id": "K4",
    "tekst": "LongRange Capital, «LongRange Capital Completes Acquisition of US Synthetic», pressemelding via Business Wire (kopi hos FinancialContent)",
+   "tekstEn": "LongRange Capital, “LongRange Capital Completes Acquisition of US Synthetic”, press release via Business Wire (copy at FinancialContent)",
    "url": "https://markets.financialcontent.com/wral/article/bizwire-2025-7-21-longrange-capital-completes-acquisition-of-us-synthetic",
    "dato": "2025-07-21"
   },
   {
    "id": "K5",
    "tekst": "Konkurransetilsynet, «Schlumberger’s acquisition of ChampionX approved with remedies», pressemelding",
+   "tekstEn": "Konkurransetilsynet, “Schlumberger’s acquisition of ChampionX approved with remedies”, press release",
    "url": "https://konkurransetilsynet.no/schlumbergers-acquisition-of-championx-approved-with-remedies/?lang=en",
    "dato": "2025-05-26"
   }
@@ -305,6 +339,11 @@
   "To ledd: kvartssensorer (globalt) og retningsboring på norsk sokkel. Brønnovervåking og diamantlagre er ikke modellert.",
   "Nedstrømsandelene er sladdet; like andeler er en nøytral antakelse.",
   "Konkurranseformen er ukjent på begge ledd; det simuleres ingen priser."
+ ],
+ "antakelserEn": [
+  "Two stages: quartz transducers (global) and directional drilling on the Norwegian continental shelf. Well monitoring and diamond bearings are not modelled.",
+  "The downstream shares are redacted; equal shares are a neutral assumption.",
+  "The form of competition is unknown at both stages; no prices are simulated."
  ],
  "datakvalitet": {
   "nb": "Svak på nedstrømsleddet. Quartzdynes andel er midtpunktet i CMAs intervall gjengitt av tilsynet [K1]. Andelene i retningsboring er sladdet og satt like [K1]. Resultatet om lukking avhenger lite av fordelingen nedstrøms, fordi Quartzdyne nesten er alene oppstrøms [K1].",

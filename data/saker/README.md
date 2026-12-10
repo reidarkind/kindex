@@ -78,6 +78,10 @@ npx tsx data/saker/kontroller.ts # kontroller og regn nøkkeltall (én sak: legg
 
 Hver sak har alle kilder i `kilder` med id K1, K2, … Tekstene viser til dem med `[K1]` eller `[K1, K4]`, med samme id-er på norsk og engelsk. Kilder på aktører, ledd, myndighetens tall og `etterpa.kilder` har id og finnes i `kilder`. Kontrollskriptet feiler når en henvisning mangler, en kilde ikke er brukt, eller en tekst med faktapåstander (sammendrag, vurdering, etterpå, begrunnelsen for utviklingen, grunnen til omgjøring) er uten henvisning. Kindex-tallene regnes av motoren og har ingen ekstern kilde, men inndataene har.
 
+## Språk
+
+Tekstene i saken er tospråklige. Lange tekster er `Tospraklig` (`to('norsk', 'engelsk')`). De andre datatekstene har den engelske utgaven i et parallelt felt med endelsen «En», som i katalogen: `kjede.navnEn`, `ledd[].navnEn` og `markedEn`, `antakelserEn` (sakens og kjedens), kildenes `tekstEn` og `merknadEn`, `myndighetensTall[].verdiEn` og `nye[].navnEn` i oppsplittinger. Bruk `kilder({ K1: { tekst, tekstEn, … } })`, `ref(K.K1, to('s. 11', 'p. 11'))` og `...antakelser([to(…), …])` fra `hjelp.ts`. Egennavn og dokumenttitler oversettes ikke; norske institusjoner får en engelsk forklaring i parentes første gang. Aktørnavn får `navnEn` bare når de er beskrivende. Appen viser engelsk når den finnes og ellers norsk (`web/src/lib/sprakdata.ts`), og `web/src/test/sprakdata.test.tsx` feiler hvis en engelsk utgave mangler.
+
 ## Modellering av tiltak
 
 Tiltakene i vedtakene legges inn med scenariostegene i motoren:

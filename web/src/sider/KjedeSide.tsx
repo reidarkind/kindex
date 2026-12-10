@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { Analysevalg, Kjede, Restantakelse } from '@kindex/motor';
 import { hentKatalog, hentKjedefil } from '../lib/katalog';
@@ -9,7 +9,8 @@ import { terskelvalg, useInnstillinger } from '../lib/innstillinger';
 import { lagre, nyId } from '../lib/lagring';
 import { hash } from '../lib/format';
 import { useSprak, useT } from '../i18n';
-import { engelsk, medSprak } from '../lib/sprakMotor';
+import { medSprak } from '../lib/sprakMotor';
+import { katalogkjedePaSprak, kjedePaSprak, kjedeTilKopi } from '../lib/sprakdata';
 import { useTittel } from '../lib/tittel';
 import { Kjedediagram } from '../komponenter/Kjedediagram';
 import { AnalyseVisning } from '../komponenter/AnalyseVisning';
@@ -33,7 +34,8 @@ export function KjedeSide() {
   const o = useT();
   const { sprak } = useSprak();
   const katalog = useLast(hentKatalog, []);
-  const oppforing = katalog.status === 'ok' ? katalog.data.kjeder.find((k) => k.id === kjedeId) : undefined;
+  const råOppforing = katalog.status === 'ok' ? katalog.data.kjeder.find((k) => k.id === kjedeId) : undefined;
+  const oppforing = useMemo(() => råOppforing && katalogkjedePaSprak(råOppforing, sprak), [råOppforing, sprak]);
   const år = oppforing ? [...oppforing.aar].sort((a, b) => a.aar - b.aar) : [];
   const valgtAar = aar ? Number(aar) : år[år.length - 1]?.aar;
   const fil = år.find((a) => a.aar === valgtAar)?.fil;
@@ -41,7 +43,9 @@ export function KjedeSide() {
   const [rest, settRest] = useState<Restantakelse | ''>('');
   const inn = useInnstillinger();
   const valg: Analysevalg = medSprak({ ...terskelvalg(inn, o), ...(rest ? { restantakelse: rest } : {}) }, sprak);
-  const k = kjede.status === 'ok' ? kjede.data : null;
+  // Kjeden som lastet (lagres og lastes ned) og kjeden med tekstene på valgt språk (vises og analyseres).
+  const rå = kjede.status === 'ok' ? kjede.data : null;
+  const k = useMemo(() => rå && kjedePaSprak(rå, sprak), [rå, sprak]);
   const nokkel = k ? `katalog:${kjedeId}:${valgtAar}:${hash(JSON.stringify(valg))}` : null;
   // Analysen følger kjeden den ble regnet for, så forrige år kan stå igjen (dempet) mens neste lastes.
   const analyse = useMotor(nokkel, () => analyser(k!, valg, { nokkel: `katalog:${kjedeId}:${valgtAar}` }).then((a) => ({ kjedeId, kjede: k!, analyse: a })));
@@ -52,7 +56,7 @@ export function KjedeSide() {
   const sakskatalog = useLast(hentSakskatalog, []);
   const saker = sakskatalog.status === 'ok' ? sakskatalog.data.saker.filter((s) => s.katalogkjede === kjedeId) : [];
 
-  const navn = oppforing ? (engelsk(oppforing, 'navn', sprak) ?? oppforing.navn) : '';
+  const navn = oppforing ? oppforing.navn : '';
   useTittel(oppforing ? `${navn}${valgtAar ? ` ${valgtAar}` : ''}` : o.katalog.tittel);
 
   if (katalog.status === 'laster')
@@ -98,10 +102,10 @@ export function KjedeSide() {
   const i = år.findIndex((a) => a.aar === valgtAar);
 
   async function kopier() {
-    if (!k) return;
+    if (!k || !rå) return;
     settKopierer(true);
     const id = nyId();
-    await lagre({ id, navn: `${k.navn} ${k.aar}`, endret: '', kjede: structuredClone(k), scenarier: [] });
+    await lagre({ id, navn: `${k.navn} ${k.aar}`, endret: '', kjede: kjedeTilKopi(rå, sprak), scenarier: [] });
     nav(`/mine/${id}`);
   }
 
@@ -113,7 +117,7 @@ export function KjedeSide() {
       <h1>
         {navn} <span className="aar">{valgtAar}</span>
       </h1>
-      <p className="ingress">{sprak === 'en' ? (engelsk(oppforing, 'beskrivelse', sprak) ?? oppforing.beskrivelse) : (k?.beskrivelse ?? oppforing.beskrivelse)}</p>
+      <p className="ingress">{sprak === 'en' ? oppforing.beskrivelse : (k?.beskrivelse ?? oppforing.beskrivelse)}</p>
       {saker.length > 0 && (
         <p className="kjedesaker">
           {o.saker.kjedeSaker}:{' '}
@@ -146,7 +150,7 @@ export function KjedeSide() {
         <button type="button" onClick={kopier} disabled={!k || kopierer}>
           {o.kjede.kopier}
         </button>
-        <button type="button" className="sekundær" onClick={() => k && lastNed(k)} disabled={!k}>
+        <button type="button" className="sekundær" onClick={() => rå && lastNed(rå)} disabled={!rå}>
           {o.kjede.lastNed}
         </button>
       </div>

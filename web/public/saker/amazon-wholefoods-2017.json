@@ -29,9 +29,11 @@
     "en": "FTC conclusion"
    },
    "verdi": "ingen videre undersøkelse; ingen tall publisert",
+   "verdiEn": "no further investigation; no figures published",
    "kilde": {
     "id": "K1",
     "tekst": "Federal Trade Commission, «Statement of Federal Trade Commission’s Acting Director of the Bureau of Competition on the Agency’s Review of Amazon.com, Inc.’s Acquisition of Whole Foods Market Inc.»",
+    "tekstEn": "Federal Trade Commission, “Statement of Federal Trade Commission’s Acting Director of the Bureau of Competition on the Agency’s Review of Amazon.com, Inc.’s Acquisition of Whole Foods Market Inc.”",
     "url": "https://www.ftc.gov/news-events/news/press-releases/2017/08/statement-federal-trade-commissions-acting-director-bureau-competition-agencys-review-amazoncom-incs",
     "dato": "2017-08-23"
    }
@@ -42,9 +44,11 @@
     "en": "Shares (GlobalData, June 2017): Walmart / Kroger / Whole Foods / Amazon"
    },
    "verdi": "14,5 / 7,2 / 1,2 / 0,2 %",
+   "verdiEn": "14.5 / 7.2 / 1.2 / 0.2%",
    "kilde": {
     "id": "K2",
     "tekst": "CNBC, «Amazon and Whole Foods control only a sliver of the grocery market — for now» (GlobalData-tall)",
+    "tekstEn": "CNBC, “Amazon and Whole Foods control only a sliver of the grocery market — for now” (GlobalData figures)",
     "url": "https://www.cnbc.com/2017/06/16/amazon-whole-foods-control-only-sliver-of-the-grocery-market-for-now.html",
     "dato": "2017-06-16"
    }
@@ -53,12 +57,15 @@
  "kjede": {
   "id": "dagligvare-usa-2017",
   "navn": "Dagligvare USA 2017",
+  "navnEn": "Groceries US 2017",
   "aar": 2017,
   "ledd": [
    {
     "id": "dagligvare",
     "navn": "Dagligvarehandel",
+    "navnEn": "Grocery retail",
     "marked": "Dagligvarehandel i USA, nasjonalt",
+    "markedEn": "Grocery retail in the US, national",
     "aktorer": [
      {
       "id": "walmart",
@@ -67,9 +74,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "CNBC, «Amazon and Whole Foods control only a sliver of the grocery market — for now» (GlobalData-tall)",
+       "tekstEn": "CNBC, “Amazon and Whole Foods control only a sliver of the grocery market — for now” (GlobalData figures)",
        "url": "https://www.cnbc.com/2017/06/16/amazon-whole-foods-control-only-sliver-of-the-grocery-market-for-now.html",
        "dato": "2017-06-16",
-       "merknad": "GlobalData Retail, anslått andel av mat- og dagligvaresalget i USA, gjengitt av CNBC i juni 2017 (året tallene gjelder, er ikke oppgitt). Ikke tall fra FTC."
+       "merknad": "GlobalData Retail, anslått andel av mat- og dagligvaresalget i USA, gjengitt av CNBC i juni 2017 (året tallene gjelder, er ikke oppgitt). Ikke tall fra FTC.",
+       "merknadEn": "GlobalData Retail, estimated share of food and grocery sales in the US, reported by CNBC in June 2017 (the year the figures refer to is not stated). Not FTC figures."
       }
      },
      {
@@ -79,9 +88,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "CNBC, «Amazon and Whole Foods control only a sliver of the grocery market — for now» (GlobalData-tall)",
+       "tekstEn": "CNBC, “Amazon and Whole Foods control only a sliver of the grocery market — for now” (GlobalData figures)",
        "url": "https://www.cnbc.com/2017/06/16/amazon-whole-foods-control-only-sliver-of-the-grocery-market-for-now.html",
        "dato": "2017-06-16",
-       "merknad": "GlobalData Retail, anslått andel av mat- og dagligvaresalget i USA, gjengitt av CNBC i juni 2017 (året tallene gjelder, er ikke oppgitt). Ikke tall fra FTC."
+       "merknad": "GlobalData Retail, anslått andel av mat- og dagligvaresalget i USA, gjengitt av CNBC i juni 2017 (året tallene gjelder, er ikke oppgitt). Ikke tall fra FTC.",
+       "merknadEn": "GlobalData Retail, estimated share of food and grocery sales in the US, reported by CNBC in June 2017 (the year the figures refer to is not stated). Not FTC figures."
       }
      },
      {
@@ -91,9 +102,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "CNBC, «Amazon and Whole Foods control only a sliver of the grocery market — for now» (GlobalData-tall)",
+       "tekstEn": "CNBC, “Amazon and Whole Foods control only a sliver of the grocery market — for now” (GlobalData figures)",
        "url": "https://www.cnbc.com/2017/06/16/amazon-whole-foods-control-only-sliver-of-the-grocery-market-for-now.html",
        "dato": "2017-06-16",
-       "merknad": "GlobalData Retail, anslått andel av mat- og dagligvaresalget i USA, gjengitt av CNBC i juni 2017 (året tallene gjelder, er ikke oppgitt). Ikke tall fra FTC."
+       "merknad": "GlobalData Retail, anslått andel av mat- og dagligvaresalget i USA, gjengitt av CNBC i juni 2017 (året tallene gjelder, er ikke oppgitt). Ikke tall fra FTC.",
+       "merknadEn": "GlobalData Retail, estimated share of food and grocery sales in the US, reported by CNBC in June 2017 (the year the figures refer to is not stated). Not FTC figures."
       }
      },
      {
@@ -103,9 +116,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "CNBC, «Amazon and Whole Foods control only a sliver of the grocery market — for now» (GlobalData-tall)",
+       "tekstEn": "CNBC, “Amazon and Whole Foods control only a sliver of the grocery market — for now” (GlobalData figures)",
        "url": "https://www.cnbc.com/2017/06/16/amazon-whole-foods-control-only-sliver-of-the-grocery-market-for-now.html",
        "dato": "2017-06-16",
-       "merknad": "GlobalData Retail, anslått andel av mat- og dagligvaresalget i USA, gjengitt av CNBC i juni 2017 (året tallene gjelder, er ikke oppgitt). Ikke tall fra FTC."
+       "merknad": "GlobalData Retail, anslått andel av mat- og dagligvaresalget i USA, gjengitt av CNBC i juni 2017 (året tallene gjelder, er ikke oppgitt). Ikke tall fra FTC.",
+       "merknadEn": "GlobalData Retail, estimated share of food and grocery sales in the US, reported by CNBC in June 2017 (the year the figures refer to is not stated). Not FTC figures."
       }
      }
     ],
@@ -127,9 +142,11 @@
     "kilde": {
      "id": "K2",
      "tekst": "CNBC, «Amazon and Whole Foods control only a sliver of the grocery market — for now» (GlobalData-tall)",
+     "tekstEn": "CNBC, “Amazon and Whole Foods control only a sliver of the grocery market — for now” (GlobalData figures)",
      "url": "https://www.cnbc.com/2017/06/16/amazon-whole-foods-control-only-sliver-of-the-grocery-market-for-now.html",
      "dato": "2017-06-16",
-     "merknad": "GlobalData Retail, anslått andel av mat- og dagligvaresalget i USA, gjengitt av CNBC i juni 2017 (året tallene gjelder, er ikke oppgitt). Ikke tall fra FTC."
+     "merknad": "GlobalData Retail, anslått andel av mat- og dagligvaresalget i USA, gjengitt av CNBC i juni 2017 (året tallene gjelder, er ikke oppgitt). Ikke tall fra FTC.",
+     "merknadEn": "GlobalData Retail, estimated share of food and grocery sales in the US, reported by CNBC in June 2017 (the year the figures refer to is not stated). Not FTC figures."
     }
    }
   ],
@@ -190,12 +207,14 @@
    {
     "id": "K3",
     "tekst": "The Motley Fool, «Are Whole Foods’ Prices Really Lower Under Amazon?» (Gordon Haskett-kurven)",
+    "tekstEn": "The Motley Fool, “Are Whole Foods’ Prices Really Lower Under Amazon?” (the Gordon Haskett curve)",
     "url": "https://www.fool.com/investing/2018/09/14/are-whole-foods-prices-really-lower-under-amazon.aspx",
     "dato": "2018-09-14"
    },
    {
     "id": "K4",
     "tekst": "Transport Topics / Bloomberg, «Two Years After Amazon Deal, Whole Foods Is Just $10 Cheaper»",
+    "tekstEn": "Transport Topics / Bloomberg, “Two Years After Amazon Deal, Whole Foods Is Just $10 Cheaper”",
     "url": "https://ttnews.com/articles/two-years-after-amazon-deal-whole-foods-just-10-cheaper",
     "dato": "2019-07-10"
    }
@@ -222,31 +241,40 @@
    "id": "K1",
    "tekst": "Federal Trade Commission, «Statement of Federal Trade Commission’s Acting Director of the Bureau of Competition on the Agency’s Review of Amazon.com, Inc.’s Acquisition of Whole Foods Market Inc.»",
    "url": "https://www.ftc.gov/news-events/news/press-releases/2017/08/statement-federal-trade-commissions-acting-director-bureau-competition-agencys-review-amazoncom-incs",
-   "dato": "2017-08-23"
+   "dato": "2017-08-23",
+   "tekstEn": "Federal Trade Commission, “Statement of Federal Trade Commission’s Acting Director of the Bureau of Competition on the Agency’s Review of Amazon.com, Inc.’s Acquisition of Whole Foods Market Inc.”"
   },
   {
    "id": "K2",
    "tekst": "CNBC, «Amazon and Whole Foods control only a sliver of the grocery market — for now» (GlobalData-tall)",
    "url": "https://www.cnbc.com/2017/06/16/amazon-whole-foods-control-only-sliver-of-the-grocery-market-for-now.html",
-   "dato": "2017-06-16"
+   "dato": "2017-06-16",
+   "tekstEn": "CNBC, “Amazon and Whole Foods control only a sliver of the grocery market — for now” (GlobalData figures)"
   },
   {
    "id": "K3",
    "tekst": "The Motley Fool, «Are Whole Foods’ Prices Really Lower Under Amazon?» (Gordon Haskett-kurven)",
    "url": "https://www.fool.com/investing/2018/09/14/are-whole-foods-prices-really-lower-under-amazon.aspx",
-   "dato": "2018-09-14"
+   "dato": "2018-09-14",
+   "tekstEn": "The Motley Fool, “Are Whole Foods’ Prices Really Lower Under Amazon?” (the Gordon Haskett curve)"
   },
   {
    "id": "K4",
    "tekst": "Transport Topics / Bloomberg, «Two Years After Amazon Deal, Whole Foods Is Just $10 Cheaper»",
    "url": "https://ttnews.com/articles/two-years-after-amazon-deal-whole-foods-just-10-cheaper",
-   "dato": "2019-07-10"
+   "dato": "2019-07-10",
+   "tekstEn": "Transport Topics / Bloomberg, “Two Years After Amazon Deal, Whole Foods Is Just $10 Cheaper”"
   }
  ],
  "antakelser": [
   "Nasjonalt marked; lokale markeder for økologisk dagligvare er ikke modellert.",
   "Resten av markedet (76,9 %) er mange små aktører.",
   "Logit med ε 2–4 og utenforandel 2–30 %."
+ ],
+ "antakelserEn": [
+  "National market; local markets for organic groceries are not modelled.",
+  "The rest of the market (76.9%) is many small firms.",
+  "Logit with ε 2–4 and outside share 2–30%."
  ],
  "datakvalitet": {
   "nb": "FTC publiserte ingen tall [K1]. Andelene er et analysehus’ anslag gjengitt i pressen [K2].",

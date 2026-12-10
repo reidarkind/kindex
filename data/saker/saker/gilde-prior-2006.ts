@@ -1,13 +1,20 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Konkurransetilsynet, vedtak V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (offentlig versjon, skannet), 9. juni 2006', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2006-223_gilde_prior.pdf', dato: '2006-06-09' },
-  K2: { tekst: 'Fornyings- og administrasjonsdepartementet, «Klage på Konkurransetilsynets vedtak V2006-223 – Forbud mot fusjonen mellom Gilde Norsk Kjøtt BA og Prior Norge BA – Konkurranseloven § 16», vår ref. 200602223 (skannet), 5. oktober 2006', url: 'https://www.regjeringen.no/globalassets/upload/kilde/fad/red/2003/0001/ddd/pdfv/292488-klagevedtak_gildeprior.pdf', dato: '2006-10-05' },
-  K3: { tekst: 'Hjelmeng, E. og Sørgard, L., Konkurransepolitikk: rettslig og økonomisk analyse, Fagbokforlaget 2014, ISBN 978-82-450-1582-9, s. 176, 612 og 676–677 (Nasjonalbiblioteket)', url: 'https://urn.nb.no/URN:NBN:no-nb_digibok_2018042348510', dato: '2014' },
+  K1: { tekst: 'Konkurransetilsynet, vedtak V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (offentlig versjon, skannet), 9. juni 2006', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2006-223_gilde_prior.pdf', dato: '2006-06-09', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), decision V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (public version, scanned), 9 June 2006' },
+  K2: { tekst: 'Fornyings- og administrasjonsdepartementet, «Klage på Konkurransetilsynets vedtak V2006-223 – Forbud mot fusjonen mellom Gilde Norsk Kjøtt BA og Prior Norge BA – Konkurranseloven § 16», vår ref. 200602223 (skannet), 5. oktober 2006', url: 'https://www.regjeringen.no/globalassets/upload/kilde/fad/red/2003/0001/ddd/pdfv/292488-klagevedtak_gildeprior.pdf', dato: '2006-10-05', tekstEn: 'Fornyings- og administrasjonsdepartementet (Ministry of Government Administration and Reform), «Klage på Konkurransetilsynets vedtak V2006-223 – Forbud mot fusjonen mellom Gilde Norsk Kjøtt BA og Prior Norge BA – Konkurranseloven § 16», our ref. 200602223 (scanned), 5 October 2006' },
+  K3: { tekst: 'Hjelmeng, E. og Sørgard, L., Konkurransepolitikk: rettslig og økonomisk analyse, Fagbokforlaget 2014, ISBN 978-82-450-1582-9, s. 176, 612 og 676–677 (Nasjonalbiblioteket)', url: 'https://urn.nb.no/URN:NBN:no-nb_digibok_2018042348510', dato: '2014', tekstEn: 'Hjelmeng, E. and Sørgard, L., Konkurransepolitikk: rettslig og økonomisk analyse, Fagbokforlaget 2014, ISBN 978-82-450-1582-9, pp. 176, 612 and 676–677 (National Library of Norway)' },
 });
 
-const tab = (merknad: string) => ref(K.K1, `S. 11–12: tabellen over markedsandeler (verdi, 2005) er sladdet; bare Prior, Cardinal Foods/Den Stolte Hane og Vestfold Fugl har over 2 %, og HHI er om lag 4 400. ${merknad}`);
+const tab = (nb: string, en: string) =>
+  ref(
+    K.K1,
+    to(
+      `S. 11–12: tabellen over markedsandeler (verdi, 2005) er sladdet; bare Prior, Cardinal Foods/Den Stolte Hane og Vestfold Fugl har over 2 %, og HHI er om lag 4 400. ${nb}`,
+      `Pp. 11–12: the table of market shares (value, 2005) is redacted; only Prior, Cardinal Foods/Den Stolte Hane and Vestfold Fugl have more than 2%, and the HHI is about 4,400. ${en}`,
+    ),
+  );
 
 export const sak: Sak = {
   id: 'gilde-prior-2006',
@@ -32,24 +39,27 @@ export const sak: Sak = {
     'The market for processed poultry products, about NOK 2.26bn in 2005, was highly concentrated with an HHI of about 4,400; the shares are redacted [K1]. The case concerned potential competition: Gilde had access to raw material through 28,000 farmers, distribution to all four large grocery groups, production plants and already some poultry in certain products under the Terina brand [K1]. The authority believed Gilde would enter poultry without the merger, and that the merger removed the only firm that could discipline Prior [K1]. The ministry agreed on market definition, that the market was significantly restricted, and that Gilde would probably have entered on a limited scale [K2]. But such entry would have made Gilde dependent on buying raw material from Prior or Cardinal Foods/Den Stolte Hane, and it would not have disciplined Prior; the condition for intervention was therefore not met [K2].',
   ),
   myndighetensTall: [
-    { navn: to('HHI, foredlede fjørfeprodukter', 'HHI, processed poultry products'), verdi: 'om lag 4 400', kilde: ref(K.K1, 's. 11–12') },
-    { navn: to('Markedsstørrelse 2005', 'Market size 2005'), verdi: 'om lag 2,26 mrd. kr', kilde: ref(K.K1, 's. 11') },
-    { navn: to('Omsetning 2004 (Gilde / Prior)', 'Revenue 2004 (Gilde / Prior)'), verdi: '11 912 / 2 493 mill. kr', kilde: ref(K.K1, 's. 2') },
+    { navn: to('HHI, foredlede fjørfeprodukter', 'HHI, processed poultry products'), verdi: 'om lag 4 400', verdiEn: 'about 4,400', kilde: ref(K.K1, to('s. 11–12', 'pp. 11–12')) },
+    { navn: to('Markedsstørrelse 2005', 'Market size 2005'), verdi: 'om lag 2,26 mrd. kr', verdiEn: 'about NOK 2.26bn', kilde: ref(K.K1, to('s. 11', 'p. 11')) },
+    { navn: to('Omsetning 2004 (Gilde / Prior)', 'Revenue 2004 (Gilde / Prior)'), verdi: '11 912 / 2 493 mill. kr', verdiEn: 'NOK 11,912m / 2,493m', kilde: ref(K.K1, to('s. 2', 'p. 2')) },
   ],
   kjede: {
     id: 'fjorfe-2005',
     navn: 'Foredlede fjørfeprodukter 2005',
+    navnEn: 'Processed poultry products 2005',
     aar: 2005,
     ledd: [
       {
         id: 'fjorfe',
         navn: 'Produsenter av foredlet fjørfe',
+        navnEn: 'Processed poultry producers',
         marked: 'Foredlede fjørfeprodukter til dagligvare, storhusholdning og servicehandel, Norge, 2005 (verdi)',
+        markedEn: 'Processed poultry products for grocery retail, catering and the convenience trade, Norway, 2005 (value)',
         aktorer: [
-          { id: 'prior', navn: 'Prior', andel: 0.58, anslatt: true, kilde: tab('Anslått slik at HHI blir om lag 4 400 sammen med Cardinal Foods/Den Stolte Hane.') },
-          { id: 'cardinal', navn: 'Cardinal Foods / Den Stolte Hane', andel: 0.32, anslatt: true, kilde: tab('Anslått; nest største aktør.') },
-          { id: 'vestfold', navn: 'Vestfold Fugl', andel: 0.03, anslatt: true, kilde: tab('Anslått; over 2 %, kjøper råvare fra Prior.') },
-          { id: 'gilde', navn: 'Gilde (Terina)', andel: 0.005, anslatt: true, kilde: ref(K.K1, 'S. 18: Gilde har «allerede i dag innslag av fjørfe i enkelte produkter under varemerket Terina». Andelen er anslått.') },
+          { id: 'prior', navn: 'Prior', andel: 0.58, anslatt: true, kilde: tab('Anslått slik at HHI blir om lag 4 400 sammen med Cardinal Foods/Den Stolte Hane.', 'Estimated so that the HHI is about 4,400 together with Cardinal Foods/Den Stolte Hane.') },
+          { id: 'cardinal', navn: 'Cardinal Foods / Den Stolte Hane', andel: 0.32, anslatt: true, kilde: tab('Anslått; nest største aktør.', 'Estimated; second largest firm.') },
+          { id: 'vestfold', navn: 'Vestfold Fugl', andel: 0.03, anslatt: true, kilde: tab('Anslått; over 2 %, kjøper råvare fra Prior.', 'Estimated; over 2%, buys raw material from Prior.') },
+          { id: 'gilde', navn: 'Gilde (Terina)', andel: 0.005, anslatt: true, kilde: ref(K.K1, to('S. 18: Gilde har «allerede i dag innslag av fjørfe i enkelte produkter under varemerket Terina». Andelen er anslått.', 'P. 18: Gilde «already has some poultry in certain products under the Terina brand». The share is estimated.')) },
         ],
         malegrunnlag: 'omsetning',
         dekningsgrad: 0.935,
@@ -58,7 +68,7 @@ export const sak: Sak = {
         parameter: LOGIT_EPS,
         utenforandel: S0_STANDARD,
         markedsstorrelseMnok: 2260,
-        kilde: ref(K.K1, 's. 11: totalmarkedet er anslått til om lag 2,26 mrd. kr (2005).'),
+        kilde: ref(K.K1, to('s. 11: totalmarkedet er anslått til om lag 2,26 mrd. kr (2005).', 'p. 11: the total market is estimated at about NOK 2.26bn (2005).')),
       },
     ],
     leddpar: [],
@@ -82,7 +92,7 @@ export const sak: Sak = {
       'Fusjonen ble gjennomført etter at departementet opphevet forbudet [K2]. Godeseth (2013) har analysert prisene Prior og Gilde fikk for kjøttprodukter før og etter fusjonen, og fant «ingen indikasjoner på at fusjonen hadde noen effekt på priser verken på rødt eller hvitt kjøtt» [K3]. Hjelmeng og Sørgard bruker funnet som støtte for at rødt og hvitt kjøtt ikke var i samme marked [K3]. De peker også på at departementets omgjøring var en faglig overprøving av tilsynets vurdering av potensiell konkurranse, ikke landbrukspolitikk [K3].',
       'The merger went ahead after the ministry lifted the prohibition [K2]. Godeseth (2013) analysed the prices Prior and Gilde obtained for meat products before and after the merger, and found “no indications that the merger had any effect on prices on either red or white meat” [K3]. Hjelmeng and Sørgard use the finding as support that red and white meat were not in the same market [K3]. They also point out that the ministry’s reversal was a professional review of the authority’s assessment of potential competition, not agricultural policy [K3].',
     ),
-    kilder: [ref(K.K3, 's. 176 og 612 fotnote 49')],
+    kilder: [ref(K.K3, to('s. 176 og 612 fotnote 49', 'pp. 176 and 612, footnote 49'))],
     utvikling: 'konkurransen_holdt',
     begrunnelse: to(
       'Den eneste ex post-studien som er funnet, finner ingen priseffekt av fusjonen verken på rødt eller hvitt kjøtt [K3]. Forbehold: studien er en masteroppgave som her er gjengitt gjennom Hjelmeng og Sørgard, ikke lest direkte, og den ser på partenes egne priser, ikke på om Gilde ville ha disiplinert Prior som ny aktør [K3].',
@@ -120,12 +130,21 @@ export const sak: Sak = {
     ),
   },
   kilder: K.alle,
-  antakelser: [
-    'Kjeden er markedet for foredlede fjørfeprodukter, der tilsynet så skaden. Rødt kjøtt er ikke med, fordi både tilsynet og departementet fant at det ikke var i samme marked.',
-    'Andelene er sladdet i begge vedtakene. De er anslått slik at HHI blir om lag 4 400, som tilsynet oppgir, og slik at bare Prior, Cardinal Foods/Den Stolte Hane og Vestfold Fugl har over 2 %.',
-    'Gildes fjørfesalg under Terina er anslått til 0,5 %. Regelen ser bare på andelene i dag og fanger ikke potensiell konkurranse.',
-    'Logit med ε 2–4 og utenforandel 2–30 %; markedsstørrelse 2,26 mrd. kr.',
-  ],
+  ...antakelser([
+    to(
+      'Kjeden er markedet for foredlede fjørfeprodukter, der tilsynet så skaden. Rødt kjøtt er ikke med, fordi både tilsynet og departementet fant at det ikke var i samme marked.',
+      'The chain is the market for processed poultry products, where the authority saw the harm. Red meat is not included, because both the authority and the ministry found that it was not in the same market.',
+    ),
+    to(
+      'Andelene er sladdet i begge vedtakene. De er anslått slik at HHI blir om lag 4 400, som tilsynet oppgir, og slik at bare Prior, Cardinal Foods/Den Stolte Hane og Vestfold Fugl har over 2 %.',
+      'The shares are redacted in both decisions. They are estimated so that the HHI is about 4,400, as the authority states, and so that only Prior, Cardinal Foods/Den Stolte Hane and Vestfold Fugl have more than 2%.',
+    ),
+    to(
+      'Gildes fjørfesalg under Terina er anslått til 0,5 %. Regelen ser bare på andelene i dag og fanger ikke potensiell konkurranse.',
+      'Gilde’s poultry sales under Terina are estimated at 0.5%. The rule looks only at today’s shares and does not capture potential competition.',
+    ),
+    to('Logit med ε 2–4 og utenforandel 2–30 %; markedsstørrelse 2,26 mrd. kr.', 'Logit with ε 2–4 and outside share 2–30%; market size NOK 2.26bn.'),
+  ]),
   datakvalitet: to(
     'Alle andelene er anslått, fordi tabellen i vedtaket er sladdet [K1]. HHI og markedsstørrelse er tilsynets [K1]. Ex post-funnet er gjengitt fra en lærebok; masteroppgaven er ikke funnet [K3]. Vedtakene er skannet og lest som bilder.',
     'All shares are estimates, because the table in the decision is redacted [K1]. The HHI and market size are the authority’s [K1]. The ex post finding is cited from a textbook; the master’s thesis has not been found [K3]. The decisions are scanned and were read as images.',

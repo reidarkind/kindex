@@ -5,6 +5,7 @@ import { analyser } from '../lib/motorKlient';
 import { Linjegraf, type Serie } from './Linjegraf';
 import { useSprak, useT } from '../i18n';
 import { medSprak, engelsk } from '../lib/sprakMotor';
+import { kjedePaSprak } from '../lib/sprakdata';
 
 interface Aarsdata {
   aar: number;
@@ -29,7 +30,7 @@ export function Historikk({ oppforing, valgtAar, onVelgAar }: { oppforing: Katal
         let rad: Aarsdata;
         try {
           const kjede = await hentKjedefil(fil);
-          const analyse = await analyser(kjede, medSprak({ ...VALG, terskelsett: [] }, sprak), { kø: 'bakgrunn', nokkel: `historikk:${oppforing.id}:${aar}:${sprak}` });
+          const analyse = await analyser(kjedePaSprak(kjede, sprak), medSprak({ ...VALG, terskelsett: [] }, sprak), { kø: 'bakgrunn', nokkel: `historikk:${oppforing.id}:${aar}:${sprak}` });
           rad = { aar, analyse };
         } catch (e) {
           rad = { aar, analyse: null, feil: e instanceof Error ? e.message : String(e) };

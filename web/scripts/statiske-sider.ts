@@ -25,6 +25,7 @@ import { nb } from '../src/i18n/nb';
 import { en } from '../src/i18n/en';
 import { settTallsprak, visIntervall } from '../src/lib/format';
 import { BEGREPSGRUPPER, ORDLISTE } from '../src/lib/ordliste';
+import { bareNorsk, katalogkjedePaSprak, kjedePaSprak, sakPaSprak } from '../src/lib/sprakdata';
 import { overskriftAnker, satsAnker, ankerForSats } from '../src/lib/metodeAnker';
 
 export type Sprak = 'nb' | 'en';
@@ -88,6 +89,8 @@ function velg(t: Tospraklig | undefined, sprak: Sprak): { tekst: string; lang: S
   return { tekst: t.nb, lang: 'nb' };
 }
 const ren = (t: Tospraklig | undefined, sprak: Sprak): string => velg(t, sprak)?.tekst ?? '';
+/** ` lang="nb"` når en datatekst (norsk med valgfri engelsk i et «En»-felt) vises på norsk på en engelsk side. */
+const norskAttr = (nb: string | undefined, en: string | undefined, sprak: Sprak): string => (bareNorsk(nb, en, sprak) ? ' lang="nb"' : '');
 /** Uten kildehenvisninger, til titler og beskrivelser. */
 const utenHenvisning = (s: string): string => s.replace(/\s*\[K\d+(?:\s*,\s*K\d+)*\]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -382,8 +385,10 @@ function strukturtiltak(sak: Sak): { oppsplitting: boolean; salg: boolean } {
   };
 }
 
-function sakSide(g: Grunnlag, sprak: Sprak, sak: Sak, nabo: { forrige?: Oppforing; neste?: Oppforing }): Side {
+function sakSide(g: Grunnlag, sprak: Sprak, rå: Sak, nabo: { forrige?: Oppforing; neste?: Oppforing }): Side {
   settTallsprak(sprak === 'en' ? 'en-GB' : 'nb-NO');
+  // Datatekstene (kjeden, kildene, myndighetens tall) på sidens språk; `rå` viser hva som mangler engelsk.
+  const sak = sakPaSprak(rå, sprak);
   const o = ORD[sprak].saker;
   const s = S[sprak];
   const b = g.base;
@@ -469,8 +474,8 @@ ${v.kindexIEttertid ? rad(o.felt.kindexIEttertid, esc(o.ettertid[v.kindexIEttert
     ? `<table class="tabell"><caption>${o.myndighetensTall}</caption><thead><tr><th scope="col">${o.storrelse}</th><th scope="col">${o.verdi}</th><th scope="col">${ORD[sprak].felles.kilde}</th></tr></thead><tbody>
 ${sak.myndighetensTall
   .map(
-    (m) =>
-      `<tr><th scope="row">${medKilder(ren(m.navn, sprak), kilder)}</th><td>${esc(m.verdi)}</td><td>${m.kilde?.id && kilder.has(m.kilde.id) ? `<a href="#${kildeAnker(m.kilde.id)}">${m.kilde.id}</a>` : ''}${m.kilde?.merknad ? ` ${esc(m.kilde.merknad)}` : ''}</td></tr>`,
+    (m, i) =>
+      `<tr><th scope="row">${medKilder(ren(m.navn, sprak), kilder)}</th><td${norskAttr(m.verdi, rå.myndighetensTall?.[i]?.verdiEn, sprak)}>${esc(m.verdi)}</td><td>${m.kilde?.id && kilder.has(m.kilde.id) ? `<a href="#${kildeAnker(m.kilde.id)}">${m.kilde.id}</a>` : ''}${m.kilde?.merknad ? ` <span${norskAttr(m.kilde.merknad, rå.myndighetensTall?.[i]?.kilde?.merknadEn, sprak)}>${esc(m.kilde.merknad)}</span>` : ''}</td></tr>`,
   )
   .join('\n')}
 </tbody></table>`
@@ -544,7 +549,7 @@ ${fusjonTabell ? `<div class="rull">${fusjonTabell}</div>` : ''}
 ${sak.kindex ? `<h3>${o.prediksjon}</h3>\n${avsnitt(sak.kindex.prediksjon, sprak, kilder)}\n<h3>${o.motMyndigheten}</h3>\n${avsnitt(sak.kindex.motMyndigheten, sprak, kilder)}` : ''}
 ${sak.datakvalitet ? `<h3>${o.datakvalitet}</h3>\n${avsnitt(sak.datakvalitet, sprak, kilder)}` : ''}
 <h3>${s.kjeden}</h3>
-<p>${esc(sak.kjede.navn)}${sak.kjede.beskrivelse ? `. ${esc(sak.kjede.beskrivelse)}` : ''}</p>
+<p><span${norskAttr(rå.kjede.navn, rå.kjede.navnEn, sprak)}>${esc(sak.kjede.navn)}</span>${sak.kjede.beskrivelse ? `. <span${norskAttr(rå.kjede.beskrivelse, rå.kjede.beskrivelseEn, sprak)}>${esc(sak.kjede.beskrivelse)}</span>` : ''}</p>
 <p class="dempet liten">${esc(o.screening)}</p>
 </section>
 
@@ -562,8 +567,8 @@ ${dommer ? `<h3>${s.dommerTittel}</h3>\n<div class="dommer">${dommer}</div>\n<p 
 <ol class="kildeliste">
 ${sak.kilder
   .map(
-    (k) =>
-      `<li${k.id ? ` id="${kildeAnker(k.id)}"` : ''}>${k.id ? `<span class="kilde-id">[${esc(k.id)}]</span> ` : ''}${k.url ? `<a href="${esc(k.url)}" rel="noopener">${esc(k.tekst)}</a>` : esc(k.tekst)}${k.dato ? ` <span class="dempet">(${esc(k.dato)})</span>` : ''}${k.merknad ? ` <span class="dempet">${esc(k.merknad)}</span>` : ''}</li>`,
+    (k, i) =>
+      `<li${k.id ? ` id="${kildeAnker(k.id)}"` : ''}>${k.id ? `<span class="kilde-id">[${esc(k.id)}]</span> ` : ''}<span${norskAttr(rå.kilder[i]?.tekst, rå.kilder[i]?.tekstEn, sprak)}>${k.url ? `<a href="${esc(k.url)}" rel="noopener">${esc(k.tekst)}</a>` : esc(k.tekst)}</span>${k.dato ? ` <span class="dempet">(${esc(k.dato)})</span>` : ''}${k.merknad ? ` <span class="dempet"${norskAttr(rå.kilder[i]?.merknad, rå.kilder[i]?.merknadEn, sprak)}>${esc(k.merknad)}</span>` : ''}</li>`,
   )
   .join('\n')}
 </ol>
@@ -617,7 +622,9 @@ const kjedebeskrivelse = (k: Katalog['kjeder'][number], sprak: Sprak) => (sprak 
 interface KjedeAar {
   aar: number;
   fil: string;
+  /** Kjeden med tekstene på sidens språk, og slik den står i fila. */
   kjede: Kjede;
+  rå: Kjede;
   analyse: Analyse;
 }
 
@@ -627,12 +634,14 @@ function kjedeAar(g: Grunnlag, k: Katalog['kjeder'][number], sprak: Sprak): Kjed
     .map((a) => {
       const kjede = g.kjedefiler[a.fil];
       if (!kjede) throw new Error(`Mangler kjedefilen ${a.fil}`);
-      return { aar: a.aar, fil: a.fil, kjede, analyse: analyser(kjede, { sprak }) };
+      const vist = kjedePaSprak(kjede, sprak);
+      return { aar: a.aar, fil: a.fil, kjede: vist, rå: kjede, analyse: analyser(vist, { sprak }) };
     });
 }
 
-function kjedeSide(g: Grunnlag, sprak: Sprak, k: Katalog['kjeder'][number], aar: KjedeAar[]): Side {
+function kjedeSide(g: Grunnlag, sprak: Sprak, råK: Katalog['kjeder'][number], aar: KjedeAar[]): Side {
   settTallsprak(sprak === 'en' ? 'en-GB' : 'nb-NO');
+  const k = katalogkjedePaSprak(råK, sprak);
   const s = S[sprak];
   const b = g.base;
   const navn = kjedenavn(k, sprak);
@@ -655,12 +664,13 @@ function kjedeSide(g: Grunnlag, sprak: Sprak, k: Katalog['kjeder'][number], aar:
 ${siste.kjede.ledd
   .map((l, i) => {
     const storst = [...l.aktorer].sort((a, c) => c.andel - a.andel)[0];
-    return `<tr><th scope="row" lang="nb">${esc(l.navn)}</th><td lang="nb">${esc(l.marked ?? '')}</td><td>${l.aktorer.length}</td><td>${storst ? `${esc(storst.navn)} (${desimal(storst.andel * 100, 1, sprak)} %${storst.anslatt ? `, ${s.anslatt}` : ''})` : '–'}</td><td>${tall(siste.analyse.ledd[i]?.HHI, HHI)}</td></tr>`;
+    const r = siste.rå.ledd[i];
+    return `<tr><th scope="row"${norskAttr(r?.navn, r?.navnEn, sprak)}>${esc(l.navn)}</th><td${norskAttr(r?.marked, r?.markedEn, sprak)}>${esc(l.marked ?? '')}</td><td>${l.aktorer.length}</td><td>${storst ? `${esc(storst.navn)} (${desimal(storst.andel * 100, 1, sprak)} %${storst.anslatt ? `, ${s.anslatt}` : ''})` : '–'}</td><td>${tall(siste.analyse.ledd[i]?.HHI, HHI)}</td></tr>`;
   })
   .join('\n')}
 <tr><th scope="row">${s.kIndex}</th><td colspan="4">${kTekst}${eK !== null ? ` · e<sup>K</sup> ≈ ${desimal(Math.exp(eK), 1, sprak)} ${s.effektive}` : ''}</td></tr>
 </tbody></table>`;
-  const serie = `<table class="tabell"><caption>${s.aarForAar}</caption><thead><tr><th scope="col">${s.aar}</th><th scope="col">${s.kIndex}</th>${leddNavn.map((n) => `<th scope="col" lang="nb">HHI ${esc(n.toLowerCase())}</th>`).join('')}</tr></thead><tbody>
+  const serie = `<table class="tabell"><caption>${s.aarForAar}</caption><thead><tr><th scope="col">${s.aar}</th><th scope="col">${s.kIndex}</th>${leddNavn.map((n, i) => `<th scope="col"${norskAttr(siste.rå.ledd[i]?.navn, siste.rå.ledd[i]?.navnEn, sprak)}>HHI ${esc(n.toLowerCase())}</th>`).join('')}</tr></thead><tbody>
 ${aar
   .map(
     (a) =>
@@ -670,12 +680,12 @@ ${aar
 </tbody></table>`;
   const saker = g.saksindeks.saker.filter((x) => x.katalogkjede === k.id);
   const hendelser = k.hendelser?.length
-    ? `<h2>${s.hendelser}</h2><ul>${k.hendelser.map((h) => `<li><strong>${h.aar}</strong>: <span lang="nb">${esc(h.tekst)}</span>${h.kilde?.url ? ` (<a href="${esc(h.kilde.url)}" rel="noopener">${esc(h.kilde.tekst)}</a>)` : ''}</li>`).join('')}</ul>`
+    ? `<h2>${s.hendelser}</h2><ul>${k.hendelser.map((h, i) => `<li><strong>${h.aar}</strong>: <span${norskAttr(råK.hendelser?.[i]?.tekst, råK.hendelser?.[i]?.tekstEn, sprak)}>${esc(h.tekst)}</span>${h.kilde?.url ? ` (<a href="${esc(h.kilde.url)}" rel="noopener"${norskAttr(råK.hendelser?.[i]?.kilde?.tekst, råK.hendelser?.[i]?.kilde?.tekstEn, sprak)}>${esc(h.kilde.tekst)}</a>)` : ''}</li>`).join('')}</ul>`
     : '';
   const kilder = siste.kjede.kilder?.length
-    ? `<h2>${s.kilderSisteAar}</h2><ol class="kildeliste">${siste.kjede.kilder.map((x) => `<li>${x.url ? `<a href="${esc(x.url)}" rel="noopener">${esc(x.tekst)}</a>` : esc(x.tekst)}${x.dato ? ` <span class="dempet">(${esc(x.dato)})</span>` : ''}</li>`).join('')}</ol>`
+    ? `<h2>${s.kilderSisteAar}</h2><ol class="kildeliste">${siste.kjede.kilder.map((x, i) => `<li${norskAttr(siste.rå.kilder?.[i]?.tekst, siste.rå.kilder?.[i]?.tekstEn, sprak)}>${x.url ? `<a href="${esc(x.url)}" rel="noopener">${esc(x.tekst)}</a>` : esc(x.tekst)}${x.dato ? ` <span class="dempet">(${esc(x.dato)})</span>` : ''}</li>`).join('')}</ol>`
     : '';
-  const antakelser = siste.kjede.antakelser?.length ? `<h2>${s.antakelser}</h2><ul lang="nb">${siste.kjede.antakelser.map((x) => `<li>${notasjon(esc(x))}</li>`).join('')}</ul>` : '';
+  const antakelser = siste.kjede.antakelser?.length ? `<h2>${s.antakelser}</h2><ul${sprak === 'en' && siste.rå.antakelserEn?.length !== siste.rå.antakelser?.length ? ' lang="nb"' : ''}>${siste.kjede.antakelser.map((x) => `<li>${notasjon(esc(x))}</li>`).join('')}</ul>` : '';
   const innhold = `<article>
 <p class="dempet">${s.kjedeIngress}</p>
 <h1>${esc(navn)}</h1>

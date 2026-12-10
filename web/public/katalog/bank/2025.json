@@ -1,23 +1,30 @@
 {
  "id": "bank",
  "navn": "Bank: allianse/kredittforetak → bankkonsern → kundemarked",
+ "navnEn": "Banking: alliance/mortgage company → bank group → customer market",
  "beskrivelse": "Brutto utlån fra banker og kredittforetak i Norge: alliansene og deres kredittforetak, bankkonsern og person- og næringsmarkedet.",
+ "beskrivelseEn": "Gross lending from banks and mortgage companies in Norway: the alliances and their mortgage companies, bank groups and the retail and corporate markets.",
  "aar": 2025,
  "ledd": [
   {
    "id": "allianse",
    "navn": "Allianse/kredittforetak",
+   "navnEn": "Alliance/mortgage company",
    "marked": "Produkt- og finansieringssamarbeid (boligkreditt/OMF) bak utlån i Norge",
+   "markedEn": "Product and funding cooperation (mortgage credit/covered bonds) behind lending in Norway",
    "aktorer": [
     {
      "id": "dnb",
      "navn": "DNB (inkl. DNB Boligkreditt)",
+     "navnEn": "DNB (incl. DNB Boligkreditt)",
      "andel": 0.274306,
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk per 31.12.2025, tabell 6",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk per 31.12.2025, table 6",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "Person 26 %, næring 30 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment."
+      "merknad": "Person 26 %, næring 30 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment.",
+      "merknadEn": "Retail 26%, corporate 30%. Gross lending to the retail market and the corporate market; the share of total lending is weighted by the total markets (NOK 3,795bn and NOK 2,113bn). The shares are given in whole percent; the rounding gives up to ±0.5 percentage points per group and segment."
      },
      "konsern": "DNB",
      "anslatt": true
@@ -25,24 +32,30 @@
     {
      "id": "sb1",
      "navn": "SpareBank 1-alliansen (SpareBank 1 Boligkreditt m.fl.)",
+     "navnEn": "SpareBank 1-alliansen (SpareBank 1 Boligkreditt and others)",
      "andel": 0.232117,
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk per 31.12.2025, tabell 6",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk per 31.12.2025, table 6",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "Person 25 %, næring 20 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment."
+      "merknad": "Person 25 %, næring 20 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment.",
+      "merknadEn": "Retail 25%, corporate 20%. Gross lending to the retail market and the corporate market; the share of total lending is weighted by the total markets (NOK 3,795bn and NOK 2,113bn). The shares are given in whole percent; the rounding gives up to ±0.5 percentage points per group and segment."
      },
      "anslatt": true
     },
     {
      "id": "nordea",
      "navn": "Nordea (inkl. Nordea Eiendomskreditt)",
+     "navnEn": "Nordea (incl. Nordea Eiendomskreditt)",
      "andel": 0.13,
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk per 31.12.2025, tabell 6",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk per 31.12.2025, table 6",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "Person 13 %, næring 13 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment."
+      "merknad": "Person 13 %, næring 13 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment.",
+      "merknadEn": "Retail 13%, corporate 13%. Gross lending to the retail market and the corporate market; the share of total lending is weighted by the total markets (NOK 3,795bn and NOK 2,113bn). The shares are given in whole percent; the rounding gives up to ±0.5 percentage points per group and segment."
      },
      "konsern": "Nordea",
      "anslatt": true
@@ -50,12 +63,15 @@
     {
      "id": "eika",
      "navn": "Eika Alliansen (Eika Boligkreditt)",
+     "navnEn": "Eika Alliansen (Eika Boligkreditt)",
      "andel": 0.078541,
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk per 31.12.2025, tabell 6",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk per 31.12.2025, table 6",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "Person 10 %, næring 4 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment."
+      "merknad": "Person 10 %, næring 4 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment.",
+      "merknadEn": "Retail 10%, corporate 4%. Gross lending to the retail market and the corporate market; the share of total lending is weighted by the total markets (NOK 3,795bn and NOK 2,113bn). The shares are given in whole percent; the rounding gives up to ±0.5 percentage points per group and segment."
      },
      "anslatt": true
     }
@@ -68,15 +84,19 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "Norges Bank, Bankstatistikk per 31.12.2025, tabell 6",
+    "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk per 31.12.2025, table 6",
     "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
     "dato": "2026-05-26",
-    "merknad": "Brutto utlån (beholdning). Uobservert rest: Filialer av utenlandske banker i Norge 9.6%, Øvrige sparebanker 13.2%, Øvrige forretningsbanker 5.6%. Hver av disse er en samlegruppe av mange selvstendige institusjoner, ikke ett konsern."
+    "merknad": "Brutto utlån (beholdning). Uobservert rest: Filialer av utenlandske banker i Norge 9.6%, Øvrige sparebanker 13.2%, Øvrige forretningsbanker 5.6%. Hver av disse er en samlegruppe av mange selvstendige institusjoner, ikke ett konsern.",
+    "merknadEn": "Gross lending (outstanding). Unobserved residual: Branches of foreign banks in Norway 9.6%, Other savings banks 13.2%, Other commercial banks 5.6%. Each of these is a collective group of many independent institutions, not one group."
    }
   },
   {
    "id": "bank",
    "navn": "Bankkonsern",
+   "navnEn": "Bank group",
    "marked": "Utlån fra banker og kredittforetak til kunder i Norge, konsernnivå",
+   "markedEn": "Lending from banks and mortgage companies to customers in Norway, group level",
    "aktorer": [
     {
      "id": "dnb",
@@ -84,9 +104,11 @@
      "andel": 0.274306,
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk per 31.12.2025, tabell 6",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk per 31.12.2025, table 6",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "Person 26 %, næring 30 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment."
+      "merknad": "Person 26 %, næring 30 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment.",
+      "merknadEn": "Retail 26%, corporate 30%. Gross lending to the retail market and the corporate market; the share of total lending is weighted by the total markets (NOK 3,795bn and NOK 2,113bn). The shares are given in whole percent; the rounding gives up to ±0.5 percentage points per group and segment."
      },
      "konsern": "DNB",
      "anslatt": true
@@ -97,9 +119,11 @@
      "andel": 0.13,
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk per 31.12.2025, tabell 6",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk per 31.12.2025, table 6",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "Person 13 %, næring 13 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment."
+      "merknad": "Person 13 %, næring 13 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment.",
+      "merknadEn": "Retail 13%, corporate 13%. Gross lending to the retail market and the corporate market; the share of total lending is weighted by the total markets (NOK 3,795bn and NOK 2,113bn). The shares are given in whole percent; the rounding gives up to ±0.5 percentage points per group and segment."
      },
      "konsern": "Nordea",
      "anslatt": true
@@ -113,36 +137,46 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "Norges Bank, Bankstatistikk per 31.12.2025, tabell 6",
+    "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk per 31.12.2025, table 6",
     "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
     "dato": "2026-05-26",
-    "merknad": "Brutto utlån (beholdning). Uobservert rest: alle andre banker og filialer, også de selvstendige bankene i alliansene. Taket er antall banker og filialer i tabell 5."
+    "merknad": "Brutto utlån (beholdning). Uobservert rest: alle andre banker og filialer, også de selvstendige bankene i alliansene. Taket er antall banker og filialer i tabell 5.",
+    "merknadEn": "Gross lending (outstanding). Unobserved residual: all other banks and branches, including the independent banks in the alliances. The cap is the number of banks and branches in table 5."
    }
   },
   {
    "id": "kunde",
    "navn": "Kundemarked",
+   "navnEn": "Customer market",
    "marked": "Låntakere i Norge: person- og næringsmarkedet",
+   "markedEn": "Borrowers in Norway: the retail and corporate markets",
    "aktorer": [
     {
      "id": "person",
      "navn": "Personmarkedet",
+     "navnEn": "Retail market",
      "andel": 0.642349,
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk per 31.12.2025, tabell 6",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk per 31.12.2025, table 6",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment."
+      "merknad": "Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment.",
+      "merknadEn": "Gross lending to the retail market and the corporate market; the share of total lending is weighted by the total markets (NOK 3,795bn and NOK 2,113bn). The shares are given in whole percent; the rounding gives up to ±0.5 percentage points per group and segment."
      }
     },
     {
      "id": "naering",
      "navn": "Næringsmarkedet",
+     "navnEn": "Corporate market",
      "andel": 0.357651,
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk per 31.12.2025, tabell 6",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk per 31.12.2025, table 6",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment."
+      "merknad": "Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment.",
+      "merknadEn": "Gross lending to the retail market and the corporate market; the share of total lending is weighted by the total markets (NOK 3,795bn and NOK 2,113bn). The shares are given in whole percent; the rounding gives up to ±0.5 percentage points per group and segment."
      }
     }
    ],
@@ -151,9 +185,11 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "Norges Bank, Bankstatistikk per 31.12.2025, tabell 6",
+    "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk per 31.12.2025, table 6",
     "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
     "dato": "2026-05-26",
-    "merknad": "Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment."
+    "merknad": "Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3795 og 2113 mrd. kr). Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment.",
+    "merknadEn": "Gross lending to the retail market and the corporate market; the share of total lending is weighted by the total markets (NOK 3,795bn and NOK 2,113bn). The shares are given in whole percent; the rounding gives up to ±0.5 percentage points per group and segment."
    }
   }
  ],
@@ -168,9 +204,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 2 og 3",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk, table 6, footnotes 2 and 3",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "DNB Boligkreditt og Nordea Eiendomskreditt er en del av eget konsern."
+      "merknad": "DNB Boligkreditt og Nordea Eiendomskreditt er en del av eget konsern.",
+      "merknadEn": "DNB Boligkreditt and Nordea Eiendomskreditt are part of their own group."
      }
     },
     {
@@ -180,9 +218,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 2 og 3",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk, table 6, footnotes 2 and 3",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "DNB Boligkreditt og Nordea Eiendomskreditt er en del av eget konsern."
+      "merknad": "DNB Boligkreditt og Nordea Eiendomskreditt er en del av eget konsern.",
+      "merknadEn": "DNB Boligkreditt and Nordea Eiendomskreditt are part of their own group."
      }
     },
     {
@@ -192,9 +232,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 2 og 3",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk, table 6, footnotes 2 and 3",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "DNB Boligkreditt og Nordea Eiendomskreditt er en del av eget konsern."
+      "merknad": "DNB Boligkreditt og Nordea Eiendomskreditt er en del av eget konsern.",
+      "merknadEn": "DNB Boligkreditt and Nordea Eiendomskreditt are part of their own group."
      }
     },
     {
@@ -204,9 +246,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 2 og 3",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk, table 6, footnotes 2 and 3",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "DNB Boligkreditt og Nordea Eiendomskreditt er en del av eget konsern."
+      "merknad": "DNB Boligkreditt og Nordea Eiendomskreditt er en del av eget konsern.",
+      "merknadEn": "DNB Boligkreditt and Nordea Eiendomskreditt are part of their own group."
      }
     },
     {
@@ -216,9 +260,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 5 og 6",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk, table 6, footnotes 5 and 6",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "Alliansenes kredittforetak (SpareBank 1 Boligkreditt, Eika Boligkreditt) er eid av og finansierer bare alliansens egne banker; fotnotene regner dem inn i alliansens andel. 5 SpareBank 1 Sør-Norge, SpareBank 1 SMN, SpareBank 1 Østlandet, SpareBank 1 Nord-Norge + de 8 andre sparebankene i SpareBank 1-alliansen, BN Bank, SP1 Boligkreditt, SP1 Næringskreditt + 3 andre boligkredittforetak. 6 Ifølge Eika Gruppens årsrapport for 2025 består Eika Alliansen av 41 selvstendige banker, Eika Gruppen og Eika Boligkreditt. Av disse har vi ikke med Eika Gruppen. Vi har tatt med Rogaland Sparebank Boligkreditt."
+      "merknad": "Alliansenes kredittforetak (SpareBank 1 Boligkreditt, Eika Boligkreditt) er eid av og finansierer bare alliansens egne banker; fotnotene regner dem inn i alliansens andel. 5 SpareBank 1 Sør-Norge, SpareBank 1 SMN, SpareBank 1 Østlandet, SpareBank 1 Nord-Norge + de 8 andre sparebankene i SpareBank 1-alliansen, BN Bank, SP1 Boligkreditt, SP1 Næringskreditt + 3 andre boligkredittforetak. 6 Ifølge Eika Gruppens årsrapport for 2025 består Eika Alliansen av 41 selvstendige banker, Eika Gruppen og Eika Boligkreditt. Av disse har vi ikke med Eika Gruppen. Vi har tatt med Rogaland Sparebank Boligkreditt.",
+      "merknadEn": "The alliances’ mortgage companies (SpareBank 1 Boligkreditt, Eika Boligkreditt) are owned by and fund only the alliance’s own banks; the footnotes include them in the alliance’s share. Footnotes 5 and 6 list the banks and credit institutions counted in each alliance (quoted in Norwegian in the Norwegian text)."
      }
     },
     {
@@ -228,9 +274,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 5 og 6",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk, table 6, footnotes 5 and 6",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "Alliansenes kredittforetak (SpareBank 1 Boligkreditt, Eika Boligkreditt) er eid av og finansierer bare alliansens egne banker; fotnotene regner dem inn i alliansens andel. 5 SpareBank 1 Sør-Norge, SpareBank 1 SMN, SpareBank 1 Østlandet, SpareBank 1 Nord-Norge + de 8 andre sparebankene i SpareBank 1-alliansen, BN Bank, SP1 Boligkreditt, SP1 Næringskreditt + 3 andre boligkredittforetak. 6 Ifølge Eika Gruppens årsrapport for 2025 består Eika Alliansen av 41 selvstendige banker, Eika Gruppen og Eika Boligkreditt. Av disse har vi ikke med Eika Gruppen. Vi har tatt med Rogaland Sparebank Boligkreditt."
+      "merknad": "Alliansenes kredittforetak (SpareBank 1 Boligkreditt, Eika Boligkreditt) er eid av og finansierer bare alliansens egne banker; fotnotene regner dem inn i alliansens andel. 5 SpareBank 1 Sør-Norge, SpareBank 1 SMN, SpareBank 1 Østlandet, SpareBank 1 Nord-Norge + de 8 andre sparebankene i SpareBank 1-alliansen, BN Bank, SP1 Boligkreditt, SP1 Næringskreditt + 3 andre boligkredittforetak. 6 Ifølge Eika Gruppens årsrapport for 2025 består Eika Alliansen av 41 selvstendige banker, Eika Gruppen og Eika Boligkreditt. Av disse har vi ikke med Eika Gruppen. Vi har tatt med Rogaland Sparebank Boligkreditt.",
+      "merknadEn": "The alliances’ mortgage companies (SpareBank 1 Boligkreditt, Eika Boligkreditt) are owned by and fund only the alliance’s own banks; the footnotes include them in the alliance’s share. Footnotes 5 and 6 list the banks and credit institutions counted in each alliance (quoted in Norwegian in the Norwegian text)."
      }
     },
     {
@@ -240,9 +288,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 5 og 6",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk, table 6, footnotes 5 and 6",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "Alliansenes kredittforetak (SpareBank 1 Boligkreditt, Eika Boligkreditt) er eid av og finansierer bare alliansens egne banker; fotnotene regner dem inn i alliansens andel. 5 SpareBank 1 Sør-Norge, SpareBank 1 SMN, SpareBank 1 Østlandet, SpareBank 1 Nord-Norge + de 8 andre sparebankene i SpareBank 1-alliansen, BN Bank, SP1 Boligkreditt, SP1 Næringskreditt + 3 andre boligkredittforetak. 6 Ifølge Eika Gruppens årsrapport for 2025 består Eika Alliansen av 41 selvstendige banker, Eika Gruppen og Eika Boligkreditt. Av disse har vi ikke med Eika Gruppen. Vi har tatt med Rogaland Sparebank Boligkreditt."
+      "merknad": "Alliansenes kredittforetak (SpareBank 1 Boligkreditt, Eika Boligkreditt) er eid av og finansierer bare alliansens egne banker; fotnotene regner dem inn i alliansens andel. 5 SpareBank 1 Sør-Norge, SpareBank 1 SMN, SpareBank 1 Østlandet, SpareBank 1 Nord-Norge + de 8 andre sparebankene i SpareBank 1-alliansen, BN Bank, SP1 Boligkreditt, SP1 Næringskreditt + 3 andre boligkredittforetak. 6 Ifølge Eika Gruppens årsrapport for 2025 består Eika Alliansen av 41 selvstendige banker, Eika Gruppen og Eika Boligkreditt. Av disse har vi ikke med Eika Gruppen. Vi har tatt med Rogaland Sparebank Boligkreditt.",
+      "merknadEn": "The alliances’ mortgage companies (SpareBank 1 Boligkreditt, Eika Boligkreditt) are owned by and fund only the alliance’s own banks; the footnotes include them in the alliance’s share. Footnotes 5 and 6 list the banks and credit institutions counted in each alliance (quoted in Norwegian in the Norwegian text)."
      }
     },
     {
@@ -252,9 +302,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 5 og 6",
+      "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk, table 6, footnotes 5 and 6",
       "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
       "dato": "2026-05-26",
-      "merknad": "Alliansenes kredittforetak (SpareBank 1 Boligkreditt, Eika Boligkreditt) er eid av og finansierer bare alliansens egne banker; fotnotene regner dem inn i alliansens andel. 5 SpareBank 1 Sør-Norge, SpareBank 1 SMN, SpareBank 1 Østlandet, SpareBank 1 Nord-Norge + de 8 andre sparebankene i SpareBank 1-alliansen, BN Bank, SP1 Boligkreditt, SP1 Næringskreditt + 3 andre boligkredittforetak. 6 Ifølge Eika Gruppens årsrapport for 2025 består Eika Alliansen av 41 selvstendige banker, Eika Gruppen og Eika Boligkreditt. Av disse har vi ikke med Eika Gruppen. Vi har tatt med Rogaland Sparebank Boligkreditt."
+      "merknad": "Alliansenes kredittforetak (SpareBank 1 Boligkreditt, Eika Boligkreditt) er eid av og finansierer bare alliansens egne banker; fotnotene regner dem inn i alliansens andel. 5 SpareBank 1 Sør-Norge, SpareBank 1 SMN, SpareBank 1 Østlandet, SpareBank 1 Nord-Norge + de 8 andre sparebankene i SpareBank 1-alliansen, BN Bank, SP1 Boligkreditt, SP1 Næringskreditt + 3 andre boligkredittforetak. 6 Ifølge Eika Gruppens årsrapport for 2025 består Eika Alliansen av 41 selvstendige banker, Eika Gruppen og Eika Boligkreditt. Av disse har vi ikke med Eika Gruppen. Vi har tatt med Rogaland Sparebank Boligkreditt.",
+      "merknadEn": "The alliances’ mortgage companies (SpareBank 1 Boligkreditt, Eika Boligkreditt) are owned by and fund only the alliance’s own banks; the footnotes include them in the alliance’s share. Footnotes 5 and 6 list the banks and credit institutions counted in each alliance (quoted in Norwegian in the Norwegian text)."
      }
     }
    ]
@@ -267,19 +319,23 @@
  "kilder": [
   {
    "tekst": "Norges Bank, Bankstatistikk per 31.12.2025 (xlsx), tabell 5 og 6",
+   "tekstEn": "Norges Bank (central bank of Norway), Bankstatistikk per 31.12.2025 (xlsx), tables 5 and 6",
    "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-per-31-12-2025.xlsx",
    "dato": "2026-05-26"
   },
   {
    "tekst": "Norges Bank, Bankstatistikk (oversiktsside)",
+   "tekstEn": "Norges Bank, Bankstatistikk (overview page)",
    "url": "https://www.norges-bank.no/tema/statistikk/bankstatistikk/",
    "dato": "2026-12-10"
   },
   {
    "tekst": "Finanstilsynet, Konkurransen i det norske bankmarkedet (2. februar 2024), figur 1 og 5",
+   "tekstEn": "Finanstilsynet (Financial Supervisory Authority of Norway), Konkurransen i det norske bankmarkedet (2 February 2024), figures 1 and 5",
    "url": "https://www.finanstilsynet.no/494e0e/contentassets/57018beddcf64384ba0df63e5e00f992/finanstilsynets-rapport-om-konkurransen-i-det-norske-bankmarkedet.pdf",
    "dato": "2024-02-02",
-   "merknad": "Kontroll: HHI for boliglån og innskudd per bank om lag 1 000–1 200 i 2022–2023; de 3 største bankene hadde 44 % av boliglånene i september 2023."
+   "merknad": "Kontroll: HHI for boliglån og innskudd per bank om lag 1 000–1 200 i 2022–2023; de 3 største bankene hadde 44 % av boliglånene i september 2023.",
+   "merknadEn": "Check: HHI for mortgages and deposits per bank about 1,000–1,200 in 2022–2023; the 3 largest banks had 44% of mortgages in September 2023."
   }
  ],
  "antakelser": [
@@ -291,5 +347,15 @@
   "Konkurranseform ukjent på alle ledd: bankleddet kunne vært logit, men ingen elastisitet er forankret for norske utlån her.",
   "Kontroll mot Finanstilsynet (2024, figur 5): HHI for boliglån per bank var om lag 1 000–1 050 i 2022–2023. HHI på bankleddet her er et intervall: nedre grense med DNB og Nordea og resten spredt, øvre grense med resten samlet.",
   "Andelene er oppgitt i hele prosent; avrundingen gir opptil ±0,5 prosentpoeng per gruppe og segment."
+ ],
+ "antakelserEn": [
+  "Measurement basis: gross lending (outstanding at year end) in kroner, not turnover. Deposits are not included. The share of total lending is the retail and corporate shares weighted by the total markets in table 6.",
+  "Stages: table 6 separates only DNB and Nordea as groups; the alliances, other savings banks, other commercial banks and foreign branches are collective groups. The chain therefore has an alliance stage (where the alliance banks act together through joint product companies and mortgage companies) before the bank stage (where they are independent and belong to the residual). DNB and Nordea have the same share at both stages. Without the alliance stage, the collective groups would have to be treated as groups under common control, which they are not.",
+  "Unobserved residual: atomistic, capped at the number of institutions in table 5. The largest banks in the residual (e.g. SpareBank 1 Sør-Norge) are smaller than Nordea, so storsteObservert (largest observed) is set.",
+  "Access: DNB’s and Nordea’s mortgage companies fund only their own group, and the alliances’ mortgage companies only the alliance’s own banks. The links to DNB and Nordea are therefore closed (ownership tie). The links from the alliances to the residual are open, because the alliance banks belong to the residual; the engine cannot separate the SpareBank 1 banks from the Eika banks there, so h at the alliance stage is an upper bound on the choice of supplier as seen from the banks.",
+  "Bank stage → customer market: all links open. Table 6 shows how each group splits its lending between retail and corporate (see the note per firm), but the flows are not entered.",
+  "Form of competition unknown at all stages: the bank stage could have been logit, but no elasticity for Norwegian lending is grounded in a source here.",
+  "Check against Finanstilsynet (Financial Supervisory Authority of Norway, 2024, figure 5): HHI for mortgages per bank was about 1,000–1,050 in 2022–2023. The HHI at the bank stage here is an interval: the lower bound with DNB and Nordea and the residual spread out, the upper bound with the residual combined.",
+  "The shares are given in whole percent; the rounding gives up to ±0.5 percentage points per group and segment."
  ]
 }

@@ -5,6 +5,7 @@
 import type { Sprak } from '@kindex/motor';
 import { forklaring, type Forklaring, type ForklaringId } from '@kindex/motor/forklaringer';
 import { alleTerskelsett, type Terskelsett } from '@kindex/motor/terskler';
+import { tekst } from './sprakdata';
 
 /** Legger språket på et valgobjekt til motoren. */
 export function medSprak<T extends object>(valg: T, sprak: Sprak): T & { sprak: Sprak } {
@@ -21,9 +22,9 @@ export function settPa(id: keyof ReturnType<typeof alleTerskelsett>, sprak: Spra
   return alleTerskelsett(sprak)[id];
 }
 
-/** Et tekstfelt på valgt språk: `felt` + «En» når det finnes (katalogen). */
+/** Et tekstfelt på valgt språk: `felt` + «En» når det finnes (se lib/sprakdata.ts). */
 export function engelsk<T extends object>(x: T, felt: string, sprak: Sprak): string | undefined {
   const r = x as Record<string, unknown>;
-  const v = sprak === 'en' ? (r[`${felt}En`] ?? r[felt]) : r[felt];
-  return typeof v === 'string' ? v : undefined;
+  const s = (v: unknown) => (typeof v === 'string' ? v : undefined);
+  return tekst(s(r[felt]), s(r[`${felt}En`]), sprak);
 }

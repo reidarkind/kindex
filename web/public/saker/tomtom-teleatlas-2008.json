@@ -30,12 +30,15 @@
     "en": "Maps with EEA coverage 2006: Tele Atlas / NAVTEQ"
    },
    "verdi": "[50–70] % / [30–50] %",
+   "verdiEn": "[50–70]% / [30–50]%",
    "kilde": {
     "id": "K1",
     "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+    "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
     "dato": "2008-05-14",
-    "merknad": "betr. (77)"
+    "merknad": "betr. (77)",
+    "merknadEn": "recital (77)"
    }
   },
   {
@@ -44,12 +47,15 @@
     "en": "PNDs in the EEA 2006: TomTom / Mio-Navman / Garmin / Medion / MyGuide"
    },
    "verdi": "[30–50] / [10–20] / [10–20] / [0–10] / [0–5] %",
+   "verdiEn": "[30–50] / [10–20] / [10–20] / [0–10] / [0–5]%",
    "kilde": {
     "id": "K1",
     "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+    "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
     "dato": "2008-05-14",
-    "merknad": "tabell 6, betr. (177)"
+    "merknad": "tabell 6, betr. (177)",
+    "merknadEn": "table 6, recital (177)"
    }
   },
   {
@@ -58,12 +64,15 @@
     "en": "Critical price increase for total foreclosure"
    },
    "verdi": "[400–500] %",
+   "verdiEn": "[400–500]%",
    "kilde": {
     "id": "K1",
     "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+    "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
     "dato": "2008-05-14",
-    "merknad": "betr. (216)–(230)"
+    "merknad": "betr. (216)–(230)",
+    "merknadEn": "recitals (216)–(230)"
    }
   },
   {
@@ -72,24 +81,30 @@
     "en": "Tele Atlas average map price"
    },
    "verdi": "18,70 € (1. kv. 2006) → 14,60 € (1. kv. 2007)",
+   "verdiEn": "€18.70 (Q1 2006) → €14.60 (Q1 2007)",
    "kilde": {
     "id": "K1",
     "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+    "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
     "dato": "2008-05-14",
-    "merknad": "tabell 2, betr. (83)–(84)"
+    "merknad": "tabell 2, betr. (83)–(84)",
+    "merknadEn": "table 2, recitals (83)–(84)"
    }
   }
  ],
  "kjede": {
   "id": "navigasjon-2006",
   "navn": "Digitale kart → bærbare navigasjonsenheter, EØS 2006",
+  "navnEn": "Digital maps → portable navigation devices, EEA 2006",
   "aar": 2006,
   "ledd": [
    {
     "id": "kart",
     "navn": "Kartdatabaser",
+    "navnEn": "Map databases",
     "marked": "Navigerbare digitale kartdatabaser med EØS-dekning",
+    "markedEn": "Navigable digital map databases with EEA coverage",
     "aktorer": [
      {
       "id": "tele-atlas",
@@ -99,9 +114,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+       "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
        "dato": "2008-05-14",
-       "merknad": "Betr. (77): kart med EØS-dekning 2006, Tele Atlas [50–70] %, NAVTEQ [30–50] %. Intervallmidtpunkt."
+       "merknad": "Betr. (77): kart med EØS-dekning 2006, Tele Atlas [50–70] %, NAVTEQ [30–50] %. Intervallmidtpunkt.",
+       "merknadEn": "Recital (77): maps with EEA coverage 2006, Tele Atlas [50–70]%, NAVTEQ [30–50]%. Midpoint of the range."
       }
      },
      {
@@ -112,9 +129,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+       "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
        "dato": "2008-05-14",
-       "merknad": "Betr. (77): kart med EØS-dekning 2006, Tele Atlas [50–70] %, NAVTEQ [30–50] %. Intervallmidtpunkt."
+       "merknad": "Betr. (77): kart med EØS-dekning 2006, Tele Atlas [50–70] %, NAVTEQ [30–50] %. Intervallmidtpunkt.",
+       "merknadEn": "Recital (77): maps with EEA coverage 2006, Tele Atlas [50–70]%, NAVTEQ [30–50]%. Midpoint of the range."
       }
      }
     ],
@@ -123,15 +142,19 @@
     "kilde": {
      "id": "K1",
      "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+     "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
      "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
      "dato": "2008-05-14",
-     "merknad": "betr. (73)–(79)"
+     "merknad": "betr. (73)–(79)",
+     "merknadEn": "recitals (73)–(79)"
     }
    },
    {
     "id": "pnd",
     "navn": "Bærbare navigasjonsenheter",
+    "navnEn": "Portable navigation devices",
     "marked": "PND-er i EØS",
+    "markedEn": "PNDs in the EEA",
     "aktorer": [
      {
       "id": "tomtom",
@@ -141,9 +164,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+       "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
        "dato": "2008-05-14",
-       "merknad": "Tabell 6, betr. (177): PND-er i EØS 2006, volum. Intervallmidtpunkt."
+       "merknad": "Tabell 6, betr. (177): PND-er i EØS 2006, volum. Intervallmidtpunkt.",
+       "merknadEn": "Table 6, recital (177): PNDs in the EEA 2006, volume. Midpoint of the range."
       }
      },
      {
@@ -154,9 +179,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+       "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
        "dato": "2008-05-14",
-       "merknad": "Tabell 6, betr. (177): PND-er i EØS 2006, volum. Intervallmidtpunkt."
+       "merknad": "Tabell 6, betr. (177): PND-er i EØS 2006, volum. Intervallmidtpunkt.",
+       "merknadEn": "Table 6, recital (177): PNDs in the EEA 2006, volume. Midpoint of the range."
       }
      },
      {
@@ -167,9 +194,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+       "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
        "dato": "2008-05-14",
-       "merknad": "Tabell 6, betr. (177): PND-er i EØS 2006, volum. Intervallmidtpunkt."
+       "merknad": "Tabell 6, betr. (177): PND-er i EØS 2006, volum. Intervallmidtpunkt.",
+       "merknadEn": "Table 6, recital (177): PNDs in the EEA 2006, volume. Midpoint of the range."
       }
      },
      {
@@ -180,9 +209,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+       "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
        "dato": "2008-05-14",
-       "merknad": "Tabell 6, betr. (177): PND-er i EØS 2006, volum. Intervallmidtpunkt."
+       "merknad": "Tabell 6, betr. (177): PND-er i EØS 2006, volum. Intervallmidtpunkt.",
+       "merknadEn": "Table 6, recital (177): PNDs in the EEA 2006, volume. Midpoint of the range."
       }
      },
      {
@@ -193,9 +224,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+       "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
        "dato": "2008-05-14",
-       "merknad": "Tabell 6, betr. (177): PND-er i EØS 2006, volum. Intervallmidtpunkt."
+       "merknad": "Tabell 6, betr. (177): PND-er i EØS 2006, volum. Intervallmidtpunkt.",
+       "merknadEn": "Table 6, recital (177): PNDs in the EEA 2006, volume. Midpoint of the range."
       }
      }
     ],
@@ -207,9 +240,11 @@
     "kilde": {
      "id": "K1",
      "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+     "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
      "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
      "dato": "2008-05-14",
-     "merknad": "Tabell 6, betr. (177): PND-er i EØS 2006, volum. Intervallmidtpunkt."
+     "merknad": "Tabell 6, betr. (177): PND-er i EØS 2006, volum. Intervallmidtpunkt.",
+     "merknadEn": "Table 6, recital (177): PNDs in the EEA 2006, volume. Midpoint of the range."
     }
    }
   ],
@@ -273,18 +308,21 @@
    {
     "id": "K2",
     "tekst": "Europakommisjonen, vedtak i sak COMP/M.4942 Nokia / NAVTEQ, 2. juli 2008",
+    "tekstEn": "European Commission, decision in case COMP/M.4942 Nokia / NAVTEQ, 2 July 2008",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4942_20080702_20682_en.pdf",
     "dato": "2008-07-02"
    },
    {
     "id": "K3",
     "tekst": "TomTom NV, Annual Report and Accounts 2008 (nedskrivning av goodwill fra Tele Atlas-kjøpet)",
+    "tekstEn": "TomTom NV, Annual Report and Accounts 2008 (goodwill impairment from the Tele Atlas acquisition)",
     "url": "https://cdn.financialreports.eu/financialreports/media/filings/3890/2009/10-K/3890_10-k_2009-04-09-000000_1225e8b1-4104-46cb-861e-feaf78c7e15f.pdf",
     "dato": "2009-03"
    },
    {
     "id": "K4",
     "tekst": "Google Mobile Blog, «Announcing Google Maps Navigation for Android 2.0»",
+    "tekstEn": "Google Mobile Blog, “Announcing Google Maps Navigation for Android 2.0”",
     "url": "https://googlemobile.blogspot.com/2009/10/announcing-google-maps-navigation-for.html",
     "dato": "2009-10-28"
    }
@@ -324,24 +362,28 @@
   {
    "id": "K1",
    "tekst": "Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008",
+   "tekstEn": "European Commission, decision in case COMP/M.4854 TomTom / Tele Atlas, 14 May 2008",
    "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf",
    "dato": "2008-05-14"
   },
   {
    "id": "K2",
    "tekst": "Europakommisjonen, vedtak i sak COMP/M.4942 Nokia / NAVTEQ, 2. juli 2008",
+   "tekstEn": "European Commission, decision in case COMP/M.4942 Nokia / NAVTEQ, 2 July 2008",
    "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4942_20080702_20682_en.pdf",
    "dato": "2008-07-02"
   },
   {
    "id": "K3",
    "tekst": "TomTom NV, Annual Report and Accounts 2008 (nedskrivning av goodwill fra Tele Atlas-kjøpet)",
+   "tekstEn": "TomTom NV, Annual Report and Accounts 2008 (goodwill impairment from the Tele Atlas acquisition)",
    "url": "https://cdn.financialreports.eu/financialreports/media/filings/3890/2009/10-K/3890_10-k_2009-04-09-000000_1225e8b1-4104-46cb-861e-feaf78c7e15f.pdf",
    "dato": "2009-03"
   },
   {
    "id": "K4",
    "tekst": "Google Mobile Blog, «Announcing Google Maps Navigation for Android 2.0»",
+   "tekstEn": "Google Mobile Blog, “Announcing Google Maps Navigation for Android 2.0”",
    "url": "https://googlemobile.blogspot.com/2009/10/announcing-google-maps-navigation-for.html",
    "dato": "2009-10-28"
   }
@@ -350,6 +392,11 @@
   "Andelene er midtpunktene i Kommisjonens intervaller; kartandelene summerer til 100 %, PND-andelene til 77,5 % med resten som uobservert (tak på 20 aktører).",
   "Konkurranseformen er ukjent på begge ledd; det simuleres ingen priser.",
   "Garmins langsiktige NAVTEQ-kontrakt er ikke lagt inn som binding."
+ ],
+ "antakelserEn": [
+  "The shares are the midpoints of the Commission’s ranges; the map shares sum to 100%, the PND shares to 77.5% with the rest unobserved (cap of 20 firms).",
+  "The form of competition is unknown at both stages; no prices are simulated.",
+  "Garmin’s long-term NAVTEQ contract is not entered as a tie."
  ],
  "datakvalitet": {
   "nb": "Alle andeler er intervaller i den offentlige versjonen; Kindex bruker midtpunktene og merker dem som anslått [K1].",

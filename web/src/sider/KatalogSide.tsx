@@ -55,7 +55,7 @@ export function KatalogSide() {
   const sakeneSynlige = sakene.filter(
     (s) =>
       (!land || s.land === land) &&
-      passerSok(sok, [s.tittel.nb, s.tittel.en, s.kjede?.navn, o.saker.myndighet[s.myndighet], landNavn(s.land), String(s.aar)]),
+      passerSok(sok, [s.tittel.nb, s.tittel.en, s.kjede?.navn, s.kjede?.navnEn, o.saker.myndighet[s.myndighet], landNavn(s.land), String(s.aar)]),
   );
   const alleLand = [...new Set([...(fulle.length ? [KATALOGLAND] : []), ...sakene.map((s) => s.land)])].sort((a, b) => landNavn(a).localeCompare(landNavn(b)));
   const aktivtFilter = !!sok || !!land;

@@ -1,706 +1,848 @@
 {
  "id": "torsk",
  "navn": "Torsk: fartøy → kjøper → eksportør",
+ "navnEn": "Cod: vessel → buyer → exporter",
  "beskrivelse": "Førstehåndsomsetning av torsk i Norge: fartøy og fartøygrupper som lander, og kjøperne (fiskemottak, foredlere, eksportører) som tar imot. Strømmene er observert per seddel. Eksportleddet er anslått (se antakelsene).",
+ "beskrivelseEn": "First-hand sales of cod in Norway: the vessels and vessel groups that land, and the buyers (fish receiving stations, processors, exporters) that receive the catch. The flows are observed per sales note. The export stage is estimated (see the assumptions).",
  "aar": 2020,
  "ledd": [
   {
    "id": "fartoy",
    "navn": "Fartøy",
+   "navnEn": "Vessel",
    "marked": "Landinger av torsk og nordøstarktisk torsk i Norge med sluttseddel, alle redskap, norske og utenlandske fartøy, rundvekt",
+   "markedEn": "Landings of cod and Northeast Arctic cod in Norway with a final sales note, all gear, Norwegian and foreign vessels, round weight",
    "aktorer": [
     {
      "id": "import",
      "navn": "Utenlandske fartøy (import)",
+     "navnEn": "Foreign vessels (imports)",
      "andel": 0.207057,
      "import": true
     },
     {
      "id": "kyst-troms-og-finnmark-1",
      "navn": "Kystfartøy under 11 m, Troms og Finnmark",
+     "navnEn": "Coastal vessels under 11 m, Troms og Finnmark",
      "andel": 0.066566
     },
     {
      "id": "kyst-nordland-2",
      "navn": "Kystfartøy 11–14,99 m, Nordland",
+     "navnEn": "Coastal vessels 11–14.99 m, Nordland",
      "andel": 0.04517
     },
     {
      "id": "kyst-troms-og-finnmark-2",
      "navn": "Kystfartøy 11–14,99 m, Troms og Finnmark",
+     "navnEn": "Coastal vessels 11–14.99 m, Troms og Finnmark",
      "andel": 0.040788
     },
     {
      "id": "kyst-nordland-1",
      "navn": "Kystfartøy under 11 m, Nordland",
+     "navnEn": "Coastal vessels under 11 m, Nordland",
      "andel": 0.03946
     },
     {
      "id": "kyst-troms-og-finnmark-4",
      "navn": "Kystfartøy 21–27,99 m, Troms og Finnmark",
+     "navnEn": "Coastal vessels 21–27.99 m, Troms og Finnmark",
      "andel": 0.030062
     },
     {
      "id": "kyst-nordland-4",
      "navn": "Kystfartøy 21–27,99 m, Nordland",
+     "navnEn": "Coastal vessels 21–27.99 m, Nordland",
      "andel": 0.025514
     },
     {
      "id": "kyst-nordland-3",
      "navn": "Kystfartøy 15–20,99 m, Nordland",
+     "navnEn": "Coastal vessels 15–20.99 m, Nordland",
      "andel": 0.023099
     },
     {
      "id": "kyst-troms-og-finnmark-3",
      "navn": "Kystfartøy 15–20,99 m, Troms og Finnmark",
+     "navnEn": "Coastal vessels 15–20.99 m, Troms og Finnmark",
      "andel": 0.016211
     },
     {
      "id": "hav-ovrige-konvensjonelle",
      "navn": "Øvrige fartøy 28 m og over, konvensjonelle",
+     "navnEn": "Other vessels 28 m and over, conventional gear",
      "andel": 0.014366
     },
     {
      "id": "fartoy-2012057148",
      "navn": "Prestfjord (fartøy-ID 2012057148)",
+     "navnEn": "Prestfjord (vessel ID 2012057148)",
      "andel": 0.011588
     },
     {
      "id": "fartoy-2002019141",
      "navn": "Atlantic Star (fartøy-ID 2002019141)",
+     "navnEn": "Atlantic Star (vessel ID 2002019141)",
      "andel": 0.01081
     },
     {
      "id": "fartoy-2013061592",
      "navn": "Havstrand (fartøy-ID 2013061592)",
+     "navnEn": "Havstrand (vessel ID 2013061592)",
      "andel": 0.010762
     },
     {
      "id": "fartoy-2013063672",
      "navn": "Langøy (fartøy-ID 2013063672)",
+     "navnEn": "Langøy (vessel ID 2013063672)",
      "andel": 0.010423
     },
     {
      "id": "fartoy-2013062792",
      "navn": "Atlantic Viking (fartøy-ID 2013062792)",
+     "navnEn": "Atlantic Viking (vessel ID 2013062792)",
      "andel": 0.010318
     },
     {
      "id": "fartoy-2001015304",
      "navn": "Hermes (fartøy-ID 2001015304)",
+     "navnEn": "Hermes (vessel ID 2001015304)",
      "andel": 0.010134
     },
     {
      "id": "fartoy-1999001513",
      "navn": "Båtsfjord (fartøy-ID 1999001513)",
+     "navnEn": "Båtsfjord (vessel ID 1999001513)",
      "andel": 0.009147
     },
     {
      "id": "kyst-more-og-romsdal-2",
      "navn": "Kystfartøy 11–14,99 m, Møre og Romsdal",
+     "navnEn": "Coastal vessels 11–14.99 m, Møre og Romsdal",
      "andel": 0.008952
     },
     {
      "id": "fartoy-2001016401",
      "navn": "Doggi (fartøy-ID 2001016401)",
+     "navnEn": "Doggi (vessel ID 2001016401)",
      "andel": 0.008909
     },
     {
      "id": "fartoy-2017096013",
      "navn": "Kågtind Ii (fartøy-ID 2017096013)",
+     "navnEn": "Kågtind Ii (vessel ID 2017096013)",
      "andel": 0.008749
     },
     {
      "id": "fartoy-2013062252",
      "navn": "Volstad (fartøy-ID 2013062252)",
+     "navnEn": "Volstad (vessel ID 2013062252)",
      "andel": 0.008662
     },
     {
      "id": "fartoy-2014064512",
      "navn": "Gadus Neptun (fartøy-ID 2014064512)",
+     "navnEn": "Gadus Neptun (vessel ID 2014064512)",
      "andel": 0.008577,
      "konsern": "Lerøy Seafood Group"
     },
     {
      "id": "fartoy-2013062152",
      "navn": "Gadus Poseidon (fartøy-ID 2013062152)",
+     "navnEn": "Gadus Poseidon (vessel ID 2013062152)",
      "andel": 0.008576,
      "konsern": "Lerøy Seafood Group"
     },
     {
      "id": "fartoy-2011054408",
      "navn": "Havtind (fartøy-ID 2011054408)",
+     "navnEn": "Havtind (vessel ID 2011054408)",
      "andel": 0.008569
     },
     {
      "id": "fartoy-2018101213",
      "navn": "Nordtind (fartøy-ID 2018101213)",
+     "navnEn": "Nordtind (vessel ID 2018101213)",
      "andel": 0.008536
     },
     {
      "id": "fartoy-2012060972",
      "navn": "Havbryn (fartøy-ID 2012060972)",
+     "navnEn": "Havbryn (vessel ID 2012060972)",
      "andel": 0.008467
     },
     {
      "id": "fartoy-2020112534",
      "navn": "Kongsfjord (fartøy-ID 2020112534)",
+     "navnEn": "Kongsfjord (vessel ID 2020112534)",
      "andel": 0.008427
     },
     {
      "id": "fartoy-2000013339",
      "navn": "Vesttind (fartøy-ID 2000013339)",
+     "navnEn": "Vesttind (vessel ID 2000013339)",
      "andel": 0.00837
     },
     {
      "id": "fartoy-2000013623",
      "navn": "J.Bergvoll (fartøy-ID 2000013623)",
+     "navnEn": "J.Bergvoll (vessel ID 2000013623)",
      "andel": 0.008297
     },
     {
      "id": "fartoy-2020113273",
      "navn": "Senja (fartøy-ID 2020113273)",
+     "navnEn": "Senja (vessel ID 2020113273)",
      "andel": 0.008287
     },
     {
      "id": "fartoy-2016072174",
      "navn": "Holmøy (fartøy-ID 2016072174)",
+     "navnEn": "Holmøy (vessel ID 2016072174)",
      "andel": 0.008218
     },
     {
      "id": "fartoy-2013063493",
      "navn": "Gadus Njord (fartøy-ID 2013063493)",
+     "navnEn": "Gadus Njord (vessel ID 2013063493)",
      "andel": 0.008167,
      "konsern": "Lerøy Seafood Group"
     },
     {
      "id": "kyst-trondelag-2",
      "navn": "Kystfartøy 11–14,99 m, Trøndelag",
+     "navnEn": "Coastal vessels 11–14.99 m, Trøndelag",
      "andel": 0.008086
     },
     {
      "id": "fartoy-2000013628",
      "navn": "Tønsnes (fartøy-ID 2000013628)",
+     "navnEn": "Tønsnes (vessel ID 2000013628)",
      "andel": 0.008062
     },
     {
      "id": "kyst-more-og-romsdal-1",
      "navn": "Kystfartøy under 11 m, Møre og Romsdal",
+     "navnEn": "Coastal vessels under 11 m, Møre og Romsdal",
      "andel": 0.008011
     },
     {
      "id": "kyst-trondelag-1",
      "navn": "Kystfartøy under 11 m, Trøndelag",
+     "navnEn": "Coastal vessels under 11 m, Trøndelag",
      "andel": 0.008009
     },
     {
      "id": "fartoy-2016073913",
      "navn": "Ramoen (fartøy-ID 2016073913)",
+     "navnEn": "Ramoen (vessel ID 2016073913)",
      "andel": 0.007881
     },
     {
      "id": "fartoy-1995005068",
      "navn": "Rypefjord (fartøy-ID 1995005068)",
+     "navnEn": "Rypefjord (vessel ID 1995005068)",
      "andel": 0.007681
     },
     {
      "id": "fartoy-2017098553",
      "navn": "Granit (fartøy-ID 2017098553)",
+     "navnEn": "Granit (vessel ID 2017098553)",
      "andel": 0.007432
     },
     {
      "id": "kyst-more-og-romsdal-4",
      "navn": "Kystfartøy 21–27,99 m, Møre og Romsdal",
+     "navnEn": "Coastal vessels 21–27.99 m, Møre og Romsdal",
      "andel": 0.006611
     },
     {
      "id": "norske-uten-fartoydata",
      "navn": "Norske fartøy uten lengde- eller fylkesopplysninger",
+     "navnEn": "Norwegian vessels without length or county data",
      "andel": 0.006608
     },
     {
      "id": "fartoy-2005032205",
      "navn": "Molnes (fartøy-ID 2005032205)",
+     "navnEn": "Molnes (vessel ID 2005032205)",
      "andel": 0.006574
     },
     {
      "id": "kyst-vestland-2",
      "navn": "Kystfartøy 11–14,99 m, Vestland",
+     "navnEn": "Coastal vessels 11–14.99 m, Vestland",
      "andel": 0.006114
     },
     {
      "id": "fartoy-1986003853",
      "navn": "Langenes (fartøy-ID 1986003853)",
+     "navnEn": "Langenes (vessel ID 1986003853)",
      "andel": 0.006047
     },
     {
      "id": "fartoy-2019110477",
      "navn": "Knut Olav (fartøy-ID 2019110477)",
+     "navnEn": "Knut Olav (vessel ID 2019110477)",
      "andel": 0.005534
     },
     {
      "id": "fartoy-1999003712",
      "navn": "Loran (fartøy-ID 1999003712)",
+     "navnEn": "Loran (vessel ID 1999003712)",
      "andel": 0.005074
     },
     {
      "id": "fartoy-1998004511",
      "navn": "Østerfjord (fartøy-ID 1998004511)",
+     "navnEn": "Østerfjord (vessel ID 1998004511)",
      "andel": 0.005056
     },
     {
      "id": "kyst-vestland-1",
      "navn": "Kystfartøy under 11 m, Vestland",
+     "navnEn": "Coastal vessels under 11 m, Vestland",
      "andel": 0.004956
     },
     {
      "id": "kyst-vestland-4",
      "navn": "Kystfartøy 21–27,99 m, Vestland",
+     "navnEn": "Coastal vessels 21–27.99 m, Vestland",
      "andel": 0.004759
     },
     {
      "id": "fartoy-2019112153",
      "navn": "Atlantic (fartøy-ID 2019112153)",
+     "navnEn": "Atlantic (vessel ID 2019112153)",
      "andel": 0.004482
     },
     {
      "id": "fartoy-1998003628",
      "navn": "O.Husby (fartøy-ID 1998003628)",
+     "navnEn": "O.Husby (vessel ID 1998003628)",
      "andel": 0.004478
     },
     {
      "id": "fartoy-2002018461",
      "navn": "Arctic Swan (fartøy-ID 2002018461)",
+     "navnEn": "Arctic Swan (vessel ID 2002018461)",
      "andel": 0.004438
     },
     {
      "id": "fartoy-2001015521",
      "navn": "Fiskenes (fartøy-ID 2001015521)",
+     "navnEn": "Fiskenes (vessel ID 2001015521)",
      "andel": 0.004433
     },
     {
      "id": "fartoy-1997004871",
      "navn": "Fjellmøy (fartøy-ID 1997004871)",
+     "navnEn": "Fjellmøy (vessel ID 1997004871)",
      "andel": 0.004204
     },
     {
      "id": "fartoy-2002019621",
      "navn": "Vonar (fartøy-ID 2002019621)",
+     "navnEn": "Vonar (vessel ID 2002019621)",
      "andel": 0.00382
     },
     {
      "id": "fartoy-2017100713",
      "navn": "Sander Andre (fartøy-ID 2017100713)",
+     "navnEn": "Sander Andre (vessel ID 2017100713)",
      "andel": 0.003813
     },
     {
      "id": "fartoy-2018102613",
      "navn": "Veidar (fartøy-ID 2018102613)",
+     "navnEn": "Veidar (vessel ID 2018102613)",
      "andel": 0.003725
     },
     {
      "id": "fartoy-2006036986",
      "navn": "Kamilla Grande (fartøy-ID 2006036986)",
+     "navnEn": "Kamilla Grande (vessel ID 2006036986)",
      "andel": 0.003677
     },
     {
      "id": "fartoy-2015070934",
      "navn": "Leinebris (fartøy-ID 2015070934)",
+     "navnEn": "Leinebris (vessel ID 2015070934)",
      "andel": 0.003658
     },
     {
      "id": "fartoy-2018106873",
      "navn": "Seir (fartøy-ID 2018106873)",
+     "navnEn": "Seir (vessel ID 2018106873)",
      "andel": 0.00359
     },
     {
      "id": "fartoy-1999004246",
      "navn": "Nesbakk (fartøy-ID 1999004246)",
+     "navnEn": "Nesbakk (vessel ID 1999004246)",
      "andel": 0.00357
     },
     {
      "id": "fartoy-2015069033",
      "navn": "Ballstadøy (fartøy-ID 2015069033)",
+     "navnEn": "Ballstadøy (vessel ID 2015069033)",
      "andel": 0.003202
     },
     {
      "id": "fartoy-2010052588",
      "navn": "Leander Ii (fartøy-ID 2010052588)",
+     "navnEn": "Leander Ii (vessel ID 2010052588)",
      "andel": 0.003142
     },
     {
      "id": "fartoy-2013062912",
      "navn": "Remøy (fartøy-ID 2013062912)",
+     "navnEn": "Remøy (vessel ID 2013062912)",
      "andel": 0.002882
     },
     {
      "id": "fartoy-2011056028",
      "navn": "Meløyfjord (fartøy-ID 2011056028)",
+     "navnEn": "Meløyfjord (vessel ID 2011056028)",
      "andel": 0.002828
     },
     {
      "id": "fartoy-1997004215",
      "navn": "Rowenta (fartøy-ID 1997004215)",
+     "navnEn": "Rowenta (vessel ID 1997004215)",
      "andel": 0.002827
     },
     {
      "id": "fartoy-1995004533",
      "navn": "Nyvoll Senior (fartøy-ID 1995004533)",
+     "navnEn": "Nyvoll Senior (vessel ID 1995004533)",
      "andel": 0.002777
     },
     {
      "id": "fartoy-2000013801",
      "navn": "Ole-Arvid Nergård (fartøy-ID 2000013801)",
+     "navnEn": "Ole-Arvid Nergård (vessel ID 2000013801)",
      "andel": 0.002768
     },
     {
      "id": "fartoy-2020113998",
      "navn": "Geir (fartøy-ID 2020113998)",
+     "navnEn": "Geir (vessel ID 2020113998)",
      "andel": 0.002741
     },
     {
      "id": "fartoy-2008043528",
      "navn": "Slettholmen (fartøy-ID 2008043528)",
+     "navnEn": "Slettholmen (vessel ID 2008043528)",
      "andel": 0.002668
     },
     {
      "id": "fartoy-2016074513",
      "navn": "Vestliner (fartøy-ID 2016074513)",
+     "navnEn": "Vestliner (vessel ID 2016074513)",
      "andel": 0.002663
     },
     {
      "id": "fartoy-2019111793",
      "navn": "Vestkapp (fartøy-ID 2019111793)",
+     "navnEn": "Vestkapp (vessel ID 2019111793)",
      "andel": 0.002599
     },
     {
      "id": "fartoy-2009047049",
      "navn": "Leander (fartøy-ID 2009047049)",
+     "navnEn": "Leander (vessel ID 2009047049)",
      "andel": 0.00253
     },
     {
      "id": "fartoy-1992007451",
      "navn": "Båragutt (fartøy-ID 1992007451)",
+     "navnEn": "Båragutt (vessel ID 1992007451)",
      "andel": 0.002474
     },
     {
      "id": "fartoy-1978003651",
      "navn": "Kystfisk (fartøy-ID 1978003651)",
+     "navnEn": "Kystfisk (vessel ID 1978003651)",
      "andel": 0.002461
     },
     {
      "id": "fartoy-2014066172",
      "navn": "Quo Vadis (fartøy-ID 2014066172)",
+     "navnEn": "Quo Vadis (vessel ID 2014066172)",
      "andel": 0.002452
     },
     {
      "id": "fartoy-2019112014",
      "navn": "Frøyanes Junior (fartøy-ID 2019112014)",
+     "navnEn": "Frøyanes Junior (vessel ID 2019112014)",
      "andel": 0.002451
     },
     {
      "id": "fartoy-2001016601",
      "navn": "Olagutt (fartøy-ID 2001016601)",
+     "navnEn": "Olagutt (vessel ID 2001016601)",
      "andel": 0.002424
     },
     {
      "id": "fartoy-2011054410",
      "navn": "Vikanøy (fartøy-ID 2011054410)",
+     "navnEn": "Vikanøy (vessel ID 2011054410)",
      "andel": 0.002389
     },
     {
      "id": "kyst-rogaland-2",
      "navn": "Kystfartøy 11–14,99 m, Rogaland",
+     "navnEn": "Coastal vessels 11–14.99 m, Rogaland",
      "andel": 0.002288
     },
     {
      "id": "fartoy-1998009101",
      "navn": "Veststeinen (fartøy-ID 1998009101)",
+     "navnEn": "Veststeinen (vessel ID 1998009101)",
      "andel": 0.002284
     },
     {
      "id": "fartoy-2014064792",
      "navn": "Sulebas (fartøy-ID 2014064792)",
+     "navnEn": "Sulebas (vessel ID 2014064792)",
      "andel": 0.002267
     },
     {
      "id": "fartoy-2001015241",
      "navn": "Kildin (fartøy-ID 2001015241)",
+     "navnEn": "Kildin (vessel ID 2001015241)",
      "andel": 0.002186
     },
     {
      "id": "fartoy-2020115234",
      "navn": "Sunderøy (fartøy-ID 2020115234)",
+     "navnEn": "Sunderøy (vessel ID 2020115234)",
      "andel": 0.002107
     },
     {
      "id": "fartoy-2011054730",
      "navn": "Genesis (fartøy-ID 2011054730)",
+     "navnEn": "Genesis (vessel ID 2011054730)",
      "andel": 0.002098
     },
     {
      "id": "fartoy-2019108953",
      "navn": "Nordhavet (fartøy-ID 2019108953)",
+     "navnEn": "Nordhavet (vessel ID 2019108953)",
      "andel": 0.002091
     },
     {
      "id": "fartoy-2007039809",
      "navn": "Frøyanes Senior (fartøy-ID 2007039809)",
+     "navnEn": "Frøyanes Senior (vessel ID 2007039809)",
      "andel": 0.002085
     },
     {
      "id": "kyst-vestland-3",
      "navn": "Kystfartøy 15–20,99 m, Vestland",
+     "navnEn": "Coastal vessels 15–20.99 m, Vestland",
      "andel": 0.002081
     },
     {
      "id": "fartoy-2016074313",
      "navn": "Breivik Junior (fartøy-ID 2016074313)",
+     "navnEn": "Breivik Junior (vessel ID 2016074313)",
      "andel": 0.002024
     },
     {
      "id": "fartoy-2011053989",
      "navn": "Voldnes (fartøy-ID 2011053989)",
+     "navnEn": "Voldnes (vessel ID 2011053989)",
      "andel": 0.002006
     },
     {
      "id": "kyst-agder-4",
      "navn": "Kystfartøy 21–27,99 m, Agder",
+     "navnEn": "Coastal vessels 21–27.99 m, Agder",
      "andel": 0.001985
     },
     {
      "id": "hav-ovrige-tral",
      "navn": "Øvrige fartøy 28 m og over, trål",
+     "navnEn": "Other vessels 28 m and over, trawl",
      "andel": 0.001955
     },
     {
      "id": "fartoy-2017076513",
      "navn": "Valdimar H (fartøy-ID 2017076513)",
+     "navnEn": "Valdimar H (vessel ID 2017076513)",
      "andel": 0.001934
     },
     {
      "id": "fartoy-1990009532",
      "navn": "Koralen (fartøy-ID 1990009532)",
+     "navnEn": "Koralen (vessel ID 1990009532)",
      "andel": 0.001905
     },
     {
      "id": "kyst-more-og-romsdal-3",
      "navn": "Kystfartøy 15–20,99 m, Møre og Romsdal",
+     "navnEn": "Coastal vessels 15–20.99 m, Møre og Romsdal",
      "andel": 0.001898
     },
     {
      "id": "fartoy-2011055868",
      "navn": "Frøyanes (fartøy-ID 2011055868)",
+     "navnEn": "Frøyanes (vessel ID 2011055868)",
      "andel": 0.001864
     },
     {
      "id": "kyst-trondelag-4",
      "navn": "Kystfartøy 21–27,99 m, Trøndelag",
+     "navnEn": "Coastal vessels 21–27.99 m, Trøndelag",
      "andel": 0.001853
     },
     {
      "id": "fartoy-2019109955",
      "navn": "Trondskjær (fartøy-ID 2019109955)",
+     "navnEn": "Trondskjær (vessel ID 2019109955)",
      "andel": 0.001851
     },
     {
      "id": "fartoy-2012060012",
      "navn": "Fugløyfjord (fartøy-ID 2012060012)",
+     "navnEn": "Fugløyfjord (vessel ID 2012060012)",
      "andel": 0.001845
     },
     {
      "id": "fartoy-2000013630",
      "navn": "Arnøytind (fartøy-ID 2000013630)",
+     "navnEn": "Arnøytind (vessel ID 2000013630)",
      "andel": 0.001843
     },
     {
      "id": "fartoy-2018103253",
      "navn": "Gunnar K (fartøy-ID 2018103253)",
+     "navnEn": "Gunnar K (vessel ID 2018103253)",
      "andel": 0.001814
     },
     {
      "id": "fartoy-2003019845",
      "navn": "Skarberg (fartøy-ID 2003019845)",
+     "navnEn": "Skarberg (vessel ID 2003019845)",
      "andel": 0.001773
     },
     {
      "id": "fartoy-2013062932",
      "navn": "Asbjørn Selsbane (fartøy-ID 2013062932)",
+     "navnEn": "Asbjørn Selsbane (vessel ID 2013062932)",
      "andel": 0.001754
     },
     {
      "id": "fartoy-2011056308",
      "navn": "Nesejenta (fartøy-ID 2011056308)",
+     "navnEn": "Nesejenta (vessel ID 2011056308)",
      "andel": 0.001697
     },
     {
      "id": "fartoy-1988009016",
      "navn": "Sjøvær (fartøy-ID 1988009016)",
+     "navnEn": "Sjøvær (vessel ID 1988009016)",
      "andel": 0.001695
     },
     {
      "id": "fartoy-2004029046",
      "navn": "Skagøysund (fartøy-ID 2004029046)",
+     "navnEn": "Skagøysund (vessel ID 2004029046)",
      "andel": 0.001694
     },
     {
      "id": "fartoy-1995003529",
      "navn": "Skjongholm (fartøy-ID 1995003529)",
+     "navnEn": "Skjongholm (vessel ID 1995003529)",
      "andel": 0.001671
     },
     {
      "id": "fartoy-1997002848",
      "navn": "Berg Jr (fartøy-ID 1997002848)",
+     "navnEn": "Berg Jr (vessel ID 1997002848)",
      "andel": 0.001666
     },
     {
      "id": "fartoy-2003019925",
      "navn": "Segla (fartøy-ID 2003019925)",
+     "navnEn": "Segla (vessel ID 2003019925)",
      "andel": 0.001666
     },
     {
      "id": "kyst-rogaland-1",
      "navn": "Kystfartøy under 11 m, Rogaland",
+     "navnEn": "Coastal vessels under 11 m, Rogaland",
      "andel": 0.001657
     },
     {
      "id": "fartoy-2000013380",
      "navn": "Koralhav (fartøy-ID 2000013380)",
+     "navnEn": "Koralhav (vessel ID 2000013380)",
      "andel": 0.00163
     },
     {
      "id": "fartoy-2003027325",
      "navn": "Sjohav (fartøy-ID 2003027325)",
+     "navnEn": "Sjohav (vessel ID 2003027325)",
      "andel": 0.001578
     },
     {
      "id": "fartoy-1997004874",
      "navn": "Vestfisk (fartøy-ID 1997004874)",
+     "navnEn": "Vestfisk (vessel ID 1997004874)",
      "andel": 0.001555
     },
     {
      "id": "kyst-trondelag-3",
      "navn": "Kystfartøy 15–20,99 m, Trøndelag",
+     "navnEn": "Coastal vessels 15–20.99 m, Trøndelag",
      "andel": 0.001469
     },
     {
      "id": "fartoy-2003020925",
      "navn": "Lise-Beate (fartøy-ID 2003020925)",
+     "navnEn": "Lise-Beate (vessel ID 2003020925)",
      "andel": 0.001465
     },
     {
      "id": "fartoy-1997003984",
      "navn": "Roaldnes (fartøy-ID 1997003984)",
+     "navnEn": "Roaldnes (vessel ID 1997003984)",
      "andel": 0.00143
     },
     {
      "id": "fartoy-2014064332",
      "navn": "Einar Erlend (fartøy-ID 2014064332)",
+     "navnEn": "Einar Erlend (vessel ID 2014064332)",
      "andel": 0.001359
     },
     {
      "id": "fartoy-2013061034",
      "navn": "Orfjord (fartøy-ID 2013061034)",
+     "navnEn": "Orfjord (vessel ID 2013061034)",
      "andel": 0.001237
     },
     {
      "id": "fartoy-2007037288",
      "navn": "Skulbaren (fartøy-ID 2007037288)",
+     "navnEn": "Skulbaren (vessel ID 2007037288)",
      "andel": 0.001214
     },
     {
      "id": "fartoy-2001014402",
      "navn": "Buefjord (fartøy-ID 2001014402)",
+     "navnEn": "Buefjord (vessel ID 2001014402)",
      "andel": 0.0012
     },
     {
      "id": "fartoy-2003023065",
      "navn": "Johan Berg (fartøy-ID 2003023065)",
+     "navnEn": "Johan Berg (vessel ID 2003023065)",
      "andel": 0.001192
     },
     {
      "id": "fartoy-1973004689",
      "navn": "Kato (fartøy-ID 1973004689)",
+     "navnEn": "Kato (vessel ID 1973004689)",
      "andel": 0.00117
     },
     {
      "id": "fartoy-2011054048",
      "navn": "Nystrøm (fartøy-ID 2011054048)",
+     "navnEn": "Nystrøm (vessel ID 2011054048)",
      "andel": 0.001114
     },
     {
      "id": "fartoy-1998004385",
      "navn": "Harhaug I (fartøy-ID 1998004385)",
+     "navnEn": "Harhaug I (vessel ID 1998004385)",
      "andel": 0.001057
     },
     {
      "id": "fartoy-1999008551",
      "navn": "Trønderhav (fartøy-ID 1999008551)",
+     "navnEn": "Trønderhav (vessel ID 1999008551)",
      "andel": 0.001025
     },
     {
      "id": "kyst-agder-1",
      "navn": "Kystfartøy under 11 m, Agder",
+     "navnEn": "Coastal vessels under 11 m, Agder",
      "andel": 0.000923
     },
     {
      "id": "kyst-rogaland-4",
      "navn": "Kystfartøy 21–27,99 m, Rogaland",
+     "navnEn": "Coastal vessels 21–27.99 m, Rogaland",
      "andel": 0.000676
     },
     {
      "id": "kyst-agder-2",
      "navn": "Kystfartøy 11–14,99 m, Agder",
+     "navnEn": "Coastal vessels 11–14.99 m, Agder",
      "andel": 0.000493
     },
     {
      "id": "kyst-viken-1",
      "navn": "Kystfartøy under 11 m, Viken",
+     "navnEn": "Coastal vessels under 11 m, Viken",
      "andel": 0.000363
     },
     {
      "id": "kyst-vestfold-og-telemark-1",
      "navn": "Kystfartøy under 11 m, Vestfold og Telemark",
+     "navnEn": "Coastal vessels under 11 m, Vestfold og Telemark",
      "andel": 0.00019
     },
     {
      "id": "kyst-viken-2",
      "navn": "Kystfartøy 11–14,99 m, Viken",
+     "navnEn": "Coastal vessels 11–14.99 m, Viken",
      "andel": 9.5e-05
     },
     {
      "id": "kyst-viken-4",
      "navn": "Kystfartøy 21–27,99 m, Viken",
+     "navnEn": "Coastal vessels 21–27.99 m, Viken",
      "andel": 7.7e-05
     },
     {
      "id": "hav-ovrige-not",
      "navn": "Øvrige fartøy 28 m og over, not",
+     "navnEn": "Other vessels 28 m and over, seine",
      "andel": 2.7e-05
     },
     {
      "id": "kyst-agder-3",
      "navn": "Kystfartøy 15–20,99 m, Agder",
+     "navnEn": "Coastal vessels 15–20.99 m, Agder",
      "andel": 1.5e-05
     },
     {
      "id": "kyst-vestfold-og-telemark-2",
      "navn": "Kystfartøy 11–14,99 m, Vestfold og Telemark",
+     "navnEn": "Coastal vessels 11–14.99 m, Vestfold og Telemark",
      "andel": 8e-06
     },
     {
      "id": "kyst-vestfold-og-telemark-3",
      "navn": "Kystfartøy 15–20,99 m, Vestfold og Telemark",
+     "navnEn": "Coastal vessels 15–20.99 m, Vestfold og Telemark",
      "andel": 3e-06
     },
     {
      "id": "hav-ovrige-annet",
      "navn": "Øvrige fartøy 28 m og over, annet",
+     "navnEn": "Other vessels 28 m and over, other gear",
      "andel": 1e-06
     },
     {
      "id": "kyst-viken-3",
      "navn": "Kystfartøy 15–20,99 m, Viken",
+     "navnEn": "Coastal vessels 15–20.99 m, Viken",
      "andel": 1e-06
     }
    ],
@@ -709,15 +851,19 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "Fiskeridirektoratet, fangstdata (seddel) koblet med fartøydata, sluttsedler for torsk",
+    "tekstEn": "Fiskeridirektoratet (Directorate of Fisheries), catch data (sales notes) linked with vessel data, final sales notes for cod",
     "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2020.csv.zip",
     "dato": "2020",
-    "merknad": "Rundvekt summert per aktør; andel av alle torskelandinger med sluttseddel i året."
+    "merknad": "Rundvekt summert per aktør; andel av alle torskelandinger med sluttseddel i året.",
+    "merknadEn": "Round weight summed per firm; share of all cod landings with a final sales note in the year."
    }
   },
   {
    "id": "kjoper",
    "navn": "Kjøper (mottak)",
+   "navnEn": "Buyer (receiving station)",
    "marked": "Kjøp av torsk i førstehånd i Norge (sluttsedler), rundvekt",
+   "markedEn": "First-hand purchases of cod in Norway (final sales notes), round weight",
    "aktorer": [
     {
      "id": "k-879418712",
@@ -1595,6 +1741,7 @@
     {
      "id": "ovrige-troms-og-finnmark",
      "navn": "Øvrige kjøpere, Troms og Finnmark",
+     "navnEn": "Other buyers, Troms og Finnmark",
      "andel": 0.000268
     },
     {
@@ -1662,11 +1809,13 @@
     {
      "id": "ovrige-trondelag",
      "navn": "Øvrige kjøpere, Trøndelag",
+     "navnEn": "Other buyers, Trøndelag",
      "andel": 0.000152
     },
     {
      "id": "ovrige-vestland",
      "navn": "Øvrige kjøpere, Vestland",
+     "navnEn": "Other buyers, Vestland",
      "andel": 0.000151
     },
     {
@@ -1684,6 +1833,7 @@
     {
      "id": "ovrige-more-og-romsdal",
      "navn": "Øvrige kjøpere, Møre og Romsdal",
+     "navnEn": "Other buyers, Møre og Romsdal",
      "andel": 0.000124
     },
     {
@@ -1708,6 +1858,7 @@
     {
      "id": "ovrige-agder",
      "navn": "Øvrige kjøpere, Agder",
+     "navnEn": "Other buyers, Agder",
      "andel": 0.000112
     },
     {
@@ -1765,6 +1916,7 @@
     {
      "id": "ovrige-ukjent-region",
      "navn": "Øvrige kjøpere, ukjent region",
+     "navnEn": "Other buyers, unknown region",
      "andel": 8.1e-05
     },
     {
@@ -1790,6 +1942,7 @@
     {
      "id": "ovrige-nordland",
      "navn": "Øvrige kjøpere, Nordland",
+     "navnEn": "Other buyers, Nordland",
      "andel": 7.2e-05
     },
     {
@@ -1888,16 +2041,19 @@
     {
      "id": "ovrige-rogaland",
      "navn": "Øvrige kjøpere, Rogaland",
+     "navnEn": "Other buyers, Rogaland",
      "andel": 3.7e-05
     },
     {
      "id": "ovrige-vestfold-og-telemark",
      "navn": "Øvrige kjøpere, Vestfold og Telemark",
+     "navnEn": "Other buyers, Vestfold og Telemark",
      "andel": 2.3e-05
     },
     {
      "id": "ovrige-viken",
      "navn": "Øvrige kjøpere, Viken",
+     "navnEn": "Other buyers, Viken",
      "andel": 1.5e-05
     }
    ],
@@ -1914,15 +2070,19 @@
    "markedsstorrelseMnok": 9131.7,
    "kilde": {
     "tekst": "Fiskeridirektoratet, fangstdata (seddel); kjøpernavn fra Enhetsregisteret",
+    "tekstEn": "Fiskeridirektoratet (Directorate of Fisheries), catch data (sales notes); buyer names from Enhetsregisteret (Central Coordinating Register for Legal Entities)",
     "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2020.csv.zip",
     "dato": "2020",
-    "merknad": "Mottaker ID (orgnr) slått opp i Enhetsregisteret med navnet som gjaldt i året. Markedsstørrelse = sum «Beløp for fisker» for alle torskesedler i året."
+    "merknad": "Mottaker ID (orgnr) slått opp i Enhetsregisteret med navnet som gjaldt i året. Markedsstørrelse = sum «Beløp for fisker» for alle torskesedler i året.",
+    "merknadEn": "The recipient ID (organisation number) looked up in Enhetsregisteret with the name that applied in the year. Market size = sum of “Beløp for fisker” (amount paid to the fisher) for all cod sales notes in the year."
    }
   },
   {
    "id": "eksportor",
    "navn": "Eksportør",
+   "navnEn": "Exporter",
    "marked": "Eksport av torsk fra Norge, alle produktformer. Andelene er anslått: andel av landet volum (rundvekt) som antas eksportert av samme foretak, og for rene eksportører andel av eksportverdien (SSB)",
+   "markedEn": "Exports of cod from Norway, all product forms. The shares are estimated: the share of landed volume (round weight) assumed to be exported by the same company, and for pure exporters the share of export value (SSB, Statistics Norway)",
    "aktorer": [
     {
      "id": "leroy",
@@ -1932,9 +2092,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Lerøy Seafood Group, årsrapport 2024, note G2.1 (hvitfisk 4 537 mill. kr i 2024) og eierskap 100 % i Lerøy Norway Seafoods og salgsselskapet Lerøy Seafood AS",
+      "tekstEn": "Lerøy Seafood Group, annual report 2024, note G2.1 (whitefish NOK 4,537m in 2024) and 100% ownership of Lerøy Norway Seafoods and the sales company Lerøy Seafood AS",
       "url": "https://www.leroyseafood.com/globalassets/02--documents/english/annual-reports/lsg-annual-report-2024.pdf",
       "dato": "2020",
-      "merknad": "Anslag: andelen er konsernets andel av førstehåndskjøpet (rundvekt), antatt eksportert selv."
+      "merknad": "Anslag: andelen er konsernets andel av førstehåndskjøpet (rundvekt), antatt eksportert selv.",
+      "merknadEn": "Estimate: the share is the group’s share of first-hand purchases (round weight), assumed to be exported by the group itself."
      }
     },
     {
@@ -1946,9 +2108,11 @@
      "orgnr": "989118927",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/989118927",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -1959,9 +2123,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Nergård AS, årsregnskap 2025, note 2: segmentene Hvitfisk og Salg (salgsselskapet Nergård Seafood AS, 100 % eid)",
+      "tekstEn": "Nergård AS, annual accounts 2025, note 2: the segments Hvitfisk (whitefish) and Salg (sales) (the sales company Nergård Seafood AS, 100% owned)",
       "url": "https://nergard.no/wp-content/uploads/2026/04/Nergard_2025_Arsregnskap.pdf",
       "dato": "2020",
-      "merknad": "Anslag: andelen er konsernets andel av førstehåndskjøpet (rundvekt), antatt eksportert selv."
+      "merknad": "Anslag: andelen er konsernets andel av førstehåndskjøpet (rundvekt), antatt eksportert selv.",
+      "merknadEn": "Estimate: the share is the group’s share of first-hand purchases (round weight), assumed to be exported by the group itself."
      }
     },
     {
@@ -1973,9 +2139,11 @@
      "orgnr": "980953319",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/980953319",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -1987,9 +2155,11 @@
      "orgnr": "882856712",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/882856712",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2001,9 +2171,11 @@
      "orgnr": "990831386",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990831386",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2015,9 +2187,11 @@
      "orgnr": "914549434",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/914549434",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2029,9 +2203,11 @@
      "orgnr": "985774854",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/985774854",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2043,9 +2219,11 @@
      "orgnr": "967791377",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/967791377",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2057,9 +2235,11 @@
      "orgnr": "852342072",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/852342072",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2071,9 +2251,11 @@
      "orgnr": "998229391",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/998229391",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2085,9 +2267,11 @@
      "orgnr": "912191346",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/912191346",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2099,9 +2283,11 @@
      "orgnr": "913110277",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/913110277",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2113,9 +2299,11 @@
      "orgnr": "979557272",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/979557272",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2127,9 +2315,11 @@
      "orgnr": "974534630",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/974534630",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2141,9 +2331,11 @@
      "orgnr": "998044383",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/998044383",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2155,9 +2347,11 @@
      "orgnr": "982266149",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/982266149",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2169,9 +2363,11 @@
      "orgnr": "912490025",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/912490025",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2183,9 +2379,11 @@
      "orgnr": "916081308",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/916081308",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2197,9 +2395,11 @@
      "orgnr": "995498278",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/995498278",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2211,9 +2411,11 @@
      "orgnr": "914499151",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/914499151",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2225,9 +2427,11 @@
      "orgnr": "924010762",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/924010762",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2239,9 +2443,11 @@
      "orgnr": "950452110",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/950452110",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2253,9 +2459,11 @@
      "orgnr": "919871814",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/919871814",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2267,9 +2475,11 @@
      "orgnr": "889695722",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/889695722",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2281,9 +2491,11 @@
      "orgnr": "980954846",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/980954846",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2295,9 +2507,11 @@
      "orgnr": "976719492",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/976719492",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2309,9 +2523,11 @@
      "orgnr": "943704430",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/943704430",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2323,9 +2539,11 @@
      "orgnr": "876982382",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/876982382",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2337,9 +2555,11 @@
      "orgnr": "988407992",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/988407992",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2351,9 +2571,11 @@
      "orgnr": "994292587",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/994292587",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2365,9 +2587,11 @@
      "orgnr": "969073390",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/969073390",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2379,9 +2603,11 @@
      "orgnr": "990583943",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990583943",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2393,9 +2619,11 @@
      "orgnr": "999276032",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/999276032",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2407,9 +2635,11 @@
      "orgnr": "989557548",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/989557548",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2421,9 +2651,11 @@
      "orgnr": "968789139",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/968789139",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2435,9 +2667,11 @@
      "orgnr": "959010536",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/959010536",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2449,9 +2683,11 @@
      "orgnr": "913054733",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/913054733",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2463,9 +2699,11 @@
      "orgnr": "914693349",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/914693349",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2477,9 +2715,11 @@
      "orgnr": "915515614",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/915515614",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2491,9 +2731,11 @@
      "orgnr": "984134886",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/984134886",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2505,9 +2747,11 @@
      "orgnr": "990049513",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990049513",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2519,9 +2763,11 @@
      "orgnr": "918600957",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/918600957",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2533,9 +2779,11 @@
      "orgnr": "944593950",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/944593950",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2547,9 +2795,11 @@
      "orgnr": "934696379",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/934696379",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2561,9 +2811,11 @@
      "orgnr": "979439776",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/979439776",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2575,9 +2827,11 @@
      "orgnr": "984657501",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/984657501",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2589,9 +2843,11 @@
      "orgnr": "919356626",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/919356626",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2603,9 +2859,11 @@
      "orgnr": "990406987",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990406987",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2617,9 +2875,11 @@
      "orgnr": "998989248",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/998989248",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2631,9 +2891,11 @@
      "orgnr": "979615310",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/979615310",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2645,9 +2907,11 @@
      "orgnr": "972410705",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/972410705",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     },
     {
@@ -2659,9 +2923,11 @@
      "orgnr": "997420470",
      "kilde": {
       "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "tekstEn": "Enhetsregisteret (Central Coordinating Register for Legal Entities): industry code 46.322 Engroshandel med fisk, skalldyr og bløtdyr (wholesale of fish, crustaceans and molluscs)",
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/997420470",
       "dato": "2026-12",
-      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets.",
+      "merknadEn": "Estimate: a trading house that buys first-hand, assumed to export what it buys. The share is the share of first-hand purchases (round weight). The industry code is today’s, not the year’s."
      }
     }
    ],
@@ -2673,9 +2939,11 @@
    "markedsstorrelseMnok": 9434,
    "kilde": {
     "tekst": "Anslag. Markedsstørrelse: SSB 08801, eksport av torsk 2020. Tak på antall aktører: Norges sjømatråd, årsberetning og regnskap 2023, note 1 (504 godkjente eksportører 31.12.2023, PDF s. 12)",
+    "tekstEn": "Estimate. Market size: SSB (Statistics Norway) 08801, exports of cod 2020. Cap on the number of firms: Norges sjømatråd (Norwegian Seafood Council), annual report and accounts 2023, note 1 (504 approved exporters on 31 December 2023, PDF p. 12)",
     "url": "https://seafood.no/globalassets/om-norges-sjomatrad/arsmeldinger-og-generalforsamlinger/norges-sjomatrad-arsberetning-og-regnskap-2023.pdf",
     "dato": "2020",
-    "merknad": "Uobservert rest: kjøpere som ikke er identifisert som eksportører (foredlere som eksporterer selv eller selger til eksportører, og mindre handelshus)."
+    "merknad": "Uobservert rest: kjøpere som ikke er identifisert som eksportører (foredlere som eksporterer selv eller selger til eksportører, og mindre handelshus).",
+    "merknadEn": "Unobserved residual: buyers not identified as exporters (processors that export themselves or sell to exporters, and smaller trading houses)."
    }
   }
  ],
@@ -2690,9 +2958,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Melding Lerøy/Havfisk/Norway Seafoods 2016 og sjømatnotatet kap. 1 og 5",
+      "tekstEn": "Notification Lerøy/Havfisk/Norway Seafoods 2016 and the seafood note, chs. 1 and 5",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf",
       "dato": "2016",
-      "merknad": "Eierbinding uten lukking: lenken er markert, ikke stengt. Fartøyet leverer også til andre kjøpere (se strømmene). Før 2016 søsterselskaper i Aker-sfæren med leveringsarrangementer; fra 2016 felles kontroll i Lerøy."
+      "merknad": "Eierbinding uten lukking: lenken er markert, ikke stengt. Fartøyet leverer også til andre kjøpere (se strømmene). Før 2016 søsterselskaper i Aker-sfæren med leveringsarrangementer; fra 2016 felles kontroll i Lerøy.",
+      "merknadEn": "Ownership tie without closure: the link is marked, not closed. The vessel also supplies other buyers (see the flows). Before 2016 sister companies in the Aker group with supply arrangements; from 2016 under common control in Lerøy."
      }
     },
     {
@@ -2702,9 +2972,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Melding Lerøy/Havfisk/Norway Seafoods 2016 og sjømatnotatet kap. 1 og 5",
+      "tekstEn": "Notification Lerøy/Havfisk/Norway Seafoods 2016 and the seafood note, chs. 1 and 5",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf",
       "dato": "2016",
-      "merknad": "Eierbinding uten lukking: lenken er markert, ikke stengt. Fartøyet leverer også til andre kjøpere (se strømmene). Før 2016 søsterselskaper i Aker-sfæren med leveringsarrangementer; fra 2016 felles kontroll i Lerøy."
+      "merknad": "Eierbinding uten lukking: lenken er markert, ikke stengt. Fartøyet leverer også til andre kjøpere (se strømmene). Før 2016 søsterselskaper i Aker-sfæren med leveringsarrangementer; fra 2016 felles kontroll i Lerøy.",
+      "merknadEn": "Ownership tie without closure: the link is marked, not closed. The vessel also supplies other buyers (see the flows). Before 2016 sister companies in the Aker group with supply arrangements; from 2016 under common control in Lerøy."
      }
     },
     {
@@ -2714,9 +2986,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Melding Lerøy/Havfisk/Norway Seafoods 2016 og sjømatnotatet kap. 1 og 5",
+      "tekstEn": "Notification Lerøy/Havfisk/Norway Seafoods 2016 and the seafood note, chs. 1 and 5",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf",
       "dato": "2016",
-      "merknad": "Eierbinding uten lukking: lenken er markert, ikke stengt. Fartøyet leverer også til andre kjøpere (se strømmene). Før 2016 søsterselskaper i Aker-sfæren med leveringsarrangementer; fra 2016 felles kontroll i Lerøy."
+      "merknad": "Eierbinding uten lukking: lenken er markert, ikke stengt. Fartøyet leverer også til andre kjøpere (se strømmene). Før 2016 søsterselskaper i Aker-sfæren med leveringsarrangementer; fra 2016 felles kontroll i Lerøy.",
+      "merknadEn": "Ownership tie without closure: the link is marked, not closed. The vessel also supplies other buyers (see the flows). Before 2016 sister companies in the Aker group with supply arrangements; from 2016 under common control in Lerøy."
      }
     }
    ],
@@ -14224,8 +14498,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14235,8 +14511,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14246,8 +14524,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14257,8 +14537,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14268,8 +14550,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14279,8 +14563,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14290,8 +14576,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14301,8 +14589,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14312,8 +14602,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14323,8 +14615,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14334,8 +14628,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14345,8 +14641,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14356,8 +14654,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14367,8 +14667,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14378,8 +14680,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14389,8 +14693,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14400,8 +14706,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14411,8 +14719,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14422,8 +14732,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14433,8 +14745,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14444,8 +14758,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14455,8 +14771,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14466,8 +14784,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14477,8 +14797,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14488,8 +14810,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14499,8 +14823,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14510,8 +14836,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14521,8 +14849,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14532,8 +14862,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14543,8 +14875,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14554,8 +14888,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14565,8 +14901,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14576,8 +14914,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14587,8 +14927,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14598,8 +14940,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14609,8 +14953,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14620,8 +14966,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14631,8 +14979,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14642,8 +14992,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14653,8 +15005,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14664,8 +15018,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14675,8 +15031,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14686,8 +15044,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14697,8 +15057,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14708,8 +15070,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14719,8 +15083,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14730,8 +15096,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14741,8 +15109,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14752,8 +15122,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14763,8 +15135,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14774,8 +15148,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14785,8 +15161,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     },
     {
@@ -14796,8 +15174,10 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Samme foretak eller konsern på begge ledd",
+      "tekstEn": "The same company or group at both stages",
       "dato": "2020",
-      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt.",
+      "merknadEn": "Ownership tie without closure: marked, not closed."
      }
     }
    ]
@@ -14806,28 +15186,35 @@
  "kilder": [
   {
    "tekst": "Fiskeridirektoratet, åpne data: fangstdata (seddel) koblet med fartøydata (NLOD)",
+   "tekstEn": "Fiskeridirektoratet (Directorate of Fisheries), open data: catch data (sales notes) linked with vessel data (NLOD)",
    "url": "https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-yrkesfiske/apne-data-fangstdata-seddel-koblet-med-fartoydata",
    "dato": "2020"
   },
   {
    "tekst": "Brønnøysundregistrene, Enhetsregisteret (åpent API)",
+   "tekstEn": "Brønnøysundregistrene (Brønnøysund Register Centre), Enhetsregisteret (open API)",
    "url": "https://data.brreg.no/enhetsregisteret/api/enheter"
   },
   {
    "tekst": "K-analyse av norsk torskekjede (sjømatnotatet)",
+   "tekstEn": "K-index analysis of the Norwegian cod chain (the seafood note)",
    "dato": "2026-08",
-   "merknad": "data/sjomat/Sjomat_K-analyse.md; α̂ og Lerøy/Havfisk-identifikasjonen"
+   "merknad": "data/sjomat/Sjomat_K-analyse.md; α̂ og Lerøy/Havfisk-identifikasjonen",
+   "merknadEn": "data/sjomat/Sjomat_K-analyse.md; α̂ and the Lerøy/Havfisk identification"
   },
   {
    "tekst": "Melding Lerøy/Havfisk/Norway Seafoods 2016 (offentlig versjon)",
+   "tekstEn": "Notification Lerøy/Havfisk/Norway Seafoods 2016 (public version)",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf",
    "dato": "2016"
   },
   {
    "tekst": "SSB, tabell 08801 Utenrikshandel med varer: eksport av torsk (47 varenumre for Gadus morhua), alle land, verdi",
+   "tekstEn": "SSB (Statistics Norway), table 08801 Utenrikshandel med varer: exports of cod (47 commodity codes for Gadus morhua), all countries, value",
    "url": "https://www.ssb.no/statbank/table/08801",
    "dato": "2020",
-   "merknad": "Lisens NLOD/CC BY 4.0. Hentet via PxWebApi v2 10.12.2026."
+   "merknad": "Lisens NLOD/CC BY 4.0. Hentet via PxWebApi v2 10.12.2026.",
+   "merknadEn": "Licence NLOD/CC BY 4.0. Retrieved via PxWebApi v2 on 10 December 2026."
   }
  ],
  "antakelser": [
@@ -14845,5 +15232,21 @@
   "Antakelser bak tallene: all landet torsk eksporteres (hjemmemarkedet er lite og ikke trukket fra), og verdien per kg er lik for alle eksportører, slik at volumandeler og verdiandeler kan blandes. Næringskoden er dagens (SN2025), også for tidligere år. Vesterålen Shipping AS (stor kjøper av frosne landinger, næringskode 52.100 Lagring) er ikke regnet som eksportør, fordi rollen ikke er dokumentert. Konsern ut over Lerøy og Nergård er ikke konsolidert (f.eks. Nergårds 52,3 % i Lofoten Viking, Insula med Båtsfjordbruket og Nordic Group, Coast/Br. Karlsen/Gunnar Klo i North Coast).",
   "Tilgang kjøper → eksportør: integrerte kjøpere har eierbinding (markert, ikke stengt) til seg selv på eksportleddet; øvrige lenker er åpne. Ingen strømmer: volumet mellom kjøper og eksportør er ikke observert.",
   "Følsomhet (se docs/05_datakilder.md): smal integrasjon (bare konsernene), bred (alle navngitte kjøpere), torskeandel 0,2 og 0,6, lukking av integrerte kjøpere mot andre eksportører, tak N halvert og doblet, og restantakelse atomistisk. Restantakelsen er valgt som_observert fordi atomistisk rest med tak N legger punktet på øvre grense (N like store eksportører); intervallet fra taket N vises uansett."
+ ],
+ "antakelserEn": [
+  "Selection: Art - FDIR ∈ {Torsk, Nordøstarktisk torsk} (cod, Northeast Arctic cod), document type final sales note, round weight > 0. The shares are round weight; the theory assumes volume, and all landed volume is counted as passed on.",
+  "In total 417.7 kt in 2020. The shares at both stages are computed against this total volume.",
+  "A firm at the vessel stage is not a group: coastal vessels (under 28 m) are pooled per region × length group, because ownership data (shipowner) are not in the open extract. Vessels of 28 m and over are separate firms when they have at least 0.1% of the year’s landings; smaller deep-sea vessels are pooled per gear group.",
+  "The counties are harmonised to the regions from 2020 (e.g. Troms og Finnmark combined) for the whole period, so that the vessel groups are comparable over the years.",
+  "Landings in Norway by foreign vessels are the import firm at the vessel stage.",
+  "Buyer stage: the 180 largest buyers (groups where these are merged) are separate firms; the rest are pooled into “Other buyers” per region where the buyer bought the most cod.",
+  "Buyers are legal entities (organisation numbers). Groups are merged only for the Lerøy system (names containing Lerøy, Norway Seafoods or Aker Seafoods; from 2016 combined in Lerøy Seafood Group, before 2016 Norway Seafoods/Aker Seafoods is a separate firm) and Nergård. Other groups are not consolidated.",
+  "Sales notes without a buyer ID are the unobserved residual at the buyer stage (coverage 0.998); assumed to be distributed like the observed (residual assumption som_observert). Flows exist only for sales notes with a buyer ID.",
+  "Havfisk is represented only by the three GADUS trawlers (identified by name, as in the seafood note); the rest of the Havfisk fleet is not linked. The ownership tie GADUS → Lerøy (from 2016) and GADUS → Norway Seafoods (2014–2015, the Aker group) is marked with value 1 (not closed), because the flows show supplies to other buyers as well. Ownership before 2014 is not checked and not marked.",
+  "Form of competition: the vessel stage is set to unknown, because quantity is set by quotas and the price floor by the sales organisations’ minimum price. The buyer stage is logit with α = 0.047–0.127 per NOK/kg (central 0.087), ±1 SE around the OLS estimate for fresh gutted headless cod in the district of Råfisklaget (Norwegian Fishermen’s Sales Organisation) 2014–2018 (the seafood note, ch. 6.1). The estimate applies to the coastal fleet’s choice of buyer and is carried over here to the whole stage and all years.",
+  "ESTIMATE: the export stage is not observed. Exports per company exist only in the customs declarations, which are not open. The stage is built as follows: (1) Integrated buyers export their own volume, and their share at the export stage equals their share at the buyer stage (round weight). Integrated means the groups Lerøy (and Norway Seafoods before 2016) and Nergård, documented by their annual reports, and buyers with industry code 46.322 (main or secondary code) Engroshandel med fisk (wholesale of fish) in Enhetsregisteret (trading houses and receiving stations that sell on themselves). This year: 2 groups and 51 trading houses. (2) Pure exporters without their own receiving station get a share from the accounts for 2023–2025: operating revenue × cod share / SSB’s export value for cod, with cod share 0.4 (range 0.2–0.6), because revenue is not split by species. For other years they are in the residual. (3) The rest is unobserved: processors that export themselves or sell on, and smaller exporters. Coverage 0.423; residual assumption som_observert with cap N = 504 (Norges sjømatråd (Norwegian Seafood Council), annual report and accounts 2023, note 1 (504 approved exporters on 31 December 2023, PDF p. 12)).",
+  "Assumptions behind the figures: all landed cod is exported (the home market is small and not deducted), and the value per kg is the same for all exporters, so that volume shares and value shares can be mixed. The industry code is today’s (SN2025), also for earlier years. Vesterålen Shipping AS (a large buyer of frozen landings, industry code 52.100 Storage) is not counted as an exporter, because its role is not documented. Groups other than Lerøy and Nergård are not consolidated (e.g. Nergård’s 52.3% of Lofoten Viking, Insula with Båtsfjordbruket and Nordic Group, Coast/Br. Karlsen/Gunnar Klo in North Coast).",
+  "Access buyer → exporter: integrated buyers have an ownership tie (marked, not closed) to themselves at the export stage; the other links are open. No flows: the volume between buyer and exporter is not observed.",
+  "Sensitivity (see docs/05_datakilder.md): narrow integration (only the groups), broad (all named buyers), cod share 0.2 and 0.6, closure of integrated buyers towards other exporters, cap N halved and doubled, and residual assumption atomistic. The residual assumption som_observert (distributed like the observed) is chosen because an atomistic residual with cap N puts the point at the upper bound (N equally sized exporters); the interval from the cap N is shown in any case."
  ]
 }

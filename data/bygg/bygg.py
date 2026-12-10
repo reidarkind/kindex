@@ -32,7 +32,8 @@ MODULER = {"torsk": torsk, "dagligvare": dagligvare, "kjott": kjott, "mobil": mo
            "bank": bank, "bok": bok}
 
 
-# Engelske navn og beskrivelser for katalogen. Kildetekster og antakelser er på norsk.
+# Engelske navn og beskrivelser for katalogoppføringene. De andre datatekstene (antakelser, ledd, kilder,
+# hendelser) har engelsk utgave i byggerne, som (norsk, engelsk)-par; se «to språk» i felles.py.
 ENGELSK = {
     "torsk": ("Cod: vessel → buyer → exporter",
               "Norwegian first-hand cod sales 2002–2025 from the Directorate of Fisheries' sales notes, "

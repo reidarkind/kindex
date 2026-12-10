@@ -1,13 +1,17 @@
 {
  "id": "bok",
  "navn": "Bok: forlag → distributør → bokhandelkjede",
+ "navnEn": "Books: publisher → distributor → bookshop chain",
  "beskrivelse": "Det norske bokmarkedet: forlagskonsern, distribusjonssentralene og bokhandelkjedene, med Gyldendal og Egmont integrert gjennom egen distribusjon.",
+ "beskrivelseEn": "The Norwegian book market: publishing groups, the distribution centres and the bookshop chains, with Gyldendal and Egmont integrated through their own distribution.",
  "aar": 2025,
  "ledd": [
   {
    "id": "forlag",
    "navn": "Forlag (konsern)",
+   "navnEn": "Publisher (group)",
    "marked": "Forlagsomsetning av bøker i Norge, alle bokgrupper (totalmarkedet)",
+   "markedEn": "Publisher revenue from books in Norway, all book categories (the total market)",
    "aktorer": [
     {
      "id": "egmont",
@@ -16,9 +20,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "Cappelen Damm AS 1094.8, Story House Egmont AS 29.3, TV2 Skole AS 29.0 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "Cappelen Damm AS 1094.8, Story House Egmont AS 29.3, TV2 Skole AS 29.0 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "Cappelen Damm AS 1094.8, Story House Egmont AS 29.3, TV2 Skole AS 29.0 NOK m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      },
      "konsern": "Egmont"
     },
@@ -29,9 +35,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "Gyldendal Norsk Forlag AS 853.2, Forente Forlag AS 67.9, Megafon Forlag AS 6.0 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "Gyldendal Norsk Forlag AS 853.2, Forente Forlag AS 67.9, Megafon Forlag AS 6.0 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "Gyldendal Norsk Forlag AS 853.2, Forente Forlag AS 67.9, Megafon Forlag AS 6.0 NOK m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      },
      "konsern": "Gyldendal"
     },
@@ -42,9 +50,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "Aschehoug AS 517.4, Forlaget Oktober 45.3 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "Aschehoug AS 517.4, Forlaget Oktober 45.3 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "Aschehoug AS 517.4, Forlaget Oktober 45.3 NOK m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      },
      "konsern": "Aschehoug"
     },
@@ -55,9 +65,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "Bonnier Norsk Forlag AS 199.9 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "Bonnier Norsk Forlag AS 199.9 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "Bonnier Norsk Forlag AS 199.9 NOK m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      },
      "konsern": "Bonnier"
     },
@@ -68,9 +80,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "Kagge Forlag AS 169.0 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "Kagge Forlag AS 169.0 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "Kagge Forlag AS 169.0 NOK m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -80,9 +94,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "42.8 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "42.8 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 42.8m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -92,9 +108,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "27.1 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "27.1 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 27.1m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -104,9 +122,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "25.1 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "25.1 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 25.1m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -116,9 +136,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "19.8 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "19.8 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 19.8m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -128,9 +150,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "15.7 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "15.7 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 15.7m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -140,9 +164,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "13.9 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "13.9 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 13.9m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -152,9 +178,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "9.9 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "9.9 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 9.9m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -164,9 +192,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "8.7 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "8.7 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 8.7m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -176,9 +206,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "7.5 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "7.5 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 7.5m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -188,9 +220,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "6.5 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "6.5 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 6.5m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -200,9 +234,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "5.7 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "5.7 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 5.7m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -212,9 +248,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "5.5 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "5.5 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 5.5m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     },
     {
@@ -224,9 +262,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+      "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
       "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
       "dato": "2026-06",
-      "merknad": "5.2 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+      "merknad": "5.2 mill. kr. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+      "merknadEn": "NOK 5.2m. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
      }
     }
    ],
@@ -236,15 +276,19 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (bransjestatistikk), s. 63–64 og s. 7",
+    "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (industry statistics), pp. 63–64 and p. 7",
     "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
     "dato": "2026-06",
-    "merknad": "Uobservert rest: medlemsforlag under 5 mill. kr («Andre forlag», 61.2 mill. kr) og forlag utenfor foreningen (14.4% av totalmarkedet), bl.a. Vigmostad & Bjørke. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025."
+    "merknad": "Uobservert rest: medlemsforlag under 5 mill. kr («Andre forlag», 61.2 mill. kr) og forlag utenfor foreningen (14.4% av totalmarkedet), bl.a. Vigmostad & Bjørke. Forlagsomsetning 2025 per medlemsforlag (over 5 mill. kr) i andel av medlemmenes sum, ganget med medlemsforlagenes andel av totalmarkedet (85.62%, beregnet utsalgsverdi). Konsern etter eiertabellen per 31.12.2025.",
+    "merknadEn": "Unobserved residual: member publishers under NOK 5m (“Andre forlag”, NOK 61.2m) and publishers outside the association (14.4% of the total market), including Vigmostad & Bjørke. Publisher revenue 2025 per member publisher (over NOK 5m) as a share of the members’ total, multiplied by the member publishers’ share of the total market (85.62%, estimated retail value). Groups according to the ownership table as of 31 Dec 2025."
    }
   },
   {
    "id": "distribusjon",
    "navn": "Distribusjonssentral",
+   "navnEn": "Distribution centre",
    "marked": "Lagerføring og distribusjon av fysiske bøker fra forlag til forhandler, Norge",
+   "markedEn": "Storage and distribution of physical books from publisher to retailer, Norway",
    "aktorer": [
     {
      "id": "fs",
@@ -254,9 +298,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Konkurransetilsynet, sak 2021/0103 Gyldendal/Forlagssentralen, melding avsnitt 2",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), case 2021/0103 Gyldendal/Forlagssentralen, notification para. 2",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2021/02/2021_0103-1-OFF-Gyldendal-Norsk-Forlag-AS-Forlagssentralen-ANS.pdf",
       "dato": "2021-02",
-      "merknad": "Anslag: «FS og SD antas å være omtrent like store i markedet» (lager og distribusjon av fysiske bøker). Andelene er sladdet; 40 % hver er et sentralt anslag i intervallet 30%–45%. Resten er Vigmostad & Bjørkes egen distribusjon (Fagbokforlaget) og forlag med egen eller annen distribusjon."
+      "merknad": "Anslag: «FS og SD antas å være omtrent like store i markedet» (lager og distribusjon av fysiske bøker). Andelene er sladdet; 40 % hver er et sentralt anslag i intervallet 30%–45%. Resten er Vigmostad & Bjørkes egen distribusjon (Fagbokforlaget) og forlag med egen eller annen distribusjon.",
+      "merknadEn": "Estimate: FS and SD “are assumed to be roughly the same size in the market” (storage and distribution of physical books). The shares are redacted; 40% each is a central estimate in the range 30%–45%. The rest is Vigmostad & Bjørke’s own distribution (Fagbokforlaget) and publishers with their own or other distribution."
      }
     },
     {
@@ -267,9 +313,11 @@
      "anslatt": true,
      "kilde": {
       "tekst": "Konkurransetilsynet, sak 2021/0103 Gyldendal/Forlagssentralen, melding avsnitt 2",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), case 2021/0103 Gyldendal/Forlagssentralen, notification para. 2",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2021/02/2021_0103-1-OFF-Gyldendal-Norsk-Forlag-AS-Forlagssentralen-ANS.pdf",
       "dato": "2021-02",
-      "merknad": "Anslag: «FS og SD antas å være omtrent like store i markedet» (lager og distribusjon av fysiske bøker). Andelene er sladdet; 40 % hver er et sentralt anslag i intervallet 30%–45%. Resten er Vigmostad & Bjørkes egen distribusjon (Fagbokforlaget) og forlag med egen eller annen distribusjon."
+      "merknad": "Anslag: «FS og SD antas å være omtrent like store i markedet» (lager og distribusjon av fysiske bøker). Andelene er sladdet; 40 % hver er et sentralt anslag i intervallet 30%–45%. Resten er Vigmostad & Bjørkes egen distribusjon (Fagbokforlaget) og forlag med egen eller annen distribusjon.",
+      "merknadEn": "Estimate: FS and SD “are assumed to be roughly the same size in the market” (storage and distribution of physical books). The shares are redacted; 40% each is a central estimate in the range 30%–45%. The rest is Vigmostad & Bjørke’s own distribution (Fagbokforlaget) and publishers with their own or other distribution."
      }
     }
    ],
@@ -279,15 +327,19 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "Konkurransetilsynet, sak 2021/0103 Gyldendal/Forlagssentralen, melding avsnitt 2",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), case 2021/0103 Gyldendal/Forlagssentralen, notification para. 2",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2021/02/2021_0103-1-OFF-Gyldendal-Norsk-Forlag-AS-Forlagssentralen-ANS.pdf",
     "dato": "2021-02",
-    "merknad": "Anslag: «FS og SD antas å være omtrent like store i markedet» (lager og distribusjon av fysiske bøker). Andelene er sladdet; 40 % hver er et sentralt anslag i intervallet 30%–45%. Resten er Vigmostad & Bjørkes egen distribusjon (Fagbokforlaget) og forlag med egen eller annen distribusjon."
+    "merknad": "Anslag: «FS og SD antas å være omtrent like store i markedet» (lager og distribusjon av fysiske bøker). Andelene er sladdet; 40 % hver er et sentralt anslag i intervallet 30%–45%. Resten er Vigmostad & Bjørkes egen distribusjon (Fagbokforlaget) og forlag med egen eller annen distribusjon.",
+    "merknadEn": "Estimate: FS and SD “are assumed to be roughly the same size in the market” (storage and distribution of physical books). The shares are redacted; 40% each is a central estimate in the range 30%–45%. The rest is Vigmostad & Bjørke’s own distribution (Fagbokforlaget) and publishers with their own or other distribution."
    }
   },
   {
    "id": "bokhandel",
    "navn": "Bokhandelkjede",
+   "navnEn": "Bookshop chain",
    "marked": "Bokhandel i Norge (fysiske butikker og nettbokhandler som er medlem i Bokhandlerforeningen)",
+   "markedEn": "Bookselling in Norway (physical shops and online bookshops that are members of Bokhandlerforeningen)",
    "aktorer": [
     {
      "id": "norli",
@@ -295,9 +347,11 @@
      "andel": 0.458613,
      "kilde": {
       "tekst": "Bokhandlerforeningen, Årsmelding 2025, s. 8–9 (antall butikker per kjede)",
+      "tekstEn": "Bokhandlerforeningen (Norwegian Booksellers Association), Årsmelding 2025, pp. 8–9 (number of shops per chain)",
       "url": "https://bokhandlerforeningen.no/wp-content/uploads/Bokhandlerforeningens-arsmelding-2025.pdf",
       "dato": "2026-05",
-      "merknad": "205 av 447 butikker. Antall butikker 2025; totalt 447. Norli: 151 heleide og 54 lokalt eide butikker (2025). Kjedenes markedsandeler er ikke offentlige (sladdet i KT 2024/0375)."
+      "merknad": "205 av 447 butikker. Antall butikker 2025; totalt 447. Norli: 151 heleide og 54 lokalt eide butikker (2025). Kjedenes markedsandeler er ikke offentlige (sladdet i KT 2024/0375).",
+      "merknadEn": "205 of 447 shops. Number of shops 2025; 447 in total. Norli: 151 wholly owned and 54 locally owned shops (2025). The chains’ market shares are not public (redacted in KT 2024/0375)."
      },
      "konsern": "Aschehoug"
     },
@@ -307,9 +361,11 @@
      "andel": 0.353468,
      "kilde": {
       "tekst": "Bokhandlerforeningen, Årsmelding 2025, s. 8–9 (antall butikker per kjede)",
+      "tekstEn": "Bokhandlerforeningen (Norwegian Booksellers Association), Årsmelding 2025, pp. 8–9 (number of shops per chain)",
       "url": "https://bokhandlerforeningen.no/wp-content/uploads/Bokhandlerforeningens-arsmelding-2025.pdf",
       "dato": "2026-05",
-      "merknad": "158 av 447 butikker. Antall butikker 2025; totalt 447. Norli: 151 heleide og 54 lokalt eide butikker (2025). Kjedenes markedsandeler er ikke offentlige (sladdet i KT 2024/0375)."
+      "merknad": "158 av 447 butikker. Antall butikker 2025; totalt 447. Norli: 151 heleide og 54 lokalt eide butikker (2025). Kjedenes markedsandeler er ikke offentlige (sladdet i KT 2024/0375).",
+      "merknadEn": "158 of 447 shops. Number of shops 2025; 447 in total. Norli: 151 wholly owned and 54 locally owned shops (2025). The chains’ market shares are not public (redacted in KT 2024/0375)."
      },
      "konsern": "Gyldendal"
     },
@@ -319,9 +375,11 @@
      "andel": 0.04698,
      "kilde": {
       "tekst": "Bokhandlerforeningen, Årsmelding 2025, s. 8–9 (antall butikker per kjede)",
+      "tekstEn": "Bokhandlerforeningen (Norwegian Booksellers Association), Årsmelding 2025, pp. 8–9 (number of shops per chain)",
       "url": "https://bokhandlerforeningen.no/wp-content/uploads/Bokhandlerforeningens-arsmelding-2025.pdf",
       "dato": "2026-05",
-      "merknad": "21 av 447 butikker. Antall butikker 2025; totalt 447. Norli: 151 heleide og 54 lokalt eide butikker (2025). Kjedenes markedsandeler er ikke offentlige (sladdet i KT 2024/0375)."
+      "merknad": "21 av 447 butikker. Antall butikker 2025; totalt 447. Norli: 151 heleide og 54 lokalt eide butikker (2025). Kjedenes markedsandeler er ikke offentlige (sladdet i KT 2024/0375).",
+      "merknadEn": "21 of 447 shops. Number of shops 2025; 447 in total. Norli: 151 wholly owned and 54 locally owned shops (2025). The chains’ market shares are not public (redacted in KT 2024/0375)."
      }
     }
    ],
@@ -333,9 +391,11 @@
    "konkurranseform": "ukjent",
    "kilde": {
     "tekst": "Bokhandlerforeningen, Årsmelding 2025, s. 8–9 (antall butikker per kjede)",
+    "tekstEn": "Bokhandlerforeningen (Norwegian Booksellers Association), Årsmelding 2025, pp. 8–9 (number of shops per chain)",
     "url": "https://bokhandlerforeningen.no/wp-content/uploads/Bokhandlerforeningens-arsmelding-2025.pdf",
     "dato": "2026-05",
-    "merknad": "Antall butikker. Uobservert rest: Fri Bokhandel (34) og kjedefrie (29), selvstendig eide. Antall butikker 2025; totalt 447. Norli: 151 heleide og 54 lokalt eide butikker (2025). Kjedenes markedsandeler er ikke offentlige (sladdet i KT 2024/0375)."
+    "merknad": "Antall butikker. Uobservert rest: Fri Bokhandel (34) og kjedefrie (29), selvstendig eide. Antall butikker 2025; totalt 447. Norli: 151 heleide og 54 lokalt eide butikker (2025). Kjedenes markedsandeler er ikke offentlige (sladdet i KT 2024/0375).",
+    "merknadEn": "Number of shops. Unobserved residual: Fri Bokhandel (34) and independent shops outside the chains (29), independently owned. Number of shops 2025; 447 in total. Norli: 151 wholly owned and 54 locally owned shops (2025). The chains’ market shares are not public (redacted in KT 2024/0375)."
    }
   }
  ],
@@ -350,9 +410,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Konkurransetilsynet, sak 2021/0103, melding avsnitt 2 og 4",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), case 2021/0103, notification paras. 2 and 4",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2021/02/2021_0103-1-OFF-Gyldendal-Norsk-Forlag-AS-Forlagssentralen-ANS.pdf",
       "dato": "2021-02",
-      "merknad": "Sentraldistribusjon eies av Cappelen Damm; Gyldendal fikk enekontroll i Forlagssentralen, og Aschehoug kunne etter transaksjonen bruke SD i tillegg til eller i stedet for FS."
+      "merknad": "Sentraldistribusjon eies av Cappelen Damm; Gyldendal fikk enekontroll i Forlagssentralen, og Aschehoug kunne etter transaksjonen bruke SD i tillegg til eller i stedet for FS.",
+      "merknadEn": "Sentraldistribusjon is owned by Cappelen Damm; Gyldendal gained sole control of Forlagssentralen, and after the transaction Aschehoug could use SD in addition to or instead of FS."
      }
     },
     {
@@ -362,9 +424,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Konkurransetilsynet, sak 2021/0103, melding avsnitt 2 og 4",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), case 2021/0103, notification paras. 2 and 4",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2021/02/2021_0103-1-OFF-Gyldendal-Norsk-Forlag-AS-Forlagssentralen-ANS.pdf",
       "dato": "2021-02",
-      "merknad": "Sentraldistribusjon eies av Cappelen Damm; Gyldendal fikk enekontroll i Forlagssentralen, og Aschehoug kunne etter transaksjonen bruke SD i tillegg til eller i stedet for FS."
+      "merknad": "Sentraldistribusjon eies av Cappelen Damm; Gyldendal fikk enekontroll i Forlagssentralen, og Aschehoug kunne etter transaksjonen bruke SD i tillegg til eller i stedet for FS.",
+      "merknadEn": "Sentraldistribusjon is owned by Cappelen Damm; Gyldendal gained sole control of Forlagssentralen, and after the transaction Aschehoug could use SD in addition to or instead of FS."
      }
     },
     {
@@ -374,9 +438,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Konkurransetilsynet, sak 2021/0103, melding avsnitt 2 og 4",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), case 2021/0103, notification paras. 2 and 4",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2021/02/2021_0103-1-OFF-Gyldendal-Norsk-Forlag-AS-Forlagssentralen-ANS.pdf",
       "dato": "2021-02",
-      "merknad": "Sentraldistribusjon eies av Cappelen Damm; Gyldendal fikk enekontroll i Forlagssentralen, og Aschehoug kunne etter transaksjonen bruke SD i tillegg til eller i stedet for FS."
+      "merknad": "Sentraldistribusjon eies av Cappelen Damm; Gyldendal fikk enekontroll i Forlagssentralen, og Aschehoug kunne etter transaksjonen bruke SD i tillegg til eller i stedet for FS.",
+      "merknadEn": "Sentraldistribusjon is owned by Cappelen Damm; Gyldendal gained sole control of Forlagssentralen, and after the transaction Aschehoug could use SD in addition to or instead of FS."
      }
     },
     {
@@ -386,9 +452,11 @@
      "type": "eierbinding",
      "kilde": {
       "tekst": "Konkurransetilsynet, sak 2021/0103, melding avsnitt 2 og 4",
+      "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), case 2021/0103, notification paras. 2 and 4",
       "url": "https://konkurransetilsynet.no/wp-content/uploads/2021/02/2021_0103-1-OFF-Gyldendal-Norsk-Forlag-AS-Forlagssentralen-ANS.pdf",
       "dato": "2021-02",
-      "merknad": "Sentraldistribusjon eies av Cappelen Damm; Gyldendal fikk enekontroll i Forlagssentralen, og Aschehoug kunne etter transaksjonen bruke SD i tillegg til eller i stedet for FS."
+      "merknad": "Sentraldistribusjon eies av Cappelen Damm; Gyldendal fikk enekontroll i Forlagssentralen, og Aschehoug kunne etter transaksjonen bruke SD i tillegg til eller i stedet for FS.",
+      "merknadEn": "Sentraldistribusjon is owned by Cappelen Damm; Gyldendal gained sole control of Forlagssentralen, and after the transaction Aschehoug could use SD in addition to or instead of FS."
      }
     }
    ]
@@ -401,26 +469,31 @@
  "kilder": [
   {
    "tekst": "Den norske Forleggerforening, Bokmarkedet 2025 (Bransjestatistikk 2025)",
+   "tekstEn": "Den norske Forleggerforening (Norwegian Publishers Association), Bokmarkedet 2025 (Bransjestatistikk 2025)",
    "url": "https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf",
    "dato": "2026-06"
   },
   {
    "tekst": "Konkurransetilsynet, melding Gyldendal Norsk Forlag AS/Forlagssentralen ANS (sak 2021/0103)",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), notification Gyldendal Norsk Forlag AS/Forlagssentralen ANS (case 2021/0103)",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2021/02/2021_0103-1-OFF-Gyldendal-Norsk-Forlag-AS-Forlagssentralen-ANS.pdf",
    "dato": "2021-02"
   },
   {
    "tekst": "Konkurransetilsynet, melding Norli AS/Platekompaniet Holding AS (sak 2024/0375)",
+   "tekstEn": "Konkurransetilsynet, notification Norli AS/Platekompaniet Holding AS (case 2024/0375)",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2024/07/2024_0375-1-OFF-Norli-AS-Platekompaniet-Holding-AS.pdf",
    "dato": "2024-07"
   },
   {
    "tekst": "Bokhandlerforeningen, Årsmelding 2025",
+   "tekstEn": "Bokhandlerforeningen (Norwegian Booksellers Association), Årsmelding 2025 (annual report)",
    "url": "https://bokhandlerforeningen.no/wp-content/uploads/Bokhandlerforeningens-arsmelding-2025.pdf",
    "dato": "2026-05"
   },
   {
    "tekst": "NTB Kommunikasjon, pressemelding «Amediastiftelsen kjøper Aschehoug» (3. september 2026)",
+   "tekstEn": "NTB Kommunikasjon, press release “Amediastiftelsen kjøper Aschehoug” (3 September 2026)",
    "url": "https://kommunikasjon.ntb.no/pressemelding/19049712/amediastiftelsen-kjoper-aschehoug?lang=no",
    "dato": "2026-09-03"
   }
@@ -435,5 +508,16 @@
   "Konsern på bokhandelleddet: Norli eies 51 % av Aschehoug og 49 % av NorgesGruppen med felles kontroll (KT 2024/0375); konsern er satt til Aschehoug. Ark eies av Gyldendal ASA (KT 2021/0103, status 2021, antatt uendret).",
   "Konkurranseform ukjent på alle ledd: fastpris på nye bøker (bokloven) gjør pris til en svak konkurranseparameter.",
   "Målegrunnlagene er ulike på leddene (forlagsomsetning, anslått distribusjonsandel, antall butikker), så koblingene er en tilnærming."
+ ],
+ "antakelserEn": [
+  "Publisher stage: the total market (all book categories), measured in publisher revenue. The members’ shares are scaled by the member publishers’ share of the total market in estimated retail value, which assumes the same discount factor for members and others. All publisher shares are therefore marked as estimated. The rest (small members and publishers outside the association) is assumed to be distributed like the observed.",
+  "Groups according to the ownership table as of 31 Dec 2025, used for all years: Gyldendal ASA controls Forente Forlag (50.1%) and Megafon (60%), Aschehoug controls Forlaget Oktober (91%), Egmont owns Cappelen Damm, Story House Egmont and TV2 Skole. Fabel Lyd (50/50) is not in the table.",
+  "Distribution stage: Forlagssentralen (Gyldendal) and Sentraldistribusjon (Cappelen Damm/Egmont) are “roughly the same size” (KT 2021/0103). The shares are redacted; 40% each is set as a central estimate in the range 30%–45%, and the rest (20%) is one unobserved firm, mainly Vigmostad & Bjørke’s own distribution. The Publishers Association’s monthly statistics show revenue through Sentraldistribusjon, Forlagssentralen and Fagbokforlaget’s distribution centre, but the figures per centre are not published.",
+  "Access publisher → distribution: Egmont (Cappelen Damm) uses its own centre (Sentraldistribusjon) and Gyldendal its own (Forlagssentralen); the crossing links are closed (ownership tie, an assumption). Aschehoug and the other publishers are open to both (KT 2021/0103: Aschehoug can use SD).",
+  "Access distribution → bookshop: open. The centres sell their services freely, and the Book Act (bokloven) requires bookshops to obtain books that the publishers keep in stock.",
+  "Bookshop stage: measured in number of shops (measurement basis other), because the chains’ revenue is not public. Norli is counted with locally owned member shops (54 in 2025) that buy jointly with the chain. Online bookshops (Adlibris, Bokkilden) are members, but weighted as one shop each; grocery stores, book clubs, direct sales and private imports are not included.",
+  "Groups at the bookshop stage: Norli is 51% owned by Aschehoug and 49% by NorgesGruppen with joint control (KT 2024/0375); the group is set to Aschehoug. Ark is owned by Gyldendal ASA (KT 2021/0103, status 2021, assumed unchanged).",
+  "Form of competition unknown at all stages: fixed prices on new books (the Book Act) make price a weak competitive parameter.",
+  "The measurement bases differ between the stages (publisher revenue, estimated distribution share, number of shops), so the couplings are an approximation."
  ]
 }

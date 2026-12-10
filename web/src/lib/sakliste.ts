@@ -18,7 +18,7 @@ export const saktittel = (s: Oppforing, sprak: string): string => (sprak === 'en
 
 /** Teksten søket leter i: tittel (begge språk), myndighet, land, sakstype, marked og år. */
 export function soketekst(s: Oppforing, o: Ordbok): string {
-  return [s.tittel.nb, s.tittel.en, o.saker.myndighet[s.myndighet] ?? s.myndighet, o.saker.land[s.land] ?? s.land, s.land, o.saker.sakstype[s.sakstype], s.kjede?.navn, s.katalogkjede, String(s.aar)]
+  return [s.tittel.nb, s.tittel.en, o.saker.myndighet[s.myndighet] ?? s.myndighet, o.saker.land[s.land] ?? s.land, s.land, o.saker.sakstype[s.sakstype], s.kjede?.navn, s.kjede?.navnEn, s.katalogkjede, String(s.aar)]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();

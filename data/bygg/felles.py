@@ -26,14 +26,60 @@ RESTANTAKELSER = {"atomistisk", "en_aktor", "som_observert"}
 TILGANGSTYPER = {"eksklusiv_selgerkrav", "eksklusiv_kjoperkrav", "leveringsnekt", "eierbinding", "friksjon", "annet"}
 
 
-def kilde(tekst: str, url: str | None = None, dato: str | int | None = None, merknad: str | None = None) -> dict:
-    k: dict = {"tekst": tekst}
+# ---------------------------------------------------------------- to språk
+#
+# Datatekstene er på norsk med engelsk utgave i et parallelt felt med endelsen «En» (motor/src/modell.ts):
+# tekst/tekstEn, merknad/merknadEn, navn/navnEn, marked/markedEn, beskrivelse/beskrivelseEn og
+# antakelser/antakelserEn. I byggerne skrives en tospråklig tekst som paret (norsk, engelsk), rett ved
+# siden av hverandre. Egennavn og dokumenttitler står uoversatt også på engelsk.
+
+
+def _del(t):
+    """(nb, en) → (nb, en); en ren streng gir (t, None)."""
+    if isinstance(t, tuple):
+        return t
+    return t, None
+
+
+def to(**felt) -> dict:
+    """Tospråklige felt: to(navn=("Fartøy", "Vessel")) → {"navn": "Fartøy", "navnEn": "Vessel"}."""
+    ut: dict = {}
+    for navn, verdi in felt.items():
+        n, e = _del(verdi)
+        ut[navn] = n
+        if e is not None:
+            ut[navn + "En"] = e
+    return ut
+
+
+def antakelser(par: list) -> dict:
+    """Liste med (nb, en)-par → {"antakelser": [...], "antakelserEn": [...]}."""
+    return {"antakelser": [a for a, _ in par], "antakelserEn": [b for _, b in par]}
+
+
+def merknad(k: dict, m, foran: bool = True) -> dict:
+    """Kopi av kilden k med merknaden m (nb, en) lagt foran (eller i stedet for, med foran=False) k sin."""
+    n, e = _del(m)
+    ut = {key: v for key, v in k.items() if key not in ("merknad", "merknadEn")}
+    if foran and k.get("merknad"):
+        n = f"{n} {k['merknad']}"
+        if e is not None:
+            e = f"{e} {k.get('merknadEn', k['merknad'])}"
+    ut["merknad"] = n
+    if e is not None:
+        ut["merknadEn"] = e
+    return ut
+
+
+def kilde(tekst, url: str | None = None, dato: str | int | None = None, merknad=None) -> dict:
+    """Kilde med tekst og merknad, hver som streng eller (nb, en)-par."""
+    k: dict = to(tekst=tekst)
     if url:
         k["url"] = url
     if dato is not None:
         k["dato"] = str(dato)
     if merknad:
-        k["merknad"] = merknad
+        k.update(to(merknad=merknad))
     return k
 
 
@@ -51,12 +97,27 @@ def les_andelsanslag() -> list[dict]:
         return list(csv.DictReader(f, delimiter=";"))
 
 
-def rad_kilde(r: dict, merknad: str | None = None) -> dict:
+def rad_kilde(r: dict, merknad=None, en: dict[str, str] | None = None) -> dict:
+    """Kilde for en rad i andelsanslag.csv. `en` er en ordbok norsk → engelsk for tekstene i radene
+    (dokument, opprinnelig_kilde, merknad), lagt i kjedens modul; `merknad` kan være et (nb, en)-par."""
+    en = en or {}
+
+    def eng(x: str) -> str | None:
+        return en.get(x) if x else x
+
+    m_nb, m_en = _del(merknad) if merknad else ("", "")
     tekst = r["dokument"]
+    tekst_en = eng(tekst)
     if r.get("opprinnelig_kilde"):
         tekst += f" ({r['opprinnelig_kilde']})"
-    m = "; ".join(x for x in (r.get("merknad") or "", merknad or "") if x)
-    return kilde(tekst, r.get("url") or None, r.get("aar"), m or None)
+        o = eng(r["opprinnelig_kilde"])
+        tekst_en = f"{tekst_en} ({o})" if tekst_en is not None and o is not None else None
+    rm = r.get("merknad") or ""
+    m = "; ".join(x for x in (rm, m_nb) if x)
+    rm_en = eng(rm)
+    m_en = "; ".join(x for x in (rm_en, m_en) if x) if rm_en is not None and m_en is not None else None
+    return kilde((tekst, tekst_en) if tekst_en is not None else tekst, r.get("url") or None, r.get("aar"),
+                 None if not m else (m, m_en) if m_en is not None else m)
 
 
 def tall(verdi: str) -> float:
@@ -207,6 +268,11 @@ def nb(x: float, des: int = 3) -> str:
 def nb_pst(x: float, des: int = 1) -> str:
     """Andel som prosent med desimalkomma og mellomrom, f.eks. nb_pst(0.525) = '52,5 %'."""
     return f"{x * 100:.{des}f} %".replace(".", ",")
+
+
+def en_pst(x: float, des: int = 1) -> str:
+    """Andel som prosent på engelsk, f.eks. en_pst(0.525) = '52.5%'."""
+    return f"{x * 100:.{des}f}%"
 
 
 BRREG_NACE = RAW / "brreg_nace.json"

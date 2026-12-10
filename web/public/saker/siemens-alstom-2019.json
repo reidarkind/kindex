@@ -30,12 +30,15 @@
     "en": "Very high-speed EEA+CH 2008–2018: Alstom / Siemens / combined"
    },
    "verdi": "[50–60] / [10–20] / [70–80] %",
+   "verdiEn": "[50–60] / [10–20] / [70–80]%",
    "kilde": {
     "id": "K1",
     "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+    "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
     "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
     "dato": "2019-02-06",
-    "merknad": "tabell 3, betr. (165)"
+    "merknad": "tabell 3, betr. (165)",
+    "merknadEn": "table 3, recital (165)"
    }
   },
   {
@@ -44,12 +47,15 @@
     "en": "Very high-speed 2013–2018: Alstom / Siemens / combined"
    },
    "verdi": "[70–80] / [5–10] / [80–90] %",
+   "verdiEn": "[70–80] / [5–10] / [80–90]%",
    "kilde": {
     "id": "K1",
     "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+    "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
     "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
     "dato": "2019-02-06",
-    "merknad": "tabell 4, betr. (187)"
+    "merknad": "tabell 4, betr. (187)",
+    "merknadEn": "table 4, recital (187)"
    }
   },
   {
@@ -58,12 +64,15 @@
     "en": "Post-merger HHI and ΔHHI"
    },
    "verdi": "«betydelig høyere enn 2 000»; Δ «langt over 250» (tall sladdet)",
+   "verdiEn": "“significantly higher than 2,000”; Δ “well above 250” (figures redacted)",
    "kilde": {
     "id": "K1",
     "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+    "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
     "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
     "dato": "2019-02-06",
-    "merknad": "betr. (166)"
+    "merknad": "betr. (166)",
+    "merknadEn": "recital (166)"
    }
   },
   {
@@ -72,24 +81,30 @@
     "en": "ETCS on-board units EEA 2008–2018: Alstom / Siemens"
    },
    "verdi": "[50–60] / [10–20] %",
+   "verdiEn": "[50–60] / [10–20]%",
    "kilde": {
     "id": "K1",
     "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+    "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
     "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
     "dato": "2019-02-06",
-    "merknad": "tabell 28, betr. (847)"
+    "merknad": "tabell 28, betr. (847)",
+    "merknadEn": "table 28, recital (847)"
    }
   }
  ],
  "kjede": {
   "id": "hoyhastighetstog-2018",
   "navn": "Svært høyhastighetstog, EØS og Sveits, 2008–2018",
+  "navnEn": "Very high-speed trains, EEA and Switzerland, 2008–2018",
   "aar": 2018,
   "ledd": [
    {
     "id": "tog",
     "navn": "Svært høyhastighetstog",
+    "navnEn": "Very high-speed trains",
     "marked": "Svært høyhastighetstog (≥ 300 km/t), EØS og Sveits",
+    "markedEn": "Very high-speed trains (≥ 300 km/h), EEA and Switzerland",
     "aktorer": [
      {
       "id": "alstom",
@@ -99,9 +114,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+       "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
        "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
        "dato": "2019-02-06",
-       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). Midtpunkt av [50–60] %."
+       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). Midtpunkt av [50–60] %.",
+       "merknadEn": "Table 3, recital (165): order intake 2008–2018 by value, EEA and Switzerland, very high-speed trains (≥ 300 km/h). Midpoint of [50–60]%."
       }
      },
      {
@@ -112,9 +129,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+       "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
        "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
        "dato": "2019-02-06",
-       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). Midtpunkt av [10–20] %."
+       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). Midtpunkt av [10–20] %.",
+       "merknadEn": "Table 3, recital (165): order intake 2008–2018 by value, EEA and Switzerland, very high-speed trains (≥ 300 km/h). Midpoint of [10–20]%."
       }
      },
      {
@@ -125,9 +144,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+       "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
        "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
        "dato": "2019-02-06",
-       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). [10–20] %. Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %)."
+       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). [10–20] %. Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %).",
+       "merknadEn": "Table 3, recital (165): order intake 2008–2018 by value, EEA and Switzerland, very high-speed trains (≥ 300 km/h). [10–20]%. Estimate: midpoint of the range scaled by 0.8 so that the total is 100% when the parties are kept at the midpoints (55 + 15 = 70%, the lower end of the combined range [70–80]%)."
       }
      },
      {
@@ -138,9 +159,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+       "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
        "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
        "dato": "2019-02-06",
-       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). [5–10] %. Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %)."
+       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). [5–10] %. Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %).",
+       "merknadEn": "Table 3, recital (165): order intake 2008–2018 by value, EEA and Switzerland, very high-speed trains (≥ 300 km/h). [5–10]%. Estimate: midpoint of the range scaled by 0.8 so that the total is 100% when the parties are kept at the midpoints (55 + 15 = 70%, the lower end of the combined range [70–80]%)."
       }
      },
      {
@@ -151,9 +174,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+       "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
        "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
        "dato": "2019-02-06",
-       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). [5–10] %. Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %)."
+       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). [5–10] %. Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %).",
+       "merknadEn": "Table 3, recital (165): order intake 2008–2018 by value, EEA and Switzerland, very high-speed trains (≥ 300 km/h). [5–10]%. Estimate: midpoint of the range scaled by 0.8 so that the total is 100% when the parties are kept at the midpoints (55 + 15 = 70%, the lower end of the combined range [70–80]%)."
       }
      },
      {
@@ -164,9 +189,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+       "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
        "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
        "dato": "2019-02-06",
-       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). [0–5] %. Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %)."
+       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). [0–5] %. Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %).",
+       "merknadEn": "Table 3, recital (165): order intake 2008–2018 by value, EEA and Switzerland, very high-speed trains (≥ 300 km/h). [0–5]%. Estimate: midpoint of the range scaled by 0.8 so that the total is 100% when the parties are kept at the midpoints (55 + 15 = 70%, the lower end of the combined range [70–80]%)."
       }
      },
      {
@@ -177,9 +204,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+       "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
        "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
        "dato": "2019-02-06",
-       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). [0–5] %. Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %)."
+       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). [0–5] %. Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %).",
+       "merknadEn": "Table 3, recital (165): order intake 2008–2018 by value, EEA and Switzerland, very high-speed trains (≥ 300 km/h). [0–5]%. Estimate: midpoint of the range scaled by 0.8 so that the total is 100% when the parties are kept at the midpoints (55 + 15 = 70%, the lower end of the combined range [70–80]%)."
       }
      },
      {
@@ -190,9 +219,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+       "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
        "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
        "dato": "2019-02-06",
-       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). [0–5] %. Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %)."
+       "merknad": "Tabell 3, betr. (165): ordreinngang 2008–2018 i verdi, EØS og Sveits, svært høyhastighetstog (≥ 300 km/t). [0–5] %. Anslag: intervallmidtpunkt skalert med 0,8 slik at summen blir 100 % når partene holdes på midtpunktene (55 + 15 = 70 %, nedre ende av det samlede intervallet [70–80] %).",
+       "merknadEn": "Table 3, recital (165): order intake 2008–2018 by value, EEA and Switzerland, very high-speed trains (≥ 300 km/h). [0–5]%. Estimate: midpoint of the range scaled by 0.8 so that the total is 100% when the parties are kept at the midpoints (55 + 15 = 70%, the lower end of the combined range [70–80]%)."
       }
      }
     ],
@@ -212,9 +243,11 @@
     "kilde": {
      "id": "K1",
      "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+     "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
      "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
      "dato": "2019-02-06",
-     "merknad": "tabell 3"
+     "merknad": "tabell 3",
+     "merknadEn": "table 3"
     }
    }
   ],
@@ -265,18 +298,21 @@
    {
     "id": "K3",
     "tekst": "Europakommisjonen, pressemelding IP/20/1437 «Mergers: Commission clears acquisition of Bombardier by Alstom, subject to conditions» (M.9779)",
+    "tekstEn": "European Commission, press release IP/20/1437 “Mergers: Commission clears acquisition of Bombardier by Alstom, subject to conditions” (M.9779)",
     "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_20_1437/IP_20_1437_EN.pdf",
     "dato": "2020-07-31"
    },
    {
     "id": "K4",
     "tekst": "Railway Gazette, «Hitachi Rail’s acquisition of Thales GTS approved» (M.10507)",
+    "tekstEn": "Railway Gazette, “Hitachi Rail’s acquisition of Thales GTS approved” (M.10507)",
     "url": "https://railwaygazette.com/business/hitachi-rails-acquisition-of-thales-gts-approved/65230.article",
     "dato": "2023-10-30"
    },
    {
     "id": "K5",
     "tekst": "Europakommisjonen, STATEMENT/24/1729 «Statement by Commissioner Breton on withdrawal by CRRC Qingdao Sifang Locomotive Co., Ltd. from public procurement following the Commission's opening of an investigation under the Foreign Subsidies Regulation»",
+    "tekstEn": "European Commission, STATEMENT/24/1729 “Statement by Commissioner Breton on withdrawal by CRRC Qingdao Sifang Locomotive Co., Ltd. from public procurement following the Commission's opening of an investigation under the Foreign Subsidies Regulation”",
     "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_24_1729/STATEMENT_24_1729_EN.pdf",
     "dato": "2024-03-26"
    }
@@ -316,30 +352,35 @@
   {
    "id": "K1",
    "tekst": "Europakommisjonen, vedtak i sak M.8677 Siemens / Alstom (forbud), 6. februar 2019",
+   "tekstEn": "European Commission, decision in case M.8677 Siemens / Alstom (prohibition), 6 February 2019",
    "url": "https://ec.europa.eu/competition/mergers/cases1/20219/m8677_9376_7.pdf",
    "dato": "2019-02-06"
   },
   {
    "id": "K2",
    "tekst": "Europakommisjonen, pressemelding IP/19/881 «Mergers: Commission prohibits Siemens’ proposed acquisition of Alstom»",
+   "tekstEn": "European Commission, press release IP/19/881 “Mergers: Commission prohibits Siemens’ proposed acquisition of Alstom”",
    "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_19_881/IP_19_881_EN.pdf",
    "dato": "2019-02-06"
   },
   {
    "id": "K3",
    "tekst": "Europakommisjonen, pressemelding IP/20/1437 «Mergers: Commission clears acquisition of Bombardier by Alstom, subject to conditions» (M.9779)",
+   "tekstEn": "European Commission, press release IP/20/1437 “Mergers: Commission clears acquisition of Bombardier by Alstom, subject to conditions” (M.9779)",
    "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_20_1437/IP_20_1437_EN.pdf",
    "dato": "2020-07-31"
   },
   {
    "id": "K4",
    "tekst": "Railway Gazette, «Hitachi Rail’s acquisition of Thales GTS approved» (M.10507)",
+   "tekstEn": "Railway Gazette, “Hitachi Rail’s acquisition of Thales GTS approved” (M.10507)",
    "url": "https://railwaygazette.com/business/hitachi-rails-acquisition-of-thales-gts-approved/65230.article",
    "dato": "2023-10-30"
   },
   {
    "id": "K5",
    "tekst": "Europakommisjonen, STATEMENT/24/1729 «Statement by Commissioner Breton on withdrawal by CRRC Qingdao Sifang Locomotive Co., Ltd. from public procurement following the Commission's opening of an investigation under the Foreign Subsidies Regulation»",
+   "tekstEn": "European Commission, STATEMENT/24/1729 “Statement by Commissioner Breton on withdrawal by CRRC Qingdao Sifang Locomotive Co., Ltd. from public procurement following the Commission's opening of an investigation under the Foreign Subsidies Regulation”",
    "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_24_1729/STATEMENT_24_1729_EN.pdf",
    "dato": "2024-03-26"
   }
@@ -349,6 +390,12 @@
   "Andelene er ordreinngang over ti år, ikke salg i ett år; markedet er et anbudsmarked med få, store kontrakter.",
   "Partene står på midtpunktene; rivalene er skalert ned slik at summen blir 100 %.",
   "Logit med ε 2–4 og utenforandel 2–30 %; i et anbudsmarked er dette en grov tilnærming."
+ ],
+ "antakelserEn": [
+  "One market: very high-speed trains. Signalling systems are not modelled.",
+  "The shares are order intake over ten years, not sales in one year; the market is a tender market with few, large contracts.",
+  "The parties are at the midpoints; the rivals are scaled down so that the total is 100%.",
+  "Logit with ε 2–4 and outside share 2–30%; in a tender market this is a rough approximation."
  ],
  "datakvalitet": {
   "nb": "Alle andeler er intervaller i den offentlige versjonen [K1]. Midtpunktene summerer til 107,5 %, så rivalene er skalert ned; partenes samlede andel (70 %) ligger i nedre ende av Kommisjonens intervall [K1].",

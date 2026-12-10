@@ -12,15 +12,26 @@ export type Malegrunnlag = 'volum' | 'omsetning' | 'abonnement' | 'trafikk' | 'a
 /** Antakelse om den uobserverte resten når dekningsgraden er under 1. */
 export type Restantakelse = 'atomistisk' | 'en_aktor' | 'som_observert';
 
+/*
+ * Språk i datatekstene: hvert tekstfelt er norsk, og kan ha en engelsk utgave i et parallelt felt
+ * med endelsen «En» (tekstEn, merknadEn, navnEn, markedEn, beskrivelseEn, antakelserEn). Feltene er
+ * valgfrie, så data med bare norsk (eller bare ett språk) er gyldige. Motoren leser dem aldri;
+ * webflaten velger engelsk når den finnes og faller ellers tilbake på norsk (web/src/lib/sprakdata.ts).
+ * Egennavn (selskaper, dokumenttitler, institusjoner) står uoversatt også i de engelske feltene.
+ */
+
 /** Hvor et tall kommer fra. Alle inndatatall skal kunne spores. */
 export interface Kilde {
   /** Kort id for henvisning i tekst, f.eks. «K3». Tekster viser til kilden med [K3]. */
   id?: string;
   tekst: string;
+  /** Engelsk utgave av `tekst` (dokumenttitler står uoversatt). */
+  tekstEn?: string;
   url?: string;
   /** ISO-dato (YYYY-MM-DD) eller år. */
   dato?: string;
   merknad?: string;
+  merknadEn?: string;
 }
 
 /** En enhet med felles kontroll (konsern) på ett ledd. */
@@ -28,6 +39,8 @@ export interface Aktor {
   /** Unik innenfor leddet. */
   id: string;
   navn: string;
+  /** Engelsk navn, bare for beskrivende navn (f.eks. «Øvrige kjøpere»); egennavn står uoversatt. */
+  navnEn?: string;
   /** Andel av leddet, 0–1. Alle aktører i et ledd har oppgitt andel; uobservert rest uttrykkes med dekningsgrad < 1. */
   andel: number;
   /** Sann for importaktøren (én per ledd). */
@@ -59,8 +72,10 @@ export interface Parameterspenn {
 export interface Ledd {
   id: string;
   navn: string;
+  navnEn?: string;
   /** Avgrensning av det relevante markedet, i fritekst. */
   marked?: string;
+  markedEn?: string;
   aktorer: Aktor[];
   malegrunnlag: Malegrunnlag;
   /** Summen av andelene til aktørene; utledes hvis den mangler. */
@@ -172,7 +187,8 @@ export type Scenariosteg =
       type: 'oppsplitting';
       ledd: string;
       aktor: string;
-      nye: { id: string; navn: string; andel: number }[];
+      /** `navnEn`: engelsk navn til visning; motoren bruker `navn`. */
+      nye: { id: string; navn: string; navnEn?: string; andel: number }[];
       t?: number;
       tilgang?: 'arv' | 'apen';
     };
@@ -181,7 +197,9 @@ export type Scenariosteg =
 export interface Kjede {
   id: string;
   navn: string;
+  navnEn?: string;
   beskrivelse?: string;
+  beskrivelseEn?: string;
   /** Året tallene gjelder. */
   aar: number;
   ledd: Ledd[];
@@ -190,6 +208,8 @@ export interface Kjede {
   kilder?: Kilde[];
   /** Antakelser gjort ved modelleringen, i fritekst. */
   antakelser?: string[];
+  /** Engelsk utgave av `antakelser`, element for element. */
+  antakelserEn?: string[];
   /** Stegene som er lagt på av scenariofunksjonene, i rekkefølge. Mangler for observerte kjeder. */
   scenario?: Scenariosteg[];
 }
@@ -203,7 +223,7 @@ export interface Katalogkjede {
   navnEn?: string;
   beskrivelseEn?: string;
   /** Hendelser å teste mot, f.eks. fusjoner. */
-  hendelser?: { aar: number; tekst: string; kilde?: Kilde }[];
+  hendelser?: { aar: number; tekst: string; tekstEn?: string; kilde?: Kilde }[];
   /** År → filnavn relativt til katalogmappen. */
   aar: { aar: number; fil: string }[];
 }
@@ -295,7 +315,7 @@ export interface Sak {
   /** Myndighetens vurdering og begrunnelse, med egne tall der de finnes (HHI, andeler). */
   vurdering: Tospraklig;
   /** Tallene myndigheten selv oppga, for sammenligning med Kindex. */
-  myndighetensTall?: { navn: Tospraklig; verdi: string; kilde?: Kilde }[];
+  myndighetensTall?: { navn: Tospraklig; verdi: string; verdiEn?: string; kilde?: Kilde }[];
   /** Markedet før saken. */
   kjede: Kjede;
   /** Scenarier lagt på kjeden, typisk «meldt transaksjon» og «vedtaket med tiltak». */
@@ -350,6 +370,8 @@ export interface Sak {
    */
   kilder: Kilde[];
   antakelser?: string[];
+  /** Engelsk utgave av `antakelser`, element for element. */
+  antakelserEn?: string[];
   /** Merknad om hvor sikre tallene er (f.eks. sladdede andeler som er anslått). */
   datakvalitet?: Tospraklig;
 }
@@ -357,6 +379,7 @@ export interface Sak {
 /** Kort oppsummering av en kjede, uten analyse: det katalogkortet trenger. */
 export interface Kjedekort {
   navn: string;
+  navnEn?: string;
   /** Antall ledd. */
   ledd: number;
   /** Antall navngitte aktører over alle ledd. */

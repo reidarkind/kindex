@@ -30,12 +30,15 @@
     "en": "Shares summer 1998 (Nielsen): Thomson / Thomas Cook / Airtours / First Choice"
    },
    "verdi": "30,7 / 20,4 / 19,4 / 15,0 %",
+   "verdiEn": "30.7 / 20.4 / 19.4 / 15.0%",
    "kilde": {
     "id": "K1",
     "tekst": "Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)",
+    "tekstEn": "European Commission, case IV/M.1524 Airtours/First Choice, decision under Article 8(3)",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf",
     "dato": "1999-09-22",
-    "merknad": "tabell 1, avsn. 72"
+    "merknad": "tabell 1, avsn. 72",
+    "merknadEn": "table 1, para. 72"
    }
   },
   {
@@ -44,24 +47,30 @@
     "en": "Top three before / after; HHI before / after"
    },
    "verdi": "ca. 70 / 83 %; ca. 1 700 / over 2 150",
+   "verdiEn": "about 70 / 83%; about 1,700 / over 2,150",
    "kilde": {
     "id": "K1",
     "tekst": "Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)",
+    "tekstEn": "European Commission, case IV/M.1524 Airtours/First Choice, decision under Article 8(3)",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf",
     "dato": "1999-09-22",
-    "merknad": "avsn. 139"
+    "merknad": "avsn. 139",
+    "merknadEn": "para. 139"
    }
   }
  ],
  "kjede": {
   "id": "pakkereiser-uk-1998",
   "navn": "Pakkereiser Storbritannia 1998",
+  "navnEn": "Package holidays United Kingdom 1998",
   "aar": 1998,
   "ledd": [
    {
     "id": "turoperatorer",
     "navn": "Turoperatører",
+    "navnEn": "Tour operators",
     "marked": "Pakkereiser til kortreisemål i utlandet, Storbritannia",
+    "markedEn": "Package holidays to short-haul destinations abroad, United Kingdom",
     "aktorer": [
      {
       "id": "thomson",
@@ -70,9 +79,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)",
+       "tekstEn": "European Commission, case IV/M.1524 Airtours/First Choice, decision under Article 8(3)",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf",
        "dato": "1999-09-22",
-       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998."
+       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998.",
+       "merknadEn": "Table 1 (para. 72): AC Nielsen, “short haul beach”, volume, summer 1998."
       }
      },
      {
@@ -82,9 +93,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)",
+       "tekstEn": "European Commission, case IV/M.1524 Airtours/First Choice, decision under Article 8(3)",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf",
        "dato": "1999-09-22",
-       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998."
+       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998.",
+       "merknadEn": "Table 1 (para. 72): AC Nielsen, “short haul beach”, volume, summer 1998."
       }
      },
      {
@@ -94,9 +107,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)",
+       "tekstEn": "European Commission, case IV/M.1524 Airtours/First Choice, decision under Article 8(3)",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf",
        "dato": "1999-09-22",
-       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998."
+       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998.",
+       "merknadEn": "Table 1 (para. 72): AC Nielsen, “short haul beach”, volume, summer 1998."
       }
      },
      {
@@ -106,9 +121,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)",
+       "tekstEn": "European Commission, case IV/M.1524 Airtours/First Choice, decision under Article 8(3)",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf",
        "dato": "1999-09-22",
-       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998."
+       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998.",
+       "merknadEn": "Table 1 (para. 72): AC Nielsen, “short haul beach”, volume, summer 1998."
       }
      },
      {
@@ -118,9 +135,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)",
+       "tekstEn": "European Commission, case IV/M.1524 Airtours/First Choice, decision under Article 8(3)",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf",
        "dato": "1999-09-22",
-       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998."
+       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998.",
+       "merknadEn": "Table 1 (para. 72): AC Nielsen, “short haul beach”, volume, summer 1998."
       }
      },
      {
@@ -130,9 +149,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)",
+       "tekstEn": "European Commission, case IV/M.1524 Airtours/First Choice, decision under Article 8(3)",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf",
        "dato": "1999-09-22",
-       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998."
+       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998.",
+       "merknadEn": "Table 1 (para. 72): AC Nielsen, “short haul beach”, volume, summer 1998."
       }
      },
      {
@@ -142,9 +163,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)",
+       "tekstEn": "European Commission, case IV/M.1524 Airtours/First Choice, decision under Article 8(3)",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf",
        "dato": "1999-09-22",
-       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998."
+       "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998.",
+       "merknadEn": "Table 1 (para. 72): AC Nielsen, “short haul beach”, volume, summer 1998."
       }
      }
     ],
@@ -167,9 +190,11 @@
     "kilde": {
      "id": "K1",
      "tekst": "Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)",
+     "tekstEn": "European Commission, case IV/M.1524 Airtours/First Choice, decision under Article 8(3)",
      "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf",
      "dato": "1999-09-22",
-     "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998."
+     "merknad": "Tabell 1 (avsn. 72): AC Nielsen, «short haul beach», volum, sommeren 1998.",
+     "merknadEn": "Table 1 (para. 72): AC Nielsen, “short haul beach”, volume, summer 1998."
     }
    }
   ],
@@ -220,24 +245,28 @@
    {
     "id": "K2",
     "tekst": "EF-domstolen, pressemelding 50/02: Rettens dom i sak T-342/99 Airtours mot Kommisjonen",
+    "tekstEn": "Court of Justice of the European Communities, press release 50/02: judgment of the Court of First Instance in case T-342/99 Airtours v Commission",
     "url": "https://curia.europa.eu/en/actu/communiques/cp02/aff/cp0250en.htm",
     "dato": "2002-06-06"
    },
    {
     "id": "K3",
     "tekst": "Europakommisjonen, sak COMP/M.4600 TUI/First Choice, vedtak etter artikkel 6(1)(b) med tilsagn etter artikkel 6(2)",
+    "tekstEn": "European Commission, case COMP/M.4600 TUI/First Choice, decision under Article 6(1)(b) with commitments under Article 6(2)",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4600_20070604_20212_en.pdf",
     "dato": "2007-06-04"
    },
    {
     "id": "K4",
     "tekst": "Europakommisjonen, sak COMP/M.4601 KarstadtQuelle/MyTravel, vedtak etter artikkel 6(1)(b)",
+    "tekstEn": "European Commission, case COMP/M.4601 KarstadtQuelle/MyTravel, decision under Article 6(1)(b)",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4601_20070504_20310_en.pdf",
     "dato": "2007-05-04"
    },
    {
     "id": "K5",
     "tekst": "Financial Services Authority, Final Notice til MyTravel Group plc",
+    "tekstEn": "Financial Services Authority, Final Notice to MyTravel Group plc",
     "url": "https://www.fca.org.uk/publication/final-notices/mytravel_14jul05.pdf",
     "dato": "2005-07-14"
    }
@@ -290,37 +319,47 @@
    "id": "K1",
    "tekst": "Europakommisjonen, sak IV/M.1524 Airtours/First Choice, vedtak etter artikkel 8(3)",
    "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m1524_en.pdf",
-   "dato": "1999-09-22"
+   "dato": "1999-09-22",
+   "tekstEn": "European Commission, case IV/M.1524 Airtours/First Choice, decision under Article 8(3)"
   },
   {
    "id": "K2",
    "tekst": "EF-domstolen, pressemelding 50/02: Rettens dom i sak T-342/99 Airtours mot Kommisjonen",
    "url": "https://curia.europa.eu/en/actu/communiques/cp02/aff/cp0250en.htm",
-   "dato": "2002-06-06"
+   "dato": "2002-06-06",
+   "tekstEn": "Court of Justice of the European Communities, press release 50/02: judgment of the Court of First Instance in case T-342/99 Airtours v Commission"
   },
   {
    "id": "K3",
    "tekst": "Europakommisjonen, sak COMP/M.4600 TUI/First Choice, vedtak etter artikkel 6(1)(b) med tilsagn etter artikkel 6(2)",
    "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4600_20070604_20212_en.pdf",
-   "dato": "2007-06-04"
+   "dato": "2007-06-04",
+   "tekstEn": "European Commission, case COMP/M.4600 TUI/First Choice, decision under Article 6(1)(b) with commitments under Article 6(2)"
   },
   {
    "id": "K4",
    "tekst": "Europakommisjonen, sak COMP/M.4601 KarstadtQuelle/MyTravel, vedtak etter artikkel 6(1)(b)",
    "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4601_20070504_20310_en.pdf",
-   "dato": "2007-05-04"
+   "dato": "2007-05-04",
+   "tekstEn": "European Commission, case COMP/M.4601 KarstadtQuelle/MyTravel, decision under Article 6(1)(b)"
   },
   {
    "id": "K5",
    "tekst": "Financial Services Authority, Final Notice til MyTravel Group plc",
    "url": "https://www.fca.org.uk/publication/final-notices/mytravel_14jul05.pdf",
-   "dato": "2005-07-14"
+   "dato": "2005-07-14",
+   "tekstEn": "Financial Services Authority, Final Notice to MyTravel Group plc"
   }
  ],
  "antakelser": [
   "Kortreiser fra Storbritannia, Nielsens tall for sommeren 1998; Kommisjonens egne anslag i avsn. 72 er litt annerledes (Airtours 21 %, First Choice 11 %).",
   "Resten (8,2 %) er små turoperatører, høyst 200 i alt.",
   "Logit med ε 2–4 og utenforandel 2–30 %. Simuleringen er ensidig; samordnede virkninger, som saken gjaldt, er ikke modellert."
+ ],
+ "antakelserEn": [
+  "Short-haul holidays from the United Kingdom, Nielsen’s figures for summer 1998; the Commission’s own estimates in para. 72 are slightly different (Airtours 21%, First Choice 11%).",
+  "The rest (8.2%) is small tour operators, at most 200 in all.",
+  "Logit with ε 2–4 and outside share 2–30%. The simulation is unilateral; coordinated effects, which the case was about, are not modelled."
  ],
  "datakvalitet": {
   "nb": "Andelene er Nielsens volumtall for sommeren 1998, gjengitt i vedtaket [K1]. Pressemeldingen om dommen gir litt andre tall for de tre største (68 % til 79 %) [K2].",

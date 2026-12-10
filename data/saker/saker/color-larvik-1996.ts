@@ -1,12 +1,19 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Steen, F. og Sørgard, L., «An Acquisition in the Nordic Ferry Market: Rivalry or Coordination on Capacity?», SNF Working Paper 72/00 (skannet)', url: 'https://snf.no/media/dn2h3ek5/a72_00.pdf', dato: '2000-12' },
-  K2: { tekst: 'Mathiesen, L. og Sørgard, L., «Simulating the Effects of an Acquisition in the Ferry Market», SNF-rapport 36/00 (skannet)', url: 'https://snf.no/media/ycel02cz/r36_00.pdf', dato: '2000-09' },
+  K1: { tekst: 'Steen, F. og Sørgard, L., «An Acquisition in the Nordic Ferry Market: Rivalry or Coordination on Capacity?», SNF Working Paper 72/00 (skannet)', url: 'https://snf.no/media/dn2h3ek5/a72_00.pdf', dato: '2000-12', tekstEn: 'Steen, F. and Sørgard, L., “An Acquisition in the Nordic Ferry Market: Rivalry or Coordination on Capacity?”, SNF Working Paper 72/00 (scanned)' },
+  K2: { tekst: 'Mathiesen, L. og Sørgard, L., «Simulating the Effects of an Acquisition in the Ferry Market», SNF-rapport 36/00 (skannet)', url: 'https://snf.no/media/ycel02cz/r36_00.pdf', dato: '2000-09', tekstEn: 'Mathiesen, L. and Sørgard, L., “Simulating the Effects of an Acquisition in the Ferry Market”, SNF report 36/00 (scanned)' },
 });
 
-const t1 = (merknad: string) => ref(K.K2, `Tabell 1 s. 5 (også K1 tabell 1 s. 3): andel av passasjerene sommeren 1996.${merknad ? ` ${merknad}` : ''}`);
+const t1 = (nb: string, en: string) =>
+  ref(
+    K.K2,
+    to(
+      `Tabell 1 s. 5 (også K1 tabell 1 s. 3): andel av passasjerene sommeren 1996.${nb ? ` ${nb}` : ''}`,
+      `Table 1 p. 5 (also K1 table 1 p. 3): share of passengers summer 1996.${en ? ` ${en}` : ''}`,
+    ),
+  );
 
 export const sak: Sak = {
   id: 'color-larvik-1996',
@@ -29,31 +36,34 @@ export const sak: Sak = {
     'The authority’s reasoning has not been found; the sources say only that it investigated the acquisition and chose to permit it [K2]. Before the acquisition both Color Line and Larvik Scandi Line had announced new routes and more capacity straight into each other’s markets: Color Line was to open Langesund–Hirtshals on 21 October 1996, and Larvik Scandi Line threatened a fast ferry from Kristiansand [K1, K2]. After the acquisition Langesund–Hirtshals was cancelled, one week before opening [K2]. No two lines sailed between the same ports, so the lines were differentiated [K2].',
   ),
   myndighetensTall: [
-    { navn: to('Color Lines andel før og etter (Mathiesen og Sørgard)', 'Color Line’s share before and after (Mathiesen and Sørgard)'), verdi: '0,40 → 0,64', kilde: ref(K.K2, 's. 7') },
-    { navn: to('Color Lines andel før og etter (Steen og Sørgard)', 'Color Line’s share before and after (Steen and Sørgard)'), verdi: '40 % → 76 %', kilde: ref(K.K1, 's. 4') },
+    { navn: to('Color Lines andel før og etter (Mathiesen og Sørgard)', 'Color Line’s share before and after (Mathiesen and Sørgard)'), verdi: '0,40 → 0,64', verdiEn: '0.40 → 0.64', kilde: ref(K.K2, to('s. 7', 'p. 7')) },
+    { navn: to('Color Lines andel før og etter (Steen og Sørgard)', 'Color Line’s share before and after (Steen and Sørgard)'), verdi: '40 % → 76 %', verdiEn: '40% → 76%', kilde: ref(K.K1, to('s. 4', 'p. 4')) },
   ],
   kjede: {
     id: 'ferje-sor-ost-1996',
     navn: 'Ferjer fra Sør- og Østlandet 1996',
+    navnEn: 'Ferries from Southern and Eastern Norway 1996',
     aar: 1996,
     ledd: [
       {
         id: 'ferje',
         navn: 'Ferjeselskaper',
+        navnEn: 'Ferry companies',
         marked: 'Ferjeruter fra Sør- og Østlandet til Danmark, Tyskland og Sverige, sommeren 1996',
+        markedEn: 'Ferry routes from Southern and Eastern Norway to Denmark, Germany and Sweden, summer 1996',
         aktorer: [
-          { id: 'color', navn: 'Color Line (Oslo–Kiel, Oslo–Hirtshals, Kristiansand–Hirtshals)', andel: 0.4, kilde: t1('0,09 + 0,09 + 0,22.') },
-          { id: 'larvik', navn: 'Larvik Line (Larvik–Frederikshavn–Moss)', andel: 0.24, kilde: t1('') },
-          { id: 'scandi', navn: 'Scandi Line (Sandefjord–Strømstad)', andel: 0.12, kilde: t1('') },
-          { id: 'dfds', navn: 'DFDS (Oslo–København)', andel: 0.13, kilde: t1('') },
-          { id: 'stena', navn: 'Stena Line (Oslo–Frederikshavn)', andel: 0.11, kilde: t1('') },
+          { id: 'color', navn: 'Color Line (Oslo–Kiel, Oslo–Hirtshals, Kristiansand–Hirtshals)', andel: 0.4, kilde: t1('0,09 + 0,09 + 0,22.', '0.09 + 0.09 + 0.22.') },
+          { id: 'larvik', navn: 'Larvik Line (Larvik–Frederikshavn–Moss)', andel: 0.24, kilde: t1('', '') },
+          { id: 'scandi', navn: 'Scandi Line (Sandefjord–Strømstad)', andel: 0.12, kilde: t1('', '') },
+          { id: 'dfds', navn: 'DFDS (Oslo–København)', andel: 0.13, kilde: t1('', '') },
+          { id: 'stena', navn: 'Stena Line (Oslo–Frederikshavn)', andel: 0.11, kilde: t1('', '') },
         ],
         malegrunnlag: 'trafikk',
         dekningsgrad: 1,
         konkurranseform: 'logit',
         parameter: LOGIT_EPS,
         utenforandel: S0_STANDARD,
-        kilde: ref(K.K2, 's. 4–5: linjene fra Sørøst-Norge; svenske linjer til Danmark holdes utenfor.'),
+        kilde: ref(K.K2, to('s. 4–5: linjene fra Sørøst-Norge; svenske linjer til Danmark holdes utenfor.', 'pp. 4–5: the lines from south-eastern Norway; Swedish lines to Denmark are left out.')),
       },
     ],
     leddpar: [],
@@ -89,7 +99,7 @@ export const sak: Sak = {
       'Steen og Sørgard testet med data for kapasitet og passasjerer om oppkjøpet endret markedet [K1]. De fant noe økonometrisk støtte for at partene solgte mindre etter oppkjøpet, mens beskrivende tall tydet på at de andre selskapene solgte mer, men uten sterk økonometrisk støtte; konklusjonen var at oppkjøpet ikke hadde signifikant effekt på salg eller kapasitetsutnytting, og at resultatene var for svake til å si noe om konkurranseformen [K1]. Rutestrukturen fra høsten 1996 var uendret sommeren 2000 [K1]. Mathiesen og Sørgard simulerte prisvirkningen: mot status quo ga oppkjøpet 3–5 % høyere snittpris i hele markedet og 5–7 % på Nord-Jylland; mot en kapasitetskrig, som begge selskapene hadde varslet, ble prisen om lag 20 % høyere [K2]. Color Line forklarte selv den høye kjøpesummen med frykt for hard rivalisering på Kristiansand–Hirtshals [K1, K2].',
       'Steen and Sørgard used capacity and passenger data to test whether the acquisition changed the market [K1]. They found some econometric support that the parties sold less after the acquisition, while descriptive figures suggested the other firms sold more, but without strong econometric support; their conclusion was that the acquisition had no significant effect on sales or capacity utilisation, and that the results were too weak to say anything about the nature of competition [K1]. The sailing structure from autumn 1996 was unchanged in summer 2000 [K1]. Mathiesen and Sørgard simulated the price effect: against the status quo the acquisition gave a 3–5% higher average price in the whole market and 5–7% on Northern Jutland; against a capacity war, which both firms had announced, the price was about 20% higher [K2]. Color Line itself explained the high purchase price by fear of fierce rivalry on Kristiansand–Hirtshals [K1, K2].',
     ),
-    kilder: [ref(K.K1, 's. 4, 13–14'), ref(K.K2, 's. 24, 27–28')],
+    kilder: [ref(K.K1, to('s. 4, 13–14', 'pp. 4, 13–14')), ref(K.K2, to('s. 24, 27–28', 'pp. 24, 27–28'))],
     utvikling: 'uavklart',
     begrunnelse: to(
       'Den eneste ex post-studien finner bare svake tegn på at partene reduserte salget og sier selv at den ikke kan konkludere [K1]. Prisvirkningen er simulert, ikke observert [K2]. Forbehold: simuleringen mot en kapasitetskrig (om lag 20 %) avhenger av at truslene om nye ruter var troverdige [K2].',
@@ -122,12 +132,21 @@ export const sak: Sak = {
     ),
   },
   kilder: K.alle,
-  antakelser: [
-    'Ett marked for linjene fra Sør- og Østlandet, som i begge studiene; rutene fra Vestlandet og de svenske linjene til Danmark er holdt utenfor.',
-    'Hovedscenariet følger Mathiesen og Sørgard (0,40 → 0,64): bare Larvik Line skiftet eier, og Scandi Line forble formelt uavhengig til 1998. Steen og Sørgards 76 % regner Scandi Line med og vises som eget scenario.',
-    'Andelene er andel av passasjerene; linjene er differensierte (ingen går mellom samme havner), og logit fanger det bare grovt.',
-    'Logit med ε 2–4 og utenforandel 2–30 %.',
-  ],
+  ...antakelser([
+    to(
+      'Ett marked for linjene fra Sør- og Østlandet, som i begge studiene; rutene fra Vestlandet og de svenske linjene til Danmark er holdt utenfor.',
+      'One market for the lines from Southern and Eastern Norway, as in both studies; the routes from Western Norway and the Swedish lines to Denmark are left out.',
+    ),
+    to(
+      'Hovedscenariet følger Mathiesen og Sørgard (0,40 → 0,64): bare Larvik Line skiftet eier, og Scandi Line forble formelt uavhengig til 1998. Steen og Sørgards 76 % regner Scandi Line med og vises som eget scenario.',
+      'The main scenario follows Mathiesen and Sørgard (0.40 → 0.64): only Larvik Line changed owner, and Scandi Line remained formally independent until 1998. Steen and Sørgard’s 76% includes Scandi Line and is shown as a separate scenario.',
+    ),
+    to(
+      'Andelene er andel av passasjerene; linjene er differensierte (ingen går mellom samme havner), og logit fanger det bare grovt.',
+      'The shares are shares of passengers; the lines are differentiated (none runs between the same ports), and logit captures that only roughly.',
+    ),
+    to('Logit med ε 2–4 og utenforandel 2–30 %.', 'Logit with ε 2–4 and outside share 2–30%.'),
+  ]),
   datakvalitet: to(
     'Andelene er forskernes tall for sommeren 1996, målt i passasjerer [K1, K2]. Tilsynets vedtak er ikke funnet, så myndighetens egne tall og begrunnelse mangler. Begge kildene er skannet og lest som bilder.',
     'The shares are the researchers’ figures for summer 1996, measured in passengers [K1, K2]. The authority’s decision has not been found, so its own figures and reasoning are missing. Both sources are scanned and were read as images.',

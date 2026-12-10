@@ -29,12 +29,15 @@
     "en": "Long distance 1984: AT&T / MCI / Sprint (revenue)"
    },
    "verdi": "90,1 / 4,5 / 2,7 %; HHI 8 155",
+   "verdiEn": "90.1 / 4.5 / 2.7%; HHI 8,155",
    "kilde": {
     "id": "K2",
     "tekst": "FCC, Industry Analysis Division, «Long Distance Market Shares, Fourth Quarter 1998», mars 1999, tabell 3.2 (kopi i Missouri PSC EFIS)",
+    "tekstEn": "FCC, Industry Analysis Division, “Long Distance Market Shares, Fourth Quarter 1998”, March 1999, table 3.2 (copy in Missouri PSC EFIS)",
     "url": "https://efis.psc.mo.gov/Document/Display/96845",
     "dato": "1999-03",
-    "merknad": "tabell 3.2"
+    "merknad": "tabell 3.2",
+    "merknadEn": "table 3.2"
    }
   },
   {
@@ -43,24 +46,30 @@
     "en": "Local Bell companies, share of local service (c. 1974)"
    },
    "verdi": "over 85 %",
+   "verdiEn": "over 85%",
    "kilde": {
     "id": "K3",
     "tekst": "Watzinger og Schnitzer, «The Breakup of the Bell System and its Impact on US Innovation», arbeidsnotat",
+    "tekstEn": "Watzinger and Schnitzer, “The Breakup of the Bell System and its Impact on US Innovation”, working paper",
     "url": "https://www.monika-schnitzer.com/uploads/4/9/4/1/49415675/watzinger_schnitzer_breakup_of_bell.pdf",
     "dato": "2022",
-    "merknad": "s. 1 og 6"
+    "merknad": "s. 1 og 6",
+    "merknadEn": "pp. 1 and 6"
    }
   }
  ],
  "kjede": {
   "id": "telefoni-usa-1984",
   "navn": "Fjernsamband → lokal aksess, USA 1984",
+  "navnEn": "Long distance → local access, US 1984",
   "aar": 1984,
   "ledd": [
    {
     "id": "fjern",
     "navn": "Fjernsamband",
+    "navnEn": "Long distance",
     "marked": "Fjernsamband i USA",
+    "markedEn": "Long-distance telephony in the US",
     "aktorer": [
      {
       "id": "att",
@@ -70,9 +79,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "FCC, Industry Analysis Division, «Long Distance Market Shares, Fourth Quarter 1998», mars 1999, tabell 3.2 (kopi i Missouri PSC EFIS)",
+       "tekstEn": "FCC, Industry Analysis Division, “Long Distance Market Shares, Fourth Quarter 1998”, March 1999, table 3.2 (copy in Missouri PSC EFIS)",
        "url": "https://efis.psc.mo.gov/Document/Display/96845",
        "dato": "1999-03",
-       "merknad": "Tabell 3.2: inntektsandeler blant fjernsambandsoperatører 1984, året etter at avtalen ble godkjent."
+       "merknad": "Tabell 3.2: inntektsandeler blant fjernsambandsoperatører 1984, året etter at avtalen ble godkjent.",
+       "merknadEn": "Table 3.2: revenue shares among long-distance carriers 1984, the year after the settlement was approved."
       }
      },
      {
@@ -82,9 +93,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "FCC, Industry Analysis Division, «Long Distance Market Shares, Fourth Quarter 1998», mars 1999, tabell 3.2 (kopi i Missouri PSC EFIS)",
+       "tekstEn": "FCC, Industry Analysis Division, “Long Distance Market Shares, Fourth Quarter 1998”, March 1999, table 3.2 (copy in Missouri PSC EFIS)",
        "url": "https://efis.psc.mo.gov/Document/Display/96845",
        "dato": "1999-03",
-       "merknad": "Tabell 3.2: inntektsandeler blant fjernsambandsoperatører 1984, året etter at avtalen ble godkjent."
+       "merknad": "Tabell 3.2: inntektsandeler blant fjernsambandsoperatører 1984, året etter at avtalen ble godkjent.",
+       "merknadEn": "Table 3.2: revenue shares among long-distance carriers 1984, the year after the settlement was approved."
       }
      },
      {
@@ -94,9 +107,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "FCC, Industry Analysis Division, «Long Distance Market Shares, Fourth Quarter 1998», mars 1999, tabell 3.2 (kopi i Missouri PSC EFIS)",
+       "tekstEn": "FCC, Industry Analysis Division, “Long Distance Market Shares, Fourth Quarter 1998”, March 1999, table 3.2 (copy in Missouri PSC EFIS)",
        "url": "https://efis.psc.mo.gov/Document/Display/96845",
        "dato": "1999-03",
-       "merknad": "Tabell 3.2: inntektsandeler blant fjernsambandsoperatører 1984, året etter at avtalen ble godkjent."
+       "merknad": "Tabell 3.2: inntektsandeler blant fjernsambandsoperatører 1984, året etter at avtalen ble godkjent.",
+       "merknadEn": "Table 3.2: revenue shares among long-distance carriers 1984, the year after the settlement was approved."
       }
      }
     ],
@@ -108,28 +123,35 @@
     "kilde": {
      "id": "K2",
      "tekst": "FCC, Industry Analysis Division, «Long Distance Market Shares, Fourth Quarter 1998», mars 1999, tabell 3.2 (kopi i Missouri PSC EFIS)",
+     "tekstEn": "FCC, Industry Analysis Division, “Long Distance Market Shares, Fourth Quarter 1998”, March 1999, table 3.2 (copy in Missouri PSC EFIS)",
      "url": "https://efis.psc.mo.gov/Document/Display/96845",
      "dato": "1999-03",
-     "merknad": "Tabell 3.2: inntektsandeler blant fjernsambandsoperatører 1984, året etter at avtalen ble godkjent."
+     "merknad": "Tabell 3.2: inntektsandeler blant fjernsambandsoperatører 1984, året etter at avtalen ble godkjent.",
+     "merknadEn": "Table 3.2: revenue shares among long-distance carriers 1984, the year after the settlement was approved."
     }
    },
    {
     "id": "lokal",
     "navn": "Lokal aksess",
+    "navnEn": "Local access",
     "marked": "Lokale telefonnett i USA",
+    "markedEn": "Local telephone networks in the US",
     "aktorer": [
      {
       "id": "bell",
       "navn": "Lokale Bell-selskaper",
+      "navnEn": "Local Bell companies",
       "andel": 0.85,
       "konsern": "AT&T",
       "anslatt": true,
       "kilde": {
        "id": "K3",
        "tekst": "Watzinger og Schnitzer, «The Breakup of the Bell System and its Impact on US Innovation», arbeidsnotat",
+       "tekstEn": "Watzinger and Schnitzer, “The Breakup of the Bell System and its Impact on US Innovation”, working paper",
        "url": "https://www.monika-schnitzer.com/uploads/4/9/4/1/49415675/watzinger_schnitzer_breakup_of_bell.pdf",
        "dato": "2022",
-       "merknad": "s. 6: «more than 85%» av lokal telefoni (1974-tall); satt til 85 %."
+       "merknad": "s. 6: «more than 85%» av lokal telefoni (1974-tall); satt til 85 %.",
+       "merknadEn": "p. 6: “more than 85%” of local service (1974 figures); set to 85%."
       }
      }
     ],
@@ -141,6 +163,7 @@
     "kilde": {
      "id": "K3",
      "tekst": "Watzinger og Schnitzer, «The Breakup of the Bell System and its Impact on US Innovation», arbeidsnotat",
+     "tekstEn": "Watzinger and Schnitzer, “The Breakup of the Bell System and its Impact on US Innovation”, working paper",
      "url": "https://www.monika-schnitzer.com/uploads/4/9/4/1/49415675/watzinger_schnitzer_breakup_of_bell.pdf",
      "dato": "2022"
     }
@@ -158,6 +181,7 @@
       "kilde": {
        "id": "K1",
        "tekst": "Federal Judicial Center, «The Breakup of “Ma Bell”: United States v. AT&T»",
+       "tekstEn": "Federal Judicial Center, “The Breakup of ‘Ma Bell’: United States v. AT&T”",
        "url": "https://www.fjc.gov/history/spotlight-judicial-history/breakup-ma-bell",
        "dato": "2026"
       }
@@ -195,36 +219,43 @@
       {
        "id": "ameritech",
        "navn": "Ameritech",
+       "navnEn": "Ameritech",
        "andel": 0.13607666290868092
       },
       {
        "id": "bellatlantic",
        "navn": "Bell Atlantic",
+       "navnEn": "Bell Atlantic",
        "andel": 0.1399098083427283
       },
       {
        "id": "bellsouth",
        "navn": "BellSouth",
+       "navnEn": "BellSouth",
        "andel": 0.1351183765501691
       },
       {
        "id": "nynex",
        "navn": "NYNEX",
+       "navnEn": "NYNEX",
        "andel": 0.12553551296505072
       },
       {
        "id": "pactel",
        "navn": "Pacific Telesis",
+       "navnEn": "Pacific Telesis",
        "andel": 0.10828635851183765
       },
       {
        "id": "swb",
        "navn": "Southwestern Bell",
+       "navnEn": "Southwestern Bell",
        "andel": 0.10062006764374294
       },
       {
        "id": "uswest",
        "navn": "U S West",
+       "navnEn": "U S West",
        "andel": 0.1044532130777903
       }
      ]
@@ -245,12 +276,14 @@
    {
     "id": "K2",
     "tekst": "FCC, Industry Analysis Division, «Long Distance Market Shares, Fourth Quarter 1998», mars 1999, tabell 3.2 (kopi i Missouri PSC EFIS)",
+    "tekstEn": "FCC, Industry Analysis Division, “Long Distance Market Shares, Fourth Quarter 1998”, March 1999, table 3.2 (copy in Missouri PSC EFIS)",
     "url": "https://efis.psc.mo.gov/Document/Display/96845",
     "dato": "1999-03"
    },
    {
     "id": "K3",
     "tekst": "Watzinger og Schnitzer, «The Breakup of the Bell System and its Impact on US Innovation», arbeidsnotat",
+    "tekstEn": "Watzinger and Schnitzer, “The Breakup of the Bell System and its Impact on US Innovation”, working paper",
     "url": "https://www.monika-schnitzer.com/uploads/4/9/4/1/49415675/watzinger_schnitzer_breakup_of_bell.pdf",
     "dato": "2022"
    }
@@ -277,25 +310,29 @@
    "id": "K1",
    "tekst": "Federal Judicial Center, «The Breakup of “Ma Bell”: United States v. AT&T»",
    "url": "https://www.fjc.gov/history/spotlight-judicial-history/breakup-ma-bell",
-   "dato": "2026"
+   "dato": "2026",
+   "tekstEn": "Federal Judicial Center, “The Breakup of ‘Ma Bell’: United States v. AT&T”"
   },
   {
    "id": "K2",
    "tekst": "FCC, Industry Analysis Division, «Long Distance Market Shares, Fourth Quarter 1998», mars 1999, tabell 3.2 (kopi i Missouri PSC EFIS)",
    "url": "https://efis.psc.mo.gov/Document/Display/96845",
-   "dato": "1999-03"
+   "dato": "1999-03",
+   "tekstEn": "FCC, Industry Analysis Division, “Long Distance Market Shares, Fourth Quarter 1998”, March 1999, table 3.2 (copy in Missouri PSC EFIS)"
   },
   {
    "id": "K3",
    "tekst": "Watzinger og Schnitzer, «The Breakup of the Bell System and its Impact on US Innovation», arbeidsnotat",
    "url": "https://www.monika-schnitzer.com/uploads/4/9/4/1/49415675/watzinger_schnitzer_breakup_of_bell.pdf",
-   "dato": "2022"
+   "dato": "2022",
+   "tekstEn": "Watzinger and Schnitzer, “The Breakup of the Bell System and its Impact on US Innovation”, working paper"
   },
   {
    "id": "K4",
    "tekst": "Gilroy, «The American Telephone and Telegraph Company Divestiture: Background, Provisions, and Restructuring», Congressional Research Service, rapport 84-58 E, vedlegg G (etter AT&Ts prospekt 8. november 1983)",
    "url": "https://www.everycrsreport.com/files/19840411_84-58E_38bc8504bffcea7c355ba91dc2211e7d398c8aaf.pdf",
-   "dato": "1984-04-11"
+   "dato": "1984-04-11",
+   "tekstEn": "Gilroy, “The American Telephone and Telegraph Company Divestiture: Background, Provisions, and Restructuring”, Congressional Research Service, report 84-58 E, appendix G (based on AT&T’s prospectus of 8 November 1983)"
   }
  ],
  "antakelser": [
@@ -303,6 +340,12 @@
   "Rivalenes lenker til Bell-selskapene er åpne (verdi 1): de kunne koble seg til, men til høyere pris. Den ulike prisingen er friksjon, ikke stengning.",
   "Utstyrsleddet (Western Electric) er ikke modellert.",
   "Etter oppsplittingen er de sju regionale holdingselskapene egne aktører på det nasjonale lokalleddet, med Bell-andelen på 85 % fordelt etter aksesslinjene ved utgangen av 1984 (anslag i AT&Ts prospekt). Hvert selskap har sin egen region; Kindex har ingen geografisk dimensjon innen et ledd, så lokalleddets HHI og K etter oppsplittingen er en sammenstilling av sju regionale monopoler."
+ ],
+ "antakelserEn": [
+  "Two stages: long distance (revenue shares 1984) and local access (the Bell companies’ share around 1974). The years differ because figures before 1984 have not been found in primary sources.",
+  "The rivals’ links to the Bell companies are open (value 1): they could connect, but at a higher price. The unequal pricing is friction, not closure.",
+  "The equipment stage (Western Electric) is not modelled.",
+  "After the breakup the seven regional holding companies are separate firms at the national local stage, with the 85% Bell share divided by access lines at the end of 1984 (estimate in AT&T’s prospectus). Each company has its own region; Kindex has no geographic dimension within a stage, so the local stage’s HHI and K after the breakup are a combination of seven regional monopolies."
  ],
  "datakvalitet": {
   "nb": "Fjernsambandsandelene er FCCs egne [K2]. Andelen for de lokale Bell-selskapene er et avrundet tall fra et arbeidsnotat [K3]. Fordelingen på de sju regionale selskapene bygger på aksesslinjene AT&T anslo for utgangen av 1984 [K4]. Domstolens egne tall er ikke hentet.",

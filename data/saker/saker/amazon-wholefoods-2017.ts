@@ -1,13 +1,19 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Federal Trade Commission, «Statement of Federal Trade Commission’s Acting Director of the Bureau of Competition on the Agency’s Review of Amazon.com, Inc.’s Acquisition of Whole Foods Market Inc.»', url: 'https://www.ftc.gov/news-events/news/press-releases/2017/08/statement-federal-trade-commissions-acting-director-bureau-competition-agencys-review-amazoncom-incs', dato: '2017-08-23' },
-  K2: { tekst: 'CNBC, «Amazon and Whole Foods control only a sliver of the grocery market — for now» (GlobalData-tall)', url: 'https://www.cnbc.com/2017/06/16/amazon-whole-foods-control-only-sliver-of-the-grocery-market-for-now.html', dato: '2017-06-16' },
-  K3: { tekst: 'The Motley Fool, «Are Whole Foods’ Prices Really Lower Under Amazon?» (Gordon Haskett-kurven)', url: 'https://www.fool.com/investing/2018/09/14/are-whole-foods-prices-really-lower-under-amazon.aspx', dato: '2018-09-14' },
-  K4: { tekst: 'Transport Topics / Bloomberg, «Two Years After Amazon Deal, Whole Foods Is Just $10 Cheaper»', url: 'https://ttnews.com/articles/two-years-after-amazon-deal-whole-foods-just-10-cheaper', dato: '2019-07-10' },
+  K1: { tekst: 'Federal Trade Commission, «Statement of Federal Trade Commission’s Acting Director of the Bureau of Competition on the Agency’s Review of Amazon.com, Inc.’s Acquisition of Whole Foods Market Inc.»', url: 'https://www.ftc.gov/news-events/news/press-releases/2017/08/statement-federal-trade-commissions-acting-director-bureau-competition-agencys-review-amazoncom-incs', dato: '2017-08-23', tekstEn: 'Federal Trade Commission, “Statement of Federal Trade Commission’s Acting Director of the Bureau of Competition on the Agency’s Review of Amazon.com, Inc.’s Acquisition of Whole Foods Market Inc.”' },
+  K2: { tekst: 'CNBC, «Amazon and Whole Foods control only a sliver of the grocery market — for now» (GlobalData-tall)', url: 'https://www.cnbc.com/2017/06/16/amazon-whole-foods-control-only-sliver-of-the-grocery-market-for-now.html', dato: '2017-06-16', tekstEn: 'CNBC, “Amazon and Whole Foods control only a sliver of the grocery market — for now” (GlobalData figures)' },
+  K3: { tekst: 'The Motley Fool, «Are Whole Foods’ Prices Really Lower Under Amazon?» (Gordon Haskett-kurven)', url: 'https://www.fool.com/investing/2018/09/14/are-whole-foods-prices-really-lower-under-amazon.aspx', dato: '2018-09-14', tekstEn: 'The Motley Fool, “Are Whole Foods’ Prices Really Lower Under Amazon?” (the Gordon Haskett curve)' },
+  K4: { tekst: 'Transport Topics / Bloomberg, «Two Years After Amazon Deal, Whole Foods Is Just $10 Cheaper»', url: 'https://ttnews.com/articles/two-years-after-amazon-deal-whole-foods-just-10-cheaper', dato: '2019-07-10', tekstEn: 'Transport Topics / Bloomberg, “Two Years After Amazon Deal, Whole Foods Is Just $10 Cheaper”' },
 });
-const m = ref(K.K2, 'GlobalData Retail, anslått andel av mat- og dagligvaresalget i USA, gjengitt av CNBC i juni 2017 (året tallene gjelder, er ikke oppgitt). Ikke tall fra FTC.');
+const m = ref(
+  K.K2,
+  to(
+    'GlobalData Retail, anslått andel av mat- og dagligvaresalget i USA, gjengitt av CNBC i juni 2017 (året tallene gjelder, er ikke oppgitt). Ikke tall fra FTC.',
+    'GlobalData Retail, estimated share of food and grocery sales in the US, reported by CNBC in June 2017 (the year the figures refer to is not stated). Not FTC figures.',
+  ),
+);
 
 export const sak: Sak = {
   id: 'amazon-wholefoods-2017',
@@ -28,18 +34,21 @@ export const sak: Sak = {
     'The FTC stated that after its investigation it would not pursue the matter further under Clayton Act section 7 or FTC Act section 5, and published no shares or HHI [K1]. In June 2017 GlobalData Retail put Whole Foods at 1.2% and Amazon at 0.2% of US food and grocery sales, against 14.5% for Walmart and 7.2% for Kroger [K2].',
   ),
   myndighetensTall: [
-    { navn: to('FTCs konklusjon', 'FTC conclusion'), verdi: 'ingen videre undersøkelse; ingen tall publisert', kilde: ref(K.K1) },
-    { navn: to('Andeler (GlobalData, juni 2017): Walmart / Kroger / Whole Foods / Amazon', 'Shares (GlobalData, June 2017): Walmart / Kroger / Whole Foods / Amazon'), verdi: '14,5 / 7,2 / 1,2 / 0,2 %', kilde: ref(K.K2) },
+    { navn: to('FTCs konklusjon', 'FTC conclusion'), verdi: 'ingen videre undersøkelse; ingen tall publisert', verdiEn: 'no further investigation; no figures published', kilde: ref(K.K1) },
+    { navn: to('Andeler (GlobalData, juni 2017): Walmart / Kroger / Whole Foods / Amazon', 'Shares (GlobalData, June 2017): Walmart / Kroger / Whole Foods / Amazon'), verdi: '14,5 / 7,2 / 1,2 / 0,2 %', verdiEn: '14.5 / 7.2 / 1.2 / 0.2%', kilde: ref(K.K2) },
   ],
   kjede: {
     id: 'dagligvare-usa-2017',
     navn: 'Dagligvare USA 2017',
+    navnEn: 'Groceries US 2017',
     aar: 2017,
     ledd: [
       {
         id: 'dagligvare',
         navn: 'Dagligvarehandel',
+        navnEn: 'Grocery retail',
         marked: 'Dagligvarehandel i USA, nasjonalt',
+        markedEn: 'Grocery retail in the US, national',
         aktorer: [
           { id: 'walmart', navn: 'Walmart', andel: 0.145, kilde: m },
           { id: 'kroger', navn: 'Kroger', andel: 0.072, kilde: m },
@@ -84,7 +93,11 @@ export const sak: Sak = {
     ),
    },
   kilder: K.alle,
-  antakelser: ['Nasjonalt marked; lokale markeder for økologisk dagligvare er ikke modellert.', 'Resten av markedet (76,9 %) er mange små aktører.', 'Logit med ε 2–4 og utenforandel 2–30 %.'],
+  ...antakelser([
+    to('Nasjonalt marked; lokale markeder for økologisk dagligvare er ikke modellert.', 'National market; local markets for organic groceries are not modelled.'),
+    to('Resten av markedet (76,9 %) er mange små aktører.', 'The rest of the market (76.9%) is many small firms.'),
+    to('Logit med ε 2–4 og utenforandel 2–30 %.', 'Logit with ε 2–4 and outside share 2–30%.'),
+  ]),
   datakvalitet: to(
     'FTC publiserte ingen tall [K1]. Andelene er et analysehus’ anslag gjengitt i pressen [K2].',
     'The FTC published no figures [K1]. The shares are an analyst firm’s estimates reported in the press [K2].',

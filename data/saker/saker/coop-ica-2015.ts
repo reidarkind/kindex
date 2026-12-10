@@ -3,15 +3,15 @@ import { kilder, ref, to } from '../hjelp.js';
 import { dagligvarekjede } from './dagligvare.js';
 
 const K = kilder({
-  K1: { tekst: 'Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf', dato: '2015-03-04' },
-  K2: { tekst: 'Coop Norge Handel (Advokatfirmaet Wiersholm), melding om foretakssammenslutning Coop Norge Handel AS – ICA Norge AS, offentlig versjon (Nielsen-tall, tabell 4), 31. oktober 2014', url: 'https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf', dato: '2014-10-31' },
-  K3: { tekst: 'Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet', url: 'https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf', dato: '2018' },
-  K4: { tekst: 'Dagligvarehandelen, Dagligvarefasiten 2017 (Nielsen), «Paraplykjedenes markedsandeler i 2016»', url: 'https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202017.pdf', dato: '2017' },
-  K5: { tekst: 'Konkurransetilsynet, Dagligvarerapport 2024 (figur 2)', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/04/Konkurransetilsynets-Dagligvarerapport-2024-25.pdf', dato: '2025-04' },
-  K6: { tekst: 'NHH Bulletin, «Konkurransen i dagligvare ble avgjort for ti år siden», innlegg av Kurt R. Brekke (først i DN 22. mars 2026), 23. mars 2026', url: 'https://www.nhh.no/nhh-bulletin/artikkelarkiv/2026/mars/konkurransen-i-dagligvare-ble-avgjort-for-ti-ar-siden/', dato: '2026-03-23' },
-  K7: { tekst: 'Konkurransetilsynet, «Daglegvare: Forskjellar i innkjøpsprisar nær uendra frå fjoråret» (kartlegging 2025), 17. juni 2026', url: 'https://konkurransetilsynet.no/daglegvare-forskjellar-i-innkjopsprisar-naer-uendra-fra-fjoraret/', dato: '2026-06-17' },
-  K8: { tekst: 'Kindex, «K-analyse av Coop/ICA-saken (V2015-24)», casenotat, kap. 5 og 9', url: 'https://github.com/reidarkind/kindex/blob/main/docs/caser/Coop-ICA_K-analyse.md', dato: '2026-11' },
-  K9: { tekst: 'Konkurransetilsynet, «Coop’s acquisition of ICA Norge cleared with remedies», pressemelding', url: 'https://konkurransetilsynet.no/coops-acquisition-of-ica-norge-cleared-with-remedies/?lang=en', dato: '2015-03-04' },
+  K1: { tekst: 'Konkurransetilsynet, vedtak V2015-24 Coop Norge Handel AS – ICA Norge AS (offentlig versjon), 4. mars 2015', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2015-24-coop-norge-handel-as-ica-norge-as-offentlig-versjon-av-vedtak.pdf', dato: '2015-03-04', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), decision V2015-24 Coop Norge Handel AS – ICA Norge AS (public version), 4 March 2015' },
+  K2: { tekst: 'Coop Norge Handel (Advokatfirmaet Wiersholm), melding om foretakssammenslutning Coop Norge Handel AS – ICA Norge AS, offentlig versjon (Nielsen-tall, tabell 4), 31. oktober 2014', url: 'https://konkurransetilsynet.no/wp-content/uploads/2014/11/Offentlig-versjon-Coop-Ica.pdf', dato: '2014-10-31', tekstEn: 'Coop Norge Handel (Advokatfirmaet Wiersholm), merger notification Coop Norge Handel AS – ICA Norge AS, public version (Nielsen figures, table 4), 31 October 2014' },
+  K3: { tekst: 'Menon Economics for Virke, «Konkurranse i dagligvaremarkedet – konkurranse i alle ledd», Menon-publikasjon 33/2018, avsnitt 2.1.2 Grossistleddet', url: 'https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf', dato: '2018', tekstEn: 'Menon Economics for Virke, “Konkurranse i dagligvaremarkedet – konkurranse i alle ledd”, Menon publication 33/2018, section 2.1.2 Grossistleddet (the wholesale stage)' },
+  K4: { tekst: 'Dagligvarehandelen, Dagligvarefasiten 2017 (Nielsen), «Paraplykjedenes markedsandeler i 2016»', url: 'https://www.dagligvarehandelen.no/files/2024/12/17/Dagligvarefasiten%202017.pdf', dato: '2017', tekstEn: 'Dagligvarehandelen, Dagligvarefasiten 2017 (Nielsen), “Paraplykjedenes markedsandeler i 2016” (the umbrella chains’ market shares in 2016)' },
+  K5: { tekst: 'Konkurransetilsynet, Dagligvarerapport 2024 (figur 2)', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/04/Konkurransetilsynets-Dagligvarerapport-2024-25.pdf', dato: '2025-04', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), Dagligvarerapport 2024 (grocery report), figure 2' },
+  K6: { tekst: 'NHH Bulletin, «Konkurransen i dagligvare ble avgjort for ti år siden», innlegg av Kurt R. Brekke (først i DN 22. mars 2026), 23. mars 2026', url: 'https://www.nhh.no/nhh-bulletin/artikkelarkiv/2026/mars/konkurransen-i-dagligvare-ble-avgjort-for-ti-ar-siden/', dato: '2026-03-23', tekstEn: 'NHH Bulletin, “Konkurransen i dagligvare ble avgjort for ti år siden”, opinion piece by Kurt R. Brekke (first in DN on 22 March 2026), 23 March 2026' },
+  K7: { tekst: 'Konkurransetilsynet, «Daglegvare: Forskjellar i innkjøpsprisar nær uendra frå fjoråret» (kartlegging 2025), 17. juni 2026', url: 'https://konkurransetilsynet.no/daglegvare-forskjellar-i-innkjopsprisar-naer-uendra-fra-fjoraret/', dato: '2026-06-17', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), “Daglegvare: Forskjellar i innkjøpsprisar nær uendra frå fjoråret” (survey 2025), 17 June 2026' },
+  K8: { tekst: 'Kindex, «K-analyse av Coop/ICA-saken (V2015-24)», casenotat, kap. 5 og 9', url: 'https://github.com/reidarkind/kindex/blob/main/docs/caser/Coop-ICA_K-analyse.md', dato: '2026-11', tekstEn: 'Kindex, “K-analyse av Coop/ICA-saken (V2015-24)”, case note, ch. 5 and 9' },
+  K9: { tekst: 'Konkurransetilsynet, «Coop’s acquisition of ICA Norge cleared with remedies», pressemelding', url: 'https://konkurransetilsynet.no/coops-acquisition-of-ica-norge-cleared-with-remedies/?lang=en', dato: '2015-03-04', tekstEn: 'Konkurransetilsynet, “Coop’s acquisition of ICA Norge cleared with remedies”, press release' },
 });
 
 const kjede = dagligvarekjede(
@@ -19,13 +19,22 @@ const kjede = dagligvarekjede(
   2013,
   { ng: 0.39, coop: 0.229, rema: 0.237, ica: 0.104, bunnpris: 0.036 },
   K.K1,
-  'V2015-24 avsn. 152 og fotnote 104: nasjonale andeler 2013 etter butikkomsetning (Tradesolution butikkregister 29.11.2014).',
+  to(
+    'V2015-24 avsn. 152 og fotnote 104: nasjonale andeler 2013 etter butikkomsetning (Tradesolution butikkregister 29.11.2014).',
+    'V2015-24 para. 152 and footnote 104: national shares 2013 by store revenue (Tradesolution store register 29 Nov 2014).',
+  ),
   K.K3,
   'rema-distribusjon',
-  ref(K.K2, 'Meldingen s. 21 og 25: Bunnpris gikk i januar 2012 over fra NorgesGruppen til innkjøps- og distribusjonssamarbeid med Rema 1000.'),
+  ref(
+    K.K2,
+    to(
+      'Meldingen s. 21 og 25: Bunnpris gikk i januar 2012 over fra NorgesGruppen til innkjøps- og distribusjonssamarbeid med Rema 1000.',
+      'The notification pp. 21 and 25: in January 2012 Bunnpris moved from NorgesGruppen to a purchasing and distribution cooperation with Rema 1000.',
+    ),
+  ),
   153506,
 );
-kjede.ledd[1]!.kilde = ref(K.K2, 'Markedsstørrelse 153 506 mill. kr ekskl. mva. i 2013 (Nielsen), meldingen tabell 4.');
+kjede.ledd[1]!.kilde = ref(K.K2, to('Markedsstørrelse 153 506 mill. kr ekskl. mva. i 2013 (Nielsen), meldingen tabell 4.', 'Market size NOK 153,506m excl. VAT in 2013 (Nielsen), the notification table 4.'));
 
 export const sak: Sak = {
   id: 'coop-ica-2015',
@@ -50,11 +59,11 @@ export const sak: Sak = {
     'The authority put the national HHI at 2,731 before the deal; Coop would get 33.3% [K1]. The assessment was local: after two filters (at least three grocery groups; combined share below 40% or increment below 5%) and a qualitative review with margins and a GUPPI threshold of 3%, it found a significant lessening of competition in 90 local markets [K1]. The remedy was the sale of 93 named stores in these markets to buyers approved up front [K1]. Because the 90 markets gave Coop an incentive to restrict competition nationally, the authority also found a significant restriction in the national market, and held that the store sale remedied that as well [K1, K9].',
   ),
   myndighetensTall: [
-    { navn: to('Nasjonal HHI før', 'National HHI before'), verdi: '2 731', kilde: ref(K.K1, 'avsn. 153') },
-    { navn: to('Andeler 2013 (NG / Coop / Rema / ICA / Bunnpris)', 'Shares 2013 (NG / Coop / Rema / ICA / Bunnpris)'), verdi: '39 / 22,9 / 23,7 / 10,4 / 3,6 %', kilde: ref(K.K1, 'avsn. 152') },
-    { navn: to('Coops andel etter', 'Coop share after'), verdi: '33,3 %', kilde: ref(K.K1, 'avsn. 154') },
-    { navn: to('Lokale markeder med vesentlig begrenset konkurranse', 'Local markets with significant lessening of competition'), verdi: '90', kilde: ref(K.K1, 'avsn. 228') },
-    { navn: to('Butikker som skulle selges', 'Stores to be sold'), verdi: '93 (50 til NorgesGruppen, 43 til Bunnpris)', kilde: ref(K.K1, 'avsn. 1742') },
+    { navn: to('Nasjonal HHI før', 'National HHI before'), verdi: '2 731', verdiEn: '2,731', kilde: ref(K.K1, to('avsn. 153', 'para. 153')) },
+    { navn: to('Andeler 2013 (NG / Coop / Rema / ICA / Bunnpris)', 'Shares 2013 (NG / Coop / Rema / ICA / Bunnpris)'), verdi: '39 / 22,9 / 23,7 / 10,4 / 3,6 %', verdiEn: '39 / 22.9 / 23.7 / 10.4 / 3.6%', kilde: ref(K.K1, to('avsn. 152', 'para. 152')) },
+    { navn: to('Coops andel etter', 'Coop share after'), verdi: '33,3 %', verdiEn: '33.3%', kilde: ref(K.K1, to('avsn. 154', 'para. 154')) },
+    { navn: to('Lokale markeder med vesentlig begrenset konkurranse', 'Local markets with significant lessening of competition'), verdi: '90', verdiEn: '90', kilde: ref(K.K1, to('avsn. 228', 'para. 228')) },
+    { navn: to('Butikker som skulle selges', 'Stores to be sold'), verdi: '93 (50 til NorgesGruppen, 43 til Bunnpris)', verdiEn: '93 (50 to NorgesGruppen, 43 to Bunnpris)', kilde: ref(K.K1, to('avsn. 1742', 'para. 1742')) },
   ],
   kjede,
   scenarier: [
@@ -123,6 +132,7 @@ export const sak: Sak = {
    },
   kilder: K.alle,
   antakelser: kjede.antakelser,
+  antakelserEn: kjede.antakelserEn,
   datakvalitet: to(
     'Kjedeandelene er tilsynets egne (avsn. 152) [K1]. Grossistandelene er avledet fra silostrukturen og merket som anslått [K3]; Bunnpris kjøpte gjennom Rema 1000 fra januar 2012 [K2]. Markedsstørrelsen er Nielsens tall for 2013 [K2]. Salget av 93 butikker er lagt inn som andeler etter butikkantall, ikke omsetning [K8].',
     'The chain shares are the authority’s own (para. 152) [K1]. The wholesale shares are derived from the silo structure and marked as estimates [K3]; Bunnpris bought through Rema 1000 from January 2012 [K2]. Market size is Nielsen’s figure for 2013 [K2]. The sale of 93 stores is entered as shares by store count, not revenue [K8].',

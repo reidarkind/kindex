@@ -30,12 +30,15 @@
     "en": "HHI, processed poultry products"
    },
    "verdi": "om lag 4 400",
+   "verdiEn": "about 4,400",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (offentlig versjon, skannet), 9. juni 2006",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (public version, scanned), 9 June 2006",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2006-223_gilde_prior.pdf",
     "dato": "2006-06-09",
-    "merknad": "s. 11–12"
+    "merknad": "s. 11–12",
+    "merknadEn": "pp. 11–12"
    }
   },
   {
@@ -44,12 +47,15 @@
     "en": "Market size 2005"
    },
    "verdi": "om lag 2,26 mrd. kr",
+   "verdiEn": "about NOK 2.26bn",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (offentlig versjon, skannet), 9. juni 2006",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (public version, scanned), 9 June 2006",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2006-223_gilde_prior.pdf",
     "dato": "2006-06-09",
-    "merknad": "s. 11"
+    "merknad": "s. 11",
+    "merknadEn": "p. 11"
    }
   },
   {
@@ -58,24 +64,30 @@
     "en": "Revenue 2004 (Gilde / Prior)"
    },
    "verdi": "11 912 / 2 493 mill. kr",
+   "verdiEn": "NOK 11,912m / 2,493m",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (offentlig versjon, skannet), 9. juni 2006",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (public version, scanned), 9 June 2006",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2006-223_gilde_prior.pdf",
     "dato": "2006-06-09",
-    "merknad": "s. 2"
+    "merknad": "s. 2",
+    "merknadEn": "p. 2"
    }
   }
  ],
  "kjede": {
   "id": "fjorfe-2005",
   "navn": "Foredlede fjørfeprodukter 2005",
+  "navnEn": "Processed poultry products 2005",
   "aar": 2005,
   "ledd": [
    {
     "id": "fjorfe",
     "navn": "Produsenter av foredlet fjørfe",
+    "navnEn": "Processed poultry producers",
     "marked": "Foredlede fjørfeprodukter til dagligvare, storhusholdning og servicehandel, Norge, 2005 (verdi)",
+    "markedEn": "Processed poultry products for grocery retail, catering and the convenience trade, Norway, 2005 (value)",
     "aktorer": [
      {
       "id": "prior",
@@ -85,9 +97,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (offentlig versjon, skannet), 9. juni 2006",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (public version, scanned), 9 June 2006",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2006-223_gilde_prior.pdf",
        "dato": "2006-06-09",
-       "merknad": "S. 11–12: tabellen over markedsandeler (verdi, 2005) er sladdet; bare Prior, Cardinal Foods/Den Stolte Hane og Vestfold Fugl har over 2 %, og HHI er om lag 4 400. Anslått slik at HHI blir om lag 4 400 sammen med Cardinal Foods/Den Stolte Hane."
+       "merknad": "S. 11–12: tabellen over markedsandeler (verdi, 2005) er sladdet; bare Prior, Cardinal Foods/Den Stolte Hane og Vestfold Fugl har over 2 %, og HHI er om lag 4 400. Anslått slik at HHI blir om lag 4 400 sammen med Cardinal Foods/Den Stolte Hane.",
+       "merknadEn": "Pp. 11–12: the table of market shares (value, 2005) is redacted; only Prior, Cardinal Foods/Den Stolte Hane and Vestfold Fugl have more than 2%, and the HHI is about 4,400. Estimated so that the HHI is about 4,400 together with Cardinal Foods/Den Stolte Hane."
       }
      },
      {
@@ -98,9 +112,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (offentlig versjon, skannet), 9. juni 2006",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (public version, scanned), 9 June 2006",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2006-223_gilde_prior.pdf",
        "dato": "2006-06-09",
-       "merknad": "S. 11–12: tabellen over markedsandeler (verdi, 2005) er sladdet; bare Prior, Cardinal Foods/Den Stolte Hane og Vestfold Fugl har over 2 %, og HHI er om lag 4 400. Anslått; nest største aktør."
+       "merknad": "S. 11–12: tabellen over markedsandeler (verdi, 2005) er sladdet; bare Prior, Cardinal Foods/Den Stolte Hane og Vestfold Fugl har over 2 %, og HHI er om lag 4 400. Anslått; nest største aktør.",
+       "merknadEn": "Pp. 11–12: the table of market shares (value, 2005) is redacted; only Prior, Cardinal Foods/Den Stolte Hane and Vestfold Fugl have more than 2%, and the HHI is about 4,400. Estimated; second largest firm."
       }
      },
      {
@@ -111,9 +127,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (offentlig versjon, skannet), 9. juni 2006",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (public version, scanned), 9 June 2006",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2006-223_gilde_prior.pdf",
        "dato": "2006-06-09",
-       "merknad": "S. 11–12: tabellen over markedsandeler (verdi, 2005) er sladdet; bare Prior, Cardinal Foods/Den Stolte Hane og Vestfold Fugl har over 2 %, og HHI er om lag 4 400. Anslått; over 2 %, kjøper råvare fra Prior."
+       "merknad": "S. 11–12: tabellen over markedsandeler (verdi, 2005) er sladdet; bare Prior, Cardinal Foods/Den Stolte Hane og Vestfold Fugl har over 2 %, og HHI er om lag 4 400. Anslått; over 2 %, kjøper råvare fra Prior.",
+       "merknadEn": "Pp. 11–12: the table of market shares (value, 2005) is redacted; only Prior, Cardinal Foods/Den Stolte Hane and Vestfold Fugl have more than 2%, and the HHI is about 4,400. Estimated; over 2%, buys raw material from Prior."
       }
      },
      {
@@ -124,9 +142,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (offentlig versjon, skannet), 9. juni 2006",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (public version, scanned), 9 June 2006",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2006-223_gilde_prior.pdf",
        "dato": "2006-06-09",
-       "merknad": "S. 18: Gilde har «allerede i dag innslag av fjørfe i enkelte produkter under varemerket Terina». Andelen er anslått."
+       "merknad": "S. 18: Gilde har «allerede i dag innslag av fjørfe i enkelte produkter under varemerket Terina». Andelen er anslått.",
+       "merknadEn": "P. 18: Gilde «already has some poultry in certain products under the Terina brand». The share is estimated."
       }
      }
     ],
@@ -149,9 +169,11 @@
     "kilde": {
      "id": "K1",
      "tekst": "Konkurransetilsynet, vedtak V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (offentlig versjon, skannet), 9. juni 2006",
+     "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (public version, scanned), 9 June 2006",
      "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2006-223_gilde_prior.pdf",
      "dato": "2006-06-09",
-     "merknad": "s. 11: totalmarkedet er anslått til om lag 2,26 mrd. kr (2005)."
+     "merknad": "s. 11: totalmarkedet er anslått til om lag 2,26 mrd. kr (2005).",
+     "merknadEn": "p. 11: the total market is estimated at about NOK 2.26bn (2005)."
     }
    }
   ],
@@ -202,9 +224,11 @@
    {
     "id": "K3",
     "tekst": "Hjelmeng, E. og Sørgard, L., Konkurransepolitikk: rettslig og økonomisk analyse, Fagbokforlaget 2014, ISBN 978-82-450-1582-9, s. 176, 612 og 676–677 (Nasjonalbiblioteket)",
+    "tekstEn": "Hjelmeng, E. and Sørgard, L., Konkurransepolitikk: rettslig og økonomisk analyse, Fagbokforlaget 2014, ISBN 978-82-450-1582-9, pp. 176, 612 and 676–677 (National Library of Norway)",
     "url": "https://urn.nb.no/URN:NBN:no-nb_digibok_2018042348510",
     "dato": "2014",
-    "merknad": "s. 176 og 612 fotnote 49"
+    "merknad": "s. 176 og 612 fotnote 49",
+    "merknadEn": "pp. 176 and 612, footnote 49"
    }
   ],
   "utvikling": "konkurransen_holdt",
@@ -251,19 +275,22 @@
    "id": "K1",
    "tekst": "Konkurransetilsynet, vedtak V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (offentlig versjon, skannet), 9. juni 2006",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2006-223_gilde_prior.pdf",
-   "dato": "2006-06-09"
+   "dato": "2006-06-09",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2006-223 Gilde Norsk Kjøtt BA – Prior Norge BA – konkurranseloven § 16 – inngrep mot foretakssammenslutning (public version, scanned), 9 June 2006"
   },
   {
    "id": "K2",
    "tekst": "Fornyings- og administrasjonsdepartementet, «Klage på Konkurransetilsynets vedtak V2006-223 – Forbud mot fusjonen mellom Gilde Norsk Kjøtt BA og Prior Norge BA – Konkurranseloven § 16», vår ref. 200602223 (skannet), 5. oktober 2006",
    "url": "https://www.regjeringen.no/globalassets/upload/kilde/fad/red/2003/0001/ddd/pdfv/292488-klagevedtak_gildeprior.pdf",
-   "dato": "2006-10-05"
+   "dato": "2006-10-05",
+   "tekstEn": "Fornyings- og administrasjonsdepartementet (Ministry of Government Administration and Reform), «Klage på Konkurransetilsynets vedtak V2006-223 – Forbud mot fusjonen mellom Gilde Norsk Kjøtt BA og Prior Norge BA – Konkurranseloven § 16», our ref. 200602223 (scanned), 5 October 2006"
   },
   {
    "id": "K3",
    "tekst": "Hjelmeng, E. og Sørgard, L., Konkurransepolitikk: rettslig og økonomisk analyse, Fagbokforlaget 2014, ISBN 978-82-450-1582-9, s. 176, 612 og 676–677 (Nasjonalbiblioteket)",
    "url": "https://urn.nb.no/URN:NBN:no-nb_digibok_2018042348510",
-   "dato": "2014"
+   "dato": "2014",
+   "tekstEn": "Hjelmeng, E. and Sørgard, L., Konkurransepolitikk: rettslig og økonomisk analyse, Fagbokforlaget 2014, ISBN 978-82-450-1582-9, pp. 176, 612 and 676–677 (National Library of Norway)"
   }
  ],
  "antakelser": [
@@ -271,6 +298,12 @@
   "Andelene er sladdet i begge vedtakene. De er anslått slik at HHI blir om lag 4 400, som tilsynet oppgir, og slik at bare Prior, Cardinal Foods/Den Stolte Hane og Vestfold Fugl har over 2 %.",
   "Gildes fjørfesalg under Terina er anslått til 0,5 %. Regelen ser bare på andelene i dag og fanger ikke potensiell konkurranse.",
   "Logit med ε 2–4 og utenforandel 2–30 %; markedsstørrelse 2,26 mrd. kr."
+ ],
+ "antakelserEn": [
+  "The chain is the market for processed poultry products, where the authority saw the harm. Red meat is not included, because both the authority and the ministry found that it was not in the same market.",
+  "The shares are redacted in both decisions. They are estimated so that the HHI is about 4,400, as the authority states, and so that only Prior, Cardinal Foods/Den Stolte Hane and Vestfold Fugl have more than 2%.",
+  "Gilde’s poultry sales under Terina are estimated at 0.5%. The rule looks only at today’s shares and does not capture potential competition.",
+  "Logit with ε 2–4 and outside share 2–30%; market size NOK 2.26bn."
  ],
  "datakvalitet": {
   "nb": "Alle andelene er anslått, fordi tabellen i vedtaket er sladdet [K1]. HHI og markedsstørrelse er tilsynets [K1]. Ex post-funnet er gjengitt fra en lærebok; masteroppgaven er ikke funnet [K3]. Vedtakene er skannet og lest som bilder.",

@@ -19,6 +19,7 @@ Kindex er i drift på https://reidarkind.github.io/kindex/ (norsk og engelsk). K
   - *Mine markeder:* egne kjeder med fusjon, salg, oppsplitting, inn- og utgang som scenariosteg, kalibrering mot marginer, følsomhet og veiviser.
   - *Grenseverdier:* seks terskelsett (EU 2004 og 2026, USA 1982, 1992/1997, 2010 og 2023), valgt etter vedtaksår.
   - *Metode og Begreper:* grunnlagsartikkelen og 46 begreper på enkelt språk.
+  - *To språk i dataene* (10. desember 2026): alle datatekster i katalogen og sakene har engelsk utgave i et parallelt felt med endelsen «En» (`navnEn`, `markedEn`, `tekstEn`, `merknadEn`, `antakelserEn`, `verdiEn`), valgfritt i `motor/src/modell.ts`. Engelsk visning velger det engelske feltet og faller ellers tilbake på norsk (`web/src/lib/sprakdata.ts`), også på de statiske sidene. Motoren leser aldri tekstene, og egne markeder med bare ett språk virker som før; en kopi til «Mine markeder» får tekstene på språket leseren så. Egennavn og dokumenttitler er ikke oversatt; norske institusjoner har engelsk forklaring i parentes. De engelske tekstene ligger ved siden av de norske i byggerne (`data/bygg/*.py`, som (norsk, engelsk)-par) og i saksfilene, og `web/src/test/sprakdata.test.tsx` feiler hvis en mangler.
 - **Grunnlagsartikkelen** (`teori/grunnlagsartikkel.md`, engelsk utgave `teori/foundation-paper.en.md`). Den er skrevet for lesere med mastergrad, med lesehjelp, notasjonstabell og eksempler. Litteraturlisten er kontrollert, og 40 av 42 referanser har DOI, URL eller ISBN.
 - **Lean-formalisering:** 409 satser og hjelpesetninger (`theorem`- og `lemma`-deklarasjoner) i 20 filer, uten `sorry`. CI kontrollerer at alle satsene i `Kindex.*` bare hviler på `propext`, `Classical.choice` og `Quot.sound` (`lean/scripts/Aksiomer.lean`). Issue #13 la til:
   - suksessiv Cournot over T ledd og K-grensene i del 9.2 for T ledd
@@ -70,10 +71,9 @@ Det som sto seg fra utkastene, er tatt inn i grunnlagsartikkelen: dekomponeringe
 
 Ingenting av dette hindrer bruk av appen.
 
-1. **Datatekster bare på norsk.** I katalogen gjelder det leddnavn, markedsbeskrivelser, hendelser og 607 antakelser. I sakene gjelder det antakelser, kjedenavn og kildemerknader. Alle tospråklige felt i sakene har engelsk tekst.
-2. **Svake anslag i katalogen** (se `05_datakilder.md`):
+1. **Svake anslag i katalogen** (se `05_datakilder.md`):
    - Torsk: kjøperleddet 2022–2025 er fordelt etter kjøpermiksen fra 2019–2021, med bare 32 % treff på enkeltkjøper. Eksportleddet har under 30 % dekning før 2010.
    - Dagligvare: leverandørandelen 0,8 har ikke kilde, og omtrent 46 OCR-tall er ikke avstemt. 2004–2009 er holdt konstant.
    - Kjøtt: foredlingsleddet er anslag fra ett år.
-3. **Ankerlenker i dataene.** Delvis identifisering av A (sats 20 c) gir først utslag når kjedene får ankerlenker. Ingen kjede har det i dag.
-4. **Lean:** postene i «Ikke formalisert i Lean» over.
+2. **Ankerlenker i dataene.** Delvis identifisering av A (sats 20 c) gir først utslag når kjedene får ankerlenker. Ingen kjede har det i dag.
+3. **Lean:** postene i «Ikke formalisert i Lean» over.

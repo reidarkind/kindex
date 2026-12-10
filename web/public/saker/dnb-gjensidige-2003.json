@@ -30,12 +30,15 @@
     "en": "HHI, SME lending in Eastern Norway, before and after"
    },
    "verdi": "1 800 → 3 000",
+   "verdiEn": "1,800 → 3,000",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
     "dato": "2003-11-07",
-    "merknad": "s. 23"
+    "merknad": "s. 23",
+    "merknadEn": "p. 23"
    }
   },
   {
@@ -44,12 +47,15 @@
     "en": "Share of household lending in Eastern Norway (Gjensidige NOR / DnB / combined)"
    },
    "verdi": "27,6 / 22,6 / 50,2 %",
+   "verdiEn": "27.6 / 22.6 / 50.2%",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
     "dato": "2003-11-07",
-    "merknad": "tabell 17 s. 48"
+    "merknad": "tabell 17 s. 48",
+    "merknadEn": "table 17 p. 48"
    }
   },
   {
@@ -58,12 +64,15 @@
     "en": "Combined share of lending to non-financial firms, whole country"
    },
    "verdi": "37,4 %",
+   "verdiEn": "37.4%",
    "kilde": {
     "id": "K1",
     "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+    "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
     "dato": "2003-11-07",
-    "merknad": "tabell 9 s. 32–33"
+    "merknad": "tabell 9 s. 32–33",
+    "merknadEn": "table 9 pp. 32–33"
    }
   },
   {
@@ -72,24 +81,30 @@
     "en": "Net social loss 2004–2010, the authority’s estimates (Larsen’s account)"
    },
    "verdi": "2 782 mill. kr",
+   "verdiEn": "NOK 2,782m",
    "kilde": {
     "id": "K2",
     "tekst": "Larsen, K. B., «Norges fusjonskontroll: Konkurransetilsynets praktisering av totalvelferdsstandarden over tid», SNF Arbeidsnotat 27/13",
+    "tekstEn": "Larsen, K. B., “Norges fusjonskontroll: Konkurransetilsynets praktisering av totalvelferdsstandarden over tid”, SNF Working Paper 27/13",
     "url": "https://snf.no/media/k3vhx2ky/a27_13.pdf",
     "dato": "2013",
-    "merknad": "tabell 3.4 s. 58"
+    "merknad": "tabell 3.4 s. 58",
+    "merknadEn": "table 3.4 p. 58"
    }
   }
  ],
  "kjede": {
   "id": "utlan-ostlandet-2002",
   "navn": "Utlån til personkunder på Østlandet 2002",
+  "navnEn": "Household lending in Eastern Norway 2002",
   "aar": 2002,
   "ledd": [
    {
     "id": "bank",
     "navn": "Banker",
+    "navnEn": "Banks",
     "marked": "Utlån til personkunder i østlandsregionen 31.12.2002; tilsynet brukte andelene også som tilnærming for utlån til SMB",
+    "markedEn": "Household lending in the Eastern Norway region at 31 Dec 2002; the authority also used the shares as a proxy for SME lending",
     "aktorer": [
      {
       "id": "gno",
@@ -98,9 +113,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
        "dato": "2003-11-07",
-       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet).",
+       "merknadEn": "Table 17 p. 48: household lending in the Eastern Norway region at 31 Dec 2002 (Norges Bank, processed by the authority)."
       }
      },
      {
@@ -110,9 +127,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
        "dato": "2003-11-07",
-       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet).",
+       "merknadEn": "Table 17 p. 48: household lending in the Eastern Norway region at 31 Dec 2002 (Norges Bank, processed by the authority)."
       }
      },
      {
@@ -122,9 +141,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
        "dato": "2003-11-07",
-       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet).",
+       "merknadEn": "Table 17 p. 48: household lending in the Eastern Norway region at 31 Dec 2002 (Norges Bank, processed by the authority)."
       }
      },
      {
@@ -134,9 +155,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
        "dato": "2003-11-07",
-       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet). Bankene i gruppen er slått sammen til én enhet."
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet). Bankene i gruppen er slått sammen til én enhet.",
+       "merknadEn": "Table 17 p. 48: household lending in the Eastern Norway region at 31 Dec 2002 (Norges Bank, processed by the authority). The banks in the group are merged into one unit."
       }
      },
      {
@@ -146,9 +169,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
        "dato": "2003-11-07",
-       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet). Bankene i gruppen er slått sammen til én enhet."
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet). Bankene i gruppen er slått sammen til én enhet.",
+       "merknadEn": "Table 17 p. 48: household lending in the Eastern Norway region at 31 Dec 2002 (Norges Bank, processed by the authority). The banks in the group are merged into one unit."
       }
      },
      {
@@ -158,9 +183,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
        "dato": "2003-11-07",
-       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet).",
+       "merknadEn": "Table 17 p. 48: household lending in the Eastern Norway region at 31 Dec 2002 (Norges Bank, processed by the authority)."
       }
      },
      {
@@ -170,9 +197,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
        "dato": "2003-11-07",
-       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet).",
+       "merknadEn": "Table 17 p. 48: household lending in the Eastern Norway region at 31 Dec 2002 (Norges Bank, processed by the authority)."
       }
      },
      {
@@ -182,9 +211,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
        "dato": "2003-11-07",
-       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet).",
+       "merknadEn": "Table 17 p. 48: household lending in the Eastern Norway region at 31 Dec 2002 (Norges Bank, processed by the authority)."
       }
      },
      {
@@ -194,9 +225,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
        "dato": "2003-11-07",
-       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet).",
+       "merknadEn": "Table 17 p. 48: household lending in the Eastern Norway region at 31 Dec 2002 (Norges Bank, processed by the authority)."
       }
      },
      {
@@ -206,9 +239,11 @@
       "kilde": {
        "id": "K1",
        "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
        "dato": "2003-11-07",
-       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet).",
+       "merknadEn": "Table 17 p. 48: household lending in the Eastern Norway region at 31 Dec 2002 (Norges Bank, processed by the authority)."
       }
      }
     ],
@@ -230,9 +265,11 @@
     "kilde": {
      "id": "K1",
      "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+     "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003",
      "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
      "dato": "2003-11-07",
-     "merknad": "s. 23 og 48: tilsynet så på østlandsfylkene samlet som en forenkling, uten å avgrense Østlandet som eget marked; «Andre» har 12,2 %."
+     "merknad": "s. 23 og 48: tilsynet så på østlandsfylkene samlet som en forenkling, uten å avgrense Østlandet som eget marked; «Andre» har 12,2 %.",
+     "merknadEn": "pp. 23 and 48: the authority looked at the eastern counties together as a simplification, without defining Eastern Norway as a separate market; “Others” have 12.2%."
     }
    }
   ],
@@ -294,16 +331,20 @@
    {
     "id": "K2",
     "tekst": "Larsen, K. B., «Norges fusjonskontroll: Konkurransetilsynets praktisering av totalvelferdsstandarden over tid», SNF Arbeidsnotat 27/13",
+    "tekstEn": "Larsen, K. B., “Norges fusjonskontroll: Konkurransetilsynets praktisering av totalvelferdsstandarden over tid”, SNF Working Paper 27/13",
     "url": "https://snf.no/media/k3vhx2ky/a27_13.pdf",
     "dato": "2013",
-    "merknad": "s. 68–70"
+    "merknad": "s. 68–70",
+    "merknadEn": "pp. 68–70"
    },
    {
     "id": "K3",
     "tekst": "Juranek, S., Nilsen, Ø. A. og Ulsaker, S. A., «Bank consolidation, interest rates, and risk: A post-merger analysis based on loan-level data from the corporate sector», SNF Working Paper 04/21 (publisert i Journal of Competition Law & Economics 18(4), 2022, s. 771–798)",
+    "tekstEn": "Juranek, S., Nilsen, Ø. A. and Ulsaker, S. A., “Bank consolidation, interest rates, and risk: A post-merger analysis based on loan-level data from the corporate sector”, SNF Working Paper 04/21 (published in Journal of Competition Law & Economics 18(4), 2022, pp. 771–798)",
     "url": "https://snf.no/media/phfcprjv/a04_21.pdf",
     "dato": "2021-04",
-    "merknad": "sammendrag og avsnitt 5"
+    "merknad": "sammendrag og avsnitt 5",
+    "merknadEn": "abstract and section 5"
    }
   ],
   "utvikling": "konkurransen_holdt",
@@ -338,19 +379,22 @@
    "id": "K1",
    "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
-   "dato": "2003-11-07"
+   "dato": "2003-11-07",
+   "tekstEn": "Konkurransetilsynet (Norwegian Competition Authority), decision V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (public version), 7 November 2003"
   },
   {
    "id": "K2",
    "tekst": "Larsen, K. B., «Norges fusjonskontroll: Konkurransetilsynets praktisering av totalvelferdsstandarden over tid», SNF Arbeidsnotat 27/13",
    "url": "https://snf.no/media/k3vhx2ky/a27_13.pdf",
-   "dato": "2013"
+   "dato": "2013",
+   "tekstEn": "Larsen, K. B., “Norges fusjonskontroll: Konkurransetilsynets praktisering av totalvelferdsstandarden over tid”, SNF Working Paper 27/13"
   },
   {
    "id": "K3",
    "tekst": "Juranek, S., Nilsen, Ø. A. og Ulsaker, S. A., «Bank consolidation, interest rates, and risk: A post-merger analysis based on loan-level data from the corporate sector», SNF Working Paper 04/21 (publisert i Journal of Competition Law & Economics 18(4), 2022, s. 771–798)",
    "url": "https://snf.no/media/phfcprjv/a04_21.pdf",
-   "dato": "2021-04"
+   "dato": "2021-04",
+   "tekstEn": "Juranek, S., Nilsen, Ø. A. and Ulsaker, S. A., “Bank consolidation, interest rates, and risk: A post-merger analysis based on loan-level data from the corporate sector”, SNF Working Paper 04/21 (published in Journal of Competition Law & Economics 18(4), 2022, pp. 771–798)"
   }
  ],
  "antakelser": [
@@ -358,6 +402,12 @@
   "Østlandet er ikke et eget relevant marked etter tilsynet, bare en samlet fremstilling av lokale markeder med høy konsentrasjon.",
   "«Andre» (12,2 %) er lagt inn som mange små aktører på høyst 1 % hver.",
   "Logit med ε 2–4 og utenforandel 2–30 %. Vilkårene er ikke modellert, fordi de ikke flyttet kunder direkte."
+ ],
+ "antakelserEn": [
+  "The chain is household lending in Eastern Norway at the end of 2002 (the authority’s table 17). The authority used the same shares as a proxy for SME lending, where it found the most serious restriction.",
+  "Eastern Norway is not a separate relevant market according to the authority, only a combined presentation of local markets with high concentration.",
+  "“Others” (12.2%) are entered as many small firms of at most 1% each.",
+  "Logit with ε 2–4 and outside share 2–30%. The conditions are not modelled, because they did not move customers directly."
  ],
  "datakvalitet": {
   "nb": "Andelene er tilsynets egne, fra Norges Banks statistikk over utlån til personkunder [K1]. Partene hevdet at deres andel for SMB på Østlandet var 43 % og ikke 48 % [K1]. Ex post-studien dekker bedriftslån, ikke personkundene i kjeden [K3].",

@@ -1,15 +1,21 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { kilder, ref, to } from '../hjelp.js';
+import { antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025', url: encodeURI('https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-§-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf'), dato: '2025-05-26' },
-  K2: { tekst: 'Konkurransetilsynet, vedtak V2025-10 (godkjenning av leveringsavtaler, lisensavtale og lisenstaker), offentlig versjon, 14. juli 2025', url: encodeURI('https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-10-Offentlig-versjon-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-§-16-godkjenning-av-leveringsavtaler-lisensavtale-og-lisens-1.pdf'), dato: '2025-07-14' },
-  K3: { tekst: 'SLB, «SLB completes acquisition of ChampionX», pressemelding', url: 'https://www.slb.com/news-and-insights/newsroom/press-release/2025/slb-completes-acquisition-of-championx', dato: '2025-07-16' },
-  K4: { tekst: 'LongRange Capital, «LongRange Capital Completes Acquisition of US Synthetic», pressemelding via Business Wire (kopi hos FinancialContent)', url: 'https://markets.financialcontent.com/wral/article/bizwire-2025-7-21-longrange-capital-completes-acquisition-of-us-synthetic', dato: '2025-07-21' },
-  K5: { tekst: 'Konkurransetilsynet, «Schlumberger’s acquisition of ChampionX approved with remedies», pressemelding', url: 'https://konkurransetilsynet.no/schlumbergers-acquisition-of-championx-approved-with-remedies/?lang=en', dato: '2025-05-26' },
+  K1: { tekst: 'Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), decision V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (conditions), public version, 26 May 2025', url: encodeURI('https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-§-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf'), dato: '2025-05-26' },
+  K2: { tekst: 'Konkurransetilsynet, vedtak V2025-10 (godkjenning av leveringsavtaler, lisensavtale og lisenstaker), offentlig versjon, 14. juli 2025', tekstEn: 'Konkurransetilsynet, decision V2025-10 (approval of supply agreements, licence agreement and licensee), public version, 14 July 2025', url: encodeURI('https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-10-Offentlig-versjon-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-§-16-godkjenning-av-leveringsavtaler-lisensavtale-og-lisens-1.pdf'), dato: '2025-07-14' },
+  K3: { tekst: 'SLB, «SLB completes acquisition of ChampionX», pressemelding', tekstEn: 'SLB, “SLB completes acquisition of ChampionX”, press release', url: 'https://www.slb.com/news-and-insights/newsroom/press-release/2025/slb-completes-acquisition-of-championx', dato: '2025-07-16' },
+  K4: { tekst: 'LongRange Capital, «LongRange Capital Completes Acquisition of US Synthetic», pressemelding via Business Wire (kopi hos FinancialContent)', tekstEn: 'LongRange Capital, “LongRange Capital Completes Acquisition of US Synthetic”, press release via Business Wire (copy at FinancialContent)', url: 'https://markets.financialcontent.com/wral/article/bizwire-2025-7-21-longrange-capital-completes-acquisition-of-us-synthetic', dato: '2025-07-21' },
+  K5: { tekst: 'Konkurransetilsynet, «Schlumberger’s acquisition of ChampionX approved with remedies», pressemelding', tekstEn: 'Konkurransetilsynet, “Schlumberger’s acquisition of ChampionX approved with remedies”, press release', url: 'https://konkurransetilsynet.no/schlumbergers-acquisition-of-championx-approved-with-remedies/?lang=en', dato: '2025-05-26' },
 });
 
-const like = ref(K.K1, 'Anslag: tilsynets tabell 2 (avsn. 369–370) har bare SLB, Halliburton og Baker Hughes, men alle andeler og HHI er sladdet. Like andeler (1/3) er en nøytral antakelse, ikke et tall fra vedtaket.');
+const like = ref(
+  K.K1,
+  to(
+    'Anslag: tilsynets tabell 2 (avsn. 369–370) har bare SLB, Halliburton og Baker Hughes, men alle andeler og HHI er sladdet. Like andeler (1/3) er en nøytral antakelse, ikke et tall fra vedtaket.',
+    'Estimate: the authority’s table 2 (paras. 369–370) has only SLB, Halliburton and Baker Hughes, but all shares and the HHI are redacted. Equal shares (1/3) are a neutral assumption, not a figure from the decision.',
+  ),
+);
 
 export const sak: Sak = {
   id: 'slb-championx-2025',
@@ -34,31 +40,36 @@ export const sak: Sak = {
     'The theory of harm was purely vertical input foreclosure in directional drilling and well monitoring [K1]. ChampionX had [90–100]% of quartz transducers globally on the CMA’s estimate, and directional drilling on the Norwegian shelf is highly concentrated with three players (SLB, Halliburton, Baker Hughes); the shares are redacted [K1]. The conditions run for five years: Quartzdyne must supply everyone on non-discriminatory terms, a licence must go to an independent producer, and US Synthetic must be sold [K1]. The supply agreements and the licensee were approved in July 2025 [K2].',
   ),
   myndighetensTall: [
-    { navn: to('Quartzdyne, andel av kvartssensorer globalt (2023)', 'Quartzdyne, share of quartz transducers globally (2023)'), verdi: '[90–100] % (CMAs anslag)', kilde: ref(K.K1, 'avsn. 304–305') },
-    { navn: to('US Synthetic, andel av diamantlagre globalt', 'US Synthetic, share of diamond bearings globally'), verdi: '[90–100] % (CMAs anslag)', kilde: ref(K.K1, 'avsn. 545') },
-    { navn: to('Retningsboring norsk sokkel: andeler og HHI 2024', 'Directional drilling NCS: shares and HHI 2024'), verdi: 'sladdet; «sterkt konsentrert»', kilde: ref(K.K1, 'avsn. 369–370, 602') },
+    { navn: to('Quartzdyne, andel av kvartssensorer globalt (2023)', 'Quartzdyne, share of quartz transducers globally (2023)'), verdi: '[90–100] % (CMAs anslag)', verdiEn: '[90–100]% (CMA estimate)', kilde: ref(K.K1, to('avsn. 304–305', 'paras. 304–305')) },
+    { navn: to('US Synthetic, andel av diamantlagre globalt', 'US Synthetic, share of diamond bearings globally'), verdi: '[90–100] % (CMAs anslag)', verdiEn: '[90–100]% (CMA estimate)', kilde: ref(K.K1, to('avsn. 545', 'para. 545')) },
+    { navn: to('Retningsboring norsk sokkel: andeler og HHI 2024', 'Directional drilling NCS: shares and HHI 2024'), verdi: 'sladdet; «sterkt konsentrert»', verdiEn: 'redacted; “highly concentrated”', kilde: ref(K.K1, to('avsn. 369–370, 602', 'paras. 369–370, 602')) },
   ],
   kjede: {
     id: 'retningsboring-2024',
     navn: 'Kvartssensorer → retningsboring på norsk sokkel',
+    navnEn: 'Quartz transducers → directional drilling on the Norwegian continental shelf',
     aar: 2024,
     ledd: [
       {
         id: 'sensor',
         navn: 'Kvartsbaserte trykksensorer',
+        navnEn: 'Quartz pressure transducers',
         marked: 'Kvartsbaserte trykksensorer, globalt',
-        aktorer: [{ id: 'quartzdyne', navn: 'Quartzdyne (ChampionX)', andel: 0.95, konsern: 'ChampionX', anslatt: true, kilde: ref(K.K1, 'Midtpunkt i CMAs intervall [90–100] %, avsn. 304.') }],
+        markedEn: 'Quartz-based pressure transducers, global',
+        aktorer: [{ id: 'quartzdyne', navn: 'Quartzdyne (ChampionX)', andel: 0.95, konsern: 'ChampionX', anslatt: true, kilde: ref(K.K1, to('Midtpunkt i CMAs intervall [90–100] %, avsn. 304.', 'Midpoint of the CMA’s range [90–100]%, para. 304.')) }],
         malegrunnlag: 'annet',
         dekningsgrad: 0.95,
         restantakelse: 'atomistisk',
         antallTak: 4,
         konkurranseform: 'ukjent',
-        kilde: ref(K.K1, 'avsn. 304–306'),
+        kilde: ref(K.K1, to('avsn. 304–306', 'paras. 304–306')),
       },
       {
         id: 'boring',
         navn: 'Retningsboring',
+        navnEn: 'Directional drilling',
         marked: 'Retningsboring på norsk kontinentalsokkel',
+        markedEn: 'Directional drilling on the Norwegian continental shelf',
         aktorer: [
           { id: 'slb', navn: 'SLB', andel: 1 / 3, konsern: 'SLB', anslatt: true, kilde: like },
           { id: 'halliburton', navn: 'Halliburton', andel: 1 / 3, anslatt: true, kilde: like },
@@ -66,7 +77,7 @@ export const sak: Sak = {
         ],
         malegrunnlag: 'omsetning',
         konkurranseform: 'ukjent',
-        kilde: ref(K.K1, 'tabell 2'),
+        kilde: ref(K.K1, to('tabell 2', 'table 2')),
       },
     ],
     leddpar: [{ t: 0, tilgang: [] }],
@@ -122,11 +133,20 @@ export const sak: Sak = {
     ),
    },
   kilder: K.alle,
-  antakelser: [
-    'To ledd: kvartssensorer (globalt) og retningsboring på norsk sokkel. Brønnovervåking og diamantlagre er ikke modellert.',
-    'Nedstrømsandelene er sladdet; like andeler er en nøytral antakelse.',
-    'Konkurranseformen er ukjent på begge ledd; det simuleres ingen priser.',
-  ],
+  ...antakelser([
+    to(
+      'To ledd: kvartssensorer (globalt) og retningsboring på norsk sokkel. Brønnovervåking og diamantlagre er ikke modellert.',
+      'Two stages: quartz transducers (global) and directional drilling on the Norwegian continental shelf. Well monitoring and diamond bearings are not modelled.',
+    ),
+    to(
+      'Nedstrømsandelene er sladdet; like andeler er en nøytral antakelse.',
+      'The downstream shares are redacted; equal shares are a neutral assumption.',
+    ),
+    to(
+      'Konkurranseformen er ukjent på begge ledd; det simuleres ingen priser.',
+      'The form of competition is unknown at both stages; no prices are simulated.',
+    ),
+  ]),
   datakvalitet: to(
     'Svak på nedstrømsleddet. Quartzdynes andel er midtpunktet i CMAs intervall gjengitt av tilsynet [K1]. Andelene i retningsboring er sladdet og satt like [K1]. Resultatet om lukking avhenger lite av fordelingen nedstrøms, fordi Quartzdyne nesten er alene oppstrøms [K1].',
     'Weak at the downstream stage. Quartzdyne’s share is the midpoint of the CMA range cited by the authority [K1]. The directional-drilling shares are redacted and set equal [K1]. The foreclosure result depends little on the downstream split, because Quartzdyne is almost alone upstream [K1].',

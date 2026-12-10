@@ -1,8 +1,8 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)', url: 'https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6', dato: '1998-07', merknad: 'Hoveddelen: https://regeringen.se/contentassets/52d82fcb68eb4717b097eff27bbd371b/del-1' },
+  K1: { tekst: 'Bengtsson, M., særskilt studie av de økonomiske virkningene av konkurranselovens regler om prøving av foretaksoppkjøp, bilag til SOU 1998:98 Konkurrenslagens regler om företagskoncentration (bilagsdelen s. 163–397; forfatteren er navngitt i hoveddelen s. 39)', url: 'https://data.riksdagen.se/fil/888DE2B0-4BAB-4B3E-AFC2-809A982E32A6', dato: '1998-07', merknad: 'Hoveddelen: https://regeringen.se/contentassets/52d82fcb68eb4717b097eff27bbd371b/del-1', tekstEn: 'Bengtsson, M., special study of the economic effects of the Competition Act’s rules on merger review, annex to SOU 1998:98 Konkurrenslagens regler om företagskoncentration (annex volume pp. 163–397; the author is named in the main volume p. 39)', merknadEn: 'Main volume: https://regeringen.se/contentassets/52d82fcb68eb4717b097eff27bbd371b/del-1' },
 });
 
 export const sak: Sak = {
@@ -27,28 +27,31 @@ export const sak: Sak = {
     'In the relevant market, consumer milk in Gävle–Stockholm, Arla had 90% and Gefleorten 10%; after the merger Arla would have had 100% [K1]. NO and the Market Court stressed that Arla was already dominant, that there were no substitutes or imports of significance for consumer milk, that entry was unlikely, and that Gefleorten had a strategic opportunity to compete in Stockholm with raw milk and a dairy close to the city [K1]. The acquisition would also have prevented Milko from buying Gefleorten [K1]. The parties’ arguments about rationalisation and international competitiveness did not weigh more [K1].',
   ),
   myndighetensTall: [
-    { navn: to('Andeler, konsummelk Gävle–Stockholm (Arla / Gefleorten)', 'Shares, consumer milk Gävle–Stockholm (Arla / Gefleorten)'), verdi: '90 / 10 %', kilde: ref(K.K1, 'bilaga s. 208–209') },
-    { navn: to('Arlas andel av innveid melk i Sverige', 'Arla’s share of milk intake in Sweden'), verdi: 'drøyt 58 % (58,4 % i 1989)', kilde: ref(K.K1, 'bilaga s. 203, tabell 2.1') },
+    { navn: to('Andeler, konsummelk Gävle–Stockholm (Arla / Gefleorten)', 'Shares, consumer milk Gävle–Stockholm (Arla / Gefleorten)'), verdi: '90 / 10 %', verdiEn: '90 / 10%', kilde: ref(K.K1, to('bilaga s. 208–209', 'annex pp. 208–209')) },
+    { navn: to('Arlas andel av innveid melk i Sverige', 'Arla’s share of milk intake in Sweden'), verdi: 'drøyt 58 % (58,4 % i 1989)', verdiEn: 'just over 58% (58.4% in 1989)', kilde: ref(K.K1, to('bilaga s. 203, tabell 2.1', 'annex p. 203, table 2.1')) },
   ],
   kjede: {
     id: 'konsummelk-gavle-stockholm-1990',
     navn: 'Konsummelk Gävle–Stockholm 1990',
+    navnEn: 'Consumer milk Gävle–Stockholm 1990',
     aar: 1990,
     ledd: [
       {
         id: 'meieri',
         navn: 'Meierier',
+        navnEn: 'Dairies',
         marked: 'Konsummelk i Gävle–Stockholm-regionen',
+        markedEn: 'Consumer milk in the Gävle–Stockholm region',
         aktorer: [
-          { id: 'arla', navn: 'Arla', andel: 0.9, kilde: ref(K.K1, 'Bilaga s. 209: «Innan fusionen hade Gefle 10 procent och Arla 90 procent.»') },
-          { id: 'gefle', navn: 'Gefleortens Mejeriförening', andel: 0.1, kilde: ref(K.K1, 'Bilaga s. 209.') },
+          { id: 'arla', navn: 'Arla', andel: 0.9, kilde: ref(K.K1, to('Bilaga s. 209: «Innan fusionen hade Gefle 10 procent och Arla 90 procent.»', 'Annex p. 209: “Innan fusionen hade Gefle 10 procent och Arla 90 procent.” (Before the merger Gefle had 10 per cent and Arla 90 per cent.)')) },
+          { id: 'gefle', navn: 'Gefleortens Mejeriförening', andel: 0.1, kilde: ref(K.K1, to('Bilaga s. 209.', 'Annex p. 209.')) },
         ],
         malegrunnlag: 'annet',
         dekningsgrad: 1,
         konkurranseform: 'logit',
         parameter: LOGIT_EPS,
         utenforandel: S0_STANDARD,
-        kilde: ref(K.K1, 'bilaga s. 208–209: den relevante markedet var Gävle–Stockholm-regionen.'),
+        kilde: ref(K.K1, to('bilaga s. 208–209: den relevante markedet var Gävle–Stockholm-regionen.', 'annex pp. 208–209: the relevant market was the Gävle–Stockholm region.')),
       },
     ],
     leddpar: [],
@@ -72,7 +75,7 @@ export const sak: Sak = {
       'Bengtsson evaluerte saken i 1997 med intervjuer og offentlig statistikk [K1]. Gefleorten fortsatte som lokalt meieri, la ned ostemeieriet og konsentrerte seg om ferske produkter; andelen av innveid melk falt fra 1,6 % til 1,4 % i 1995 [K1]. Konkurransen mellom Arla og Gefleorten om butikkene i Uppland førte til at prisene ble utjevnet, og Gefleorten lot være å følge Arlas prisøkning i 1996 [K1]. Fra 1990 til 1996 steg prisen på melk med 3 % fett med 8,7 %, og de tre største melkekategoriene med mellom 5 og knapt 9 %, mens KPI for matvarer falt 4,1 %; fra 1992 til 1996 steg melkeprisen bare 1,5 %, og ifølge Bengtsson er utviklingen i 1991 hovedforklaringen [K1]. Bengtsson fant at det forekom en viss priskonkurranse også på melk, og at det er nærmest umulig å lese virkningen av ett vedtak ut av prisindekser [K1].',
       'Bengtsson evaluated the case in 1997 with interviews and official statistics [K1]. Gefleorten continued as a local dairy, closed its cheese dairy and concentrated on fresh products; its share of milk intake fell from 1.6% to 1.4% in 1995 [K1]. Competition between Arla and Gefleorten for the shops in Uppland evened out prices, and Gefleorten chose not to follow Arla’s price increase in 1996 [K1]. From 1990 to 1996 the price of 3% fat milk rose 8.7%, and the three largest milk categories by between 5 and almost 9%, while the food CPI fell 4.1%; from 1992 to 1996 the milk price rose only 1.5%, and according to Bengtsson the development in 1991 is the main explanation [K1]. Bengtsson found that there was some price competition also on milk, and that it is almost impossible to read the effect of a single decision out of price indices [K1].',
     ),
-    kilder: [ref(K.K1, 'bilaga s. 218–219, 223, 233–235, 238 og 373')],
+    kilder: [ref(K.K1, to('bilaga s. 218–219, 223, 233–235, 238 og 373', 'annex pp. 218–219, 223, 233–235, 238 and 373'))],
     utvikling: 'uavklart',
     begrunnelse: to(
       'Funnene er blandede og kvalitative [K1]. Gefleorten overlevde som uavhengig konkurrent og presset prisene lokalt, men melk, det minst konkurranseutsatte produktet, steg mest i pris; forfatteren peker på utviklingen i 1991 som hovedforklaringen og sier at virkningen av vedtaket ikke kan isoleres [K1]. Etterpå-vurderingen bygger på intervjuer, ikke en ex post-analyse av priser.',
@@ -105,12 +108,21 @@ export const sak: Sak = {
     ),
   },
   kilder: K.alle,
-  antakelser: [
-    'Kjeden er markedet Marknadsdomstolen la til grunn: konsummelk i Gävle–Stockholm, med bare Arla og Gefleorten.',
-    'Andelene er rundet (90/10) i kilden; målegrunnlaget er ikke oppgitt.',
-    'Logit med ε 2–4 og utenforandel 2–30 %. Prisene var regulert da saken ble avgjort; simuleringen antar fri prissetting, som kom med avreguleringen fra 1991–1992.',
-    'Myndigheten er ført som domstol (Marknadsdomstolen); saken ble ført av Näringsfrihetsombudsmannen, forløperen til Konkurrensverket.',
-  ],
+  ...antakelser([
+    to(
+      'Kjeden er markedet Marknadsdomstolen la til grunn: konsummelk i Gävle–Stockholm, med bare Arla og Gefleorten.',
+      'The chain is the market Marknadsdomstolen (the Swedish Market Court) based its ruling on: consumer milk in Gävle–Stockholm, with only Arla and Gefleorten.',
+    ),
+    to('Andelene er rundet (90/10) i kilden; målegrunnlaget er ikke oppgitt.', 'The shares are rounded (90/10) in the source; the measurement basis is not stated.'),
+    to(
+      'Logit med ε 2–4 og utenforandel 2–30 %. Prisene var regulert da saken ble avgjort; simuleringen antar fri prissetting, som kom med avreguleringen fra 1991–1992.',
+      'Logit with ε 2–4 and outside share 2–30%. Prices were regulated when the case was decided; the simulation assumes free pricing, which came with deregulation from 1991–1992.',
+    ),
+    to(
+      'Myndigheten er ført som domstol (Marknadsdomstolen); saken ble ført av Näringsfrihetsombudsmannen, forløperen til Konkurrensverket.',
+      'The authority is recorded as a court (Marknadsdomstolen); the case was brought by Näringsfrihetsombudsmannen (the Swedish Competition Ombudsman), the predecessor of Konkurrensverket (Swedish Competition Authority).',
+    ),
+  ]),
   datakvalitet: to(
     'Lav. Andelene er rundede tall fra saken, gjengitt i evalueringen [K1]. Etterpå-vurderingen er kvalitativ og bygger på intervjuer med meieriene i 1997 og prisindekser som ikke skiller ut virkningen av saken [K1]. Marknadsdomstolens avgjørelse er ikke lest direkte.',
     'Low. The shares are rounded figures from the case, as cited in the evaluation [K1]. The hindsight is qualitative and rests on interviews with the dairies in 1997 and price indices that do not isolate the effect of the case [K1]. The Market Court’s decision has not been read directly.',

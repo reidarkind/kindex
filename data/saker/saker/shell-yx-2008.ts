@@ -1,13 +1,13 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Konkurransetilsynet, vedtak V2008-3 AS Norske Shell – spesifiserte eiendeler fra YX Energi Norge AS, 1. februar 2008', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/vedtak-v2008-3.pdf', dato: '2008-02-01' },
-  K2: { tekst: 'Konkurransetilsynet, vedtak V2015-29 St1 Nordic / Smart Fuel (Shells norske drivstoffvirksomhet), offentlig versjon', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/vedtak-v2015-29-offentlig-versjon-st1-nordic-smart-fuel.pdf', dato: '2015-07-30' },
-  K3: { tekst: 'St1 Norge, pressemelding «Nå kommer St1-stasjonene til Norge» (NTB Kommunikasjon)', url: 'https://kommunikasjon.ntb.no/pressemelding/18469074/na-kommer-st1-stasjonene-til-norge', dato: '2025-03-26' },
-  K4: { tekst: 'Konkurransetilsynet, «The Norwegian Competition Authority extends commitments against Circle K, YX, and Uno-X» (fornyelse i V2025-14)', url: 'https://konkurransetilsynet.no/extends-commitments-against-circle-k-yx-and-uno-x/?lang=en', dato: '2025-10-14' },
+  K1: { tekst: 'Konkurransetilsynet, vedtak V2008-3 AS Norske Shell – spesifiserte eiendeler fra YX Energi Norge AS, 1. februar 2008', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), decision V2008-3 AS Norske Shell – spesifiserte eiendeler fra YX Energi Norge AS, 1 February 2008', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/vedtak-v2008-3.pdf', dato: '2008-02-01' },
+  K2: { tekst: 'Konkurransetilsynet, vedtak V2015-29 St1 Nordic / Smart Fuel (Shells norske drivstoffvirksomhet), offentlig versjon', tekstEn: 'Konkurransetilsynet, decision V2015-29 St1 Nordic / Smart Fuel (Shell’s Norwegian fuel business), public version', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/vedtak-v2015-29-offentlig-versjon-st1-nordic-smart-fuel.pdf', dato: '2015-07-30' },
+  K3: { tekst: 'St1 Norge, pressemelding «Nå kommer St1-stasjonene til Norge» (NTB Kommunikasjon)', tekstEn: 'St1 Norge, press release “Nå kommer St1-stasjonene til Norge” (NTB Kommunikasjon)', url: 'https://kommunikasjon.ntb.no/pressemelding/18469074/na-kommer-st1-stasjonene-til-norge', dato: '2025-03-26' },
+  K4: { tekst: 'Konkurransetilsynet, «The Norwegian Competition Authority extends commitments against Circle K, YX, and Uno-X» (fornyelse i V2025-14)', tekstEn: 'Konkurransetilsynet, “The Norwegian Competition Authority extends commitments against Circle K, YX, and Uno-X” (renewal in V2025-14)', url: 'https://konkurransetilsynet.no/extends-commitments-against-circle-k-yx-and-uno-x/?lang=en', dato: '2025-10-14' },
 });
-const m = 'V2008-3 § 5.3: Fåvang, volumandeler før. Intervallmidtpunkt.';
+const m = to('V2008-3 § 5.3: Fåvang, volumandeler før. Intervallmidtpunkt.', 'V2008-3 § 5.3: Fåvang, volume shares before. Midpoint of the range.');
 
 export const sak: Sak = {
   id: 'shell-yx-2008',
@@ -29,20 +29,23 @@ export const sak: Sak = {
     'Nationally Shell would go from about [20–30]% to about [30–40]% of volume [K1]. Locally the authority found two problem markets. At Fåvang YX had [50–60]% and Shell [40–50]%; the deal would have given Shell 100% and an HHI of 10,000 [K1]. In Egersund/Helleland the market would have gone from three chains to two, with a risk of coordination [K1]. After the authority’s notice the parties had already signed an addendum leaving the YX stations in Egersund and at Fåvang out [K1].',
   ),
   myndighetensTall: [
-    { navn: to('Fåvang: YX / Shell før', 'Fåvang: YX / Shell before'), verdi: '[50–60] % / [40–50] %', kilde: ref(K.K1, '§ 5.3') },
-    { navn: to('Fåvang: HHI etter meldt transaksjon', 'Fåvang: HHI after notified deal'), verdi: '10 000 (100 %)', kilde: ref(K.K1, '§ 5.3') },
-    { navn: to('Egersund: Shell / Statoil / YX før; Shell etter', 'Egersund: Shell / Statoil / YX before; Shell after'), verdi: '[20–30] / [20–30] / [50–60] %; [70–90] %', kilde: ref(K.K1, '§ 5.2') },
-    { navn: to('Shell nasjonalt før → etter', 'Shell nationally before → after'), verdi: 'ca. [20–30] % → ca. [30–40] %', kilde: ref(K.K1, '§ 5.1') },
+    { navn: to('Fåvang: YX / Shell før', 'Fåvang: YX / Shell before'), verdi: '[50–60] % / [40–50] %', verdiEn: '[50–60]% / [40–50]%', kilde: ref(K.K1, to('§ 5.3', '§ 5.3')) },
+    { navn: to('Fåvang: HHI etter meldt transaksjon', 'Fåvang: HHI after notified deal'), verdi: '10 000 (100 %)', verdiEn: '10,000 (100%)', kilde: ref(K.K1, to('§ 5.3', '§ 5.3')) },
+    { navn: to('Egersund: Shell / Statoil / YX før; Shell etter', 'Egersund: Shell / Statoil / YX before; Shell after'), verdi: '[20–30] / [20–30] / [50–60] %; [70–90] %', verdiEn: '[20–30] / [20–30] / [50–60]%; [70–90]%', kilde: ref(K.K1, to('§ 5.2', '§ 5.2')) },
+    { navn: to('Shell nasjonalt før → etter', 'Shell nationally before → after'), verdi: 'ca. [20–30] % → ca. [30–40] %', verdiEn: 'about [20–30]% → about [30–40]%', kilde: ref(K.K1, to('§ 5.1', '§ 5.1')) },
   ],
   kjede: {
     id: 'drivstoff-favang-2007',
     navn: 'Drivstoff Fåvang 2007',
+    navnEn: 'Fuel Fåvang 2007',
     aar: 2007,
     ledd: [
       {
         id: 'drivstoff',
         navn: 'Bensinstasjoner',
+        navnEn: 'Service stations',
         marked: 'Salg av drivstoff fra bensinstasjoner på Fåvang',
+        markedEn: 'Retail fuel sales at service stations in Fåvang',
         aktorer: [
           { id: 'yx', navn: 'YX', andel: 0.55, anslatt: true, kilde: ref(K.K1, m) },
           { id: 'shell', navn: 'Shell', andel: 0.45, anslatt: true, kilde: ref(K.K1, m) },
@@ -51,7 +54,7 @@ export const sak: Sak = {
         konkurranseform: 'logit',
         parameter: LOGIT_EPS,
         utenforandel: S0_STANDARD,
-        kilde: ref(K.K1, '§ 5.3'),
+        kilde: ref(K.K1, to('§ 5.3', '§ 5.3')),
       },
     ],
     leddpar: [],
@@ -97,7 +100,13 @@ export const sak: Sak = {
     ),
    },
   kilder: K.alle,
-  antakelser: ['Ett lokalt marked (Fåvang), der vedtaket oppgir intervaller som summerer til 100 % med midtpunktene.', 'Logit med ε 2–4 og utenforandel 2–30 %; utenforalternativet er å fylle et annet sted.'],
+  ...antakelser([
+    to(
+      'Ett lokalt marked (Fåvang), der vedtaket oppgir intervaller som summerer til 100 % med midtpunktene.',
+      'One local market (Fåvang), where the decision gives ranges whose midpoints sum to 100%.',
+    ),
+    to('Logit med ε 2–4 og utenforandel 2–30 %; utenforalternativet er å fylle et annet sted.', 'Logit with ε 2–4 and outside share 2–30%; the outside option is to fill up somewhere else.'),
+  ]),
   datakvalitet: to(
     'Andelene er midtpunkter i tilsynets intervaller og merket som anslått [K1]. Vedtaket oppgir ingen volum, så markedet kan være svært lite [K1].',
     'The shares are midpoints of the authority’s ranges and marked as estimates [K1]. The decision gives no volumes, so the market may be very small [K1].',

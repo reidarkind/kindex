@@ -30,12 +30,15 @@
     "en": "Publisher ad serving 2006: DoubleClick / 24/7 Real Media / ADTECH / aQuantive"
    },
    "verdi": "[40–50] / [15–25] / [10–20] / [0–10] %",
+   "verdiEn": "[40–50] / [15–25] / [10–20] / [0–10]%",
    "kilde": {
     "id": "K2",
     "tekst": "Europakommisjonen, sak COMP/M.4731 Google/DoubleClick, vedtak etter artikkel 8(1)",
+    "tekstEn": "European Commission, case COMP/M.4731 Google/DoubleClick, decision under Article 8(1)",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4731_20080311_20682_en.pdf",
     "dato": "2008-03-11",
-    "merknad": "tabell 6"
+    "merknad": "tabell 6",
+    "merknadEn": "table 6"
    }
   },
   {
@@ -44,12 +47,15 @@
     "en": "Google’s share of intermediation 2006 (party estimate)"
    },
    "verdi": "[40–50] %",
+   "verdiEn": "[40–50]%",
    "kilde": {
     "id": "K2",
     "tekst": "Europakommisjonen, sak COMP/M.4731 Google/DoubleClick, vedtak etter artikkel 8(1)",
+    "tekstEn": "European Commission, case COMP/M.4731 Google/DoubleClick, decision under Article 8(1)",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4731_20080311_20682_en.pdf",
     "dato": "2008-03-11",
-    "merknad": "avsn. 104–105"
+    "merknad": "avsn. 104–105",
+    "merknadEn": "paras. 104–105"
    }
   },
   {
@@ -58,9 +64,11 @@
     "en": "FTC conclusion"
    },
    "verdi": "avsluttet 4–1; ingen tall publisert",
+   "verdiEn": "closed 4–1; no figures published",
    "kilde": {
     "id": "K1",
     "tekst": "Federal Trade Commission, «Statement of Federal Trade Commission Concerning Google/DoubleClick», FTC File No. 071-0170",
+    "tekstEn": "Federal Trade Commission, “Statement of Federal Trade Commission Concerning Google/DoubleClick”, FTC File No. 071-0170",
     "url": "https://www.ftc.gov/system/files/documents/public_statements/418081/071220googledc-commstmt.pdf",
     "dato": "2007-12-20"
    }
@@ -69,12 +77,15 @@
  "kjede": {
   "id": "annonseteknologi-2006",
   "navn": "Annonseteknologi 2006",
+  "navnEn": "Ad technology 2006",
   "aar": 2006,
   "ledd": [
    {
     "id": "annonseserver",
     "navn": "Annonseserver for utgivere",
+    "navnEn": "Publisher ad servers",
     "marked": "Tredjeparts annonseserver for utgivere, EØS 2006",
+    "markedEn": "Third-party publisher ad servers, EEA 2006",
     "aktorer": [
      {
       "id": "doubleclick",
@@ -84,9 +95,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Europakommisjonen, sak COMP/M.4731 Google/DoubleClick, vedtak etter artikkel 8(1)",
+       "tekstEn": "European Commission, case COMP/M.4731 Google/DoubleClick, decision under Article 8(1)",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4731_20080311_20682_en.pdf",
        "dato": "2008-03-11",
-       "merknad": "Tabell 6 (markedsundersøkelsen), annonseserver for utgivere, EØS 2006. Intervallmidtpunkt. "
+       "merknad": "Tabell 6 (markedsundersøkelsen), annonseserver for utgivere, EØS 2006. Intervallmidtpunkt. ",
+       "merknadEn": "Table 6 (the market investigation), publisher ad servers, EEA 2006. Midpoint of the range. "
       }
      },
      {
@@ -97,9 +110,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Europakommisjonen, sak COMP/M.4731 Google/DoubleClick, vedtak etter artikkel 8(1)",
+       "tekstEn": "European Commission, case COMP/M.4731 Google/DoubleClick, decision under Article 8(1)",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4731_20080311_20682_en.pdf",
        "dato": "2008-03-11",
-       "merknad": "Tabell 6 (markedsundersøkelsen), annonseserver for utgivere, EØS 2006. Intervallmidtpunkt. "
+       "merknad": "Tabell 6 (markedsundersøkelsen), annonseserver for utgivere, EØS 2006. Intervallmidtpunkt. ",
+       "merknadEn": "Table 6 (the market investigation), publisher ad servers, EEA 2006. Midpoint of the range. "
       }
      },
      {
@@ -110,9 +125,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Europakommisjonen, sak COMP/M.4731 Google/DoubleClick, vedtak etter artikkel 8(1)",
+       "tekstEn": "European Commission, case COMP/M.4731 Google/DoubleClick, decision under Article 8(1)",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4731_20080311_20682_en.pdf",
        "dato": "2008-03-11",
-       "merknad": "Tabell 6 (markedsundersøkelsen), annonseserver for utgivere, EØS 2006. Intervallmidtpunkt. "
+       "merknad": "Tabell 6 (markedsundersøkelsen), annonseserver for utgivere, EØS 2006. Intervallmidtpunkt. ",
+       "merknadEn": "Table 6 (the market investigation), publisher ad servers, EEA 2006. Midpoint of the range. "
       }
      },
      {
@@ -123,9 +140,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Europakommisjonen, sak COMP/M.4731 Google/DoubleClick, vedtak etter artikkel 8(1)",
+       "tekstEn": "European Commission, case COMP/M.4731 Google/DoubleClick, decision under Article 8(1)",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4731_20080311_20682_en.pdf",
        "dato": "2008-03-11",
-       "merknad": "Tabell 6 (markedsundersøkelsen), annonseserver for utgivere, EØS 2006. Intervallmidtpunkt. "
+       "merknad": "Tabell 6 (markedsundersøkelsen), annonseserver for utgivere, EØS 2006. Intervallmidtpunkt. ",
+       "merknadEn": "Table 6 (the market investigation), publisher ad servers, EEA 2006. Midpoint of the range. "
       }
      }
     ],
@@ -137,15 +156,19 @@
     "kilde": {
      "id": "K2",
      "tekst": "Europakommisjonen, sak COMP/M.4731 Google/DoubleClick, vedtak etter artikkel 8(1)",
+     "tekstEn": "European Commission, case COMP/M.4731 Google/DoubleClick, decision under Article 8(1)",
      "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4731_20080311_20682_en.pdf",
      "dato": "2008-03-11",
-     "merknad": "Tabell 6 (markedsundersøkelsen), annonseserver for utgivere, EØS 2006. Intervallmidtpunkt. "
+     "merknad": "Tabell 6 (markedsundersøkelsen), annonseserver for utgivere, EØS 2006. Intervallmidtpunkt. ",
+     "merknadEn": "Table 6 (the market investigation), publisher ad servers, EEA 2006. Midpoint of the range. "
     }
    },
    {
     "id": "formidling",
     "navn": "Formidling (annonsenettverk og børser)",
+    "navnEn": "Intermediation (ad networks and exchanges)",
     "marked": "Formidling av nettannonser, EØS 2006",
+    "markedEn": "Intermediation of online ads, EEA 2006",
     "aktorer": [
      {
       "id": "google",
@@ -155,9 +178,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Europakommisjonen, sak COMP/M.4731 Google/DoubleClick, vedtak etter artikkel 8(1)",
+       "tekstEn": "European Commission, case COMP/M.4731 Google/DoubleClick, decision under Article 8(1)",
        "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4731_20080311_20682_en.pdf",
        "dato": "2008-03-11",
-       "merknad": "Avsn. 104–105 og tabell 4: partens anslag for Googles andel av formidling, EØS 2006, [40–50] %. Intervallmidtpunkt; de andre formidlerne er ikke oppgitt."
+       "merknad": "Avsn. 104–105 og tabell 4: partens anslag for Googles andel av formidling, EØS 2006, [40–50] %. Intervallmidtpunkt; de andre formidlerne er ikke oppgitt.",
+       "merknadEn": "Paras. 104–105 and table 4: the party’s estimate of Google’s share of intermediation, EEA 2006, [40–50]%. Midpoint of the range; the other intermediaries are not given."
       }
      }
     ],
@@ -180,9 +205,11 @@
     "kilde": {
      "id": "K2",
      "tekst": "Europakommisjonen, sak COMP/M.4731 Google/DoubleClick, vedtak etter artikkel 8(1)",
+     "tekstEn": "European Commission, case COMP/M.4731 Google/DoubleClick, decision under Article 8(1)",
      "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4731_20080311_20682_en.pdf",
      "dato": "2008-03-11",
-     "merknad": "Avsn. 104–105 og tabell 4: partens anslag for Googles andel av formidling, EØS 2006, [40–50] %. Intervallmidtpunkt; de andre formidlerne er ikke oppgitt."
+     "merknad": "Avsn. 104–105 og tabell 4: partens anslag for Googles andel av formidling, EØS 2006, [40–50] %. Intervallmidtpunkt; de andre formidlerne er ikke oppgitt.",
+     "merknadEn": "Paras. 104–105 and table 4: the party’s estimate of Google’s share of intermediation, EEA 2006, [40–50]%. Midpoint of the range; the other intermediaries are not given."
     }
    }
   ],
@@ -247,18 +274,21 @@
    {
     "id": "K3",
     "tekst": "United States District Court for the Eastern District of Virginia, United States et al. v. Google LLC, No. 1:23-cv-108, Memorandum Opinion (ECF 1410)",
+    "tekstEn": "United States District Court for the Eastern District of Virginia, United States et al. v. Google LLC, No. 1:23-cv-108, Memorandum Opinion (ECF 1410)",
     "url": "https://www.justice.gov/atr/media/1412561/dl",
     "dato": "2025-04-17"
    },
    {
     "id": "K4",
     "tekst": "United States District Court for the Eastern District of Virginia, United States et al. v. Google LLC, No. 1:23-cv-108, Memorandum Opinion om tiltak (ECF 1858)",
+    "tekstEn": "United States District Court for the Eastern District of Virginia, United States et al. v. Google LLC, No. 1:23-cv-108, Memorandum Opinion on remedies (ECF 1858)",
     "url": "https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1858.0_1.pdf",
     "dato": "2026-09-02"
    },
    {
     "id": "K5",
     "tekst": "Tech Policy Law, «Judge Unseals Full Google Ad Tech Remedies, Orders Worldwide Rival Access to AdX and DFP»",
+    "tekstEn": "Tech Policy Law, “Judge Unseals Full Google Ad Tech Remedies, Orders Worldwide Rival Access to AdX and DFP”",
     "url": "https://www.techpolicylaw.org/updates/judge-unseals-full-google-ad-tech-remedies-orders-worldwide-rival-access-to-adx-",
     "dato": "2026-09-17"
    }
@@ -295,31 +325,36 @@
    "id": "K1",
    "tekst": "Federal Trade Commission, «Statement of Federal Trade Commission Concerning Google/DoubleClick», FTC File No. 071-0170",
    "url": "https://www.ftc.gov/system/files/documents/public_statements/418081/071220googledc-commstmt.pdf",
-   "dato": "2007-12-20"
+   "dato": "2007-12-20",
+   "tekstEn": "Federal Trade Commission, “Statement of Federal Trade Commission Concerning Google/DoubleClick”, FTC File No. 071-0170"
   },
   {
    "id": "K2",
    "tekst": "Europakommisjonen, sak COMP/M.4731 Google/DoubleClick, vedtak etter artikkel 8(1)",
    "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4731_20080311_20682_en.pdf",
-   "dato": "2008-03-11"
+   "dato": "2008-03-11",
+   "tekstEn": "European Commission, case COMP/M.4731 Google/DoubleClick, decision under Article 8(1)"
   },
   {
    "id": "K3",
    "tekst": "United States District Court for the Eastern District of Virginia, United States et al. v. Google LLC, No. 1:23-cv-108, Memorandum Opinion (ECF 1410)",
    "url": "https://www.justice.gov/atr/media/1412561/dl",
-   "dato": "2025-04-17"
+   "dato": "2025-04-17",
+   "tekstEn": "United States District Court for the Eastern District of Virginia, United States et al. v. Google LLC, No. 1:23-cv-108, Memorandum Opinion (ECF 1410)"
   },
   {
    "id": "K4",
    "tekst": "United States District Court for the Eastern District of Virginia, United States et al. v. Google LLC, No. 1:23-cv-108, Memorandum Opinion om tiltak (ECF 1858)",
    "url": "https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1858.0_1.pdf",
-   "dato": "2026-09-02"
+   "dato": "2026-09-02",
+   "tekstEn": "United States District Court for the Eastern District of Virginia, United States et al. v. Google LLC, No. 1:23-cv-108, Memorandum Opinion on remedies (ECF 1858)"
   },
   {
    "id": "K5",
    "tekst": "Tech Policy Law, «Judge Unseals Full Google Ad Tech Remedies, Orders Worldwide Rival Access to AdX and DFP»",
    "url": "https://www.techpolicylaw.org/updates/judge-unseals-full-google-ad-tech-remedies-orders-worldwide-rival-access-to-adx-",
-   "dato": "2026-09-17"
+   "dato": "2026-09-17",
+   "tekstEn": "Tech Policy Law, “Judge Unseals Full Google Ad Tech Remedies, Orders Worldwide Rival Access to AdX and DFP”"
   }
  ],
  "antakelser": [
@@ -327,6 +362,12 @@
   "Andelene er midtpunktene i Kommisjonens intervaller for EØS i 2006; amerikanske andeler er ikke publisert.",
   "Formidling har bare Googles andel; resten (55 %) er uobservert, høyst 50 aktører.",
   "Det meldte scenariet legger inn lukkingen FTC vurderte (annonseserveren leverer bare til Google); vedtaksscenariet er integrasjon uten lukking."
+ ],
+ "antakelserEn": [
+  "Two stages: publisher ad servers (upstream, passing ad space on) and intermediation (downstream).",
+  "The shares are the midpoints of the Commission’s ranges for the EEA in 2006; US shares have not been published.",
+  "Intermediation has only Google’s share; the rest (55%) is unobserved, at most 50 firms.",
+  "The notified scenario includes the closure the FTC considered (the ad server supplies only Google); the decision scenario is integration without closure."
  ],
  "datakvalitet": {
   "nb": "FTC publiserte ingen andeler [K1]. Kommisjonens andeler er intervaller, og Googles andel av formidling er partens eget anslag [K2]. Kindex bruker midtpunktene og merker dem som anslått.",

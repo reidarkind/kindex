@@ -5,10 +5,10 @@ import type { Kjede, Sak } from '../../../motor/src/modell.js';
 import { kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Melding om foretakssammenslutning Lerøy Seafood Group ASA – Havfisk ASA – Norway Seafoods Group AS (offentlig versjon), Konkurransetilsynet sak 2016/0292', url: 'https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf', dato: '2016-06-30' },
-  K2: { tekst: 'Aker ASA, børsmelding «Lerøy Acquisition of Havfisk and Norway Seafoods approved by competition authorities» (Cision)', url: 'https://news.cision.com/aker-asa/r/aker-asa--leroy-acquisition-of-havfisk-and-norway-seafoods-approved-by-competition-authorities,c3012345', dato: '2016-08-26' },
-  K3: { tekst: 'Fiskeridirektoratet, åpne data: fangstdata (seddel) koblet med fartøydata, bearbeidet i Kindex-katalogen «torsk»', url: 'https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-yrkesfiske/apne-data-fangstdata-seddel-koblet-med-fartoydata', dato: '2015' },
-  K4: { tekst: 'Nærings- og fiskeridepartementet, «Nytt utvalg skal vurdere leveringspliktene for torsketrålere»', url: 'https://www.regjeringen.no/no/aktuelt/nytt-utvalg-skal-vurdere-leveringspliktene-for-torsketralere/id3116822/', dato: '2025-08-25' },
+  K1: { tekst: 'Melding om foretakssammenslutning Lerøy Seafood Group ASA – Havfisk ASA – Norway Seafoods Group AS (offentlig versjon), Konkurransetilsynet sak 2016/0292', url: 'https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf', dato: '2016-06-30', tekstEn: 'Melding om foretakssammenslutning Lerøy Seafood Group ASA – Havfisk ASA – Norway Seafoods Group AS (public version), Konkurransetilsynet (Norwegian Competition Authority) case 2016/0292' },
+  K2: { tekst: 'Aker ASA, børsmelding «Lerøy Acquisition of Havfisk and Norway Seafoods approved by competition authorities» (Cision)', url: 'https://news.cision.com/aker-asa/r/aker-asa--leroy-acquisition-of-havfisk-and-norway-seafoods-approved-by-competition-authorities,c3012345', dato: '2016-08-26', tekstEn: 'Aker ASA, stock exchange announcement “Lerøy Acquisition of Havfisk and Norway Seafoods approved by competition authorities” (Cision)' },
+  K3: { tekst: 'Fiskeridirektoratet, åpne data: fangstdata (seddel) koblet med fartøydata, bearbeidet i Kindex-katalogen «torsk»', url: 'https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-yrkesfiske/apne-data-fangstdata-seddel-koblet-med-fartoydata', dato: '2015', tekstEn: 'Fiskeridirektoratet (Directorate of Fisheries), open data: catch data (landing notes) linked with vessel data, processed in the Kindex catalogue chain “torsk” (cod)' },
+  K4: { tekst: 'Nærings- og fiskeridepartementet, «Nytt utvalg skal vurdere leveringspliktene for torsketrålere»', url: 'https://www.regjeringen.no/no/aktuelt/nytt-utvalg-skal-vurdere-leveringspliktene-for-torsketralere/id3116822/', dato: '2025-08-25', tekstEn: 'Nærings- og fiskeridepartementet (Ministry of Trade, Industry and Fisheries), “Nytt utvalg skal vurdere leveringspliktene for torsketrålere”' },
 });
 
 // Markedet før: katalogkjeden for torsk 2015 (web/public/katalog/torsk/2015.json).
@@ -17,7 +17,9 @@ const kat = JSON.parse(readFileSync(join(rot, 'web', 'public', 'katalog', 'torsk
 const kjede: Kjede = {
   id: 'torsk-2015',
   navn: 'Torsk 2015: fartøy → kjøper (katalogkjeden)',
+  navnEn: 'Cod 2015: vessel → buyer (the catalogue chain)',
   beskrivelse: kat.beskrivelse ?? 'Førstehåndsomsetning av torsk 2015.',
+  beskrivelseEn: kat.beskrivelseEn ?? 'First-hand sales of cod 2015.',
   aar: 2015,
   // Saken gjelder fartøy → kjøper; katalogens anslåtte eksportledd (fra #7) er ikke med.
   ledd: kat.ledd.slice(0, 2).map((l) => {
@@ -33,8 +35,9 @@ const kjede: Kjede = {
       aktorer: l.aktorer.map(({ kilde: _k, ...a }) => (void _k, a)),
     };
   }),
-  leddpar: kat.leddpar.filter((p) => p.t === 0).map((p) => ({ ...p, tilgang: p.tilgang.map((t) => ({ ...t, kilde: ref(K.K1, 'Eierbinding uten lukking: fartøyene leverer også til andre kjøpere (se strømmene).') })) })),
+  leddpar: kat.leddpar.filter((p) => p.t === 0).map((p) => ({ ...p, tilgang: p.tilgang.map((t) => ({ ...t, kilde: ref(K.K1, to('Eierbinding uten lukking: fartøyene leverer også til andre kjøpere (se strømmene).', 'Ownership tie without closure: the vessels also deliver to other buyers (see the flows).')) })) })),
   antakelser: kat.antakelser ?? [],
+  antakelserEn: kat.antakelserEn ?? [],
 };
 
 const gadus = ['fartoy-2013063493', 'fartoy-2013062152', 'fartoy-2014064512'];
@@ -61,9 +64,9 @@ export const sak: Sak = {
     'The parties stated that the quota share of about 11% indicated a similar upstream market share if the market is national, and a considerably lower one in an EEA market, so that whitefish catch was not a vertically affected market [K1]. Havfisk already supplied fresh fish to Norway Seafoods in line with the quota obligations: 7,540 tonnes fresh and 2,152 tonnes frozen cod in 2015 [K1]. The share tables in the notification are redacted, and no HHI is given [K1].',
   ),
   myndighetensTall: [
-    { navn: to('Havfisk, andel av kvotefaktorer hvitfisk', 'Havfisk, share of whitefish quota factors'), verdi: 'ca. 11 %', kilde: ref(K.K1, 'avsn. 4, 42, 67') },
-    { navn: to('Havfisk fangst 2015 (torsk)', 'Havfisk catch 2015 (cod)'), verdi: '58 200 t sløyd vekt (28 900 t torsk)', kilde: ref(K.K1, 'avsn. 43') },
-    { navn: to('Norway Seafoods, innkjøp', 'Norway Seafoods, purchases'), verdi: 'over 70 000 t rundvekt fra over 600 fartøy', kilde: ref(K.K1, 'avsn. 4, 31') },
+    { navn: to('Havfisk, andel av kvotefaktorer hvitfisk', 'Havfisk, share of whitefish quota factors'), verdi: 'ca. 11 %', verdiEn: 'about 11%', kilde: ref(K.K1, to('avsn. 4, 42, 67', 'paras. 4, 42, 67')) },
+    { navn: to('Havfisk fangst 2015 (torsk)', 'Havfisk catch 2015 (cod)'), verdi: '58 200 t sløyd vekt (28 900 t torsk)', verdiEn: '58,200 t gutted weight (28,900 t cod)', kilde: ref(K.K1, to('avsn. 43', 'para. 43')) },
+    { navn: to('Norway Seafoods, innkjøp', 'Norway Seafoods, purchases'), verdi: 'over 70 000 t rundvekt fra over 600 fartøy', verdiEn: 'over 70,000 t round weight from over 600 vessels', kilde: ref(K.K1, to('avsn. 4, 31', 'paras. 4, 31')) },
   ],
   kjede,
   scenarier: [
@@ -116,6 +119,10 @@ export const sak: Sak = {
   antakelser: [
     'Kjeden er katalogkjeden for torsk 2015, med kjøperleddets konkurranseform satt til ukjent (et innkjøpsmarked; Kindex simulerer ikke kjøpermakt).',
     ...kjede.antakelser!,
+  ],
+  antakelserEn: [
+    'The chain is the catalogue chain for cod 2015, with the form of competition at the buyer stage set to unknown (a purchasing market; Kindex does not simulate buyer power).',
+    ...kjede.antakelserEn!,
   ],
   datakvalitet: to(
     'Andelene er observerte volumer fra sluttsedlene [K3], ikke tall fra saken; meldingens andeler er sladdet [K1]. Bare tre av Havfisks tråler er identifisert, så Havfisks andel på fartøyleddet er undervurdert [K3].',

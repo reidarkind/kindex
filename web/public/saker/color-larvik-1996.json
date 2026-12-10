@@ -28,12 +28,15 @@
     "en": "Color Line’s share before and after (Mathiesen and Sørgard)"
    },
    "verdi": "0,40 → 0,64",
+   "verdiEn": "0.40 → 0.64",
    "kilde": {
     "id": "K2",
     "tekst": "Mathiesen, L. og Sørgard, L., «Simulating the Effects of an Acquisition in the Ferry Market», SNF-rapport 36/00 (skannet)",
+    "tekstEn": "Mathiesen, L. and Sørgard, L., “Simulating the Effects of an Acquisition in the Ferry Market”, SNF report 36/00 (scanned)",
     "url": "https://snf.no/media/ycel02cz/r36_00.pdf",
     "dato": "2000-09",
-    "merknad": "s. 7"
+    "merknad": "s. 7",
+    "merknadEn": "p. 7"
    }
   },
   {
@@ -42,24 +45,30 @@
     "en": "Color Line’s share before and after (Steen and Sørgard)"
    },
    "verdi": "40 % → 76 %",
+   "verdiEn": "40% → 76%",
    "kilde": {
     "id": "K1",
     "tekst": "Steen, F. og Sørgard, L., «An Acquisition in the Nordic Ferry Market: Rivalry or Coordination on Capacity?», SNF Working Paper 72/00 (skannet)",
+    "tekstEn": "Steen, F. and Sørgard, L., “An Acquisition in the Nordic Ferry Market: Rivalry or Coordination on Capacity?”, SNF Working Paper 72/00 (scanned)",
     "url": "https://snf.no/media/dn2h3ek5/a72_00.pdf",
     "dato": "2000-12",
-    "merknad": "s. 4"
+    "merknad": "s. 4",
+    "merknadEn": "p. 4"
    }
   }
  ],
  "kjede": {
   "id": "ferje-sor-ost-1996",
   "navn": "Ferjer fra Sør- og Østlandet 1996",
+  "navnEn": "Ferries from Southern and Eastern Norway 1996",
   "aar": 1996,
   "ledd": [
    {
     "id": "ferje",
     "navn": "Ferjeselskaper",
+    "navnEn": "Ferry companies",
     "marked": "Ferjeruter fra Sør- og Østlandet til Danmark, Tyskland og Sverige, sommeren 1996",
+    "markedEn": "Ferry routes from Southern and Eastern Norway to Denmark, Germany and Sweden, summer 1996",
     "aktorer": [
      {
       "id": "color",
@@ -68,9 +77,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Mathiesen, L. og Sørgard, L., «Simulating the Effects of an Acquisition in the Ferry Market», SNF-rapport 36/00 (skannet)",
+       "tekstEn": "Mathiesen, L. and Sørgard, L., “Simulating the Effects of an Acquisition in the Ferry Market”, SNF report 36/00 (scanned)",
        "url": "https://snf.no/media/ycel02cz/r36_00.pdf",
        "dato": "2000-09",
-       "merknad": "Tabell 1 s. 5 (også K1 tabell 1 s. 3): andel av passasjerene sommeren 1996. 0,09 + 0,09 + 0,22."
+       "merknad": "Tabell 1 s. 5 (også K1 tabell 1 s. 3): andel av passasjerene sommeren 1996. 0,09 + 0,09 + 0,22.",
+       "merknadEn": "Table 1 p. 5 (also K1 table 1 p. 3): share of passengers summer 1996. 0.09 + 0.09 + 0.22."
       }
      },
      {
@@ -80,9 +91,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Mathiesen, L. og Sørgard, L., «Simulating the Effects of an Acquisition in the Ferry Market», SNF-rapport 36/00 (skannet)",
+       "tekstEn": "Mathiesen, L. and Sørgard, L., “Simulating the Effects of an Acquisition in the Ferry Market”, SNF report 36/00 (scanned)",
        "url": "https://snf.no/media/ycel02cz/r36_00.pdf",
        "dato": "2000-09",
-       "merknad": "Tabell 1 s. 5 (også K1 tabell 1 s. 3): andel av passasjerene sommeren 1996."
+       "merknad": "Tabell 1 s. 5 (også K1 tabell 1 s. 3): andel av passasjerene sommeren 1996.",
+       "merknadEn": "Table 1 p. 5 (also K1 table 1 p. 3): share of passengers summer 1996."
       }
      },
      {
@@ -92,9 +105,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Mathiesen, L. og Sørgard, L., «Simulating the Effects of an Acquisition in the Ferry Market», SNF-rapport 36/00 (skannet)",
+       "tekstEn": "Mathiesen, L. and Sørgard, L., “Simulating the Effects of an Acquisition in the Ferry Market”, SNF report 36/00 (scanned)",
        "url": "https://snf.no/media/ycel02cz/r36_00.pdf",
        "dato": "2000-09",
-       "merknad": "Tabell 1 s. 5 (også K1 tabell 1 s. 3): andel av passasjerene sommeren 1996."
+       "merknad": "Tabell 1 s. 5 (også K1 tabell 1 s. 3): andel av passasjerene sommeren 1996.",
+       "merknadEn": "Table 1 p. 5 (also K1 table 1 p. 3): share of passengers summer 1996."
       }
      },
      {
@@ -104,9 +119,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Mathiesen, L. og Sørgard, L., «Simulating the Effects of an Acquisition in the Ferry Market», SNF-rapport 36/00 (skannet)",
+       "tekstEn": "Mathiesen, L. and Sørgard, L., “Simulating the Effects of an Acquisition in the Ferry Market”, SNF report 36/00 (scanned)",
        "url": "https://snf.no/media/ycel02cz/r36_00.pdf",
        "dato": "2000-09",
-       "merknad": "Tabell 1 s. 5 (også K1 tabell 1 s. 3): andel av passasjerene sommeren 1996."
+       "merknad": "Tabell 1 s. 5 (også K1 tabell 1 s. 3): andel av passasjerene sommeren 1996.",
+       "merknadEn": "Table 1 p. 5 (also K1 table 1 p. 3): share of passengers summer 1996."
       }
      },
      {
@@ -116,9 +133,11 @@
       "kilde": {
        "id": "K2",
        "tekst": "Mathiesen, L. og Sørgard, L., «Simulating the Effects of an Acquisition in the Ferry Market», SNF-rapport 36/00 (skannet)",
+       "tekstEn": "Mathiesen, L. and Sørgard, L., “Simulating the Effects of an Acquisition in the Ferry Market”, SNF report 36/00 (scanned)",
        "url": "https://snf.no/media/ycel02cz/r36_00.pdf",
        "dato": "2000-09",
-       "merknad": "Tabell 1 s. 5 (også K1 tabell 1 s. 3): andel av passasjerene sommeren 1996."
+       "merknad": "Tabell 1 s. 5 (også K1 tabell 1 s. 3): andel av passasjerene sommeren 1996.",
+       "merknadEn": "Table 1 p. 5 (also K1 table 1 p. 3): share of passengers summer 1996."
       }
      }
     ],
@@ -139,9 +158,11 @@
     "kilde": {
      "id": "K2",
      "tekst": "Mathiesen, L. og Sørgard, L., «Simulating the Effects of an Acquisition in the Ferry Market», SNF-rapport 36/00 (skannet)",
+     "tekstEn": "Mathiesen, L. and Sørgard, L., “Simulating the Effects of an Acquisition in the Ferry Market”, SNF report 36/00 (scanned)",
      "url": "https://snf.no/media/ycel02cz/r36_00.pdf",
      "dato": "2000-09",
-     "merknad": "s. 4–5: linjene fra Sørøst-Norge; svenske linjer til Danmark holdes utenfor."
+     "merknad": "s. 4–5: linjene fra Sørøst-Norge; svenske linjer til Danmark holdes utenfor.",
+     "merknadEn": "pp. 4–5: the lines from south-eastern Norway; Swedish lines to Denmark are left out."
     }
    }
   ],
@@ -225,16 +246,20 @@
    {
     "id": "K1",
     "tekst": "Steen, F. og Sørgard, L., «An Acquisition in the Nordic Ferry Market: Rivalry or Coordination on Capacity?», SNF Working Paper 72/00 (skannet)",
+    "tekstEn": "Steen, F. and Sørgard, L., “An Acquisition in the Nordic Ferry Market: Rivalry or Coordination on Capacity?”, SNF Working Paper 72/00 (scanned)",
     "url": "https://snf.no/media/dn2h3ek5/a72_00.pdf",
     "dato": "2000-12",
-    "merknad": "s. 4, 13–14"
+    "merknad": "s. 4, 13–14",
+    "merknadEn": "pp. 4, 13–14"
    },
    {
     "id": "K2",
     "tekst": "Mathiesen, L. og Sørgard, L., «Simulating the Effects of an Acquisition in the Ferry Market», SNF-rapport 36/00 (skannet)",
+    "tekstEn": "Mathiesen, L. and Sørgard, L., “Simulating the Effects of an Acquisition in the Ferry Market”, SNF report 36/00 (scanned)",
     "url": "https://snf.no/media/ycel02cz/r36_00.pdf",
     "dato": "2000-09",
-    "merknad": "s. 24, 27–28"
+    "merknad": "s. 24, 27–28",
+    "merknadEn": "pp. 24, 27–28"
    }
   ],
   "utvikling": "uavklart",
@@ -273,13 +298,15 @@
    "id": "K1",
    "tekst": "Steen, F. og Sørgard, L., «An Acquisition in the Nordic Ferry Market: Rivalry or Coordination on Capacity?», SNF Working Paper 72/00 (skannet)",
    "url": "https://snf.no/media/dn2h3ek5/a72_00.pdf",
-   "dato": "2000-12"
+   "dato": "2000-12",
+   "tekstEn": "Steen, F. and Sørgard, L., “An Acquisition in the Nordic Ferry Market: Rivalry or Coordination on Capacity?”, SNF Working Paper 72/00 (scanned)"
   },
   {
    "id": "K2",
    "tekst": "Mathiesen, L. og Sørgard, L., «Simulating the Effects of an Acquisition in the Ferry Market», SNF-rapport 36/00 (skannet)",
    "url": "https://snf.no/media/ycel02cz/r36_00.pdf",
-   "dato": "2000-09"
+   "dato": "2000-09",
+   "tekstEn": "Mathiesen, L. and Sørgard, L., “Simulating the Effects of an Acquisition in the Ferry Market”, SNF report 36/00 (scanned)"
   }
  ],
  "antakelser": [
@@ -287,6 +314,12 @@
   "Hovedscenariet følger Mathiesen og Sørgard (0,40 → 0,64): bare Larvik Line skiftet eier, og Scandi Line forble formelt uavhengig til 1998. Steen og Sørgards 76 % regner Scandi Line med og vises som eget scenario.",
   "Andelene er andel av passasjerene; linjene er differensierte (ingen går mellom samme havner), og logit fanger det bare grovt.",
   "Logit med ε 2–4 og utenforandel 2–30 %."
+ ],
+ "antakelserEn": [
+  "One market for the lines from Southern and Eastern Norway, as in both studies; the routes from Western Norway and the Swedish lines to Denmark are left out.",
+  "The main scenario follows Mathiesen and Sørgard (0.40 → 0.64): only Larvik Line changed owner, and Scandi Line remained formally independent until 1998. Steen and Sørgard’s 76% includes Scandi Line and is shown as a separate scenario.",
+  "The shares are shares of passengers; the lines are differentiated (none runs between the same ports), and logit captures that only roughly.",
+  "Logit with ε 2–4 and outside share 2–30%."
  ],
  "datakvalitet": {
   "nb": "Andelene er forskernes tall for sommeren 1996, målt i passasjerer [K1, K2]. Tilsynets vedtak er ikke funnet, så myndighetens egne tall og begrunnelse mangler. Begge kildene er skannet og lest som bilder.",

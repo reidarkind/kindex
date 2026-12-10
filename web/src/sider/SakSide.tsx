@@ -13,6 +13,7 @@ import { lagre, nyId } from '../lib/lagring';
 import { prosent } from '../lib/format';
 import { useTittel } from '../lib/tittel';
 import { engelsk, medSprak } from '../lib/sprakMotor';
+import { kjedePaSprak, kjedeTilKopi, liste, sakPaSprak } from '../lib/sprakdata';
 import { useSprak, useT, type Ordbok } from '../i18n';
 import { Tall } from '../komponenter/Tall';
 import { notasjon } from '../komponenter/Notasjon';
@@ -114,7 +115,9 @@ export function SakSide() {
   const katalog = useLast(hentSakskatalog, []);
   const oppf = katalog.status === 'ok' ? katalog.data.saker.find((s) => s.id === id) : undefined;
   const sakL = useLast(() => (oppf ? hentSak(oppf.fil) : new Promise<Sak>(() => {})), [oppf?.fil]);
-  const sak = sakL.status === 'ok' ? sakL.data : null;
+  // Saken som lastet (kopieres) og saken med datatekstene på valgt språk (vises og vurderes).
+  const råSak = sakL.status === 'ok' ? sakL.data : null;
+  const sak = useMemo(() => råSak && sakPaSprak(råSak, sprak), [råSak, sprak]);
   const vurdering = useMotor(sak ? `sak:${sak.id}:${sprak}` : null, () => vurderSak(sak!, { sprak }));
   const [kopierer, settKopierer] = useState(false);
   const velg = useTospraklig();
@@ -165,15 +168,17 @@ export function SakSide() {
     );
 
   async function kopier() {
-    if (!sak) return;
+    if (!råSak) return;
     settKopierer(true);
     const nyid = nyId();
-    const kjede = structuredClone(sak.kjede);
+    const kjede = kjedeTilKopi(råSak.kjede, sprak);
     delete kjede.scenario;
     await lagre({ id: nyid, navn: o.saker.kopiNavn(tittel), endret: '', kjede: { ...kjede, navn: o.saker.kopiNavn(tittel) }, scenarier: [] });
     nav(`/mine/${nyid}`);
   }
 
+  // Antakelsene står på norsk i engelsk visning bare når den engelske utgaven mangler.
+  const antakelserNorsk = sprak === 'en' && liste(råSak?.antakelser, råSak?.antakelserEn, 'en') === råSak?.antakelser;
   const anslatte = sak.kjede.ledd.flatMap((l) => l.aktorer.filter((a) => a.anslatt).map((a) => `${a.navn} (${l.navn})`));
   const v = vurdering.status === 'ok' ? vurdering.data : undefined;
   const lag = o.saker.lag;
@@ -298,12 +303,12 @@ export function SakSide() {
         {sak.antakelser && sak.antakelser.length > 0 && (
           <details className="liten">
             <summary>{o.saker.antakelser}</summary>
-            <ul lang="nb">
+            <ul lang={antakelserNorsk ? 'nb' : undefined}>
               {sak.antakelser.map((a) => (
                 <li key={a}>{a}</li>
               ))}
             </ul>
-            {sprak === 'en' && <p className="dempet">{o.saker.bareNorsk}</p>}
+            {antakelserNorsk && <p className="dempet">{o.saker.bareNorsk}</p>}
           </details>
         )}
         <h3 id="kjeden" tabIndex={-1}>
@@ -777,7 +782,7 @@ function Utvikling({ kjedeId, aar }: { kjedeId: string; aar: number }) {
         let analyse: Analyse | null = null;
         try {
           const kjede = await hentKjedefil(fil);
-          analyse = await analyser(kjede, medSprak({ ...UTVIKLINGSVALG, terskelsett: [] }, sprak), { kø: 'bakgrunn', nokkel: `historikk:${oppf.id}:${a}:${sprak}` });
+          analyse = await analyser(kjedePaSprak(kjede, sprak), medSprak({ ...UTVIKLINGSVALG, terskelsett: [] }, sprak), { kø: 'bakgrunn', nokkel: `historikk:${oppf.id}:${a}:${sprak}` });
         } catch {
           analyse = null;
         }

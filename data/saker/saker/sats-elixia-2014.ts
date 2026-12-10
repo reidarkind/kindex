@@ -1,14 +1,15 @@
 import type { Sak } from '../../../motor/src/modell.js';
-import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
+import { LOGIT_EPS, S0_STANDARD, antakelser, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Konkurransetilsynet, vedtak V2014-2 Altor Fund III (via ELIXIA Holding IV AS) / TryghedsGruppen smba – ELIXIA Holding III AS / Health & Fitness Nordic AB, offentlig versjon, 12. februar 2014', url: 'https://konkurransetilsynet.no/wp-content/uploads/2019/07/offentlig-versjon-vedtak-v2014-2-altor-fund-iii-via-eli%2E%2E%2Epdf', dato: '2014-02-12' },
-  K2: { tekst: 'Konkurransetilsynet, vedtak V2014-8 ELIXIA Holding III AS – Health & Fitness Nordic AB v/SATS Norge AS – FN7 årgang 2014 II AS – godkjennelse av kjøper, 28. mai 2014', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/vedtak-v2014-8-elixia-holding-iii-as-health-fitness-nordic-ab-v-sats-norge.pdf', dato: '2014-05-28' },
-  K3: { tekst: 'Gabrielsen og Johansen (UiB), «Fusjonskontrollen og avhjelpende tiltak under nasjonal og lokal prising», rapport 2/2018 (prisreguleringsfondet), publisert av Konkurransetilsynet', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/2_2018_fusjonskontrollen-og-avhjelpende-tiltak-med-forsiden.pdf', dato: '2018' },
-  K4: { tekst: 'Dagens Næringsliv, «Krevende å fusjonere Sats og Elixia», 26. juli 2015 (betalingsmur; ingress lest)', url: 'https://www.dn.no/resultater/trening/krevende-a-fusjonere-sats-og-elixia/1-1-5426878', dato: '2015-07-26' },
+  K1: { tekst: 'Konkurransetilsynet, vedtak V2014-2 Altor Fund III (via ELIXIA Holding IV AS) / TryghedsGruppen smba – ELIXIA Holding III AS / Health & Fitness Nordic AB, offentlig versjon, 12. februar 2014', tekstEn: 'Konkurransetilsynet (Norwegian Competition Authority), decision V2014-2 Altor Fund III (via ELIXIA Holding IV AS) / TryghedsGruppen smba – ELIXIA Holding III AS / Health & Fitness Nordic AB, public version, 12 February 2014', url: 'https://konkurransetilsynet.no/wp-content/uploads/2019/07/offentlig-versjon-vedtak-v2014-2-altor-fund-iii-via-eli%2E%2E%2Epdf', dato: '2014-02-12' },
+  K2: { tekst: 'Konkurransetilsynet, vedtak V2014-8 ELIXIA Holding III AS – Health & Fitness Nordic AB v/SATS Norge AS – FN7 årgang 2014 II AS – godkjennelse av kjøper, 28. mai 2014', tekstEn: 'Konkurransetilsynet, decision V2014-8 ELIXIA Holding III AS – Health & Fitness Nordic AB v/SATS Norge AS – FN7 årgang 2014 II AS – approval of buyer, 28 May 2014', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/vedtak-v2014-8-elixia-holding-iii-as-health-fitness-nordic-ab-v-sats-norge.pdf', dato: '2014-05-28' },
+  K3: { tekst: 'Gabrielsen og Johansen (UiB), «Fusjonskontrollen og avhjelpende tiltak under nasjonal og lokal prising», rapport 2/2018 (prisreguleringsfondet), publisert av Konkurransetilsynet', tekstEn: 'Gabrielsen and Johansen (University of Bergen), “Fusjonskontrollen og avhjelpende tiltak under nasjonal og lokal prising”, report 2/2018 (prisreguleringsfondet), published by Konkurransetilsynet (Norwegian Competition Authority)', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/2_2018_fusjonskontrollen-og-avhjelpende-tiltak-med-forsiden.pdf', dato: '2018' },
+  K4: { tekst: 'Dagens Næringsliv, «Krevende å fusjonere Sats og Elixia», 26. juli 2015 (betalingsmur; ingress lest)', tekstEn: 'Dagens Næringsliv, “Krevende å fusjonere Sats og Elixia”, 26 July 2015 (paywall; standfirst read)', url: 'https://www.dn.no/resultater/trening/krevende-a-fusjonere-sats-og-elixia/1-1-5426878', dato: '2015-07-26' },
 });
 
-const a = (merknad: string) => ref(K.K1, `V2014-2 tabell 7 (avsn. 238–239), omsetning 2012 i Stavanger/Sandnes. Intervallmidtpunkt. ${merknad}`);
+const a = (nb: string, en: string) =>
+  ref(K.K1, to(`V2014-2 tabell 7 (avsn. 238–239), omsetning 2012 i Stavanger/Sandnes. Intervallmidtpunkt. ${nb}`, `V2014-2 table 7 (paras. 238–239), revenue 2012 in Stavanger/Sandnes. Midpoint of the range. ${en}`));
 
 export const sak: Sak = {
   id: 'sats-elixia-2014',
@@ -30,27 +31,30 @@ export const sak: Sak = {
     'The authority found that the merger would significantly restrict competition in Oslo, Bærum, Greater Oslo North, the Bergen area and Stavanger/Sandnes [K1]. In Stavanger/Sandnes ELIXIA was clearly the largest with [40–50]% and SATS had [10–20]% of revenue in 2012; the HHI and combined share are redacted [K1]. The remedy was the sale of 11 named centres, among them SATS Stavanger and SATS Sandnes, before completion in each area, and a six-month ban on win-back campaigns [K1].',
   ),
   myndighetensTall: [
-    { navn: to('Stavanger/Sandnes: ELIXIA / SATS (omsetning 2012)', 'Stavanger/Sandnes: ELIXIA / SATS (revenue 2012)'), verdi: '[40–50] % / [10–20] %', kilde: ref(K.K1, 'tabell 7, avsn. 238–239') },
-    { navn: to('Stavanger/Sandnes: Arena, Toppform, SiS / Aktiv, Pulz', 'Stavanger/Sandnes: Arena, Toppform, SiS / Aktiv, Pulz'), verdi: '[5–10] % hver / [0–5] % hver', kilde: ref(K.K1, 'tabell 7') },
-    { navn: to('Sentre som skulle selges', 'Centres to be sold'), verdi: '11', kilde: ref(K.K1, 'avsn. 318') },
+    { navn: to('Stavanger/Sandnes: ELIXIA / SATS (omsetning 2012)', 'Stavanger/Sandnes: ELIXIA / SATS (revenue 2012)'), verdi: '[40–50] % / [10–20] %', verdiEn: '[40–50]% / [10–20]%', kilde: ref(K.K1, to('tabell 7, avsn. 238–239', 'table 7, paras. 238–239')) },
+    { navn: to('Stavanger/Sandnes: Arena, Toppform, SiS / Aktiv, Pulz', 'Stavanger/Sandnes: Arena, Toppform, SiS / Aktiv, Pulz'), verdi: '[5–10] % hver / [0–5] % hver', verdiEn: '[5–10]% each / [0–5]% each', kilde: ref(K.K1, to('tabell 7', 'table 7')) },
+    { navn: to('Sentre som skulle selges', 'Centres to be sold'), verdi: '11', verdiEn: '11', kilde: ref(K.K1, to('avsn. 318', 'para. 318')) },
   ],
   kjede: {
     id: 'trening-stavanger-2012',
     navn: 'Treningssentre Stavanger/Sandnes 2012',
+    navnEn: 'Gyms Stavanger/Sandnes 2012',
     aar: 2012,
     ledd: [
       {
         id: 'trening',
         navn: 'Treningssentre',
+        navnEn: 'Gyms',
         marked: 'Treningssentertjenester i Stavanger/Sandnes',
+        markedEn: 'Gym services in Stavanger/Sandnes',
         aktorer: [
-          { id: 'elixia', navn: 'ELIXIA (Altor)', andel: 0.45, anslatt: true, kilde: a('ELIXIA [40–50] %, «den klart største aktøren» (avsn. 239).') },
-          { id: 'sats', navn: 'SATS (HFN Group)', andel: 0.15, anslatt: true, kilde: a('') },
-          { id: 'arena', navn: 'Arena', andel: 0.075, anslatt: true, kilde: a('') },
-          { id: 'toppform', navn: 'Toppform', andel: 0.075, anslatt: true, kilde: a('') },
-          { id: 'sis', navn: 'SiS', andel: 0.075, anslatt: true, kilde: a('') },
-          { id: 'aktiv', navn: 'Aktiv', andel: 0.025, anslatt: true, kilde: a('') },
-          { id: 'pulz', navn: 'Pulz', andel: 0.025, anslatt: true, kilde: a('') },
+          { id: 'elixia', navn: 'ELIXIA (Altor)', andel: 0.45, anslatt: true, kilde: a('ELIXIA [40–50] %, «den klart største aktøren» (avsn. 239).', 'ELIXIA [40–50]%, “by far the largest firm” (para. 239).') },
+          { id: 'sats', navn: 'SATS (HFN Group)', andel: 0.15, anslatt: true, kilde: a('', '') },
+          { id: 'arena', navn: 'Arena', andel: 0.075, anslatt: true, kilde: a('', '') },
+          { id: 'toppform', navn: 'Toppform', andel: 0.075, anslatt: true, kilde: a('', '') },
+          { id: 'sis', navn: 'SiS', andel: 0.075, anslatt: true, kilde: a('', '') },
+          { id: 'aktiv', navn: 'Aktiv', andel: 0.025, anslatt: true, kilde: a('', '') },
+          { id: 'pulz', navn: 'Pulz', andel: 0.025, anslatt: true, kilde: a('', '') },
         ],
         malegrunnlag: 'omsetning',
         dekningsgrad: 0.875,
@@ -59,7 +63,7 @@ export const sak: Sak = {
         konkurranseform: 'logit',
         parameter: LOGIT_EPS,
         utenforandel: S0_STANDARD,
-        kilde: ref(K.K1, 'tabell 7'),
+        kilde: ref(K.K1, to('tabell 7', 'table 7')),
       },
     ],
     leddpar: [],
@@ -109,13 +113,28 @@ export const sak: Sak = {
     ),
    },
   kilder: K.alle,
-  antakelser: [
-    'Ett lokalt marked (Stavanger/Sandnes), der tilsynet oppga intervaller for begge partene og ELIXIA var klart størst.',
-    'Andelene er midtpunktene i tilsynets intervaller (ELIXIA [40–50] %, SATS [10–20] %).',
-    'Fresh Fitness (HFN) åpnet i området i november 2013 og har ingen omsetning i 2012-tallene.',
-    'Resten (12,5 %) er uobservert med tak på 20 aktører.',
-    'Logit med ε 2–4 og utenforandel 2–30 %.',
-  ],
+  ...antakelser([
+    to(
+      'Ett lokalt marked (Stavanger/Sandnes), der tilsynet oppga intervaller for begge partene og ELIXIA var klart størst.',
+      'One local market (Stavanger/Sandnes), where the authority gave ranges for both parties and ELIXIA was clearly the largest.',
+    ),
+    to(
+      'Andelene er midtpunktene i tilsynets intervaller (ELIXIA [40–50] %, SATS [10–20] %).',
+      'The shares are the midpoints of the authority’s ranges (ELIXIA [40–50]%, SATS [10–20]%).',
+    ),
+    to(
+      'Fresh Fitness (HFN) åpnet i området i november 2013 og har ingen omsetning i 2012-tallene.',
+      'Fresh Fitness (HFN) opened in the area in November 2013 and has no revenue in the 2012 figures.',
+    ),
+    to(
+      'Resten (12,5 %) er uobservert med tak på 20 aktører.',
+      'The rest (12.5%) is unobserved, with a cap of 20 firms.',
+    ),
+    to(
+      'Logit med ε 2–4 og utenforandel 2–30 %.',
+      'Logit with ε 2–4 and outside share 2–30%.',
+    ),
+  ]),
   datakvalitet: to(
     'Alle andeler er intervaller i den offentlige versjonen; Kindex bruker midtpunktene og merker dem som anslått [K1]. ELIXIA har [40–50] % og SATS [10–20] %, og omsetningstallene deres er sladdet [K1]. Samlet andel og HHI er sladdet [K1].',
     'All shares are ranges in the public version; Kindex uses the midpoints and marks them as estimates [K1]. ELIXIA has [40–50]% and SATS [10–20]%, and their revenue figures are redacted [K1]. Combined share and HHI are redacted [K1].',
