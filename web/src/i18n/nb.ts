@@ -133,7 +133,7 @@ export const nb = {
     apent: [
       ['Åpen kildekode', 'All kode, alle data og hele metoden.'],
       ['Åpne data', 'Offentlige kilder, med kilde, dato og dekningsgrad på hvert tall.'],
-      ['Maskinbevist', '45 satser bevist i Lean 4, uten hull.'],
+      ['Maskinbevist', '350 satser og hjelpesetninger bevist i Lean 4, uten hull.'],
       ['Kontrollerte svar', 'Feiler kontrollen, vises ingen tall.'],
       ['Dine tall blir hos deg', 'Alt regnes i nettleseren. Ingenting sendes noe sted.'],
     ] as [string, string][],
@@ -888,6 +888,12 @@ export const nb = {
     andelEtter: 'Andel etter',
     grunnlag: { pris: 'prisen', snittpris: 'snittprisen', marginalkostnad: 'marginalkostnaden' } as Record<string, string>,
     kompMerknad: (g: string) => `Kompenserende kostnadsreduksjon er regnet som andel av ${g}. Den er et krav, ikke et anslag på faktiske synergier.`,
+    finnesIkke: 'finnes ikke',
+    kompFinnesIkkeHjelp: 'Partenes samlede andel er minst ε. Da må den fusjonerte ha marginalkostnad ≤ 0 for å holde prisen uendret, så ingen kostnadsreduksjon er nok (sats B1).',
+    kompFinnesIkke: (n: number, av: number) =>
+      n === av
+        ? 'Finnes ikke: partenes samlede andel er minst ε, så ingen positiv marginalkostnad holder prisen uendret (sats B1).'
+        : `Finnes ikke i ${n} av ${av} punkter, der partenes samlede andel er minst ε (sats B1). Spennet gjelder de andre punktene.`,
     minste: (n: string) => `${n}, minste verdi`,
     storste: (n: string) => `${n}, største verdi`,
     sentral: (n: string) => `${n}, sentral verdi`,

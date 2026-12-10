@@ -171,7 +171,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     beskrivelse: 'The volume on each link in the maximum-entropy coupling. Checked against Theorem A9 and therefore unique (A5).',
     sats: 'Theorems A2, A5, A6, A7, A9',
     forutsetning:
-      'The shares and the access matrix admit at least one coupling (A1). Convergence of Sinkhorn is not proven, but the result is checked.',
+      'The shares and the access matrix admit at least one coupling (A1), and all shares are positive. Sinkhorn converges to the coupling when dead links are removed first (Appendix A.2); the result is checked as well.',
     enhet: 'share (0–1)',
   },
   dod_lenke: {
@@ -179,7 +179,8 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     beskrivelse:
       'An open link that carries zero in every coupling consistent with the shares and the access matrix. The justification is a tight subset: the actors in R can only supply C, and the shares sum to the same.',
     sats: 'Theorem A8',
-    forutsetning: 'That the criterion is exhaustive is the max-flow/min-cut theorem (Ford and Fulkerson 1956), not machine-verified.',
+    forutsetning:
+      'The engine finds one feasible coupling by max-flow and marks the link dead when there is no path from the customer back to the supplier in the residual graph. The criterion finds exactly the dead links, and A8 is exhaustive (both machine-verified). Numerically, flow ≤ 1e-11 is treated as zero.',
     enhet: '',
     formel: 'R only to C, Σ_{i∈R} r_i = Σ_{j∈C} c_j ⇒ links into C from outside R are dead',
   },
@@ -225,7 +226,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
       'Lower bound on the share-weighted α·(p − c). Divide by α for the markup in NOK. With an outside-option share S₀ the shares are taken relative to total demand.',
     sats: 'Theorem 5',
     forutsetning:
-      'Bertrand with logit demand (Anderson, de Palma and Thisse 1992); the markup formula is taken from the literature, the bound is machine-verified for any increasing and convex markup function.',
+      'Bertrand with logit demand (Anderson, de Palma and Thisse 1992). The markup formula follows from the first-order condition, which gives the best response given the rivals’ prices, and the bound holds for any increasing and convex markup function (all machine-verified).',
     enhet: 'α·(p − c)',
     formel: `α·M̄_t ≥ 1 / (1 − (1 − S₀)·${HHI_C}_t)`,
     latex: `\\alpha \\bar M_t \\ge \\frac{1}{1 - (1-S_0)\\,${HHI_C_TEX}_t}`,
@@ -234,7 +235,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     navn: 'Markup bound, logit-Bertrand (from entropy)',
     beskrivelse: 'Lower bound on the share-weighted α·(p − c) from the customer-facing entropy.',
     sats: 'Theorems 5 and 7',
-    forutsetning: 'Bertrand with logit demand. Follows from Theorems 5 and 7; not machine-verified as a single theorem.',
+    forutsetning: 'Bertrand with logit demand. Follows from Theorems 5 and 7 and the markup formula, all machine-verified; not machine-verified as a single theorem.',
     enhet: 'α·(p − c)',
   },
   markup_logit_eps_hhi: {
@@ -243,7 +244,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
       'Lower bound on the average Lerner index under logit when the stage gives ε instead of α. α·p is set to ε/(1 − s̄), where s̄ is the share-weighted share (the stage HHI).',
     sats: 'Theorem 5',
     forutsetning:
-      'Bertrand with logit demand. The calibration 1/α = p(1 − s̄)/ε follows the Coop/ICA case (skript/coopica_sim.py) and assumes a common price p at the stage.',
+      'Bertrand with logit demand. The calibration 1/α = p̄(1 − s̄)/ε (Appendix B.2) assumes the same price p̄ for all actors at the stage.',
     enhet: 'Lerner index',
     formel: `L̄_t ≥ (1 − s̄) / (ε·(1 − (1 − S₀)·${HHI_C}_t))`,
     latex: `\\bar L_t \\ge \\frac{1-\\bar s}{\\varepsilon\\,(1 - (1-S_0)\\,${HHI_C_TEX}_t)}`,
@@ -252,14 +253,15 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     navn: 'Markup bound, logit-Bertrand with ε (from entropy)',
     beskrivelse: 'Lower bound on the average Lerner index from the customer-facing entropy, with α·p = ε/(1 − s̄).',
     sats: 'Theorems 5 and 7',
-    forutsetning: 'As above. Follows from Theorems 5 and 7; not machine-verified as a single theorem.',
+    forutsetning: 'As above, with the same price p̄ for all actors. Follows from Theorems 5 and 7 and the markup formula, all machine-verified; not machine-verified as a single theorem.',
     enhet: 'Lerner index',
   },
   markup_ces_hhi: {
     navn: 'Markup bound, CES-Bertrand (from customer-facing HHI)',
     beskrivelse: 'Lower bound on the average Lerner index under Bertrand with CES demand.',
     sats: 'Theorem 5',
-    forutsetning: 'Bertrand with CES demand and elasticity of substitution σ > 1 (Anderson, de Palma and Thisse 1992).',
+    forutsetning:
+      'Bertrand with CES demand and elasticity of substitution σ > 1 (Anderson, de Palma and Thisse 1992). The Lerner formula follows from the first-order condition, which gives the best response given the rivals’ prices (machine-verified).',
     enhet: 'Lerner index',
     formel: `L̄_t ≥ 1 / (σ − (σ − 1)·${HHI_C}_t)`,
     latex: `\\bar L_t \\ge \\frac{1}{\\sigma - (\\sigma-1)\\,${HHI_C_TEX}_t}`,
@@ -268,7 +270,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     navn: 'Markup bound, CES-Bertrand (from entropy)',
     beskrivelse: 'Lower bound on the average Lerner index from the customer-facing entropy.',
     sats: 'Theorems 5 and 7',
-    forutsetning: 'Bertrand with CES demand. Follows from Theorems 5 and 7; not machine-verified as a single theorem.',
+    forutsetning: 'Bertrand with CES demand. Follows from Theorems 5 and 7 and the Lerner formula, all machine-verified; not machine-verified as a single theorem.',
     enhet: 'Lerner index',
   },
   kjede_cournot_sum: {
@@ -334,9 +336,9 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   H_intervall: {
     navn: 'Entropy interval with incomplete data',
     beskrivelse:
-      'The lower bound is machine-verified. The upper bound requires a cap N on the number of unobserved actors; without a cap the entropy is unbounded above.',
+      'Both bounds are machine-verified. The upper bound requires a cap N on the number of unobserved actors; without a cap the entropy is unbounded above.',
     sats: 'Theorem 15',
-    forutsetning: 'Upper bound: the uniform distribution maximises entropy (standard, not machine-verified). N = antallTak − number observed.',
+    forutsetning: 'Upper bound: the remainder is spread over at most N actors. N = antallTak − number observed.',
     enhet: 'nats',
   },
   h_ukjent_kobling: {
@@ -344,7 +346,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     beskrivelse:
       'When it is not known who trades with whom, h_t lies between full binding and the structural value with the known bindings.',
     sats: 'Section 9.2',
-    forutsetning: 'Standard entropy inequalities; not machine-verified.',
+    forutsetning: 'The lower bound is machine-verified. The upper bound is the structural value, which has maximum entropy among the couplings with the known bindings (Section 2).',
     enhet: 'nats',
     formel: 'max(0, H_t − H_{t+1}) ≤ h_t ≤ h_t^struct',
     latex: '\\max(0, H_t - H_{t+1}) \\le h_t \\le h_t^{\\text{struct}}',
@@ -353,7 +355,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     navn: 'K when the couplings are unknown',
     beskrivelse: 'K lies between the largest stage entropy and the sum of the stage entropies.',
     sats: 'Section 9.2',
-    forutsetning: 'Standard entropy inequalities; not machine-verified.',
+    forutsetning: 'The couplings between adjacent stages agree on the shares of the stage they share.',
     enhet: 'nats',
   },
 
@@ -500,7 +502,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
       'Simulated change in the market price when the parties merge and produce at the cheapest plant. Acts as if the smallest party disappears. Model estimate, not a bound.',
     sats: 'Theorem B1 (Appendix B.1)',
     forutsetning:
-      'Homogeneous good, Cournot, constant marginal costs calibrated from c_i = 1 − s_i/ε, demand Q = k·P^(−ε). No efficiency gain, entry or coordination.',
+      'Homogeneous good, Cournot, constant marginal costs calibrated from c_i = 1 − s_i/ε, demand Q = Q₀·P^(−ε). Requires ε(n − 1) > 1; otherwise there is no equilibrium after the merger. That the Kuhn–Tucker conditions give best responses is machine-verified (Appendix B.1). No efficiency gain, entry or coordination.',
     enhet: '%',
   },
   fusjon_cournot_tap: {
@@ -516,7 +518,8 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     beskrivelse:
       'How much the marginal cost at the cheapest plant must fall for the price to remain unchanged. A requirement, not an estimate of the efficiencies.',
     sats: 'Theorem B1 (Appendix B.1)',
-    forutsetning: 'The condition c_m = c_a + c_b − P holds for any demand form (Farrell and Shapiro 1990).',
+    forutsetning:
+      'Exists only when the parties’ combined share is below ε; otherwise c_m would have to be ≤ 0, and the app shows “does not exist”. The condition c_m = c_a + c_b − P holds for any demand form (Farrell and Shapiro 1990). The formula for more than two parties is not machine-verified.',
     enhet: '% of price',
     formel: 'Δc*/P₀ = s_min/ε  (in general c_m = Σ c_j − (k − 1)·P)',
   },
@@ -526,7 +529,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
       'Simulated price change in multiproduct logit-Bertrand with an outside option. The types are identified from the shares and S₀, the parties’ types are added, and the equilibrium is solved again. Share-weighted over the pre-merger actors.',
     sats: 'Theorem B2 (Appendix B.2, section 7.5)',
     forutsetning:
-      'Bertrand, logit demand, constant marginal costs, S₀ > 0. Identification and uniqueness are proven in the text; that the first-order conditions give best responses is from the literature.',
+      'Bertrand, logit demand, constant marginal costs, S₀ > 0. The calibration 1/α = p̄(1 − s̄)/ε assumes the same price p̄ for all actors. Identification, a unique equilibrium and that the first-order conditions give best responses are machine-verified.',
     enhet: '%',
     formel: 'α·Δp_f = m_f,after − m_f,before;  Δp/p̄ = α·Δp·(1 − s̄)/ε,  s̄ = Σ S_f²/Σ S_f',
     latex: '\\frac{\\Delta p}{\\bar p} = (m_{\\text{after}} - m_{\\text{before}})\\,\\frac{1-\\bar s}{\\varepsilon}',
@@ -536,7 +539,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     beskrivelse:
       'The change in the log-sum per purchase, α·ΔCS = ln(𝒜_after/𝒜_before), multiplied by the number of purchases and converted to NOK with 1/α. The loss is shown as a positive number.',
     sats: 'Appendix B.2',
-    forutsetning: 'The log-sum as a measure of consumer surplus (Small and Rosen 1981); 1/α = p̄·(1 − s̄)/ε.',
+    forutsetning: 'The log-sum as a measure of consumer surplus (Small and Rosen 1981); 1/α = p̄·(1 − s̄)/ε, which assumes the same price p̄ for all actors.',
     enhet: 'NOK million/year',
     formel: 'ΔW = M/(1 − S₀) · (1 − s̄)/ε · |ln(𝒜_after/𝒜_before)|',
     latex:
@@ -547,7 +550,8 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     beskrivelse:
       'The uniform reduction in marginal cost on all the merged firm’s products that keeps 𝒜, and hence consumers, whole. Closed form; no outer root-finding.',
     sats: 'Theorem B3 (Appendix B.2)',
-    forutsetning: 'As for the price change. A requirement on the efficiencies, not an estimate of them.',
+    forutsetning:
+      'As for the price change. Requires x*_m > 0, which always holds for a pure merger. φ is the smallest factor that keeps consumers whole. A requirement on the efficiencies, not an estimate of them.',
     enhet: '% of average price',
   },
   fusjon_ces_pris: {
@@ -573,7 +577,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     navn: 'Compensating cost reduction (CES)',
     beskrivelse: 'The proportional reduction in the merged firm’s marginal cost that keeps H, and hence consumers, whole.',
     sats: 'Appendix B.3 (as Theorem B3)',
-    forutsetning: 'As for the price change. A requirement on the efficiencies, not an estimate of them.',
+    forutsetning: 'As for the price change. Requires S*_m > 0, which always holds for a pure merger. A requirement on the efficiencies, not an estimate of them.',
     enhet: '% of marginal cost',
   },
 

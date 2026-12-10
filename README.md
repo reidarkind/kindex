@@ -32,7 +32,7 @@ Kindex er laget for å være et felles faktagrunnlag som alle kan etterprøve.
 | --- | --- |
 | **Åpen kildekode** | All kode, alle data og hele metoden ligger i dette repoet. |
 | **Åpne data** | Katalogen bygges med skript fra offentlige kilder: Fiskeridirektoratet, Nkom, SSB, Konkurransetilsynets vedtak og bransjerapporter. Hvert tall har kilde, dato og dekningsgrad. |
-| **Maskinbevist matematikk** | 45 satser er bevist i Lean 4 med Mathlib, uten hull. Regnemotoren testes mot de samme identitetene. |
+| **Maskinbevist matematikk** | 350 satser og hjelpesetninger er bevist i Lean 4 med Mathlib, uten hull. Regnemotoren testes mot de samme identitetene. |
 | **Kontrollerte svar** | Hvert resultat kontrolleres mot en matematisk gjenkjenningssats før det vises. Feiler kontrollen, vises ingen tall. |
 | **Dine tall blir hos deg** | Alt regnes i nettleseren. Bedrifter kan legge inn egne tall uten at noe sendes noe sted. |
 

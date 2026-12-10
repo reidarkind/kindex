@@ -119,7 +119,7 @@ describe('simulerTiltak', () => {
     ];
     const b = simulerLogitTiltak(s, 0.1, 2, w, 2);
     expect(b.snittprisendring).toBeCloseTo(a.snittprisendring, 12);
-    expect(b.kompenserende!).toBeCloseTo(a.kompenserende, 12);
+    expect(b.kompenserende!).toBeCloseTo(a.kompenserende!, 12);
   });
 
   it('feil gir status feil uten tall', () => {

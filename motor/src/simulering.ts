@@ -42,8 +42,12 @@ export interface Simuleringspunkt {
   velferdPerKjop?: number;
   /** Kr-tap per år (mill. kr), når markedsstørrelse er gitt. */
   tapMnok?: number;
-  /** Prosent, med grunnlag i `grunnlag`. */
-  kompenserendeKostnadsreduksjon: number;
+  /**
+   * Prosent, med grunnlag i `grunnlag`. `null` når ingen positiv kostnad holder prisen uendret:
+   * i Cournot når partenes samlede andel er minst ε, fordi c_m = 1 − Σ s_parter/ε da er ≤ 0
+   * (sats B1, `b1_compensating` krever c_m > 0). I simulerTiltak er den NaN uten fusjon.
+   */
+  kompenserendeKostnadsreduksjon: number | null;
   grunnlag: 'pris' | 'snittpris' | 'marginalkostnad';
   /** Andeler av leddet etter fusjonen (uten utenforalternativet; summerer til 1). */
   andelerEtter: { aktor: string; andel: number }[];
@@ -59,6 +63,11 @@ export interface Simuleringsresultat {
   tap?: Tall;
   snittprisendring: Tall;
   kompenserendeKostnadsreduksjon: Tall;
+  /**
+   * Antall punkter i rutenettet der kompenserende kostnadsreduksjon ikke finnes (se
+   * `Simuleringspunkt.kompenserendeKostnadsreduksjon`). Mangler når den finnes i alle punktene.
+   */
+  kompenserendeFinnesIkke?: number;
   /** Til sammenligning: ΔHHI på leddet (identitet). */
   deltaHHI: Tall;
 }
@@ -172,8 +181,11 @@ export interface Formresultat {
   velferdPerKjop?: number;
   /** Tap i konsumentoverskudd, i enheten til M (positivt = tap). */
   tap?: number;
-  /** Brøk av grunnlaget. */
-  kompenserende: number;
+  /**
+   * Brøk av grunnlaget. `null` når ingen positiv kostnad holder prisen uendret (Cournot med
+   * Σ s_parter ≥ ε; se `Simuleringspunkt.kompenserendeKostnadsreduksjon`).
+   */
+  kompenserende: number | null;
   grunnlag: 'pris' | 'snittpris' | 'marginalkostnad';
   /** Hjelpestørrelser: c, P1 (cournot); sbar, A0, A1, phi (logit); H0, H1, phi, sigma (ces). */
   hjelp: Record<string, number | number[]>;
@@ -222,8 +234,9 @@ export function simulerCournot(s: readonly number[], eps: number, parter: readon
     prisendringFusjonert: dP,
     snittprisendring: dP,
     andelerEtter,
-    // Sats B1, generalisert: c_m = Σ c_j − (k − 1)·P, fra det billigste anlegget.
-    kompenserende: (sumParter - storstePart) / eps,
+    // Sats B1, generalisert: c_m = Σ c_j − (k − 1)·P₀ = 1 − Σ s_parter/ε, og Δc* er reduksjonen fra
+    // det billigste anlegget. Er Σ s_parter ≥ ε, er c_m ≤ 0: ingen positiv kostnad holder prisen.
+    kompenserende: sumParter < eps ? (sumParter - storstePart) / eps : null,
     grunnlag: 'pris',
     hjelp: { c, P1 },
   };
@@ -461,7 +474,7 @@ export function simulerFusjon(
         { aktor: nyId, prosent: 100 * r.prisendringFusjonert },
       ],
       snittprisendring: 100 * r.snittprisendring,
-      kompenserendeKostnadsreduksjon: 100 * r.kompenserende,
+      kompenserendeKostnadsreduksjon: r.kompenserende === null ? null : 100 * r.kompenserende,
       grunnlag: r.grunnlag,
       andelerEtter: etterIds.map((id, j) => ({ aktor: id, andel: r.andelerEtter[j]! })),
     };
@@ -504,10 +517,15 @@ export function simulerFusjon(
     if (!(e instanceof Simuleringsfeil)) throw e;
   }
 
-  const spenn = (f: (q: Simuleringspunkt) => number | undefined): Tall['verdi'] => {
-    const v = punkter.map(f).filter((x): x is number => x !== undefined);
-    return intervall(Math.min(...v), Math.max(...v), midt ? f(midt) : undefined);
+  const spenn = (f: (q: Simuleringspunkt) => number | null | undefined): Tall['verdi'] => {
+    const v = punkter.map(f).filter((x): x is number => x !== undefined && x !== null);
+    if (!v.length) return tom();
+    const m = midt ? f(midt) : undefined;
+    return intervall(Math.min(...v), Math.max(...v), m ?? undefined);
   };
+  const utenKomp = punkter.filter((q) => q.kompenserendeKostnadsreduksjon === null).length;
+  const kompMerknad = utenKomp > 0 ? finnesIkkeTekst(utenKomp, punkter.length, sprak) : '';
+  if (kompMerknad) varsler.push(kompMerknad);
   const pnavn = type === 'sigma' ? 'σ' : 'ε';
   const merknad =
     `${form === 'cournot' ? 'Cournot' : form === 'logit' ? 'Logit' : 'CES'}, ${pnavn} ${spennTekst(p)}` +
@@ -523,11 +541,26 @@ export function simulerFusjon(
     form,
     punkter,
     snittprisendring: tall(spenn((q) => q.snittprisendring), 'modellanslag', fk.pris, merknad),
-    kompenserendeKostnadsreduksjon: tall(spenn((q) => q.kompenserendeKostnadsreduksjon), 'modellanslag', fk.komp, merknad),
+    kompenserendeKostnadsreduksjon: tall(spenn((q) => q.kompenserendeKostnadsreduksjon), 'modellanslag', fk.komp, kompMerknad ? `${merknad} ${kompMerknad}` : merknad),
     deltaHHI,
   };
+  if (utenKomp > 0) res.kompenserendeFinnesIkke = utenKomp;
   if (M !== undefined) res.tap = tall(spenn((q) => q.tapMnok), 'modellanslag', fk.tap, merknad);
   return res;
+}
+
+/** Merknad når kompenserende kostnadsreduksjon ikke finnes i `n` av `av` punkter (sats B1). */
+function finnesIkkeTekst(n: number, av: number, sprak?: Sprak): string {
+  const v = tx(sprak);
+  return n === av
+    ? v(
+        'Kompenserende kostnadsreduksjon finnes ikke: partenes samlede andel er minst ε, så ingen positiv marginalkostnad holder prisen uendret (sats B1).',
+        'The compensating cost reduction does not exist: the parties’ combined share is at least ε, so no positive marginal cost keeps the price unchanged (Theorem B1).',
+      )
+    : v(
+        `Kompenserende kostnadsreduksjon finnes ikke i ${n} av ${av} punkter i rutenettet: der er partenes samlede andel minst ε, så ingen positiv marginalkostnad holder prisen uendret (sats B1). Spennet gjelder de andre punktene.`,
+        `The compensating cost reduction does not exist at ${n} of ${av} grid points: there the parties’ combined share is at least ε, so no positive marginal cost keeps the price unchanged (Theorem B1). The range covers the other points.`,
+      );
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -602,6 +635,8 @@ export interface Tiltaksresultat {
   tap?: number;
   /** Kompenserende kostnadsreduksjon for fokuseieren (brøk av grunnlaget); null uten fokus. */
   kompenserende: number | null;
+  /** Sann når fokuseieren ville trengt en marginalkostnad ≤ 0 for å holde prisen (Cournot, sats B1). */
+  kompenserendeFinnesIkke?: boolean;
   grunnlag: 'pris' | 'snittpris' | 'marginalkostnad';
 }
 
@@ -706,11 +741,15 @@ export function simulerCournotTiltak(s: readonly number[], eps: number, w: reado
   const dP = P1 - 1;
   const aktive = cg.filter((x) => x < P1);
   // Kostnaden som holder P = 1 med samme aktive mengde: c_m* = (k − 1/ε) − Σ_{g≠m} c_g.
+  // Er c_m* ≤ 0, finnes ingen positiv kostnad som holder prisen (sats B1: Σ s_parter ≥ ε).
   let kompenserende: number | null = null;
+  let finnesIkke = false;
   if (fokus !== null) {
     const andre = aktive.reduce((a, x) => a + x, 0) - (cg[fokus]! < P1 ? cg[fokus]! : 0);
     const k = aktive.length + (cg[fokus]! < P1 ? 0 : 1);
-    kompenserende = cg[fokus]! - (k - 1 / eps - andre);
+    const cStjerne = k - 1 / eps - andre;
+    if (cStjerne > 0) kompenserende = cg[fokus]! - cStjerne;
+    else finnesIkke = true;
   }
   const res: Tiltaksresultat = {
     prisendringEier: cg.map(() => dP),
@@ -719,6 +758,7 @@ export function simulerCournotTiltak(s: readonly number[], eps: number, w: reado
     kompenserende,
     grunnlag: 'pris',
   };
+  if (finnesIkke) res.kompenserendeFinnesIkke = true;
   if (M !== undefined) res.tap = Math.abs(eps - 1) < 1e-12 ? M * Math.log(P1) : (M * (P1 ** (1 - eps) - 1)) / (1 - eps);
   return res;
 }
@@ -840,7 +880,7 @@ export function simulerTiltak(ledd: Ledd, steg: Tiltakssteg[], valg: Fusjonsvalg
       parameter: param,
       prisendring: eiere.map((g, j) => ({ aktor: g, prosent: 100 * r.prisendringEier[j]! })),
       snittprisendring: 100 * r.snittprisendring,
-      kompenserendeKostnadsreduksjon: r.kompenserende === null ? NaN : 100 * r.kompenserende,
+      kompenserendeKostnadsreduksjon: r.kompenserendeFinnesIkke ? null : r.kompenserende === null ? NaN : 100 * r.kompenserende,
       grunnlag: r.grunnlag,
       andelerEtter: eiere.map((g, j) => ({ aktor: g, andel: r.andelerEtter[j]! })),
     };
@@ -880,12 +920,15 @@ export function simulerTiltak(ledd: Ledd, steg: Tiltakssteg[], valg: Fusjonsvalg
   } catch (e) {
     if (!(e instanceof Simuleringsfeil)) throw e;
   }
-  const spenn = (f: (q: Simuleringspunkt) => number | undefined): Tall['verdi'] => {
-    const x = punkter.map(f).filter((y): y is number => y !== undefined && Number.isFinite(y));
+  const spenn = (f: (q: Simuleringspunkt) => number | null | undefined): Tall['verdi'] => {
+    const x = punkter.map(f).filter((y): y is number => y !== undefined && y !== null && Number.isFinite(y));
     if (!x.length) return tom();
     const m = midt ? f(midt) : undefined;
-    return intervall(Math.min(...x), Math.max(...x), m !== undefined && Number.isFinite(m) ? m : undefined);
+    return intervall(Math.min(...x), Math.max(...x), m !== undefined && m !== null && Number.isFinite(m) ? m : undefined);
   };
+  const utenKomp = punkter.filter((q) => q.kompenserendeKostnadsreduksjon === null).length;
+  const kompMerknad = utenKomp > 0 ? finnesIkkeTekst(utenKomp, punkter.length, sprak) : '';
+  if (kompMerknad) varsler.push(kompMerknad);
   const pnavn = type === 'sigma' ? 'σ' : 'ε';
   const antallSalg = steg.filter((x) => x.type === 'salg').length;
   const merknad =
@@ -901,11 +944,12 @@ export function simulerTiltak(ledd: Ledd, steg: Tiltakssteg[], valg: Fusjonsvalg
     form,
     punkter,
     snittprisendring: tall(spenn((q) => q.snittprisendring), 'modellanslag', 'tiltak_pris', merknad),
-    kompenserendeKostnadsreduksjon: tall(spenn((q) => q.kompenserendeKostnadsreduksjon), 'modellanslag', fk.komp, merknad),
+    kompenserendeKostnadsreduksjon: tall(spenn((q) => q.kompenserendeKostnadsreduksjon), 'modellanslag', fk.komp, kompMerknad ? `${merknad} ${kompMerknad}` : merknad),
     deltaHHI,
     eiere,
     fokus: fokus === null ? null : fokusId,
   };
+  if (utenKomp > 0) res.kompenserendeFinnesIkke = utenKomp;
   if (M !== undefined) res.tap = tall(spenn((q) => q.tapMnok), 'modellanslag', fk.tap, merknad);
   return res;
 }

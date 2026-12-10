@@ -1,7 +1,8 @@
 /**
  * Sinkhorn-iterasjon og kontrollen mot sats A9 (regnemotoren pkt. 3).
  *
- * Konvergens er ikke bevist og trengs ikke: resultatet godtas bare når kontrollen består.
+ * Konvergens er bevist i Lean når alle andeler er positive og døde lenker er fjernet først
+ * (`sinkhorn_tendsto_after_dead_links`). Resultatet godtas likevel bare når kontrollen består.
  */
 import { tx, type Sprak } from './sprak.js';
 

@@ -1,6 +1,6 @@
 # Lean-formalisering av K-index
 
-Lean 4.36.0 med Mathlib v4.36.0. 70 satser og hjelpesetninger, ingen `sorry`. Alle hviler bare på `propext`, `Classical.choice` og `Quot.sound`.
+Lean 4.36.0 med Mathlib v4.36.0. 350 satser og hjelpesetninger (deklarasjoner med `theorem` eller `lemma`) i 16 filer, ingen `sorry`. Alle hviler bare på `propext`, `Classical.choice` og `Quot.sound`.
 
 ## Bygge
 
@@ -29,10 +29,27 @@ import Kindex
 | `Kindex/Paths.lean` | Kjederegelen for T ledd (`chain_rule_T`): veifordelingen bygd ledd for ledd, K = H(i_T) + Σ H(i_t \| i_(t+1)) |
 | `Kindex/Bounds.lean` | Strukturell monotonisitet (sats 11), kjedeterskelen (sats 13), øvre entropigrense (sats 15), ukjente koblinger (del 9.2) |
 | `Kindex/Friction.lean` | Friksjonskoblingen minimerer KL (sats 19 a), logit over veier gir produktform (19 b), identifikasjon opp til skalering (20 b) |
-| `Kindex/Equilibrium.lean` | Aggregativ likevekt: identifikasjon av typer og entydig likevekt (sats B2), lukking med prisrespons (sats 17, steg 4), delvis lukking senker CS (sats 18). Monotonien fra steg 2 i del 7.5 er forutsetning |
+| `Kindex/Equilibrium.lean` | Aggregativ likevekt: identifikasjon av typer og entydig likevekt (sats B2), lukking med prisrespons (sats 17, steg 4), delvis lukking senker CS (sats 18), med monotonien fra steg 2 i del 7.5 som forutsetning. `Aggregative.lean` beviser monotonien |
+| `Kindex/Multistage.lean` | Suksessiv Cournot over T ledd, prisforholdet i en kjede av Lerner-påslag og konstant elastisitet med T symmetriske ledd (del 5.1), K-grensene i del 9.2 for T ledd, sats 20 (c) |
+| `Kindex/DeadLinks.lean` | Kriteriet for døde lenker i regnemotoren merker nøyaktig de døde lenkene, og A8 er uttømmende; etter fjerning finnes en kobling med full støtte |
+| `Kindex/SinkhornConvergence.lean` | Sinkhorn-iterasjonen konvergerer mot koblingen med størst entropi (og mot friksjonskoblingen), når døde lenker er fjernet først |
+| `Kindex/Calibration.lean` | Kalibreringen i tillegg B.1–B.3 (1/α = p̄(1 − s̄)/ε med felles pris p̄), sats B3 for logit og CES, markupformlene for logit og CES fra førsteordensbetingelsen, og at den gir beste respons |
+| `Kindex/Aggregative.lean` | Del 7.5 steg 1–5 uten forutsetninger: eksistens og entydighet av likevekten, sats 17 med streng ulikhet (også i priser og for CES), marginalformelen i sats 18, sats B2 |
+| `Kindex/CournotClosed.lean` | Cournot med konstant elastisitet: lukket form, entydig likevekt, sorteringsalgoritmen, sats B1 (prisformelen, ingen likevekt når ε(n − 1) ≤ 1, kompenserende kostnad) |
+| `Kindex/CournotBestResponse.lean` | Cournot med konstant elastisitet: Kuhn–Tucker-betingelsene er nøyaktig beste respons (indre løsning og hjørne) |
 
 Tabellen over sats → Lean-navn står i `../docs/teori/grunnlagsartikkel.md`, del 11 og tillegg A.
 
 ## Ikke formalisert
 
-Se `../docs/01_status.md`.
+**Standardresultater fra litteraturen, ikke maskinbevist:** Nocke–Schutz-tilnærmingen α·ΔCS ≈ −ΔHHI (en tilnærming, ikke en presis påstand).
+
+**Ikke formalisert:**
+
+- CES i del 7.5 regnet fra prisene, og nytteformelen ln V
+- Sinkhorn uten at døde lenker er fjernet først, konvergenshastigheten og Newton-fasen
+- Sats 20 (c): at normeringen finnes (bare entydigheten er bevist)
+- Tapet ΔW i sats B1, og kompenserende kostnadsreduksjon for flere enn to parter
+- At den faktiske veientropien er høyst K_real (del 7.4)
+
+Se også `../docs/01_status.md`.

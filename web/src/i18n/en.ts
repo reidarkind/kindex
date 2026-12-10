@@ -133,7 +133,7 @@ export const en: Ordbok = {
     apent: [
       ['Open source', 'All code, all data and the whole method.'],
       ['Open data', 'Public sources, with source, date and coverage for every number.'],
-      ['Machine-checked', '45 theorems proven in Lean 4, with no gaps.'],
+      ['Machine-checked', '350 theorems and lemmas proven in Lean 4, with no gaps.'],
       ['Checked answers', 'If the check fails, no number is shown.'],
       ['Your numbers stay with you', 'Everything is computed in the browser. Nothing is sent anywhere.'],
     ],
@@ -884,6 +884,12 @@ export const en: Ordbok = {
     andelEtter: 'Share after',
     grunnlag: { pris: 'the price', snittpris: 'the average price', marginalkostnad: 'marginal cost' },
     kompMerknad: (g) => `The compensating cost reduction is computed as a share of ${g}. It is a requirement, not an estimate of actual synergies.`,
+    finnesIkke: 'does not exist',
+    kompFinnesIkkeHjelp: 'The parties’ combined share is at least ε. The merged firm would then need a marginal cost ≤ 0 to keep the price unchanged, so no cost reduction is enough (Theorem B1).',
+    kompFinnesIkke: (n, av) =>
+      n === av
+        ? 'Does not exist: the parties’ combined share is at least ε, so no positive marginal cost keeps the price unchanged (Theorem B1).'
+        : `Does not exist at ${n} of ${av} points, where the parties’ combined share is at least ε (Theorem B1). The range covers the other points.`,
     minste: (n) => `${n}, smallest value`,
     storste: (n) => `${n}, largest value`,
     sentral: (n) => `${n}, central value`,

@@ -15,9 +15,10 @@ En kjede har ledd t = 1, …, T (råvare → … → detaljist). For hvert ledd:
 
 En åpen lenke er død når den bærer null i enhver tillatt kobling. Finn dem slik:
 
-1. For hver åpen lenke (i, j): løs maks-flyt / lineært program «største volum på (i, j) gitt andelene og A». Er det null, er lenken død.
-2. Hent begrunnelsen: en mettet delmengde (R, C) der aktørene i R bare kan levere til C og andelene summerer likt. Kontroller den mot A8.
-3. Sett B = A med døde lenker fjernet.
+1. Finn én tillatt kobling F med maks-flyt.
+2. Bygg restnettet: kant selger i → kjøper j for hver åpen lenke, og kjøper j → selger i der F_ij > 0. En åpen lenke (i, j) med F_ij = 0 er død nøyaktig når det ikke går noen vei fra j tilbake til i (`engineDead_iff_dead`, `dead_iff_not_reach`). Numerisk regnes F_ij ≤ 1e-11 som null.
+3. Begrunnelsen er mengden (R, C) som kan nås fra j: aktørene i R kan bare levere til C, og andelene summerer likt. Kontroller den mot A8. Kriteriet er uttømmende (`dead_iff_exists_tight`) og gjelder for enhver tillatt F, så maks-flyt trengs bare for å finne én.
+4. Sett B = A med døde lenker fjernet. Da finnes en tillatt kobling som er positiv på alle åpne lenker i B (`exists_full_support_removeDead`), altså forutsetningen i A6.
 
 Vis døde lenker i appen. De betyr at en binding ett sted stenger en tilsynelatende åpen lenke et annet sted.
 
@@ -34,7 +35,7 @@ For hvert par naboledd: finn P med radsummer s_t, kolonnesummer s_{t+1}, null de
 2. **Kontroller** (A9, `product_form_max_entropy_dead`): P = u_i · B_ij · v_j med u, v > 0, og riktige summer. Består P, er den den entydige strukturelle koblingen (A5, `max_entropy_coupling_unique`).
 3. Konvergerer ikke Sinkhorn, eller feiler kontrollen: rapporter det. Ikke vis tall.
 
-Konvergens er ikke bevist og trengs ikke: kontrollen er det som garanterer svaret.
+Sinkhorn-iterasjonen konvergerer mot den strukturelle koblingen når alle andeler er positive og døde lenker er fjernet først (sats A10, `sinkhorn_tendsto_after_dead_links`; `sinkhornIter_eq_engine` viser at det er motorens iterasjon). Det er matrisen som konvergerer, ikke nødvendigvis u og v. Konvergens uten at døde lenker er fjernet, konvergenshastigheten og Newton-fasen er ikke bevist. Kontrollen er fortsatt det som garanterer svaret.
 
 ## 4. Veifordeling og K (satsene 1, 2)
 
@@ -83,7 +84,7 @@ Alt er **nedre grenser**. Homogen Bertrand og samordning er grensetilfeller der 
 **Kronetall:**
 - Lukking av lenker med masse q (målt mot total etterspørsel inkludert utenforalternativ): ΔCS = (1/α)·ln(1 − q) til faste priser (sats 10, `closure_CS`). Stenges hele aktører ute, er tapet med prisrespons minst så stort, i logit og CES (sats 17, del 7.5). Merk som **grense**.
 - Delvis lukking av en aktørs sortiment: ingen ensidig grense (sats 18). Regn tapet med fusjonssimuleringen (fjern τ av typen, løs likevekten på nytt). Merk som **modellanslag**.
-- Fusjoner: **aldri ΔK/α.** Vis ΔHHI (identitet) og simuler likevekten etter grunnlagsartikkelen tillegg B: Cournot med konstant elastisitet (B.1), multiprodukt-logit (B.2) eller CES (B.3). Utdata: prisendring, tap i kroner og kompenserende kostnadsreduksjon, alle **modellanslag**, vist for hele parameterspennet. α·ΔCS ≈ −ΔHHI (Nocke og Schutz 2025) vises bare som kontrolltall.
+- Fusjoner: **aldri ΔK/α.** Vis ΔHHI (identitet) og simuler likevekten etter grunnlagsartikkelen tillegg B: Cournot med konstant elastisitet (B.1), multiprodukt-logit (B.2) eller CES (B.3). Utdata: prisendring, tap i kroner og kompenserende kostnadsreduksjon, alle **modellanslag**, vist for hele parameterspennet. α·ΔCS ≈ −ΔHHI (Nocke og Schutz 2025) vises bare som kontrolltall. Under Cournot finnes kompenserende kostnadsreduksjon bare når partenes samlede andel er under ε (sats B1); ellers merker motoren punktet (`null` og `kompenserendeFinnesIkke`) i stedet for å gi et tall, og appen viser «finnes ikke».
 - Rotfinning: bisection på de monotone funksjonene i tillegg B; ingen numeriske biblioteker trengs. Kontroller førsteordensbetingelsene før visning.
 - Testverdier: tabellen i tillegg B.4 og Coop/ICA-tabellene, til tre desimaler (`../skript/fusjonssimulering.py`).
 

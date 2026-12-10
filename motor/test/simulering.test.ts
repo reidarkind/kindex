@@ -14,6 +14,7 @@ import {
   simulerCes,
   simulerCournot,
   simulerFusjon,
+  simulerTiltak,
   simulerLogit,
   FORKLARINGER,
   type Ledd,
@@ -21,8 +22,9 @@ import {
 } from '../src/index.js';
 import { prng } from './hjelp.js';
 
-const tre = (x: number | undefined, fasit: number): void => {
+const tre = (x: number | null | undefined, fasit: number): void => {
   expect(x).toBeDefined();
+  expect(x).not.toBeNull();
   expect(Math.abs(x! - fasit)).toBeLessThan(5e-4 + 1e-12);
 };
 
@@ -45,7 +47,7 @@ describe('Tillegg B.4: andeler 40/30/20/10 %, aktør 3 og 4 fusjonerer, M = 1000
     r.prisendring.forEach((dp) => tre(100 * dp, 2.0));
     tre(100 * r.snittprisendring, 2.0);
     tre(r.tap, 19.608);
-    tre(100 * r.kompenserende, 5.0);
+    tre(100 * r.kompenserende!, 5.0);
     expect(r.grunnlag).toBe('pris');
     // Kontroll: med kostnadsreduksjonen er prisen uendret (B.1).
     expect(r.andelerEtter.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
@@ -62,7 +64,7 @@ describe('Tillegg B.4: andeler 40/30/20/10 %, aktør 3 og 4 fusjonerer, M = 1000
     [0.37, 0.279, 0.246].forEach((f, i) => tre(r.andelerEtterTotal![i]!, f));
     tre(r.tap, 20.692);
     tre(r.hjelp.phi as number, 1.208);
-    tre(100 * r.kompenserende, 6.897);
+    tre(100 * r.kompenserende!, 6.897);
     expect(r.grunnlag).toBe('snittpris');
     // Kontroll før visning (B.2): andelene etter summerer til 1 − 1/𝒜.
     expect(r.andelerEtterTotal!.reduce((a, b) => a + b, 0)).toBeCloseTo(1 - 1 / (r.hjelp.A1 as number), 10);
@@ -78,7 +80,7 @@ describe('Tillegg B.4: andeler 40/30/20/10 %, aktør 3 og 4 fusjonerer, M = 1000
     [0.368, 0.277, 0.253].forEach((f, i) => tre(r.andelerEtterTotal![i]!, f));
     tre(r.tap, 17.476);
     tre(r.hjelp.phi as number, 1.123);
-    tre(100 * r.kompenserende, 5.64);
+    tre(100 * r.kompenserende!, 5.64);
     expect(r.grunnlag).toBe('marginalkostnad');
   });
 
@@ -132,6 +134,32 @@ describe('Tillegg B.4: andeler 40/30/20/10 %, aktør 3 og 4 fusjonerer, M = 1000
       expect(r.deltaHHI.klasse).toBe('identitet');
       expect(r.deltaHHI.verdi.punkt).toBeCloseTo(2 * 0.2 * 0.1, 12);
     }
+  });
+
+  it('Cournot: kompenserende kostnadsreduksjon finnes ikke når s_a + s_b ≥ ε (sats B1, c_m ≤ 0)', () => {
+    // ε = 0,8 og partene 0,4 + 0,4: c_m = 1 − 0,8/0,8 = 0, så ingen positiv kostnad holder prisen.
+    const s = [0.4, 0.4, 0.1, 0.1];
+    const r = simulerCournot(s, 0.8, [0, 1]);
+    expect(r.kompenserende).toBeNull();
+    // Like under grensen finnes den og er s_min/ε.
+    expect(simulerCournot(s, 0.81, [0, 1]).kompenserende!).toBeCloseTo(0.4 / 0.81, 12);
+    const L = lagLedd(s, { konkurranseform: 'cournot' });
+    const f = simulerFusjon(L, ['a1', 'a2'], { form: 'cournot', parameter: { min: 0.8, max: 0.8 } });
+    expect(f.status).toBe('ok');
+    expect(f.punkter[0]!.kompenserendeKostnadsreduksjon).toBeNull();
+    expect(f.kompenserendeFinnesIkke).toBe(1);
+    expect(f.kompenserendeKostnadsreduksjon.verdi).toEqual({ lav: null, hoy: null });
+    expect(f.varsler.some((t) => t.includes('finnes ikke'))).toBe(true);
+    // Over et spenn der grensen krysses: spennet gjelder bare punktene der den finnes.
+    const g = simulerFusjon(L, ['a1', 'a2'], { form: 'cournot', parameter: { min: 0.7, max: 1.1 }, rutenett: 5 });
+    expect(g.status).toBe('ok');
+    expect(g.kompenserendeFinnesIkke).toBe(2);
+    expect(g.kompenserendeKostnadsreduksjon.verdi.lav).toBeCloseTo(100 * 0.4 / 1.1, 9);
+    // Samme merking med simulerTiltak (bare fusjonen).
+    const t = simulerTiltak(L, [{ type: 'fusjon', aktorer: ['a1', 'a2'], ny: 'm' }], { form: 'cournot', parameter: { min: 0.8, max: 0.8 } });
+    expect(t.status).toBe('ok');
+    expect(t.punkter[0]!.kompenserendeKostnadsreduksjon).toBeNull();
+    expect(t.kompenserendeFinnesIkke).toBe(1);
   });
 
   it('spenn over rutenettet, punktanslag ved sentral verdi', () => {
@@ -272,7 +300,7 @@ describe('Egenskaper', () => {
         for (const p of r.punkter) {
           for (const q of p.prisendring) expect(Math.abs(q.prosent)).toBeLessThan(1e-8);
           expect(Math.abs(p.tapMnok!)).toBeLessThan(1e-7);
-          expect(Math.abs(p.kompenserendeKostnadsreduksjon)).toBeLessThan(1e-8);
+          expect(Math.abs(p.kompenserendeKostnadsreduksjon!)).toBeLessThan(1e-8);
           if (p.velferdPerKjop !== undefined) expect(Math.abs(p.velferdPerKjop)).toBeLessThan(1e-10);
           for (const a of p.andelerEtter) expect(a.andel).toBeCloseTo(ledd.aktorer.find((x) => x.id === a.aktor)!.andel, 9);
         }

@@ -87,7 +87,7 @@ export function Fusjonssimulering({
     if (res.status !== 'ok' || res.data.status !== 'ok') return null;
     const ps = [...new Set(res.data.punkter.map((p) => p.parameter))].sort((a, b) => a - b);
     const ss = [...new Set(res.data.punkter.map((p) => p.utenforandel ?? -1))].sort((a, b) => a - b);
-    const verdi = (p: (typeof res.data.punkter)[number]): number | undefined =>
+    const verdi = (p: (typeof res.data.punkter)[number]): number | null | undefined =>
       mal === 'tap' ? p.tapMnok : mal === 'snittpris' ? p.snittprisendring : mal === 'kompenserende' ? p.kompenserendeKostnadsreduksjon : p.velferdPerKjop;
     return { ps, ss, celle: (pp: number, s0: number) => res.data.punkter.find((p) => p.parameter === pp && (p.utenforandel ?? -1) === s0), verdi };
   }, [res, mal]);
@@ -179,8 +179,17 @@ export function Fusjonssimulering({
             <div>
               <div className="navn">{sm.komp}</div>
               <div className="verdi">
-                <Tall tall={res.data.kompenserendeKostnadsreduksjon} desimaler={1} kontekst={ledd.navn} />
+                {res.data.kompenserendeFinnesIkke === res.data.punkter.length ? (
+                  <span className="dempet" title={sm.kompFinnesIkkeHjelp}>
+                    {sm.finnesIkke}
+                  </span>
+                ) : (
+                  <Tall tall={res.data.kompenserendeKostnadsreduksjon} desimaler={1} kontekst={ledd.navn} />
+                )}
               </div>
+              {res.data.kompenserendeFinnesIkke !== undefined && (
+                <div className="dempet liten">{sm.kompFinnesIkke(res.data.kompenserendeFinnesIkke, res.data.punkter.length)}</div>
+              )}
             </div>
           </div>
           <label>
@@ -217,8 +226,8 @@ export function Fusjonssimulering({
                       const c = rutenett.celle(p, s0);
                       const v = c ? rutenett.verdi(c) : undefined;
                       return (
-                        <td key={p} className="tall">
-                          {v === undefined ? '–' : fmt(v, mal === 'tap' ? 0 : mal === 'velferd' ? 3 : 1)}
+                        <td key={p} className="tall" title={v === null ? sm.kompFinnesIkkeHjelp : undefined}>
+                          {v === undefined ? '–' : v === null ? sm.finnesIkke : fmt(v, mal === 'tap' ? 0 : mal === 'velferd' ? 3 : 1)}
                         </td>
                       );
                     })}

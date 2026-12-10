@@ -36,7 +36,7 @@ K-index måler hvor mange reelle veier varene har fra råvare til forbruker. Tek
 - **To kanaler.** Fusjoner vurderes med ΔHHI på leddet og med fusjonssimulering (tillegg B). Lukking vurderes med fallet i h\_t og med tilgangstapet (1/α)·ln(1 − q). Tallet er negativt, fordi det er en endring i konsumentoverskudd. Tapet er minst så stort også når prisene tilpasser seg, så lenge hele aktører stenges ute (sats 17). Vertikal integrasjon uten lukking gir ikke utslag i K-index, og senker markup.
 - **Friksjon.** Fra observerte volumstrømmer er tilgangsmatrisen bestemt opp til rad- og kolonneskalering. Ankerlenker som antas friksjonsfrie fastlegger den, når de binder sammen hele grafen (del 7.4).
 - **Ufullstendige data.** Med ukjente andeler eller koblinger gir K-index et intervall. Observerer man de to største dagligvareaktørene, ligger HHI mellom 0,275 og 0,349.
-- **Verifikasjon.** 45 satser er maskinbevist i Lean 4 med Mathlib. Det som ikke er det, er merket.
+- **Verifikasjon.** 350 satser og hjelpesetninger er maskinbevist i Lean 4 med Mathlib. Det som ikke er det, er merket.
 
 K-index er et screeningverktøy. Den gir nedre grenser og intervaller, ikke anslag på faktisk markup, og den avgjør ikke vertikale oppkjøp alene. Fusjonssimuleringen i tillegg B gir modellanslag, og appen merker dem som det.
 
@@ -270,7 +270,7 @@ I hver modell er en aktørs markup en funksjon m av dens egen markedsandel s.
 | Bertrand med logit-etterspørsel, prisfølsomhet α | p − c = 1/(α(1 − s)) | minst 1/(α(1 − HHI)) |
 | Bertrand med CES, substitusjonselastisitet σ | Lerner = 1/(σ − (σ − 1)s) | minst 1/(σ − (σ − 1)·HHI) |
 
-*Status: Cournot-raden er Lean (`cournot_lerner`, `cournot_hhi`). Cournot-resultatet er Cowling og Waterson (1976). Logit- og CES-formlene er standard (Anderson, de Palma og Thisse 1992).* Alle tre funksjonene er stigende og konvekse i s.
+*Status: Lean. Cournot-raden er `cournot_lerner` og `cournot_hhi`, logit-raden `logit_foc_common_markup` og CES-raden `ces_foc_common_lerner`. For logit og CES er det også maskinbevist at førsteordensbetingelsen gir beste respons når rivalenes priser holdes faste (`logit_best_response`, `ces_best_response`). For Cournot med konstant elastisitet er det også maskinbevist (`eq_best_response`, tillegg B.1). Cournot-resultatet er Cowling og Waterson (1976). Logit- og CES-formlene er standard (Anderson, de Palma og Thisse 1992).* Alle tre funksjonene er stigende og konvekse i s.
 
 *Stigende og konveks* betyr at markup øker med andelen, og at den øker stadig raskere jo større andelen er.
 
@@ -312,17 +312,25 @@ Når hvert ledd tar sin margin, hoper marginene seg opp (Spengler 1950). Med lin
 Q = \frac{a-c}{b}\;\prod_{t=1}^{T}\frac{n_t}{n_t+1}
 ```
 
-*Status: Lean for to ledd (`successive_cournot`); flere ledd følger ved gjentakelse.* Hvert ledd skalerer kvantumet ned med n/(n+1). En integrert kjede med n aktører har bare én slik faktor (`integrated_cournot`), og to ledd gir alltid strengt lavere kvantum enn ett (`double_marginalization`).
+*Status: Lean for T ledd (`successive_cournot_T`).* Hvert ledd skalerer kvantumet ned med n/(n+1). En integrert kjede med n aktører har bare én slik faktor (`integrated_cournot`), og hvert ekstra ledd senker kvantumet strengt (`chain_factor_succ_lt`, `chain_factor_lt_integrated`).
 
 *Eksempel.* To ledd med 3 og 4 aktører gir faktoren 3/4 · 4/5 = 0,60. Én integrert kjede med 4 aktører gir 4/5 = 0,80. Lavere faktor betyr lavere kvantum og høyere pris.
 
-Med konstant etterspørselselastisitet ε blir prisforholdet et produkt, og logaritmen en sum over leddene:
+Den generelle formen trenger ingen etterspørselsmodell. Tell leddene fra forbrukeren. Ledd t selger til prisen p\_t og kjøper innsatsen til p\_(t+1), så p\_0 = P er sluttprisen og p\_T = c er kostnaden på øverste ledd. Tar ledd t Lerner-indeksen L\_t < 1, er p\_(t+1) = p\_t·(1 − L\_t). Da blir prisforholdet et produkt, og logaritmen minst summen av Lerner-indeksene:
+
+```latex
+\frac{P}{c} = \prod_{t}\frac{1}{1-L_t}, \qquad \ln\frac{P}{c} \;\ge\; \sum_{t} L_t
+```
+
+*Status: Lean (`price_chain_lerner`).* Kjedens markup er altså *additiv over ledd* i log, uansett hvordan leddene konkurrerer. Det er dette som gjør en leddvis oppdeling av K meningsfull.
+
+Med konstant etterspørselselastisitet ε og n\_t like store aktører på ledd t er L\_t = HHI\_t/ε, med HHI\_t = 1/n\_t. Det krever HHI\_t/ε < 1. Da er
 
 ```latex
 \frac{P}{c} = \prod_{t=1}^{T}\frac{1}{1-\mathrm{HHI}_t/\varepsilon}, \qquad \ln\frac{P}{c} \;\ge\; \sum_{t=1}^{T}\frac{\mathrm{HHI}_t}{\varepsilon}
 ```
 
-*Status: Lean for to symmetriske ledd (`isoelastic_chain`).* Kjedens markup er altså *additiv over ledd* i log. Det er dette som gjør en leddvis oppdeling av K meningsfull.
+*Status: Lean for T symmetriske ledd (`isoelastic_chain_T`).* Produktformelen er eksakt bare når aktørene på hvert ledd er like store. Med ulike andeler gjelder den generelle formen over.
 
 ### 5.2 Fra kundemøtt entropi til markup
 
@@ -572,13 +580,13 @@ Når prisene tilpasser seg, avhenger svaret av hva som stenges. Stenges hele akt
 \Delta CS \;\le\; \frac{1}{\alpha}\ln(1-q)
 ```
 
-med streng ulikhet når minst én aktør står igjen. Det samme gjelder CES-Bertrand, med α erstattet av σ − 1 og ΔCS av endringen i ln nytte.
+med streng ulikhet når q > 0 (minst én fjernet aktør har produkter) og minst én gjenværende aktør har produkter. Det samme gjelder CES-Bertrand, med α erstattet av σ − 1 og ΔCS av endringen i ln nytte.
 
-*Status: Lean (`closure_price_response`) for steg 4 i del 7.5, med monotonien fra steg 2 som forutsetning; steg 1–3 og den strenge ulikheten er bevist i teksten. At førsteordensbetingelsene gir beste respons, er fra litteraturen (Caplin og Nalebuff 1991; Nocke og Schutz 2018). Etterprøvd numerisk på 400 tilfeldige tilfeller, både logit og CES (`fusjonssimulering.py`, del 3).*
+*Status: Lean. For logit: `closure_price_response_logit` (ulikheten), `closure_price_response_logit_strict` og `closure_CS_logit` (den strenge ulikheten), og `closure_price_level` (samme påstand regnet fra prisene). For CES: `closure_price_response_ces`, som starter fra aggregatligningen i del 7.5. Steg 1–3 i del 7.5 er også Lean. At førsteordensbetingelsene gir beste respons, er kjent fra litteraturen (Caplin og Nalebuff 1991; Nocke og Schutz 2018) og maskinbevist med rivalenes priser faste (`logit_best_response`, `ces_best_response`). Etterprøvd numerisk på 400 tilfeldige tilfeller, både logit og CES (`fusjonssimulering.py`, del 3).*
 
 **Hva sier dette?** Fjernes bare en del av en aktørs sortiment, går to effekter mot hverandre. Rivalene hever prisene, som øker tapet. Men aktøren selv kan senke prisene på det den har igjen, for å holde på kundene, som minsker tapet. For små aktører dominerer den første effekten, for store kan den andre gjøre det. Da finnes ingen ensidig grense, og appen må regne tapet med fusjonssimuleringen.
 
-**Sats 18 (delvis lukking).** I samme modell: fjernes en andel τ av aktør f sitt sortiment (målt i type, T\_f → (1 − τ)·T\_f, se del 7.5), faller konsumentoverskuddet strengt for hver τ > 0. Ved τ = 0 er
+**Sats 18 (delvis lukking).** I samme modell: fjernes en andel τ ∈ (0, 1] av aktør f sitt sortiment (målt i type, T\_f → (1 − τ)·T\_f, se del 7.5), faller konsumentoverskuddet strengt. Ved τ = 0 er
 
 ```latex
 \alpha\,\frac{dCS}{d\tau} \;=\; -\,S_f\,\frac{1-D_f}{1-\Phi}, \qquad D_g=\frac{S_g}{S_g+(1-S_g)^2}, \qquad \Phi=\sum_g S_g D_g
@@ -588,7 +596,7 @@ der S\_g er andelene av total etterspørsel. Til faste priser er raten −S\_f. 
 
 *Eksempel.* Med S₀ = 0,10 og fire aktører med andeler av total på 5, 30, 25 og 30 % er raten for den minste −0,068 mot −0,050 til faste priser. Med 60, 10, 10 og 10 % er raten for den største −0,256 mot −0,600. Ratene er negative, og et tall lenger fra null betyr større tap. Lukkingen fra den lille aktøren koster altså mer enn fastpristallet sier, og lukkingen fra den store mindre.
 
-*Status: Lean (`partial_closure_lowers_aggregate`) for at CS faller strengt, med monotonien fra steg 2 som forutsetning; marginalformelen er bevist i teksten (del 7.5) og etterprøvd numerisk (`fusjonssimulering.py`, del 3).* Ved delvis lukking finnes derfor ingen ensidig grense. Appen regner da tapet eksakt med fusjonssimuleringen i tillegg B (fjern τ av typen, løs likevekten på nytt), og merker tallet som modellanslag.
+*Status: Lean. `partial_closure_CS_logit` viser at CS faller strengt. `partial_closure_marginal` viser marginalformelen, og beviset viser underveis at 𝒜(τ) er deriverbar (`hasDerivAt_attr_A`, `hasDerivAt_attr_T`). `Phi_lt_one` viser at Φ < 1. Formelen er også etterprøvd numerisk (`fusjonssimulering.py`, del 3).* Ved delvis lukking finnes derfor ingen ensidig grense. Appen regner da tapet eksakt med fusjonssimuleringen i tillegg B (fjern τ av typen, løs likevekten på nytt), og merker tallet som modellanslag.
 
 **Hva sier dette?** Å stenge lenker kan aldri øke K. Og fra åpen tilgang faller K minst like mye som −ln(1 − q).
 
@@ -655,7 +663,7 @@ Sats 19 gjør friksjonsnivået like kontrollerbart som det strukturelle: appen k
 
 **Hva sier dette?** Strømmene alene sier ikke hvor hemmet hver lenke er. En aktør kan selge lite fordi den er liten, eller fordi lenkene dens er hemmet, og strømmene skiller ikke de to. Det strømmene bestemmer, er *kryssforholdene*: hvor mye mer i selger til j enn til l, sammenlignet med hvor mye mer k selger til j enn til l. For å komme fra kryssforhold til hele A må vi anta at noen lenker er friksjonsfrie (ankrene), og ankrene må henge sammen.
 
-**Sats 20 (identifikasjon).** La P = F/ΣF, og anta at P har formen u\_i · A\_ij · v\_j på lenkene med positiv strøm. Da gjelder:
+**Sats 20 (identifikasjon).** La P = F/ΣF, og anta at P har formen u\_i · A\_ij · v\_j med u, v > 0 på lenkene med positiv strøm. Da gjelder:
 
 (a) Kryssforholdene er bestemt av strømmene alene, uten ankre:
 
@@ -665,19 +673,19 @@ Sats 19 gjør friksjonsnivået like kontrollerbart som det strukturelle: appen k
 
 (b) A er bestemt av P opp til A\_ij → ρ\_i · A\_ij · κ\_j med positive ρ og κ.
 
-(c) La *ankergrafen* være den todelte grafen med aktørene på de to leddene som noder og ankerlenkene med positiv strøm som kanter. Settes A = 1 på ankrene, er A entydig bestemt på alle lenker med positiv strøm hvis ankergrafen er sammenhengende og når alle aktive aktører på begge ledd. Er den ikke sammenhengende, er A på lenker mellom to komponenter bare bestemt opp til én faktor per komponent.
+(c) La *ankergrafen* være den todelte grafen med aktørene på de to leddene som noder og ankerlenkene med positiv strøm som kanter. Settes A = 1 på ankrene, er A entydig bestemt på alle lenker med positiv strøm hvis ankergrafen er sammenhengende og når alle aktive aktører på begge ledd. Har grafen c komponenter, er A fortsatt entydig bestemt på lenker innenfor hver komponent. På lenker mellom komponenter er A bare bestemt opp til c − 1 frie faktorer.
 
-> **Bevis.** (a) er sats A3. (b): to faktoriseringer u · A · v = u′ · A′ · v′ gir A′\_ij = (u\_i/u′\_i) · A\_ij · (v\_j/v′\_j). (c): skriv a = ln u og b = ln v. Hvert anker gir ligningen a\_i + b\_j = ln P\_ij. Langs en sti i ankergrafen bestemmer én verdi den neste, så i en sammenhengende graf er a og b bestemt opp til (a + k, b − k). Den konstanten faller bort i A\_ij = P\_ij · e^(−a\_i − b\_j). Har grafen to komponenter, kan k velges for seg i hver, og da endres A på lenkene mellom dem. ∎
+> **Bevis.** (a) er sats A3. (b): to faktoriseringer u · A · v = u′ · A′ · v′ gir A′\_ij = (u\_i/u′\_i) · A\_ij · (v\_j/v′\_j). (c): skriv a = ln u og b = ln v. Hvert anker gir ligningen a\_i + b\_j = ln P\_ij. Langs en sti i ankergrafen bestemmer én verdi den neste, så i en sammenhengende graf er a og b bestemt opp til (a + k, b − k). Den konstanten faller bort i A\_ij = P\_ij · e^(−a\_i − b\_j). Har grafen c komponenter, kan k velges for seg i hver. Lenker innenfor en komponent merker ikke valget. En felles konstant for alle komponentene endrer heller ingenting, så det er c − 1 frie faktorer, og de endrer A bare på lenkene mellom komponentene. ∎
 
-*Status: (a) Lean (`cross_ratio_invariant`); (b) Lean (`factorization_scaling`); (c) bevist i teksten.*
+*Status: (a) Lean (`cross_ratio_invariant`); (b) Lean (`factorization_scaling`); (c) Lean (`anchor_identification` for en sammenhengende ankergraf, `anchor_components` og `anchor_components_realizable` for flere komponenter). Lean viser entydigheten. At en normering med A = 1 på alle ankrene finnes, krever at kryssforholdet rundt hver sykel er 1 (se under), og er ikke formalisert.*
 
 Et utspennende tre i ankergrafen er et sett ankre som binder sammen alle aktørene uten å danne sløyfer. Det har n + m − 1 lenker, der n og m er antall aktive aktører på de to leddene. Med nøyaktig et tre er normaliseringen eksakt, og A = 1 på ankrene per konstruksjon. Med flere ankre har grafen sykler, og antakelsen A = 1 kan testes: kryssforholdet rundt hver sykel skal være 1.
 
 **Fremgangsmåte for appen.**
 
 1. Sett P = F/ΣF. Fjern aktører uten strøm. Kontroller at det ikke er strøm på lenker som er stengt i B; er det det, er dataene eller B feil, og appen stopper.
-2. Bygg ankergrafen av ankrene med P\_ij > 0, og finn komponentene (bredde-først-søk eller union-find, to standardalgoritmer for å finne sammenhengende deler av en graf). Et anker med null strøm er i strid med modellen og rapporteres. Er grafen ikke sammenhengende, eller når den ikke alle aktive aktører, viser appen bare kryssforholdene i (a).
-3. Velg et utspennende tre i ankergrafen. Sett a = 0 for første selger, og gå gjennom treet: b\_j = ln P\_ij − a\_i og a\_k = ln P\_kj − b\_j.
+2. Bygg ankergrafen av ankrene med P\_ij > 0, og finn komponentene (bredde-først-søk eller union-find, to standardalgoritmer for å finne sammenhengende deler av en graf). Et anker med null strøm er i strid med modellen og rapporteres. Er grafen ikke sammenhengende, eller når den ikke alle aktive aktører, normerer appen A innenfor hver komponent og merker lenkene mellom komponentene som ikke identifisert (status «delvis identifisert»). Kryssforholdene i (a) gjelder uansett.
+3. Velg et utspennende tre i hver komponent av ankergrafen. Sett a = 0 for første selger i komponenten, og gå gjennom treet: b\_j = ln P\_ij − a\_i og a\_k = ln P\_kj − b\_j.
 4. For ankre utenfor treet: regn e\_ij = ln P\_ij − a\_i − b\_j, som skal være 0. Vis største |e\_ij| som en test av ankerantakelsen.
 5. Sett A\_ij = P\_ij · e^(−a\_i − b\_j) på lenker med positiv strøm. Åpne lenker uten strøm får A\_ij = 0 og et eget flagg («ikke brukt i perioden»), fordi null strøm i en kort periode ikke beviser full friksjon.
 6. Er A\_ij > 1 på en lenke, er den mer brukt enn ankrene tilsier. Vis det som et varsel om at ankrene kanskje ikke er de minst hemmede lenkene. Ikke klipp verdien.
@@ -736,7 +744,7 @@ Venstresiden faller strengt fra T\_f/e mot 0, og høyresiden stiger strengt fra 
 G(\mathcal{A}) \;=\; \sum_f s_f(\mathcal{A}) + \frac{1}{\mathcal{A}} \;=\; 1
 ```
 
-G er strengt avtakende, G(1) > 1, og G → 0 når 𝒜 → ∞, fordi s\_f(𝒜) ≤ T\_f/(e·𝒜). Det finnes altså nøyaktig én likevekt.
+G er strengt avtakende, G(1) ≥ 1, og G → 0 når 𝒜 → ∞, fordi s\_f(𝒜) ≤ T\_f/(e·𝒜). Det finnes altså nøyaktig én likevekt. (G(1) > 1 når det finnes minst én aktør, men G(1) ≥ 1 er nok.)
 
 *Steg 4: sats 17.* La R være aktørene som fjernes, med q = Σ\_(f∈R) x\_f(𝒜₀)/𝒜₀ i den gamle likevekten 𝒜₀. Sett 𝒜\* = (1 − q)·𝒜₀ = 1 + Σ\_(f∉R) x\_f(𝒜₀) ≥ 1. For de gjenværende er G\_ny(𝒜) = Σ\_(f∉R) s\_f(𝒜) + 1/𝒜, og fordi x\_f er stigende og 𝒜\* ≤ 𝒜₀:
 
@@ -750,7 +758,9 @@ med streng ulikhet når minst én aktør står igjen og q > 0. G\_ny er strengt 
 
 Merk at h\_f her er aktørens attraktivitet i CES-modellen, ikke den kundemøtte entropien h\_t.
 
-*Steg 5: sats 18.* Senkes T\_f ved gitt 𝒜, faller venstresiden i steg 2, og m\_f og s\_f faller. G faller da i hvert punkt, og den entydige løsningen 𝒜 faller strengt. CS faller med den. For marginalformelen: implisitt derivasjon av ligningen i steg 2 gir ∂x\_f/∂𝒜 = S\_f·D\_f og ∂x\_f/∂T\_f = (x\_f/T\_f)(1 − D\_f), der D\_f = x\_f/(x\_f + 𝒜/m\_f²). Med m\_f = 1/(1 − S\_f) og x\_f = S\_f·𝒜 blir D\_f = S\_f/(S\_f + (1 − S\_f)²). Fikspunktet 𝒜 = 1 + Σ x\_g(𝒜) med T\_f(τ) = (1 − τ)·T\_f gir d𝒜/dτ = −x\_f(1 − D\_f)/(1 − Φ), der Φ = Σ S\_g·D\_g < 1 fordi D\_g < 1 og Σ S\_g < 1. Siden α·CS = ln 𝒜, er α·dCS/dτ = −S\_f(1 − D\_f)/(1 − Φ). ∎
+*Steg 5: sats 18.* Senkes T\_f ved gitt 𝒜, faller venstresiden i steg 2, og m\_f og s\_f faller. G faller da i hvert punkt, og den entydige løsningen 𝒜 faller strengt. CS faller med den. For marginalformelen: implisitt derivasjon av ligningen i steg 2 gir (at 𝒜(τ) er deriverbar, er bevist i Lean) ∂x\_f/∂𝒜 = S\_f·D\_f og ∂x\_f/∂T\_f = (x\_f/T\_f)(1 − D\_f), der D\_f = x\_f/(x\_f + 𝒜/m\_f²). Med m\_f = 1/(1 − S\_f) og x\_f = S\_f·𝒜 blir D\_f = S\_f/(S\_f + (1 − S\_f)²). Fikspunktet 𝒜 = 1 + Σ x\_g(𝒜) med T\_f(τ) = (1 − τ)·T\_f gir d𝒜/dτ = −x\_f(1 − D\_f)/(1 − Φ), der Φ = Σ S\_g·D\_g < 1 fordi D\_g < 1 og Σ S\_g < 1. Siden α·CS = ln 𝒜, er α·dCS/dτ = −S\_f(1 − D\_f)/(1 − Φ). ∎
+
+*Status: Lean for alle stegene. Steg 1: `step1_common_markup`. Steg 2: `step2_foc_unique`, `attr_strictMonoOn`, `share_strictAntiOn`. Steg 3: `equilibrium_existsUnique`, og `price_equilibrium_existsUnique` for likevekten i priser. Steg 4 og 5: se sats 17 og 18. CES: `cesShare_strictAntiOn`, `cesAttr_strictMonoOn`, `ces_equilibrium_existsUnique` og `closure_price_response_ces`. CES-delen starter fra aggregatligningen; utledningen fra prisene og nytteformelen ln V er bevist i teksten.*
 
 *Merknad om beviset.* Utkastet fra august viste entydighet ved å påstå at F(𝒜) = 1 + Σ x\_f(𝒜) har F′ < 1 for alle 𝒜. Det følger bare i likevekten: ulikheten F′ < Σ x\_f/𝒜 gir F′ < 1 bare der Σ x\_f < 𝒜, og for små 𝒜 er Σ x\_f/𝒜 nær antall aktører. Steg 3 over unngår problemet ved å skrive likevekten i andeler, der G er avtakende overalt. Utkastet formulerte dessuten resultatet som at kronetall regnet til faste priser er nedre grenser. Det gjelder bare (1/α)·ln(1 − q) når hele aktører fjernes, ikke ΔK/α og ikke delvis lukking (sats 18). CES-varianten er ny.
 
@@ -890,7 +900,7 @@ Når andelene er kjent, men ikke hvem som handler med hvem, ligger den gjensidig
 \max(0,\,H_t - H_{t+1}) \;\le\; h_t \;\le\; H_t , \qquad \max_t H_t \;\le\; K \;\le\; \sum_t H_t
 ```
 
-*Status: Lean (`cond_entropy_bounds`, `joint_entropy_ge_col`, `joint_entropy_ge_row`, `joint_entropy_le_sum`); grensene for K er formalisert for to ledd.* Hver kjent eksklusivavtale eller eierbinding legges inn i tilgangsmatrisen og snevrer intervallet inn.
+Grensene for K krever at koblingene for to naboleddpar er enige om andelene på leddet de deler. *Status: Lean for to ledd (`cond_entropy_bounds`, `joint_entropy_ge_col`, `joint_entropy_ge_row`, `joint_entropy_le_sum`) og for T ledd (`K_bounds_T`, `path_entropy_ge_marginal`, `path_entropy_le_sum_marginals`, `pathDist_K_bounds`).* Hver kjent eksklusivavtale eller eierbinding legges inn i tilgangsmatrisen og snevrer intervallet inn.
 
 *Eksempel.* I 2 × 2-eksemplet er H₁ = 0,673 og H₂ = 0,693. Da ligger h₁ mellom 0 og 0,673, og K mellom 0,693 og 1,366.
 
@@ -923,7 +933,7 @@ Skriptet `grunnlagsartikkel_eksempler.py` regner ut eksemplene i del 3–10. Fus
 
 *Lean er en bevisassistent: et program som kontrollerer hvert steg i et matematisk bevis. Denne delen viser hvilke satser som er kontrollert slik, og hvilke som ikke er det.*
 
-Matematikken er formalisert i Lean 4.36.0 med Mathlib, i ni filer: `Kindex_Basic.lean`, `Kindex_Chain.lean`, `Kindex_Potential.lean`, `Kindex_Sinkhorn.lean`, `Kindex_Scaling.lean`, `Kindex_Paths.lean`, `Kindex_Bounds.lean`, `Kindex_Friction.lean` og `Kindex_Equilibrium.lean`. De inneholder 70 satser og hjelpesetninger, kompilerer uten `sorry` (Leans merke for et bevis som mangler), og hviler bare på Leans tre standardaksiomer. Lukkingspotensialet (sats 16) er `closure_potential`, og satsene i tillegg A ligger i `Kindex_Sinkhorn.lean` og `Kindex_Scaling.lean`.
+Matematikken er formalisert i Lean 4.36.0 med Mathlib, i 16 filer under `lean/Kindex/`: `Basic.lean`, `Chain.lean`, `Potential.lean`, `Sinkhorn.lean`, `Scaling.lean`, `Paths.lean`, `Bounds.lean`, `Friction.lean`, `Equilibrium.lean`, `Multistage.lean`, `DeadLinks.lean`, `SinkhornConvergence.lean`, `Calibration.lean`, `Aggregative.lean`, `CournotClosed.lean` og `CournotBestResponse.lean`. De inneholder 350 satser og hjelpesetninger (deklarasjoner med `theorem` eller `lemma`), kompilerer uten `sorry` (Leans merke for et bevis som mangler), og hviler bare på Leans tre standardaksiomer. Lukkingspotensialet (sats 16) er `closure_potential`, og satsene i tillegg A ligger i `Sinkhorn.lean`, `Scaling.lean`, `DeadLinks.lean` og `SinkhornConvergence.lean`.
 
 | Sats i artikkelen | Lean-navn | Dekning |
 | --- | --- | --- |
@@ -934,7 +944,9 @@ Matematikken er formalisert i Lean 4.36.0 med Mathlib, i ni filer: `Kindex_Basic
 | 5 Markup-grensen | `markup_ge_of_convex`, `markup_ge_entropy_bound` | generell m |
 | 6 Fusjon | `merger_raises_markup`, `merger_lowers_entropy`, `merger_hhi` | generell m |
 | Cournot | `cournot_lerner`, `cournot_hhi` | fra førsteordensbetingelsen |
-| Dobbel marginalisering | `successive_cournot`, `integrated_cournot`, `double_marginalization`, `isoelastic_chain` | to symmetriske ledd |
+| Logit og CES (del 4.1) | `logit_foc_common_markup`, `ces_foc_common_lerner`, `logit_best_response`, `ces_best_response` | markupformlene, og at førsteordensbetingelsen gir beste respons |
+| Dobbel marginalisering | `successive_cournot_T`, `chain_factor_succ_lt`, `chain_factor_lt_integrated`, `integrated_cournot`, `double_marginalization` | T ledd, lineær etterspørsel |
+| Markup additiv i log (del 5.1) | `price_chain_lerner`, `isoelastic_chain_T` | generell form; konstant elastisitet med T symmetriske ledd |
 | 7 Leddgrensen | `cond_concentration_bound` | generell |
 | 8 K-markup-grensen | `chain_amgm` | vilkårlig antall ledd |
 | 9 Log-sum | `logsum_decomposition` | generell |
@@ -943,25 +955,32 @@ Matematikken er formalisert i Lean 4.36.0 med Mathlib, i ni filer: `Kindex_Basic
 | 11 −ΔK ≥ −ln(1 − q) | `kl_ge_neg_log_mass` | kjerneulikheten |
 | 13 Kjedeterskel | `chain_threshold`, `chain_threshold_hhi` | vilkårlig antall ledd |
 | 14–15 Intervaller | `residual_sq_le`, `residual_sq_ge`, `residual_entropy_ge`, `residual_entropy_le` | HHI og entropi begge veier |
-| 9.2 Ukjente koblinger | `cond_entropy_bounds`, `joint_entropy_ge_col`, `joint_entropy_ge_row`, `joint_entropy_le_sum` | to ledd |
-| 17 Lukking med prisrespons | `closure_price_response` | steg 4, gitt monotonien i steg 2 |
-| 18 Delvis lukking | `partial_closure_lowers_aggregate` | CS faller strengt, gitt monotonien i steg 2 |
+| 9.2 Ukjente koblinger | `cond_entropy_bounds`, `joint_entropy_ge_col`, `joint_entropy_ge_row`, `joint_entropy_le_sum`, `K_bounds_T`, `pathDist_K_bounds` | T ledd, når naboleddparene er enige om andelene |
+| Del 7.5, steg 1–3 | `step1_common_markup`, `step2_foc_unique`, `attr_strictMonoOn`, `share_strictAntiOn`, `equilibrium_existsUnique`, `price_equilibrium_existsUnique` | logit; CES fra aggregatligningen |
+| 17 Lukking med prisrespons | `closure_price_response_logit`, `closure_price_response_logit_strict`, `closure_CS_logit`, `closure_price_level`, `closure_price_response_ces` | med streng ulikhet; logit også regnet fra prisene |
+| 18 Delvis lukking | `partial_closure_CS_logit`, `partial_closure_marginal`, `Phi_lt_one` | CS faller strengt, og marginalformelen |
 | 19 Friksjonskobling | `friction_coupling_min_kl`, `logit_product_form` | (a) og (b) |
-| 20 Identifikasjon | `cross_ratio_invariant`, `factorization_scaling` | (a) og (b) |
-| B2 Identifikasjon og entydighet | `type_identification`, `foc_markup_unique`, `equilibrium_unique` | gitt monotonien i steg 2 |
+| 20 Identifikasjon | `cross_ratio_invariant`, `factorization_scaling`, `anchor_identification`, `anchor_components`, `anchor_components_realizable` | (a), (b) og entydigheten i (c) |
+| A8 er uttømmende | `dead_iff_exists_tight`, `engineDead_iff_dead`, `dead_iff_not_reach` | motorens kriterium |
+| A10 Sinkhorn konvergerer | `sinkhorn_tendsto`, `sinkhorn_tendsto_max_entropy`, `sinkhorn_tendsto_after_dead_links` | positive andeler, døde lenker fjernet |
+| Cournot, beste respons (B.1) | `best_response_interior`, `best_response_corner`, `eq_best_response` | Kuhn–Tucker-betingelsene er beste respons, enhver ε > 0 |
+| B1 Cournot, lukket form | `cournot_calibration`, `eq_closed_form`, `eq_unique`, `algo_sound`, `algo_complete`, `b1_price`, `b1_no_eq`, `b1_compensating`, `b1_delta_c` | kalibrering, likevekt, algoritme og satsen |
+| B2 Identifikasjon og entydighet | `logit_calibration`, `logit_alpha_calibration`, `equilibrium_unique_logit` | uten forutsetninger om monotoni |
+| B3 Kompenserende kostnadsreduksjon | `logit_compensating`, `ces_compensating`, `xStar_merger` | logit og CES, når x\* > 0 |
+| B.3 Kalibrering i CES | `ces_calibration`, `ces_sigma_calibration` | generell |
 | Sti-HHI ≤ leddets HHI | `path_sq_le_marginal_sq` | to ledd |
 
-**Ikke maskinbevist:**
+**Standardresultater fra litteraturen, ikke maskinbevist:**
 
-- utvidelsen fra to til T ledd for suksessiv Cournot (følger ved gjentakelse)
-- grensene for K i del 9.2 for mer enn to ledd
-- steg 1–2 i del 7.5: felles markup, og at x\_f stiger og andelen x\_f/𝒜 faller i 𝒜 (Lean-satsene for sats 17, 18 og B2 tar dette som forutsetning)
-- eksistensen av likevekten, den strenge ulikheten i sats 17 og marginalformelen i sats 18
-- sats 20 (c), at en sammenhengende ankergraf bestemmer A entydig (bevist i del 7.4)
-- sats B3 og kalibreringen i tillegg B.1 og B.3
-- at kriteriet for døde lenker i sats A8 er uttømmende
-- logit- og CES-formlene for markup og Nocke–Schutz-tilnærmingen, som er hentet fra litteraturen
-- at Sinkhorn-iterasjonen konvergerer (se tillegg A)
+- Nocke–Schutz-tilnærmingen α·ΔCS ≈ −ΔHHI (del 4.3 og tillegg B.2). Den er en tilnærming, ikke en presis påstand.
+
+**Ikke formalisert:**
+
+- CES i del 7.5 regnet fra prisene, og nytteformelen ln V (Lean-satsene starter fra aggregatligningen)
+- at Sinkhorn-iterasjonen konvergerer uten at døde lenker er fjernet først, konvergenshastigheten og Newton-fasen i regnemotoren (tillegg A.2)
+- sats 20 (c): at en normering med A = 1 på alle ankrene finnes; bare entydigheten er maskinbevist
+- tapet ΔW i konsumentoverskudd i tillegg B.1, og regnemotorens kompenserende kostnadsreduksjon for flere enn to parter
+- at den faktiske veientropien er høyst K\_real når bare strømmene mellom naboledd er kjent (bevist i teksten, del 7.4)
 
 **Hva Lean ikke gjør.** Lean kontrollerer at en sats følger av forutsetningene. Den kontrollerer ikke at forutsetningene passer et marked, eller at riktig sats brukes på riktig hendelse. Feilen i forrige utkast var av den typen.
 
@@ -990,7 +1009,7 @@ Appen er et screeningverktøy. Den peker ut kjeder og ledd som fortjener et nær
 
 ## Tillegg A. Den strukturelle koblingen
 
-*Del 2 definerer koblingen mellom to ledd som den med størst entropi blant alle som respekterer andelene og de stengte lenkene. Tillegget viser at den finnes, at den er entydig, hvordan appen kjenner den igjen, og at sats 16 ikke avhenger av formen. Alt er formalisert i `Kindex_Sinkhorn.lean`.*
+*Del 2 definerer koblingen mellom to ledd som den med størst entropi blant alle som respekterer andelene og de stengte lenkene. Tillegget viser at den finnes, at den er entydig, hvordan appen kjenner den igjen, at Sinkhorn-iterasjonen finner den, og at sats 16 ikke avhenger av formen. Alt er formalisert i `Sinkhorn.lean`, `Scaling.lean`, `DeadLinks.lean` og `SinkhornConvergence.lean`.*
 
 **Hvorfor dette betyr noe for brukeren.** Satsene A2, A5 og A9 er grunnen til at appen kan kontrollere hvert svar. Appen trenger ikke stole på at algoritmen har regnet riktig: den sjekker at svaret har riktig form og riktige summer, og da er det per sats det eneste riktige svaret.
 
@@ -998,7 +1017,7 @@ Appen er et screeningverktøy. Den peker ut kjeder og ledd som fortjener et nær
 
 **Sats A2 (gjenkjenning).** Har en tillatt kobling formen u\_i · A\_ij · v\_j med positive u og v, har ingen annen tillatt kobling større entropi. *Status: Lean (`product_form_max_entropy`).*
 
-Dette er det som gjør utregningen etterprøvbar. Appen kjører Sinkhorn-iterasjon og får en matrise. Har den riktige rad- og kolonnesummer og produktform, er den per sats A2 den strukturelle koblingen. Man trenger altså ikke stole på at iterasjonen konvergerer; resultatet kan kontrolleres direkte.
+Dette er det som gjør utregningen etterprøvbar. Appen kjører Sinkhorn-iterasjon og får en matrise. Har den riktige rad- og kolonnesummer og produktform, er den per sats A2 den strukturelle koblingen. Iterasjonen konvergerer (sats A10), men appen trenger ikke stole på det: resultatet kan kontrolleres direkte.
 
 **Sats A3 (kryssforhold).** På produktform bestemmes kryssforholdene i strømmene av tilgangsmatrisen alene. Skaleringene faller bort. *Status: Lean (`cross_ratio_invariant`).* Dette er grunnlaget for identifikasjonen i del 7.4.
 
@@ -1024,20 +1043,23 @@ Forutsetningen i A6 kan svikte. En lenke kan være åpen i tilgangsmatrisen og l
 
 Sammenlign med 2 × 2-eksemplet, der L1 har 60 %. Der har L1 10 prosentpoeng igjen til kjede Y etter å ha fylt kjede X, så lenken fra L1 til Y er ikke død.
 
-**Sats A8 (mettet delmengde).** Kan aktørene i en mengde R bare levere til kundene i en mengde C, og summerer andelene i R og C til det samme, er enhver lenke inn i C fra en aktør utenfor R død. *Status: Lean (`dead_link_of_tight`).* Dette gir appen en kontrollerbar grunn til å fjerne en lenke.
+**Sats A8 (mettet delmengde).** Kan aktørene i en mengde R bare levere til kundene i en mengde C, og summerer andelene i R og C til det samme, er enhver lenke inn i C fra en aktør utenfor R død. Omvendt har enhver død lenke en slik mettet delmengde som begrunnelse, så kriteriet er uttømmende. *Status: Lean (`dead_link_of_tight` for kriteriet, `dead_iff_exists_tight` for at det er uttømmende).* Dette gir appen en kontrollerbar grunn til å fjerne en lenke.
 
 **Sats A9 (gjenkjenning med døde lenker).** La B være tilgangsmatrisen etter at døde lenker er fjernet. Har en tillatt kobling formen u\_i · B\_ij · v\_j, har den størst entropi blant alle koblinger som er tillatt under den opprinnelige matrisen. *Status: Lean (`product_form_max_entropy_dead`).*
 
-**Fremgangsmåte for appen.** Finn døde lenker med en flytberegning (maks-flyt): en standardalgoritme som finner det største volumet som kan sendes gjennom et nettverk med kapasiteter. En lenke er død når største mulige volum på den er null. Beregningen gir samtidig den mettede delmengden som begrunnelse, og A8 kontrollerer begrunnelsen. Kjør så Sinkhorn-iterasjon på den reduserte matrisen, og kontroller resultatet mot A9. Består det kontrollen, er det per A5 den eneste strukturelle koblingen.
+**Fremgangsmåte for appen.** Finn først én tillatt kobling med en flytberegning (maks-flyt, Ford og Fulkerson 1956): en standardalgoritme som finner det største volumet som kan sendes gjennom et nettverk med kapasiteter. Bygg så *restnettet* til koblingen. Det har en kant fra leverandør til kunde på hver åpen lenke, og en kant tilbake fra kunde til leverandør der koblingen bærer volum. En åpen lenke i → j er død nøyaktig når det ikke går noen vei fra j tilbake til i i restnettet. Mengden som kan nås fra j, er den mettede delmengden, og A8 kontrollerer begrunnelsen. Kriteriet holder for enhver tillatt kobling, så maks-flyt trengs bare for å finne én; min-kutt trengs ikke. Numerisk regner regnemotoren flyt ≤ 10⁻¹¹ som null.
+
+*Status: Lean. Kriteriet merker nøyaktig de døde lenkene (`engineDead_iff_dead`, `dead_iff_not_reach`), motorens begrunnelse oppfyller forutsetningene i A8 (`reach_justification_closed`, `reach_justification_tight`), og når de døde lenkene er fjernet, finnes en tillatt kobling som er positiv på alle gjenværende åpne lenker (`exists_full_support_removeDead`), altså forutsetningen i A6.*
+
+Kjør så Sinkhorn-iterasjon på den reduserte matrisen, og kontroller resultatet mot A9. Består det kontrollen, er det per A5 den eneste strukturelle koblingen.
+
+**Sats A10 (Sinkhorn konvergerer).** La alle andeler være positive, og fjern de døde lenkene først. Da konvergerer Sinkhorn-iterasjonen mot den strukturelle koblingen. Mer generelt: finnes en tillatt kobling som er positiv på alle åpne lenker, konvergerer iterasjonen med en tilgangsmatrise A mot koblingen som minimerer KL(· ‖ A), altså friksjonskoblingen i sats 19. *Status: Lean (`sinkhorn_tendsto_after_dead_links`, `sinkhorn_tendsto_max_entropy`, `sinkhorn_tendsto`; `sinkhornIter_eq_engine` viser at iterasjonen er den regnemotoren bruker).* Det er matrisen som konvergerer, ikke nødvendigvis skaleringene u og v.
+
+> **Bevis (skisse).** Fra en positiv tillatt kobling Q kan man måle avstanden til iteratene med KL. Den faller i hvert halvsteg (`potV_step_le`). Iteratene ligger derfor i en begrenset mengde der alle åpne lenker holder seg unna null. I et grensepunkt stemmer rad- og kolonnesummene, og grensepunktet minimerer KL(· ‖ A) (`limit_point_spec`). Minimeringen er entydig, så hele følgen konvergerer.
 
 Døde lenker har også økonomisk innhold. De viser at en binding ett sted kan stenge en tilsynelatende åpen lenke et annet sted. Appen bør vise dem, ikke bare fjerne dem.
 
-**Ikke formalisert.** To ting.
-
-- *At Sinkhorn-iterasjonen konvergerer.* Appen trenger det ikke, fordi den kontrollerer svaret i stedet for å stole på iterasjonen.
-- *At A8 er uttømmende,* altså at enhver død lenke har en mettet delmengde som begrunnelse. Det er maks-flyt/min-kutt-satsen (Ford og Fulkerson 1956) anvendt på transportproblemet, og siteres som kjent teori. Den er etterprøvd numerisk: av 21 215 åpne lenker i tilfeldige kjeder var 4 026 døde, og kriteriet fant alle, uten avvik mot en uavhengig lineær optimering (`dode_lenker_test.py`).
-
-Ingen av dem kan gi et galt tall som ser riktig ut. Skulle en død lenke bli oversett, feiler kontrollen mot A9, og appen vet at svaret ikke er bekreftet.
+**Ikke formalisert.** At iterasjonen konvergerer også når døde lenker ikke er fjernet først. Matrisen konvergerer da også (Csiszár 1975), men det er ikke formalisert. Heller ikke konvergenshastigheten eller Newton-fasen i regnemotoren er formalisert. Det kan ikke gi et galt tall som ser riktig ut: appen kontrollerer hvert svar mot A9 og viser ingen tall når kontrollen feiler.
 
 ## Tillegg B. Fusjonssimulering
 
@@ -1065,7 +1087,7 @@ Kostnadene holdes faste. Nyetablering og samordnet atferd er utenfor. Appen vise
 
 ### B.1 Cournot med konstant elastisitet
 
-**Antakelser.** Homogen vare, konstante marginalkostnader og etterspørsel Q = k·P^(−ε) med markedselastisitet ε.
+**Antakelser.** Homogen vare, konstante marginalkostnader og etterspørsel Q = Q₀·P^(−ε) med markedselastisitet ε.
 
 **Hvorfor konstant elastisitet.** Tre grunner:
 
@@ -1075,7 +1097,7 @@ Kostnadene holdes faste. Nyetablering og samordnet atferd er utenfor. Appen vise
 
 Formen er konveks, og konveks etterspørsel gir høyere gjennomvelting av kostnadsøkninger enn lineær. Prisvirkningen blir derfor større enn med lineær etterspørsel ved samme ε i utgangspunktet. I eksemplet i B.4 gir lineær etterspørsel en prisøkning på 1,250 %, mot 2,000 % med konstant elastisitet. Det er del av modellvalget, og grunnen til at ε vises som spenn.
 
-**Kalibrering.** *Kalibrering* betyr å velge de ukjente kostnadene slik at de observerte andelene blir en likevekt. Sett P₀ = 1 og Q₀ = 1. Førsteordensbetingelsen (P − c\_i)/P = s\_i/ε gir c\_i = 1 − s\_i/ε. Det krever s\_i < ε for alle i.
+**Kalibrering.** *Kalibrering* betyr å velge de ukjente kostnadene slik at de observerte andelene blir en likevekt. Sett P₀ = 1 og Q₀ = 1. Førsteordensbetingelsen (P − c\_i)/P = s\_i/ε gir c\_i = 1 − s\_i/ε. Det krever s\_i < ε for alle i, fordi c\_i > 0 nøyaktig når s\_i < ε. *Status: Lean (`cournot_calibration`).*
 
 **Fusjonen.** Med konstante marginalkostnader produserer den fusjonerte aktøren bare ved det billigste anlegget: c\_m = min(c\_a, c\_b), minus eventuell effektivitetsgevinst (Salant, Switzer og Reynolds 1983; Farrell og Shapiro 1990).
 
@@ -1087,23 +1109,35 @@ P = \frac{\sum_{i\,\text{aktiv}} c_i}{k - 1/\varepsilon}
 
 En aktør er aktiv når c\_i < P. Algoritme: sorter kostnadene, regn P med alle, og fjern den dyreste så lenge c\_i ≥ P. Krever k > 1/ε; ellers finnes ingen likevekt, og appen sier det. Uten effektivitetsgevinst faller ingen ut, fordi prisen stiger.
 
+*Status: Lean. Formelen gjelder i enhver likevekt (`eq_closed_form`), likevekten er entydig (`eq_unique`), de aktive er de billigste (`active_lower`), og algoritmen finner likevekten når den finnes og svarer «ingen» bare når ingen finnes (`algo_sound`, `algo_complete`, `algo_none_iff`).*
+
+**Beste respons.** Likevekten over er definert ved Kuhn–Tucker-betingelsene: P·(1 − s\_i/ε) = c\_i for en aktør som produserer, og P ≤ c\_i for en som ikke gjør det. Disse betingelsene er nøyaktig beste respons. Det gjelder for enhver ε > 0.
+
+> **Bevis.** Se på aktør i når rivalene til sammen produserer R > 0. Med P(Q) = A·Q^(−1/ε), kostnad c > 0 og s = q/(q + R) er profitten π(q) = q·A·(q + R)^(−1/ε) − c·q, og
+>
+> π′(q) = A·(q + R)^(−1/ε)·(1 − s/ε) − c.
+>
+> Er 1 − s/ε > 0, er begge faktorene i første ledd positive og strengt avtakende i q, fordi s stiger med q. Da er π′ strengt avtakende. Er 1 − s/ε ≤ 0, er π′ ≤ −c < 0, og slik forblir det når q øker. π′ krysser altså null høyst én gang, og bare ovenfra. Er π′(0) = A·R^(−1/ε) − c > 0, har π et entydig indre maksimum der π′ = 0, altså i punktet førsteordensbetingelsen gir. Ellers er π′ < 0 for alle q > 0, og q = 0 er optimalt. Det første tilfellet er P·(1 − s/ε) = c med q > 0, det andre er P ≤ c med q = 0. ∎
+
+*Status: Lean (`best_response_interior` for det indre maksimumet, som også dekker R = 0, altså monopol; `best_response_corner` for hjørnet; `eq_best_response`: i en likevekt etter Kuhn–Tucker-betingelsene er hver aktørs kvantum dens entydige beste respons).*
+
 **Hva sier dette?** Under Cournot uten effektivitetsgevinst virker fusjonen som om den minste parten forsvinner. Prisøkningen er da større jo større den minste parten er, og jo færre aktører det er. Kostnadsreduksjonen som holder prisen uendret, er den minste partens andel delt på ε.
 
 *Eksempel.* Distribusjonsleddet (40/30/20/10 %), aktør 3 og 4 fusjonerer, ε = 2, n = 4: prisøkningen er 0,10/(2 · 3 − 1) = 2,000 %, og kompenserende kostnadsreduksjon er 0,10/2 = 5,000 % av P₀. Det er tallene i B.4.
 
-**Sats B1 (Cournot, lukket form).** Uten effektivitetsgevinst, med n aktører før fusjonen og s\_min = min(s\_a, s\_b), er
+**Sats B1 (Cournot, lukket form).** Uten effektivitetsgevinst, med n aktører før fusjonen, s\_min = min(s\_a, s\_b) og ε(n − 1) > 1, er
 
 ```latex
 \frac{P_1}{P_0} - 1 = \frac{s_{\min}}{\varepsilon\,(n-1) - 1}, \qquad \frac{\Delta c^*}{P_0} = \frac{s_{\min}}{\varepsilon}
 ```
 
-der Δc\* er reduksjonen i marginalkostnad ved det billigste anlegget som holder prisen uendret.
+der Δc\* er reduksjonen i marginalkostnad ved det billigste anlegget som holder prisen uendret. Den andre formelen er meningsfull bare når s\_a + s\_b < ε. Da er kostnaden som holder prisen, c\_m = 1 − (s\_a + s\_b)/ε, positiv. Er s\_a + s\_b ≥ ε, er c\_m ≤ 0, og ingen kostnadsreduksjon holder prisen uendret. Appen viser da «finnes ikke».
 
 > **Bevis.** Σ c\_i = n − 1/ε fordi andelene summerer til 1. Etter fusjonen faller den dyreste av c\_a og c\_b ut, med c = 1 − s\_min/ε, og nevneren blir n − 1 − 1/ε. Det gir første formel. For den andre: er prisen uendret, er rivalenes kvanta uendret, så den fusjonerte må produsere q\_a + q\_b. Førsteordensbetingelsen gir da P − c\_m = (P − c\_a) + (P − c\_b), altså c\_m = c\_a + c\_b − P. ∎
 
-*Status: bevist i teksten. Betingelsen c\_m = c\_a + c\_b − P gjelder for enhver etterspørselsform (Farrell og Shapiro 1990).*
+*Status: Lean (`b1_price` for prisformelen, også at likevekten er entydig og at ingen faller ut; `b1_compensating` og `b1_delta_c` for Δc\*). Er ε(n − 1) ≤ 1, finnes ingen likevekt etter fusjonen (`b1_no_eq`). Betingelsen c\_m = c\_a + c\_b − P gjelder for enhver etterspørselsform (Farrell og Shapiro 1990).*
 
-Fusjonen virker altså som om den minste parten forsvinner. Prisvirkningen avhenger av n direkte, så en uobservert randsone betyr mye. Det er grunnen til spennet over.
+Fusjonen virker altså som om den minste parten forsvinner. Prisvirkningen avhenger av n direkte, så en uobservert randsone betyr mye. Det er grunnen til spennet over. Med flere enn to parter bruker regnemotoren den generaliserte formelen Δc\*/P₀ = (Σ partenes andeler − den største)/ε, med samme betingelse: summen av partenes andeler må være under ε. Den er ikke maskinbevist.
 
 **Tap i konsumentoverskudd.** Med Q₀ = 1 ved P₀ = 1 er
 
@@ -1117,23 +1151,23 @@ Fusjonen virker altså som om den minste parten forsvinner. Prisvirkningen avhen
 
 **Inndata.** Andelene s\_f, S₀, gjennomsnittlig egenpriselastisitet ε for aktørene, og M.
 
-**Kalibrering.** Andelene av total etterspørsel er S\_f = s\_f·(1 − S₀). Aktør f sin egenpriselastisitet er α·p·(1 − S\_f). Med s̄ = Σ S\_f² / Σ S\_f gir det
+**Kalibrering.** Andelene av total etterspørsel er S\_f = s\_f·(1 − S₀). Anta at alle aktørene har samme pris p̄. Da er aktør f sin egenpriselastisitet α·p̄·(1 − S\_f). La ε være det andelsvektede snittet av dem, og s̄ = Σ S\_f² / Σ S\_f. Det gir
 
 ```latex
 \frac{1}{\alpha} = \frac{\bar p\,(1-\bar s)}{\varepsilon}
 ```
 
-Regn videre med α = 1, slik at markup og priser er i enheter av 1/α.
+*Status: Lean (`logit_alpha_calibration`).* Regn videre med α = 1, slik at markup og priser er i enheter av 1/α.
 
 **Hva sier dette?** Fra andelene og utenforandelen kan appen regne seg tilbake til hver aktørs type, altså samlet attraktivitet til kostpris. Det finnes nøyaktig én slik løsning, og etter fusjonen finnes nøyaktig én ny likevekt. Simuleringen gir derfor ett svar, ikke flere.
 
-**Sats B2 (identifikasjon og entydighet).** Gitt S\_f > 0 og S₀ > 0 finnes nøyaktig én typevektor som gjør de observerte andelene til en likevekt:
+**Sats B2 (identifikasjon og entydighet).** Gitt S\_f > 0 og S₀ > 0 med S₀ + Σ S\_f = 1 finnes nøyaktig én typevektor som gjør de observerte andelene til en likevekt:
 
 ```latex
 \mathcal{A}_0 = \frac{1}{S_0}, \qquad m_f = \frac{1}{1-S_f}, \qquad T_f = S_f\,\mathcal{A}_0\,e^{m_f}
 ```
 
-Etter enhver endring i typene er den nye likevekten entydig. *Status: Lean (`type_identification`, `foc_markup_unique`, `equilibrium_unique`), med monotonien fra steg 2 som forutsetning for entydigheten; steg 1–2 er bevist i teksten (del 7.5), og at førsteordensbetingelsene gir beste respons, er fra litteraturen.*
+Etter enhver endring i typene er den nye likevekten entydig. *Status: Lean (`logit_calibration` for typene, `equilibrium_unique_logit` og `price_equilibrium_existsUnique` for likevekten, uten forutsetninger om monotoni). Steg 1–2 i del 7.5 er også Lean, og førsteordensbetingelsene gir beste respons (`logit_best_response`).*
 
 **Fusjonen og andre endringer.** En fusjon der begge sortimentene består, gir T\_m = T\_a + T\_b. Salg av butikker flytter en andel av en type til en annen aktør. Exit fjerner en type. Delvis lukking ganger en type med 1 − τ.
 
@@ -1158,25 +1192,25 @@ Med relativ toleranse 10⁻¹⁴ trengs om lag 50–60 halveringer per rot. Bren
 
 **Hva sier dette?** Forbrukerne er like godt stilt som før når aggregatet 𝒜 er det samme som før. Da står rivalene stille, og man kan regne direkte ut hvor attraktiv den fusjonerte aktøren må være. Kostnadsreduksjonen som gir det, har en lukket formel; appen trenger ikke søke etter den.
 
-**Sats B3 (kompenserende kostnadsreduksjon, lukket form).** La aktør m være den fusjonerte. Forbrukerne er skadesløse når 𝒜 = 𝒜₀. Da er de andres x\_g(𝒜₀) uendret, og m må ha
+**Sats B3 (kompenserende kostnadsreduksjon, lukket form).** La aktør m være den fusjonerte. Forbrukerne er skadesløse når 𝒜 ≥ 𝒜₀. Ved 𝒜 = 𝒜₀ er de andres x\_g(𝒜₀) uendret, og m må ha
 
 ```latex
 x_m^* = \mathcal{A}_0 - 1 - \sum_{g\ne m} x_g(\mathcal{A}_0), \qquad S_m^* = \frac{x_m^*}{\mathcal{A}_0}, \qquad \varphi = \frac{x_m^*\,e^{1/(1-S_m^*)}}{T_m}
 ```
 
-En lik reduksjon Δc i marginalkostnaden på alle m sine produkter ganger T\_m med e^(α·Δc), så α·Δc\* = ln φ. Ved en ren fusjon er S\_m\* = S\_a + S\_b.
+Anta x\_m\* > 0. Ved en ren fusjon holder det alltid, fordi S\_m\* = S\_a + S\_b, men ikke generelt, for eksempel når fusjonen kombineres med salg. En lik reduksjon Δc i marginalkostnaden på alle m sine produkter ganger T\_m med e^(α·Δc), så α·Δc\* = ln φ. φ er den minste faktoren som holder forbrukerne skadesløse: en større faktor gir 𝒜 > 𝒜₀, en mindre gir 𝒜 < 𝒜₀.
 
 > **Bevis.** CS = (1/α)·ln 𝒜, x\_g avhenger bare av 𝒜 og T\_g (del 7.5, steg 2), og identifikasjonen i sats B2 gir T fra S. ∎
 
-*Status: bevist i teksten; etterprøvd mot rotfinning (`fusjonssimulering.py`, del 3).* Ingen ytre rotfinning trengs; x\_g(𝒜₀) regnes med steg 1 i algoritmen.
+*Status: Lean (`logit_compensating`, `xStar_merger`; `compensating` for den felles formen bak logit og CES). Etterprøvd mot rotfinning (`fusjonssimulering.py`, del 3).* Ingen ytre rotfinning trengs; x\_g(𝒜₀) regnes med steg 1 i algoritmen.
 
 ### B.3 CES-Bertrand med utenforalternativ
 
 **Antakelser.** Etterspørsel q\_j = a\_j·p\_j^(−σ)·Y/H med H = 1 + Σ a\_j·p\_j^(1−σ), fast utgift Y på sektoren, konstante marginalkostnader og σ > 1 (del 7.5). Andelene er utgiftsandeler.
 
-**Inndata.** Andelene s\_f, S₀, substitusjonselastisiteten σ og M. Er en egenpriselastisitet ε kjent i stedet, gir e\_f = σ − (σ − 1)·S\_f, vektet med andelene, σ = (ε − s̄)/(1 − s̄).
+**Inndata.** Andelene s\_f, S₀, substitusjonselastisiteten σ og M. Er en egenpriselastisitet ε kjent i stedet, gir e\_f = σ − (σ − 1)·S\_f, vektet med andelene, σ = (ε − s̄)/(1 − s̄) (`ces_sigma_calibration`).
 
-**Kalibrering.** S\_f = s\_f·(1 − S₀), H₀ = 1/S₀, L\_f = 1/(σ − (σ − 1)·S\_f) og T\_f = S\_f·H₀/(1 − L\_f)^(σ−1). Identifikasjon og entydighet følger som i sats B2 (del 7.5, CES). *Status: bevist i teksten.*
+**Kalibrering.** S\_f = s\_f·(1 − S₀), H₀ = 1/S₀, L\_f = 1/(σ − (σ − 1)·S\_f) og T\_f = S\_f·H₀/(1 − L\_f)^(σ−1). Identifikasjon og entydighet følger som i sats B2 (del 7.5, CES). *Status: Lean (`ces_calibration`, `ces_equilibrium_existsUnique`; `ces_best_response` for beste respons).*
 
 **Algoritme.**
 
@@ -1192,7 +1226,7 @@ En lik reduksjon Δc i marginalkostnaden på alle m sine produkter ganger T\_m m
 \Delta W = Y\left[\left(\frac{H_{\text{før}}}{H_{\text{etter}}}\right)^{1/(\sigma-1)} - 1\right]
 ```
 
-- *Kompenserende kostnadsreduksjon.* Som i sats B3: S\_m\* = 1 − 1/H₀ − Σ\_(g≠m) S\_g(H₀), L\_m\* = 1/(σ − (σ − 1)·S\_m\*), T\* = H₀·S\_m\*/(1 − L\_m\*)^(σ−1) og φ = T\*/T\_m. En proporsjonal kostnadsreduksjon δ ganger T med (1 − δ)^(1−σ), så δ = 1 − φ^(−1/(σ−1)), som andel av marginalkostnaden.
+- *Kompenserende kostnadsreduksjon.* Som i sats B3: S\_m\* = 1 − 1/H₀ − Σ\_(g≠m) S\_g(H₀), L\_m\* = 1/(σ − (σ − 1)·S\_m\*), T\* = H₀·S\_m\*/(1 − L\_m\*)^(σ−1) og φ = T\*/T\_m. En proporsjonal kostnadsreduksjon δ ganger T med (1 − δ)^(1−σ), så δ = 1 − φ^(−1/(σ−1)), som andel av marginalkostnaden. Det krever S\_m\* > 0, som alltid holder ved en ren fusjon. *Status: Lean (`ces_compensating`).*
 
 ### B.4 Eksempler for testing
 
@@ -1284,6 +1318,7 @@ Referansene er kontrollert mot forlag, tidsskrift eller RePEc i desember 2026. F
 - Antràs, P. og A. de Gortari (2020): [«On the Geography of Global Value Chains»](https://www.nber.org/papers/w23456), *Econometrica* 88(4), 1553–1598.
 - Wilson, A. G. (1970): *Entropy in Urban and Regional Modelling*. Pion.
 - Sinkhorn, R. (1964): «A Relationship Between Arbitrary Positive Matrices and Doubly Stochastic Matrices», *Annals of Mathematical Statistics* 35(2), 876–879.
+- Csiszár, I. (1975): «I-Divergence Geometry of Probability Distributions and Minimization Problems», *Annals of Probability* 3(1), 146–158.
 - Galichon, A. (2016): *Optimal Transport Methods in Economics*. Princeton University Press.
 
 * Ford, L. R. Jr. og D. R. Fulkerson (1956): «Maximal Flow Through a Network», *Canadian Journal of Mathematics* 8, 399–404.
