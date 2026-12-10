@@ -72,7 +72,7 @@ Tabellen samler symbolene og begrepene artikkelen bruker. Begrepene følger ordl
 | Konkurranseform | Antakelsen om atferd på et ledd: Cournot, logit-Bertrand, CES-Bertrand eller ukjent. | del 4.1 |
 | q | Volumandelen (sannsynlighetsmassen) på veiene som stenges. Høyere = mer av volumet stenges ute. | del 7.1 |
 | Λ(s) | Lukkingspotensialet til en aktør med andel s: det største fallet i K den kan utløse alene mot ett naboledd. Høyere = større trussel. | del 6.6 |
-| ΔK | Endringen i K. I sats 11 og 16 står ΔK for størrelsen på fallet, regnet som et positivt tall. Appen viser etter minus før, som er negativt når K faller. | del 6.6, 7.1 |
+| ΔK | Endringen i K, etter minus før. Negativ når K faller. Fallet skrives −ΔK (positivt), som i sats 11 og 16. | del 6.6, 7.1 |
 | S₀ | Utenforandelen: andelen av etterspørselen som ikke kjøper fra noen aktør på leddet. | del 7.5, tillegg B |
 | Identitet, grense, modellanslag | De tre tallklassene appen bruker. | del 1.1 |
 
@@ -493,14 +493,14 @@ Appen bør derfor vise avhengigheten på hver lenke i begge retninger, s\_i og c
 
 **Binær entropi.** Λ(s) er entropien i et ja/nei-spørsmål der «ja» har sannsynlighet s: «gikk enheten gjennom denne aktøren?». Den er 0 når s = 0 eller s = 1, og størst, ln 2 = 0,693, når s = 50 %.
 
-**Hva sier dette?** En aktør som stenger egne lenker, kan i verste fall dele kjeden i to: sin egen silo og resten. Mer enn det kan den ikke gjøre alene mot ett naboledd. Da er fallet i K høyst Λ(s). I satsen står ΔK for størrelsen på fallet, regnet som et positivt tall.
+**Hva sier dette?** En aktør som stenger egne lenker, kan i verste fall dele kjeden i to: sin egen silo og resten. Mer enn det kan den ikke gjøre alene mot ett naboledd. Da er fallet i K høyst Λ(s). I satsen er ΔK endringen etter minus før, så −ΔK er størrelsen på fallet.
 
 *Eksempel.* I 2 × 2-eksemplet stenger L2 (40 %) lenken til X. K faller med 0,423. Lukkingspotensialet er Λ(0,4) = 0,673, så L2 har tatt ut 63 % av sitt potensial.
 
 **Sats 16 (lukkingspotensial).** La en aktør ha andel s på sitt ledd. Uansett hvilke av sine egne lenker mot ett naboledd den stenger, faller K med høyst den binære entropien av andelen:
 
 ```latex
-\Delta K \;\le\; \Lambda(s) \;=\; -s\ln s - (1-s)\ln(1-s)
+-\Delta K \;\le\; \Lambda(s) \;=\; -s\ln s - (1-s)\ln(1-s)
 ```
 
 med likhet nøyaktig når motparter med samlet andel s er bundet helt til aktøren, slik at kjeden deles i aktørens silo og resten.
@@ -800,15 +800,15 @@ Appen bruker EU-tersklene som standard, merket som «EU-praksis som Konkurranset
 
 **Hva sier dette?** Ligger h\_t under entropigrensen, er kundemøtt HHI over HHI-grensen. Et flagg på entropi er altså også et flagg på HHI. Det motsatte gjelder ikke.
 
-*Eksempel.* Grensen for HHI 1 800 (h\* = 0,18) er h\_t = ln(1/0,18) = 1,715. Merk at h\* er en HHI-terskel på skalaen 0–1, ikke en entropi. Råvareleddet i del 6.3 har h₁ = 1,030 med åpen tilgang, langt under. Da er kundemøtt HHI over 0,18; den er 0,380.
+*Eksempel.* Grensen for HHI 1 800 (HHI\* = 0,18) er h\_t = ln(1/0,18) = 1,715. HHI\* er terskelen på skalaen 0–1. Råvareleddet i del 6.3 har h₁ = 1,030 med åpen tilgang, langt under. Da er kundemøtt HHI over 0,18; den er 0,380.
 
-**Sats 12 (trygg flagging).** Er h\_t under ln(1/h\*), er kundemøtt HHI på leddet over h\*. *Status: følger av sats 3 og 7, begge Lean.*
+**Sats 12 (trygg flagging).** Er h\_t under ln(1/HHI\*), er kundemøtt HHI på leddet over HHI\*. *Status: følger av sats 3 og 7, begge Lean.*
 
 Det motsatte gjelder ikke. Et ledd kan ha HHI over grensen og entropi som ser frisk ut, typisk en dominerende aktør med stor randsone. Entropitersklene er altså *mildere* enn HHI-tersklene i nivå: de flagger færre ledd. De er ikke strengere, som tidligere utkast hevdet. Appen viser derfor begge: h\_t for kjedesammenhengen, kundemøtt HHI for nivåvurderingen.
 
 **Hva sier dette?** Er K lav nok, må minst ett ledd ha h\_t under leddgrensen, altså være for konsentrert. Er K høy, kan ett ledd likevel være en flaskehals.
 
-**Sats 13 (kjedeterskel).** Er K under T·ln(1/h\*), har minst ett ledd h\_t under ln(1/h\*). *Status: bevist i teksten (gjennomsnittet kan ikke ligge under alle leddene).* For tre ledd og h\* = 0,18 er grensen K = 5,15. Et K over grensen frikjenner ikke, på grunn av flaskehalsen i del 5.3.
+**Sats 13 (kjedeterskel).** Er K under T·ln(1/HHI\*), har minst ett ledd h\_t under ln(1/HHI\*). *Status: bevist i teksten (gjennomsnittet kan ikke ligge under alle leddene).* For tre ledd og HHI\* = 0,18 er grensen K = 5,15. Et K over grensen frikjenner ikke, på grunn av flaskehalsen i del 5.3.
 
 ### 8.2 Endringsregler
 
@@ -939,7 +939,7 @@ Matematikken er formalisert i Lean 4.36.0 med Mathlib, i fem filer: `Kindex_Basi
 | 8 K-markup-grensen | `chain_amgm` | vilkårlig antall ledd |
 | 9 Log-sum | `logsum_decomposition` | generell |
 | 10 Lukking | `closure_formula`, `closure_CS` | faste priser |
-| 11 ΔK ≥ −ln(1 − q) | `kl_ge_neg_log_mass` | kjerneulikheten |
+| 11 −ΔK ≥ −ln(1 − q) | `kl_ge_neg_log_mass` | kjerneulikheten |
 | 14–15 Intervaller | `residual_sq_le`, `residual_sq_ge`, `residual_entropy_ge` | HHI begge veier, entropi nedre |
 | Sti-HHI ≤ leddets HHI | `path_sq_le_marginal_sq` | to ledd |
 

@@ -497,7 +497,7 @@ const NB = {
     navn: 'Lukkingspotensial Λ(s)',
     beskrivelse:
       'Det største fallet i K aktøren kan utløse ved å stenge egne lenker mot ett naboledd. Størst ved 50 %. En aktør midt i kjeden kan stenge begge veier og har da inntil det dobbelte.',
-    formel: 'ΔK ≤ Λ(s) = −s ln s − (1 − s) ln(1 − s)',
+    formel: '−ΔK ≤ Λ(s) = −s ln s − (1 − s) ln(1 − s)',
     latex: '\\Delta K \\le \\Lambda(s) = -s\\ln s - (1-s)\\ln(1-s)',
     sats: 'Sats 16, A4',
     lean: ['closure_potential', 'closure_potential_maxent'],

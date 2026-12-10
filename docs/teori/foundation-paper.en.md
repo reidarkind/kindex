@@ -74,7 +74,7 @@ The table collects the symbols and concepts the paper uses. The concepts follow 
 | Mode of competition | The assumption about conduct on a stage: Cournot, logit-Bertrand, CES-Bertrand or unknown. | Section 4.1 |
 | q | The volume share (probability mass) on the paths that are closed. Higher = more of the volume is shut out. | Section 7.1 |
 | Λ(s) | The closure potential of an actor with share s: the largest fall in K it can cause on its own towards one adjacent stage. Higher = larger threat. | Section 6.6 |
-| ΔK | The change in K. In Theorems 11 and 16, ΔK denotes the size of the fall, counted as a positive number. The app shows after minus before, which is negative when K falls. | Sections 6.6, 7.1 |
+| ΔK | The change in K, after minus before. Negative when K falls. The fall is written −ΔK (positive), as in Theorems 11 and 16. | Sections 6.6, 7.1 |
 | S₀ | The outside share: the share of demand that does not buy from any actor on the stage. | Section 7.5, Appendix B |
 | Identity, bound, model estimate | The three number classes the app uses. | Section 1.1 |
 
@@ -495,14 +495,14 @@ The app should therefore show the dependence on each link in both directions, s\
 
 **Binary entropy.** Λ(s) is the entropy of a yes/no question where "yes" has probability s: "did the unit pass through this actor?". It is 0 when s = 0 or s = 1, and largest, ln 2 = 0.693, when s = 50 %.
 
-**What does this say?** An actor that closes its own links can at worst split the chain in two: its own silo and the rest. It cannot do more than that on its own towards one adjacent stage. The fall in K is then at most Λ(s). In the theorem, ΔK denotes the size of the fall, counted as a positive number.
+**What does this say?** An actor that closes its own links can at worst split the chain in two: its own silo and the rest. It cannot do more than that on its own towards one adjacent stage. The fall in K is then at most Λ(s). In the theorem, ΔK is the change after minus before, so −ΔK is the size of the fall.
 
 *Example.* In the 2 × 2 example, L2 (40 %) closes the link to X. K falls by 0.423. The closure potential is Λ(0.4) = 0.673, so L2 has used 63 % of its potential.
 
 **Theorem 16 (closure potential).** Let an actor have share s on its stage. Whichever of its own links towards one adjacent stage it closes, K falls by at most the binary entropy of the share:
 
 ```latex
-\Delta K \;\le\; \Lambda(s) \;=\; -s\ln s - (1-s)\ln(1-s)
+-\Delta K \;\le\; \Lambda(s) \;=\; -s\ln s - (1-s)\ln(1-s)
 ```
 
 with equality exactly when counterparties with combined share s are bound entirely to the actor, so that the chain splits into the actor's silo and the rest.
@@ -802,15 +802,15 @@ The app uses the EU thresholds as default, labelled "EU practice referred to by 
 
 **What does this say?** If h\_t lies below the entropy threshold, customer-facing HHI is above the HHI threshold. A flag on entropy is thus also a flag on HHI. The converse does not hold.
 
-*Example.* The threshold for HHI 1,800 (h\* = 0.18) is h\_t = ln(1/0.18) = 1.715. Note that h\* is an HHI threshold on the 0–1 scale, not an entropy. The raw-material stage in Section 6.3 has h₁ = 1.030 with open access, far below. Then customer-facing HHI is above 0.18; it is 0.380.
+*Example.* The threshold for HHI 1,800 (HHI\* = 0.18) is h\_t = ln(1/0.18) = 1.715. HHI\* is the threshold on the 0–1 scale. The raw-material stage in Section 6.3 has h₁ = 1.030 with open access, far below. Then customer-facing HHI is above 0.18; it is 0.380.
 
-**Theorem 12 (safe flagging).** If h\_t is below ln(1/h\*), customer-facing HHI on the stage is above h\*. *Status: follows from Theorems 3 and 7, both Lean.*
+**Theorem 12 (safe flagging).** If h\_t is below ln(1/HHI\*), customer-facing HHI on the stage is above HHI\*. *Status: follows from Theorems 3 and 7, both Lean.*
 
 The converse does not hold. A stage can have HHI above the threshold and entropy that looks healthy, typically a dominant actor with a large fringe. The entropy thresholds are thus *milder* than the HHI thresholds in level: they flag fewer stages. They are not stricter, as earlier drafts claimed. The app therefore shows both: h\_t for the chain context, customer-facing HHI for the level assessment.
 
 **What does this say?** If K is low enough, at least one stage must have h\_t below the stage threshold, that is, be too concentrated. If K is high, one stage can still be a bottleneck.
 
-**Theorem 13 (chain threshold).** If K is below T·ln(1/h\*), at least one stage has h\_t below ln(1/h\*). *Status: proved in the text (the average cannot lie below all the stages).* For three stages and h\* = 0.18, the threshold is K = 5.15. A K above the threshold does not clear the chain, because of the bottleneck in Section 5.3.
+**Theorem 13 (chain threshold).** If K is below T·ln(1/HHI\*), at least one stage has h\_t below ln(1/HHI\*). *Status: proved in the text (the average cannot lie below all the stages).* For three stages and HHI\* = 0.18, the threshold is K = 5.15. A K above the threshold does not clear the chain, because of the bottleneck in Section 5.3.
 
 ### 8.2 Change rules
 
@@ -941,7 +941,7 @@ The mathematics is formalised in Lean 4.36.0 with Mathlib, in five files: `Kinde
 | 8 The K-markup bound | `chain_amgm` | arbitrary number of stages |
 | 9 Log-sum | `logsum_decomposition` | general |
 | 10 Closure | `closure_formula`, `closure_CS` | fixed prices |
-| 11 ΔK ≥ −ln(1 − q) | `kl_ge_neg_log_mass` | the core inequality |
+| 11 −ΔK ≥ −ln(1 − q) | `kl_ge_neg_log_mass` | the core inequality |
 | 14–15 Intervals | `residual_sq_le`, `residual_sq_ge`, `residual_entropy_ge` | HHI both ways, entropy lower |
 | Path HHI ≤ the stage's HHI | `path_sq_le_marginal_sq` | two stages |
 
