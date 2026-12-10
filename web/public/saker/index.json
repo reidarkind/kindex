@@ -1,6 +1,6 @@
 {
  "versjon": 1,
- "generert": "2026-12-10T07:59:58+00:00",
+ "generert": "2026-12-10T08:20:45+00:00",
  "saker": [
   {
    "id": "att-1982",
@@ -18,6 +18,57 @@
    "utvikling": "konkurransen_svekket",
    "myndighetenIEttertid": "traff",
    "kindexIEttertid": "traff"
+  },
+  {
+   "id": "arla-gefleorten-1991",
+   "fil": "arla-gefleorten-1991.json",
+   "tittel": {
+    "nb": "Arla / Gefleortens Mejeriförening",
+    "en": "Arla / Gefleortens Mejeriförening"
+   },
+   "myndighet": "domstol",
+   "aar": 1991,
+   "land": "SE",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "stanset",
+   "beslutning": "grunnlag_for_inngrep",
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart"
+  },
+  {
+   "id": "svedala-skega-1995",
+   "fil": "svedala-skega-1995.json",
+   "tittel": {
+    "nb": "Svedala / Skega",
+    "en": "Svedala / Skega"
+   },
+   "myndighet": "konkurrensverket",
+   "aar": 1995,
+   "land": "SE",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent",
+   "beslutning": "grunnlag_for_inngrep",
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart"
+  },
+  {
+   "id": "color-larvik-1996",
+   "fil": "color-larvik-1996.json",
+   "tittel": {
+    "nb": "Color Line / Larvik Line",
+    "en": "Color Line / Larvik Line"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 1996,
+   "land": "NO",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent",
+   "beslutning": "grunnlag_for_inngrep",
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart"
   },
   {
    "id": "airtours-first-choice-1999",
@@ -87,6 +138,41 @@
    "utvikling": "konkurransen_svekket",
    "myndighetenIEttertid": "bommet",
    "kindexIEttertid": "traff"
+  },
+  {
+   "id": "dnb-gjensidige-2003",
+   "fil": "dnb-gjensidige-2003.json",
+   "tittel": {
+    "nb": "DnB / Gjensidige NOR",
+    "en": "DnB / Gjensidige NOR"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2003,
+   "land": "NO",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent_med_vilkar",
+   "beslutning": "grunnlag_for_inngrep",
+   "utvikling": "konkurransen_holdt",
+   "myndighetenIEttertid": "traff",
+   "kindexIEttertid": "uavklart"
+  },
+  {
+   "id": "gilde-prior-2006",
+   "fil": "gilde-prior-2006.json",
+   "tittel": {
+    "nb": "Gilde / Prior",
+    "en": "Gilde / Prior"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2006,
+   "land": "NO",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "forbudt",
+   "beslutning": "bor_undersokes",
+   "utvikling": "konkurransen_holdt",
+   "omgjort": true,
+   "myndighetenIEttertid": "bommet",
+   "kindexIEttertid": "delvis"
   },
   {
    "id": "whirlpool-maytag-2006",

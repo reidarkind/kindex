@@ -21,7 +21,7 @@ const sakmappe = join(rot, 'web', 'public', 'saker');
 // Formatkontroll (runtime, fordi JSON-importer mister litteraltypene)
 // ---------------------------------------------------------------------------------------------
 
-const MYNDIGHET = ['konkurransetilsynet', 'europakommisjonen', 'ftc', 'doj', 'cma', 'domstol', 'annen'];
+const MYNDIGHET = ['konkurransetilsynet', 'konkurrensverket', 'europakommisjonen', 'ftc', 'doj', 'cma', 'domstol', 'annen'];
 const SAKSTYPE = ['horisontal_fusjon', 'vertikal_fusjon', 'samarbeid', 'oppsplitting', 'atferd'];
 const UTFALL = ['godkjent', 'godkjent_med_vilkar', 'forbudt', 'trukket', 'stanset', 'oppsplitting_palagt', 'oppsplitting_vurdert_ikke_palagt'];
 const UTVIKLING = ['konkurransen_svekket', 'konkurransen_holdt', 'uavklart'];

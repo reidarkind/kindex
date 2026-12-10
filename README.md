@@ -55,7 +55,7 @@ Et eksempel fra katalogen: Coop/ICA-fusjonen i 2015 reduserte antallet effektive
 
 ## Saksbiblioteket
 
-Appen har et bibliotek med 21 kjente konkurransesaker fra Norge, EU og USA, regnet med Kindex. Hver sak har tre lag:
+Appen har et bibliotek med 26 kjente konkurransesaker fra Norge, Sverige, EU og USA, regnet med Kindex. Hver sak har tre lag:
 
 1. **Hva myndigheten gjorde:** saken, markedet, vurderingen, utfallet og myndighetens egne tall.
 2. **Hva Kindex ville konkludert:** en åpen regel i motoren (`vurderSak`) gjør tallene før vedtaket om til én av tre beslutninger: ingen grunn til inngrep, bør undersøkes eller grunnlag for inngrep. Den bruker terskelsettet som gjaldt da vedtaket ble fattet, fusjonssimulering og de vertikale målene, og viser scenariene (meldt transaksjon og vedtaket med tiltak) side om side.
@@ -66,10 +66,15 @@ Hver faktapåstand har en kildehenvisning, og kontrollskriptet (`data/saker/kont
 | Sak | Myndighet, år | Utfall | Kindex | Hva skjedde | Myndigheten i ettertid | Kindex i ettertid |
 | --- | --- | --- | --- | --- | --- | --- |
 | United States v. AT&T: oppsplittingen av Bell-systemet | DOJ, 1982 | Oppsplitting pålagt | Bør undersøkes | Konkurransen svekket | Traff | Traff |
+| Arla / Gefleortens Mejeriförening | Domstol (Sverige), 1991 | Stanset | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
+| Svedala / Skega | Konkurrensverket, 1995 | Godkjent | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
+| Color Line / Larvik Line | Konkurransetilsynet, 1996 | Godkjent | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
 | Airtours / First Choice | Europakommisjonen, 1999 | Forbudt (omgjort) | Bør undersøkes | Uavklart | **Bommet** | Uavklart |
 | Evanston Northwestern / Highland Park Hospital | FTC, 2000 | Godkjent | Bør undersøkes | Konkurransen svekket | **Bommet** | Traff |
 | United States v. Microsoft | Domstol (USA), 2001 | Oppsplitting vurdert, ikke pålagt | Bør undersøkes | Uavklart | Uavklart | Uavklart |
 | SAS / Braathens | Konkurransetilsynet, 2001 | Godkjent | Grunnlag for inngrep | Konkurransen svekket | **Bommet** | Traff |
+| DnB / Gjensidige NOR | Konkurransetilsynet, 2003 | Godkjent med vilkår | Grunnlag for inngrep | Konkurransen holdt | Traff | Uavklart |
+| Gilde / Prior | Konkurransetilsynet, 2006 | Forbudt (omgjort) | Bør undersøkes | Konkurransen holdt | **Bommet** | Delvis |
 | Whirlpool / Maytag | DOJ, 2006 | Godkjent | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
 | Google / DoubleClick | FTC, 2007 | Godkjent | Bør undersøkes | Konkurransen svekket | **Bommet** | Traff |
 | Miller / Coors (MillerCoors) | DOJ, 2008 | Godkjent | Bør undersøkes | Konkurransen svekket | **Bommet** | Traff |
@@ -89,7 +94,7 @@ Hver faktapåstand har en kildehenvisning, og kontrollskriptet (`data/saker/kont
 
 **Slik regnes dommene.** Hva som skjedde, bygger bare på dokumenterte senere utviklinger, aldri på Kindex. Der myndigheten grep inn, betyr «konkurransen svekket» at det som ble observert, bekreftet faren (AT&T: rivalene vokste da strukturen ble brutt opp). Myndigheten *bommet* når den godkjente (med eller uten vilkår) og konkurransen svekket seg, eller når en klagenemnd eller domstol omgjorde vedtaket fordi grunnlaget ikke holdt. Den *traff* når den godkjente og konkurransen holdt, eller grep inn og det som ble observert, bekreftet faren. Kindex *traff* når den varslet (grunnlag for inngrep eller bør undersøkes) og konkurransen svekket seg, eller ikke varslet og konkurransen holdt. Den *bommet* når den ikke varslet og konkurransen svekket seg, eller ga grunnlag for inngrep i en sak som ble godkjent som meldt og konkurransen holdt. Bør undersøkes og holdt gir *delvis*. Er utviklingen uavklart, er dommen uavklart. Hele regelen står i `data/saker/README.md`.
 
-Les tabellen med forbehold. Sju av sakene ble valgt ut fordi myndigheten så ut til å ha tatt feil (for Whirlpool/Maytag viste kildekontrollen at funnene spriker), så tabellen er ikke et representativt mål på hvor ofte myndigheter eller Kindex treffer. At konkurransen svekket seg etter en godkjenning, betyr heller ikke alltid at vedtaket var årsaken, og flere av funnene er omstridt. Begrunnelsen i hver sak sier hvor sterkt grunnlaget er.
+Les tabellen med forbehold. Elleve av sakene ble valgt ut fordi myndigheten så ut til å ha tatt feil (for Whirlpool/Maytag viste kildekontrollen at funnene spriker, og for Color Line/Larvik Line og Svedala/Skega er grunnlaget i ettertid for tynt til en dom), så tabellen er ikke et representativt mål på hvor ofte myndigheter eller Kindex treffer. At konkurransen svekket seg etter en godkjenning, betyr heller ikke alltid at vedtaket var årsaken, og flere av funnene er omstridt. Begrunnelsen i hver sak sier hvor sterkt grunnlaget er.
 
 Se `data/saker/README.md` for reglene og hvordan sakene er modellert.
 

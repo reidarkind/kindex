@@ -1,0 +1,355 @@
+{
+ "id": "dnb-gjensidige-2003",
+ "tittel": {
+  "nb": "DnB / Gjensidige NOR",
+  "en": "DnB / Gjensidige NOR"
+ },
+ "myndighet": "konkurransetilsynet",
+ "saksnummer": "V2003-61",
+ "aar": 2003,
+ "dato": "2003-11-07",
+ "land": "NO",
+ "sakstype": "horisontal_fusjon",
+ "utfall": "godkjent_med_vilkar",
+ "marked": {
+  "nb": "Blant annet utlån til personkunder og til små og mellomstore bedrifter (SMB), som tilsynet fant var lokale eller regionale, betalingsformidling og ytelsesbasert kollektiv pensjon [K1].",
+  "en": "Among others lending to households and to small and medium-sized enterprises (SMEs), which the authority found to be local or regional, payment services and defined-benefit group pensions [K1]."
+ },
+ "sammendrag": {
+  "nb": "DnB, Norges største finanskonsern, og Gjensidige NOR, det nest største, ble enige om å fusjonere i mars 2003 [K2]. Tilsynet varslet 19. august 2003 at fusjonen kunne bli forbudt, men godkjente den 7. november 2003 på vilkår, blant annet at lokalene til 53 filialer og 19 bedriftssentra som skulle legges ned, skulle kunne overtas av konkurrenter [K1].",
+  "en": "DnB, Norway’s largest financial group, and Gjensidige NOR, the second largest, agreed to merge in March 2003 [K2]. On 19 August 2003 the authority gave notice that the merger might be prohibited, but on 7 November 2003 it cleared it on conditions, including that the premises of 53 branches and 19 business centres to be closed could be taken over by competitors [K1]."
+ },
+ "vurdering": {
+  "nb": "Tilsynet fant at fusjonen ville begrense konkurransen vesentlig i flere markeder og at den totalt sett ville gi et samfunnsøkonomisk tap, etter en avveining mot partenes kostnadsbesparelser [K1]. For utlån til SMB på Østlandet ville HHI øke fra 1 800 til 3 000, og DnB NOR ville få over 40 % av utlånene til bedrifter i ti fylker [K1]. Likevel godkjente tilsynet fusjonen på vilkår, som etter tilsynet i hovedsak avhjalp begrensningene i utlån til personkunder og SMB, betalingsformidling og kollektiv pensjon [K1]. Larsen har satt opp regnskapet slik tilsynet mest sannsynlig ville gjort det med sine egne anslag (15 % prisøkning, 15 % margin): et netto samfunnsøkonomisk tap på 2,8 mrd. kr for 2004–2010 [K2]. Tilsynet publiserte ikke selv dette regnskapet [K2].",
+  "en": "The authority found that the merger would significantly restrict competition in several markets and that, weighed against the parties’ cost savings, it would on balance cause a loss to society [K1]. For SME lending in Eastern Norway the HHI would rise from 1,800 to 3,000, and DnB NOR would get more than 40% of business lending in ten counties [K1]. Even so, the authority cleared the merger on conditions, which in its view mainly remedied the restrictions in household and SME lending, payment services and group pensions [K1]. Larsen has set out the account as the authority would most likely have done with its own estimates (15% price increase, 15% margin): a net social loss of NOK 2.8bn for 2004–2010 [K2]. The authority did not publish this account itself [K2]."
+ },
+ "myndighetensTall": [
+  {
+   "navn": {
+    "nb": "HHI, utlån til SMB på Østlandet, før og etter",
+    "en": "HHI, SME lending in Eastern Norway, before and after"
+   },
+   "verdi": "1 800 → 3 000",
+   "kilde": {
+    "id": "K1",
+    "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+    "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+    "dato": "2003-11-07",
+    "merknad": "s. 23"
+   }
+  },
+  {
+   "navn": {
+    "nb": "Andel av utlån til personkunder på Østlandet (Gjensidige NOR / DnB / samlet)",
+    "en": "Share of household lending in Eastern Norway (Gjensidige NOR / DnB / combined)"
+   },
+   "verdi": "27,6 / 22,6 / 50,2 %",
+   "kilde": {
+    "id": "K1",
+    "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+    "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+    "dato": "2003-11-07",
+    "merknad": "tabell 17 s. 48"
+   }
+  },
+  {
+   "navn": {
+    "nb": "Samlet andel av utlån til ikke-finansielle foretak, hele landet",
+    "en": "Combined share of lending to non-financial firms, whole country"
+   },
+   "verdi": "37,4 %",
+   "kilde": {
+    "id": "K1",
+    "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+    "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+    "dato": "2003-11-07",
+    "merknad": "tabell 9 s. 32–33"
+   }
+  },
+  {
+   "navn": {
+    "nb": "Netto samfunnsøkonomisk tap 2004–2010, tilsynets anslag (Larsens oppstilling)",
+    "en": "Net social loss 2004–2010, the authority’s estimates (Larsen’s account)"
+   },
+   "verdi": "2 782 mill. kr",
+   "kilde": {
+    "id": "K2",
+    "tekst": "Larsen, K. B., «Norges fusjonskontroll: Konkurransetilsynets praktisering av totalvelferdsstandarden over tid», SNF Arbeidsnotat 27/13",
+    "url": "https://snf.no/media/k3vhx2ky/a27_13.pdf",
+    "dato": "2013",
+    "merknad": "tabell 3.4 s. 58"
+   }
+  }
+ ],
+ "kjede": {
+  "id": "utlan-ostlandet-2002",
+  "navn": "Utlån til personkunder på Østlandet 2002",
+  "aar": 2002,
+  "ledd": [
+   {
+    "id": "bank",
+    "navn": "Banker",
+    "marked": "Utlån til personkunder i østlandsregionen 31.12.2002; tilsynet brukte andelene også som tilnærming for utlån til SMB",
+    "aktorer": [
+     {
+      "id": "gno",
+      "navn": "Gjensidige NOR",
+      "andel": 0.276,
+      "kilde": {
+       "id": "K1",
+       "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+       "dato": "2003-11-07",
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+      }
+     },
+     {
+      "id": "dnb",
+      "navn": "DnB",
+      "andel": 0.226,
+      "kilde": {
+       "id": "K1",
+       "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+       "dato": "2003-11-07",
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+      }
+     },
+     {
+      "id": "nordea",
+      "navn": "Nordea Bank Norge",
+      "andel": 0.119,
+      "kilde": {
+       "id": "K1",
+       "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+       "dato": "2003-11-07",
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+      }
+     },
+     {
+      "id": "sb1",
+      "navn": "Sparebank 1 Gruppen",
+      "andel": 0.109,
+      "kilde": {
+       "id": "K1",
+       "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+       "dato": "2003-11-07",
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet). Bankene i gruppen er slått sammen til én enhet."
+      }
+     },
+     {
+      "id": "terra",
+      "navn": "Terra-Gruppen",
+      "andel": 0.066,
+      "kilde": {
+       "id": "K1",
+       "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+       "dato": "2003-11-07",
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet). Bankene i gruppen er slått sammen til én enhet."
+      }
+     },
+     {
+      "id": "hedmark",
+      "navn": "Sparebanken Hedmark",
+      "andel": 0.033,
+      "kilde": {
+       "id": "K1",
+       "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+       "dato": "2003-11-07",
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+      }
+     },
+     {
+      "id": "handelsbanken",
+      "navn": "Handelsbanken",
+      "andel": 0.018,
+      "kilde": {
+       "id": "K1",
+       "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+       "dato": "2003-11-07",
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+      }
+     },
+     {
+      "id": "bn",
+      "navn": "Bolig- og Næringsbanken",
+      "andel": 0.013,
+      "kilde": {
+       "id": "K1",
+       "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+       "dato": "2003-11-07",
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+      }
+     },
+     {
+      "id": "skandia",
+      "navn": "Skandiabanken",
+      "andel": 0.011,
+      "kilde": {
+       "id": "K1",
+       "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+       "dato": "2003-11-07",
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+      }
+     },
+     {
+      "id": "fokus",
+      "navn": "Fokus Bank",
+      "andel": 0.007,
+      "kilde": {
+       "id": "K1",
+       "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+       "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+       "dato": "2003-11-07",
+       "merknad": "Tabell 17 s. 48: utlån til personkunder i østlandsregionen 31.12.2002 (Norges Bank, bearbeidet av tilsynet)."
+      }
+     }
+    ],
+    "malegrunnlag": "annet",
+    "dekningsgrad": 0.878,
+    "restantakelse": "atomistisk",
+    "konkurranseform": "logit",
+    "parameter": {
+     "min": 2,
+     "max": 4,
+     "sentral": 2.5,
+     "type": "epsilon"
+    },
+    "utenforandel": {
+     "min": 0.02,
+     "max": 0.3,
+     "sentral": 0.1
+    },
+    "kilde": {
+     "id": "K1",
+     "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+     "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+     "dato": "2003-11-07",
+     "merknad": "s. 23 og 48: tilsynet så på østlandsfylkene samlet som en forenkling, uten å avgrense Østlandet som eget marked; «Andre» har 12,2 %."
+    }
+   }
+  ],
+  "leddpar": []
+ },
+ "scenarier": [
+  {
+   "id": "meldt",
+   "navn": {
+    "nb": "Meldt fusjon",
+    "en": "Notified merger"
+   },
+   "steg": [
+    {
+     "type": "horisontal_fusjon",
+     "ledd": "bank",
+     "aktorer": [
+      "gno",
+      "dnb"
+     ],
+     "ny": "dnb"
+    }
+   ],
+   "beskrivelse": {
+    "nb": "DnB og Gjensidige NOR fusjonerer til DnB NOR, med 50,2 % av utlånene til personkunder på Østlandet [K1].",
+    "en": "DnB and Gjensidige NOR merge into DnB NOR, with 50.2% of household lending in Eastern Norway [K1]."
+   }
+  },
+  {
+   "id": "vedtaket",
+   "navn": {
+    "nb": "Vedtaket: godkjent på vilkår",
+    "en": "The decision: cleared on conditions"
+   },
+   "steg": [
+    {
+     "type": "horisontal_fusjon",
+     "ledd": "bank",
+     "aktorer": [
+      "gno",
+      "dnb"
+     ],
+     "ny": "dnb"
+    }
+   ],
+   "beskrivelse": {
+    "nb": "Som meldt. Vilkårene flyttet ingen kunder: konkurrenter fikk overta lokalene til 53 filialer og 19 bedriftssentra som ble lagt ned, og DnB NOR fikk ikke gi kundene der særlig gunstige vilkår for å bli [K1]. Virkningen på andelene er ikke tallfestet og er ikke lagt inn.",
+    "en": "As notified. The conditions moved no customers: competitors could take over the premises of 53 branches and 19 business centres that were closed, and DnB NOR could not offer the customers there especially favourable terms to stay [K1]. The effect on shares is not quantified and is not entered."
+   }
+  }
+ ],
+ "etterpa": {
+  "tekst": {
+   "nb": "Juranek, Nilsen og Ulsaker undersøkte 96 619 nye lån til bedrifter fra 2000 til 2007 [K3]. Konsentrasjonen steg rett etter fusjonen, men falt i årene etter, og i markeder der begge bankene var til stede, økte den ikke mer enn ellers [K3]. Renten var om noe lavere i de berørte markedene, men forskjellen var svak og ikke statistisk signifikant, og risikoen i lånene endret seg lite [K3]. Forfatterne mener vilkårene trolig forklarer noe av de svake virkningene, sammen med effektivitetsgevinster [K3]. Larsen konkluderer med at fusjonen etter tilsynets praksis i 2013 neppe ville blitt godkjent, fordi praksisen har blitt strengere; det gjelder vurderingen, ikke prisene [K2]. Utlån til personkunder er ikke undersøkt ex post.",
+   "en": "Juranek, Nilsen and Ulsaker examined 96,619 new loans to firms from 2000 to 2007 [K3]. Concentration rose immediately after the merger but fell in the following years, and in markets where both banks were present it did not rise more than elsewhere [K3]. Interest rates were if anything lower in the affected markets, but the difference was weak and not statistically significant, and the riskiness of the loans changed little [K3]. The authors think the conditions probably explain some of the weak effects, together with efficiency gains [K3]. Larsen concludes that under the authority’s practice in 2013 the merger would hardly have been cleared, because practice has become stricter; this concerns the assessment, not prices [K2]. Household lending has not been studied ex post."
+  },
+  "kilder": [
+   {
+    "id": "K2",
+    "tekst": "Larsen, K. B., «Norges fusjonskontroll: Konkurransetilsynets praktisering av totalvelferdsstandarden over tid», SNF Arbeidsnotat 27/13",
+    "url": "https://snf.no/media/k3vhx2ky/a27_13.pdf",
+    "dato": "2013",
+    "merknad": "s. 68–70"
+   },
+   {
+    "id": "K3",
+    "tekst": "Juranek, S., Nilsen, Ø. A. og Ulsaker, S. A., «Bank consolidation, interest rates, and risk: A post-merger analysis based on loan-level data from the corporate sector», SNF Working Paper 04/21 (publisert i Journal of Competition Law & Economics 18(4), 2022, s. 771–798)",
+    "url": "https://snf.no/media/phfcprjv/a04_21.pdf",
+    "dato": "2021-04",
+    "merknad": "sammendrag og avsnitt 5"
+   }
+  ],
+  "utvikling": "konkurransen_holdt",
+  "begrunnelse": {
+   "nb": "En ex post-studie på lånenivå finner ingen økning i renten eller i konsentrasjonen av nye bedriftslån i markedene der begge bankene var til stede [K3]. Forbehold: studien gjelder bare bedriftslån fram til 2007, ikke personkunder, og den kan ikke skille virkningen av vilkårene fra effektivitetsgevinster [K3]. Larsens dom over vedtaket gjelder beslutningsstandarden, ikke hva som skjedde i markedet [K2].",
+   "en": "A loan-level ex post study finds no increase in interest rates or in the concentration of new business loans in the markets where both banks were present [K3]. Caveats: the study covers only business loans up to 2007, not households, and it cannot separate the effect of the conditions from efficiency gains [K3]. Larsen’s verdict on the decision concerns the decision standard, not what happened in the market [K2]."
+  }
+ },
+ "kindex": {
+  "beslutning": "grunnlag_for_inngrep",
+  "prediksjon": {
+   "nb": "Gjensidige NOR 27,6 % og DnB 22,6 % av utlån til personkunder på Østlandet [K1]: ΔHHI 1 248 til 2 842 (tilsynet for SMB: 1 800 → 3 000 [K1]), utenfor EUs trygge havner. Simulering (logit, ε 2–4, S₀ 2–30 %): snittpris +5,5 % (2,5–7,8), partene +10,7 % (4,9–15,0), tap 5,1 % av omsetningen (2,3–7,2); kompenserende kostnadsreduksjon 18 %. Grunnlag for inngrep, men like over grensen på 5 %.",
+   "en": "Gjensidige NOR 27.6% and DnB 22.6% of household lending in Eastern Norway [K1]: ΔHHI 1,248 to 2,842 (the authority for SMEs: 1,800 → 3,000 [K1]), outside the EU safe harbours. Simulation (logit, ε 2–4, S₀ 2–30%): average price +5.5% (2.5–7.8), the parties +10.7% (4.9–15.0), loss 5.1% of revenue (2.3–7.2); compensating cost reduction 18%. Grounds for intervention, but just above the 5% threshold."
+  },
+  "motMyndigheten": {
+   "nb": "Enig i analysen, ikke i utfallet: tilsynet fant også vesentlig begrensning og et samfunnsøkonomisk tap, men godkjente med vilkår [K1]. Vilkårene flyttet ingen kunder direkte, så Kindex’ vedtaksscenario er det samme som det meldte. Partenes egen worst case var 5–10 % prisøkning på utlån, tilsynets 15 % [K2]; Kindex’ snittpris på 5,5 % ligger i det nedre av dette spennet.",
+   "en": "Agrees with the analysis, not the outcome: the authority also found a significant restriction and a social loss, but cleared with conditions [K1]. The conditions moved no customers directly, so Kindex’s decision scenario is the same as the notified one. The parties’ own worst case was a 5–10% rise in lending prices, the authority’s 15% [K2]; Kindex’s average price of 5.5% is at the low end of that range."
+  }
+ },
+ "kilder": [
+  {
+   "id": "K1",
+   "tekst": "Konkurransetilsynet, vedtak V2003-61 DnB og Gjensidige NOR – konkurranseloven § 3-11 – vedtak om inngrep mot fusjon (offentlig versjon), 7. november 2003",
+   "url": "https://konkurransetilsynet.no/wp-content/uploads/2018/08/v2003-61_dnb-nor.pdf",
+   "dato": "2003-11-07"
+  },
+  {
+   "id": "K2",
+   "tekst": "Larsen, K. B., «Norges fusjonskontroll: Konkurransetilsynets praktisering av totalvelferdsstandarden over tid», SNF Arbeidsnotat 27/13",
+   "url": "https://snf.no/media/k3vhx2ky/a27_13.pdf",
+   "dato": "2013"
+  },
+  {
+   "id": "K3",
+   "tekst": "Juranek, S., Nilsen, Ø. A. og Ulsaker, S. A., «Bank consolidation, interest rates, and risk: A post-merger analysis based on loan-level data from the corporate sector», SNF Working Paper 04/21 (publisert i Journal of Competition Law & Economics 18(4), 2022, s. 771–798)",
+   "url": "https://snf.no/media/phfcprjv/a04_21.pdf",
+   "dato": "2021-04"
+  }
+ ],
+ "antakelser": [
+  "Kjeden er utlån til personkunder på Østlandet ved utgangen av 2002 (tilsynets tabell 17). Tilsynet brukte de samme andelene som tilnærming for utlån til SMB, der det fant den alvorligste begrensningen.",
+  "Østlandet er ikke et eget relevant marked etter tilsynet, bare en samlet fremstilling av lokale markeder med høy konsentrasjon.",
+  "«Andre» (12,2 %) er lagt inn som mange små aktører på høyst 1 % hver.",
+  "Logit med ε 2–4 og utenforandel 2–30 %. Vilkårene er ikke modellert, fordi de ikke flyttet kunder direkte."
+ ],
+ "datakvalitet": {
+  "nb": "Andelene er tilsynets egne, fra Norges Banks statistikk over utlån til personkunder [K1]. Partene hevdet at deres andel for SMB på Østlandet var 43 % og ikke 48 % [K1]. Ex post-studien dekker bedriftslån, ikke personkundene i kjeden [K3].",
+  "en": "The shares are the authority’s own, from Norges Bank statistics on household lending [K1]. The parties argued that their SME share in Eastern Norway was 43% rather than 48% [K1]. The ex post study covers business loans, not the households in the chain [K3]."
+ }
+}

@@ -174,6 +174,7 @@ export const en: Ordbok = {
     },
     myndighet: {
       konkurransetilsynet: 'Norwegian Competition Authority',
+      konkurrensverket: 'Swedish Competition Authority',
       europakommisjonen: 'European Commission',
       ftc: 'FTC',
       doj: 'DOJ',
@@ -181,7 +182,7 @@ export const en: Ordbok = {
       domstol: 'Court',
       annen: 'Other',
     },
-    land: { NO: 'Norway', EU: 'EU', US: 'United States', GB: 'United Kingdom' },
+    land: { NO: 'Norway', SE: 'Sweden', EU: 'EU', US: 'United States', GB: 'United Kingdom' },
     utfall: {
       godkjent: 'Cleared',
       godkjent_med_vilkar: 'Cleared with conditions',

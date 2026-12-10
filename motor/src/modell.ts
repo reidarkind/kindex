@@ -222,7 +222,15 @@ export interface Tospraklig {
   en?: string;
 }
 
-export type Myndighet = 'konkurransetilsynet' | 'europakommisjonen' | 'ftc' | 'doj' | 'cma' | 'domstol' | 'annen';
+export type Myndighet =
+  | 'konkurransetilsynet'
+  | 'konkurrensverket'
+  | 'europakommisjonen'
+  | 'ftc'
+  | 'doj'
+  | 'cma'
+  | 'domstol'
+  | 'annen';
 
 export type Sakstype =
   | 'horisontal_fusjon'

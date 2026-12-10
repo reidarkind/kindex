@@ -55,7 +55,7 @@ An example from the catalogue: the Coop/ICA merger in 2015 reduced the effective
 
 ## The case library
 
-The app has a library of 21 well-known competition cases from Norway, the EU and the US, computed with Kindex. Each case has three layers:
+The app has a library of 26 well-known competition cases from Norway, Sweden, the EU and the US, computed with Kindex. Each case has three layers:
 
 1. **What the authority did:** the case, the market, the assessment, the outcome and the authority's own figures.
 2. **What Kindex would have concluded:** an open rule in the engine (`vurderSak`) turns the figures before the decision into one of three decisions: no grounds for intervention, should be investigated, or grounds for intervention. It uses the threshold set in force when the decision was taken, merger simulation and the vertical measures, and shows the scenarios (notified transaction and the decision with remedies) side by side.
@@ -66,10 +66,15 @@ Every factual claim has a source reference, and the check script (`data/saker/ko
 | Case | Authority, year | Outcome | Kindex | What happened | The authority in hindsight | Kindex in hindsight |
 | --- | --- | --- | --- | --- | --- | --- |
 | United States v. AT&T: the breakup of the Bell System | DOJ, 1982 | Breakup ordered | Should be investigated | Competition weakened | Hit | Hit |
+| Arla / Gefleortens Mejeriförening | Court (Sweden), 1991 | Blocked | Grounds for intervention | Unresolved | Unresolved | Unresolved |
+| Svedala / Skega | Swedish Competition Authority, 1995 | Cleared | Grounds for intervention | Unresolved | Unresolved | Unresolved |
+| Color Line / Larvik Line | Norwegian Competition Authority, 1996 | Cleared | Grounds for intervention | Unresolved | Unresolved | Unresolved |
 | Airtours / First Choice | European Commission, 1999 | Prohibited (overturned) | Should be investigated | Unresolved | **Missed** | Unresolved |
 | Evanston Northwestern / Highland Park Hospital | FTC, 2000 | Cleared | Should be investigated | Competition weakened | **Missed** | Hit |
 | United States v. Microsoft | Court (US), 2001 | Breakup considered, not ordered | Should be investigated | Unresolved | Unresolved | Unresolved |
 | SAS / Braathens | Norwegian Competition Authority, 2001 | Cleared | Grounds for intervention | Competition weakened | **Missed** | Hit |
+| DnB / Gjensidige NOR | Norwegian Competition Authority, 2003 | Cleared with conditions | Grounds for intervention | Competition held | Hit | Unresolved |
+| Gilde / Prior | Norwegian Competition Authority, 2006 | Prohibited (overturned) | Should be investigated | Competition held | **Missed** | Partly |
 | Whirlpool / Maytag | DOJ, 2006 | Cleared | Grounds for intervention | Unresolved | Unresolved | Unresolved |
 | Google / DoubleClick | FTC, 2007 | Cleared | Should be investigated | Competition weakened | **Missed** | Hit |
 | Miller / Coors (MillerCoors) | DOJ, 2008 | Cleared | Should be investigated | Competition weakened | **Missed** | Hit |
@@ -89,7 +94,7 @@ Every factual claim has a source reference, and the check script (`data/saker/ko
 
 **How the verdicts are computed.** What happened rests only on documented later developments, never on Kindex. Where the authority intervened, “competition weakened” means that what was observed confirmed the harm (AT&T: rivals grew once the structure was broken up). The authority *missed* when it cleared (with or without conditions) and competition weakened, or when an appeals body or court overturned the decision because its basis did not hold. It *hit* when it cleared and competition held, or intervened and what was observed confirmed the harm. Kindex *hit* when it flagged the case (grounds for intervention or should be investigated) and competition weakened, or did not flag it and competition held. It *missed* when it did not flag the case and competition weakened, or gave grounds for intervention in a case cleared as notified where competition held. Should be investigated and held gives *partly*. If the development is unresolved, so is the verdict. The full rule is in `data/saker/README.md`.
 
-Read the table with care. Seven of the cases were chosen because the authority appeared to have got it wrong (for Whirlpool/Maytag the source check showed that the findings diverge), so the table is not a representative measure of how often authorities or Kindex get it right. Nor does a weakening of competition after a clearance always mean the decision caused it, and several of the findings are disputed. The reasoning in each case says how strong the evidence is.
+Read the table with care. Eleven of the cases were chosen because the authority appeared to have got it wrong (for Whirlpool/Maytag the source check showed that the findings diverge, and for Color Line/Larvik Line and Svedala/Skega the hindsight evidence is too thin for a verdict), so the table is not a representative measure of how often authorities or Kindex get it right. Nor does a weakening of competition after a clearance always mean the decision caused it, and several of the findings are disputed. The reasoning in each case says how strong the evidence is.
 
 See `data/saker/README.md` for the rules and how the cases are modelled.
 

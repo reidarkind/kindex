@@ -1,9 +1,13 @@
 import type { Sak } from '../../../motor/src/modell.js';
 import { sak as amazonWholeFoods } from './amazon-wholefoods-2017.js';
 import { sak as airtours } from './airtours-first-choice-1999.js';
+import { sak as arlaGefleorten } from './arla-gefleorten-1991.js';
 import { sak as att } from './att-1982.js';
+import { sak as colorLarvik } from './color-larvik-1996.js';
 import { sak as coopIca } from './coop-ica-2015.js';
+import { sak as dnbGjensidige } from './dnb-gjensidige-2003.js';
 import { sak as evanston } from './evanston-highland-park-2000.js';
+import { sak as gildePrior } from './gilde-prior-2006.js';
 import { sak as googleDoubleclick } from './google-doubleclick-2007.js';
 import { sak as googleSok } from './google-sok-2025.js';
 import { sak as icaNg } from './ica-ng-2013.js';
@@ -16,6 +20,7 @@ import { sak as satsElixia } from './sats-elixia-2014.js';
 import { sak as shellYx } from './shell-yx-2008.js';
 import { sak as siemensAlstom } from './siemens-alstom-2019.js';
 import { sak as slbChampionx } from './slb-championx-2025.js';
+import { sak as svedalaSkega } from './svedala-skega-1995.js';
 import { sak as teliaTele2 } from './telia-tele2-2015.js';
 import { sak as ticketmaster } from './ticketmaster-live-nation-2010.js';
 import { sak as tomtomTeleAtlas } from './tomtom-teleatlas-2008.js';
@@ -26,4 +31,5 @@ export const SAKER: Sak[] = [
   siemensAlstom, tomtomTeleAtlas,
   att, microsoft, googleSok, amazonWholeFoods,
   evanston, whirlpoolMaytag, millerCoors, sasBraathens, airtours, ticketmaster, googleDoubleclick,
+  colorLarvik, dnbGjensidige, gildePrior, arlaGefleorten, svedalaSkega,
 ];

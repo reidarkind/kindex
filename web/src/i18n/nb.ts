@@ -172,6 +172,7 @@ export const nb = {
     },
     myndighet: {
       konkurransetilsynet: 'Konkurransetilsynet',
+      konkurrensverket: 'Konkurrensverket',
       europakommisjonen: 'Europakommisjonen',
       ftc: 'FTC',
       doj: 'DOJ',
@@ -179,7 +180,7 @@ export const nb = {
       domstol: 'Domstol',
       annen: 'Annen',
     } as Record<string, string>,
-    land: { NO: 'Norge', EU: 'EU', US: 'USA', GB: 'Storbritannia' } as Record<string, string>,
+    land: { NO: 'Norge', SE: 'Sverige', EU: 'EU', US: 'USA', GB: 'Storbritannia' } as Record<string, string>,
     utfall: {
       godkjent: 'Godkjent',
       godkjent_med_vilkar: 'Godkjent med vilkår',
