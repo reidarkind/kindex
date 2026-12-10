@@ -213,7 +213,7 @@ K = \sum_{t=1}^{T} H_t \;-\; \sum_{t=1}^{T-1} I_t , \qquad I_t \ge 0
 h_t = H(i_t \mid i_{t+1}) = H_t - I_t , \qquad K = \sum_{t=1}^{T} h_t
 ```
 
-*Status: Lean (`chain_rule`, to ledd, også med nuller).* Dette er artikkelens bærende identitet. K er ikke bare ett tall for kjeden, men en sum av ett tall per ledd. Hvert av dem måler hvor mange reelle leverandøralternativer kundene på neste ledd har.
+*Status: Lean (`chain_rule` for to ledd og `chain_rule_T` for T ledd, også med nuller).* Dette er artikkelens bærende identitet. K er ikke bare ett tall for kjeden, men en sum av ett tall per ledd. Hvert av dem måler hvor mange reelle leverandøralternativer kundene på neste ledd har.
 
 *Eksempel.* Nekter L2 å levere til X, har kjede X bare L1 å kjøpe fra (entropi 0). Kjede Y kjøper 20 % fra L1 og 80 % fra L2 (entropi 0,500). Snittet er h₁ = 0,250, mot 0,673 med åpen tilgang. Kundene møter altså e^0,250 = 1,28 effektive leverandører, mot 1,96 før. Siste ledd har h₂ = H₂ = 0,693, og K = 0,250 + 0,693 = 0,943.
 
@@ -574,7 +574,7 @@ Når prisene tilpasser seg, avhenger svaret av hva som stenges. Stenges hele akt
 
 med streng ulikhet når minst én aktør står igjen. Det samme gjelder CES-Bertrand, med α erstattet av σ − 1 og ΔCS av endringen i ln nytte.
 
-*Status: bevist i teksten (del 7.5). At førsteordensbetingelsene gir beste respons, er fra litteraturen (Caplin og Nalebuff 1991; Nocke og Schutz 2018). Etterprøvd numerisk på 400 tilfeldige tilfeller, både logit og CES (`fusjonssimulering.py`, del 3). Ikke maskinbevist.*
+*Status: Lean (`closure_price_response`) for steg 4 i del 7.5, med monotonien fra steg 2 som forutsetning; steg 1–3 og den strenge ulikheten er bevist i teksten. At førsteordensbetingelsene gir beste respons, er fra litteraturen (Caplin og Nalebuff 1991; Nocke og Schutz 2018). Etterprøvd numerisk på 400 tilfeldige tilfeller, både logit og CES (`fusjonssimulering.py`, del 3).*
 
 **Hva sier dette?** Fjernes bare en del av en aktørs sortiment, går to effekter mot hverandre. Rivalene hever prisene, som øker tapet. Men aktøren selv kan senke prisene på det den har igjen, for å holde på kundene, som minsker tapet. For små aktører dominerer den første effekten, for store kan den andre gjøre det. Da finnes ingen ensidig grense, og appen må regne tapet med fusjonssimuleringen.
 
@@ -588,13 +588,13 @@ der S\_g er andelene av total etterspørsel. Til faste priser er raten −S\_f. 
 
 *Eksempel.* Med S₀ = 0,10 og fire aktører med andeler av total på 5, 30, 25 og 30 % er raten for den minste −0,068 mot −0,050 til faste priser. Med 60, 10, 10 og 10 % er raten for den største −0,256 mot −0,600. Ratene er negative, og et tall lenger fra null betyr større tap. Lukkingen fra den lille aktøren koster altså mer enn fastpristallet sier, og lukkingen fra den store mindre.
 
-*Status: bevist i teksten (del 7.5); marginalformelen er etterprøvd numerisk (`fusjonssimulering.py`, del 3).* Ved delvis lukking finnes derfor ingen ensidig grense. Appen regner da tapet eksakt med fusjonssimuleringen i tillegg B (fjern τ av typen, løs likevekten på nytt), og merker tallet som modellanslag.
+*Status: Lean (`partial_closure_lowers_aggregate`) for at CS faller strengt, med monotonien fra steg 2 som forutsetning; marginalformelen er bevist i teksten (del 7.5) og etterprøvd numerisk (`fusjonssimulering.py`, del 3).* Ved delvis lukking finnes derfor ingen ensidig grense. Appen regner da tapet eksakt med fusjonssimuleringen i tillegg B (fjern τ av typen, løs likevekten på nytt), og merker tallet som modellanslag.
 
 **Hva sier dette?** Å stenge lenker kan aldri øke K. Og fra åpen tilgang faller K minst like mye som −ln(1 − q).
 
 *Eksempel.* I 2 × 2-eksemplet er q = 0,20 og −ln 0,8 = 0,223. K faller med 0,423, som er mer enn 0,223.
 
-**Sats 11 (strukturell monotonisitet).** Å stenge lenker kan aldri øke K, fordi maksimum tas over en mindre mengde. Og fra åpen tilgang er fallet i K minst −ln(1 − q). *Status: første del bevist i teksten; ulikheten er Lean (`kl_ge_neg_log_mass`).*
+**Sats 11 (strukturell monotonisitet).** Å stenge lenker kan aldri øke K, fordi maksimum tas over en mindre mengde. Og fra åpen tilgang er fallet i K minst −ln(1 − q). *Status: Lean (`structural_monotone` for første del, `kl_ge_neg_log_mass` for ulikheten).*
 
 **Konsekvens for kronetall.** Lukkingstap regnes med ln(1 − q), aldri med ΔK/α. I scenariet med full leveringsnekt fra tidligere utkast faller K med 0,693, mens fastpristapet er −ln(1 − q) = 0,288. Begge er her skrevet som positive tall. ΔK er et øvre mål på omruting, ikke et velferdsanslag. Sats 17 gjør (1/α)·ln(1 − q) til en grense når hele aktører stenges ute. Den gjør ikke ΔK/α til en grense.
 
@@ -643,7 +643,7 @@ blant koblinger med andelene som rad- og kolonnesummer og null der A er null. Er
 
 > **Bevis.** (a) La Q være tillatt. Fordi ln P\_ij = ln u\_i + ln A\_ij + ln v\_j, og Q og P har samme rad- og kolonnesummer, er Σ (Q\_ij − P\_ij)·ln P\_ij = Σ (Q\_ij − P\_ij)·ln A\_ij. Dermed er KL(Q ‖ A) − KL(P ‖ A) = Σ Q\_ij ln(Q\_ij/P\_ij), som er ikke-negativ og null bare når Q = P (Gibbs' ulikhet). (b) Sannsynligheten for vei ω er proporsjonal med e^(α·δ\_ω), og δ\_ω er en sum av leddledd og lenkeledd. Summeres alle andre ledd ut, står det igjen en faktor som bare avhenger av i, faktoren e^(−α·c\_ij), og en faktor som bare avhenger av j. ∎
 
-*Status: bevist i teksten. A2 er det binære spesialtilfellet, og det er Lean (`product_form_max_entropy`).*
+*Status: Lean (`friction_coupling_min_kl` for (a), `logit_product_form` for (b)). A2 er det binære spesialtilfellet (`product_form_max_entropy`).*
 
 Sats 19 gjør friksjonsnivået like kontrollerbart som det strukturelle: appen kjører Sinkhorn med A i stedet for B, og godtar svaret bare når det har produktform og riktige summer. Del (b) gir tolkningen: −ln A\_ij/α er kilekostnaden på lenken i kroner per enhet, regnet i forhold til ankrene under. Jo lavere A\_ij, jo høyere kilekostnad.
 
@@ -669,7 +669,7 @@ Sats 19 gjør friksjonsnivået like kontrollerbart som det strukturelle: appen k
 
 > **Bevis.** (a) er sats A3. (b): to faktoriseringer u · A · v = u′ · A′ · v′ gir A′\_ij = (u\_i/u′\_i) · A\_ij · (v\_j/v′\_j). (c): skriv a = ln u og b = ln v. Hvert anker gir ligningen a\_i + b\_j = ln P\_ij. Langs en sti i ankergrafen bestemmer én verdi den neste, så i en sammenhengende graf er a og b bestemt opp til (a + k, b − k). Den konstanten faller bort i A\_ij = P\_ij · e^(−a\_i − b\_j). Har grafen to komponenter, kan k velges for seg i hver, og da endres A på lenkene mellom dem. ∎
 
-*Status: (a) Lean (`cross_ratio_invariant`); (b) og (c) bevist i teksten.*
+*Status: (a) Lean (`cross_ratio_invariant`); (b) Lean (`factorization_scaling`); (c) bevist i teksten.*
 
 Et utspennende tre i ankergrafen er et sett ankre som binder sammen alle aktørene uten å danne sløyfer. Det har n + m − 1 lenker, der n og m er antall aktive aktører på de to leddene. Med nøyaktig et tre er normaliseringen eksakt, og A = 1 på ankrene per konstruksjon. Med flere ankre har grafen sykler, og antakelsen A = 1 kan testes: kryssforholdet rundt hver sykel skal være 1.
 
@@ -808,7 +808,7 @@ Det motsatte gjelder ikke. Et ledd kan ha HHI over grensen og entropi som ser fr
 
 **Hva sier dette?** Er K lav nok, må minst ett ledd ha h\_t under leddgrensen, altså være for konsentrert. Er K høy, kan ett ledd likevel være en flaskehals.
 
-**Sats 13 (kjedeterskel).** Er K under T·ln(1/HHI\*), har minst ett ledd h\_t under ln(1/HHI\*). *Status: bevist i teksten (gjennomsnittet kan ikke ligge under alle leddene).* For tre ledd og HHI\* = 0,18 er grensen K = 5,15. Et K over grensen frikjenner ikke, på grunn av flaskehalsen i del 5.3.
+**Sats 13 (kjedeterskel).** Er K under T·ln(1/HHI\*), har minst ett ledd h\_t under ln(1/HHI\*). *Status: Lean (`chain_threshold`, `chain_threshold_hhi`).* For tre ledd og HHI\* = 0,18 er grensen K = 5,15. Et K over grensen frikjenner ikke, på grunn av flaskehalsen i del 5.3.
 
 ### 8.2 Endringsregler
 
@@ -867,7 +867,7 @@ Notasjonen i denne delen:
 H_{\text{obs}} + r\ln\frac{1}{\min(m,r)} \;\le\; H_t \;\le\; H_{\text{obs}} + r\ln\frac{N}{r}
 ```
 
-*Status: nedre grense Lean (`residual_entropy_ge`); øvre er standard (lik fordeling maksimerer entropien).* Uten et tak N er entropien ubegrenset oppad. HHI-intervallet er derfor det robuste, og N kan hentes fra foretaksregistre.
+*Status: Lean (`residual_entropy_ge` for nedre grense, `residual_entropy_le` for øvre).* Uten et tak N er entropien ubegrenset oppad. HHI-intervallet er derfor det robuste, og N kan hentes fra foretaksregistre.
 
 **Punktanslag.** Antas resten å ha samme fordeling som de observerte, er HHI lik Σs² + r²·Σ(s\_i/c)².
 
@@ -890,7 +890,7 @@ Når andelene er kjent, men ikke hvem som handler med hvem, ligger den gjensidig
 \max(0,\,H_t - H_{t+1}) \;\le\; h_t \;\le\; H_t , \qquad \max_t H_t \;\le\; K \;\le\; \sum_t H_t
 ```
 
-*Status: standard entropiulikheter; ikke maskinbevist.* Hver kjent eksklusivavtale eller eierbinding legges inn i tilgangsmatrisen og snevrer intervallet inn.
+*Status: Lean (`cond_entropy_bounds`, `joint_entropy_ge_col`, `joint_entropy_ge_row`, `joint_entropy_le_sum`); grensene for K er formalisert for to ledd.* Hver kjent eksklusivavtale eller eierbinding legges inn i tilgangsmatrisen og snevrer intervallet inn.
 
 *Eksempel.* I 2 × 2-eksemplet er H₁ = 0,673 og H₂ = 0,693. Da ligger h₁ mellom 0 og 0,673, og K mellom 0,693 og 1,366.
 
@@ -923,12 +923,12 @@ Skriptet `grunnlagsartikkel_eksempler.py` regner ut eksemplene i del 3–10. Fus
 
 *Lean er en bevisassistent: et program som kontrollerer hvert steg i et matematisk bevis. Denne delen viser hvilke satser som er kontrollert slik, og hvilke som ikke er det.*
 
-Matematikken er formalisert i Lean 4.36.0 med Mathlib, i fem filer: `Kindex_Basic.lean`, `Kindex_Chain.lean`, `Kindex_Potential.lean`, `Kindex_Sinkhorn.lean` og `Kindex_Scaling.lean`. De inneholder 45 satser og hjelpesetninger, kompilerer uten `sorry` (Leans merke for et bevis som mangler), og hviler bare på Leans tre standardaksiomer. Lukkingspotensialet (sats 16) er `closure_potential`, og satsene i tillegg A ligger i de to siste filene.
+Matematikken er formalisert i Lean 4.36.0 med Mathlib, i ni filer: `Kindex_Basic.lean`, `Kindex_Chain.lean`, `Kindex_Potential.lean`, `Kindex_Sinkhorn.lean`, `Kindex_Scaling.lean`, `Kindex_Paths.lean`, `Kindex_Bounds.lean`, `Kindex_Friction.lean` og `Kindex_Equilibrium.lean`. De inneholder 70 satser og hjelpesetninger, kompilerer uten `sorry` (Leans merke for et bevis som mangler), og hviler bare på Leans tre standardaksiomer. Lukkingspotensialet (sats 16) er `closure_potential`, og satsene i tillegg A ligger i `Kindex_Sinkhorn.lean` og `Kindex_Scaling.lean`.
 
 | Sats i artikkelen | Lean-navn | Dekning |
 | --- | --- | --- |
 | 1 Gjensidig informasjon ≥ 0 | `mutual_info_nonneg` | to ledd, med nuller |
-| 2 Kjederegelen, K = Σ h\_t | `chain_rule` | to ledd, med nuller |
+| 2 Kjederegelen, K = Σ h\_t | `chain_rule`, `chain_rule_T` | vilkårlig antall ledd, med nuller |
 | 3 HHI ≥ e^(−H) | `hhi_ge_exp_neg_entropy` | positive andeler |
 | 4 Åpen tilgang | `entropy_prod`, `path_hhi_mul` | to ledd |
 | 5 Markup-grensen | `markup_ge_of_convex`, `markup_ge_entropy_bound` | generell m |
@@ -939,18 +939,26 @@ Matematikken er formalisert i Lean 4.36.0 med Mathlib, i fem filer: `Kindex_Basi
 | 8 K-markup-grensen | `chain_amgm` | vilkårlig antall ledd |
 | 9 Log-sum | `logsum_decomposition` | generell |
 | 10 Lukking | `closure_formula`, `closure_CS` | faste priser |
+| 11 Strukturell monotonisitet | `feasible_mono`, `structural_monotone` | koblingen mellom to naboledd |
 | 11 −ΔK ≥ −ln(1 − q) | `kl_ge_neg_log_mass` | kjerneulikheten |
-| 14–15 Intervaller | `residual_sq_le`, `residual_sq_ge`, `residual_entropy_ge` | HHI begge veier, entropi nedre |
+| 13 Kjedeterskel | `chain_threshold`, `chain_threshold_hhi` | vilkårlig antall ledd |
+| 14–15 Intervaller | `residual_sq_le`, `residual_sq_ge`, `residual_entropy_ge`, `residual_entropy_le` | HHI og entropi begge veier |
+| 9.2 Ukjente koblinger | `cond_entropy_bounds`, `joint_entropy_ge_col`, `joint_entropy_ge_row`, `joint_entropy_le_sum` | to ledd |
+| 17 Lukking med prisrespons | `closure_price_response` | steg 4, gitt monotonien i steg 2 |
+| 18 Delvis lukking | `partial_closure_lowers_aggregate` | CS faller strengt, gitt monotonien i steg 2 |
+| 19 Friksjonskobling | `friction_coupling_min_kl`, `logit_product_form` | (a) og (b) |
+| 20 Identifikasjon | `cross_ratio_invariant`, `factorization_scaling` | (a) og (b) |
+| B2 Identifikasjon og entydighet | `type_identification`, `foc_markup_unique`, `equilibrium_unique` | gitt monotonien i steg 2 |
 | Sti-HHI ≤ leddets HHI | `path_sq_le_marginal_sq` | to ledd |
 
 **Ikke maskinbevist:**
 
-- utvidelsen fra to til T ledd for kjederegelen og suksessiv Cournot (følger ved induksjon)
-- strukturell monotonisitet (sats 11, første del) og kjedeterskelen (sats 13)
-- øvre entropigrense i sats 15 og ulikhetene i del 9.2
-- lukkingstap med prisrespons (sats 17 og 18, bevist i del 7.5)
-- friksjonskoblingen og identifikasjonen utover kryssforholdene (sats 19 og 20 b–c, bevist i del 7.4)
-- entydig likevekt og identifikasjon av typer i fusjonssimuleringen (tillegg B)
+- utvidelsen fra to til T ledd for suksessiv Cournot (følger ved gjentakelse)
+- grensene for K i del 9.2 for mer enn to ledd
+- steg 1–2 i del 7.5: felles markup, og at x\_f stiger og andelen x\_f/𝒜 faller i 𝒜 (Lean-satsene for sats 17, 18 og B2 tar dette som forutsetning)
+- eksistensen av likevekten, den strenge ulikheten i sats 17 og marginalformelen i sats 18
+- sats 20 (c), at en sammenhengende ankergraf bestemmer A entydig (bevist i del 7.4)
+- sats B3 og kalibreringen i tillegg B.1 og B.3
 - at kriteriet for døde lenker i sats A8 er uttømmende
 - logit- og CES-formlene for markup og Nocke–Schutz-tilnærmingen, som er hentet fra litteraturen
 - at Sinkhorn-iterasjonen konvergerer (se tillegg A)
@@ -1125,7 +1133,7 @@ Regn videre med α = 1, slik at markup og priser er i enheter av 1/α.
 \mathcal{A}_0 = \frac{1}{S_0}, \qquad m_f = \frac{1}{1-S_f}, \qquad T_f = S_f\,\mathcal{A}_0\,e^{m_f}
 ```
 
-Etter enhver endring i typene er den nye likevekten entydig. *Status: bevist i teksten (del 7.5, steg 1–3); at førsteordensbetingelsene gir beste respons, er fra litteraturen.*
+Etter enhver endring i typene er den nye likevekten entydig. *Status: Lean (`type_identification`, `foc_markup_unique`, `equilibrium_unique`), med monotonien fra steg 2 som forutsetning for entydigheten; steg 1–2 er bevist i teksten (del 7.5), og at førsteordensbetingelsene gir beste respons, er fra litteraturen.*
 
 **Fusjonen og andre endringer.** En fusjon der begge sortimentene består, gir T\_m = T\_a + T\_b. Salg av butikker flytter en andel av en type til en annen aktør. Exit fjerner en type. Delvis lukking ganger en type med 1 − τ.
 

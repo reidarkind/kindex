@@ -215,7 +215,7 @@ K = \sum_{t=1}^{T} H_t \;-\; \sum_{t=1}^{T-1} I_t , \qquad I_t \ge 0
 h_t = H(i_t \mid i_{t+1}) = H_t - I_t , \qquad K = \sum_{t=1}^{T} h_t
 ```
 
-*Status: Lean (`chain_rule`, two stages, also with zeros).* This is the paper's central identity. K is not just one number for the chain, but a sum of one number per stage. Each of them measures how many real supplier alternatives the customers on the next stage have.
+*Status: Lean (`chain_rule` for two stages and `chain_rule_T` for T stages, also with zeros).* This is the paper's central identity. K is not just one number for the chain, but a sum of one number per stage. Each of them measures how many real supplier alternatives the customers on the next stage have.
 
 *Example.* If L2 refuses to supply X, chain X has only L1 to buy from (entropy 0). Chain Y buys 20 % from L1 and 80 % from L2 (entropy 0.500). The average is h₁ = 0.250, against 0.673 with open access. The customers thus face e^0.250 = 1.28 effective suppliers, against 1.96 before. The last stage has h₂ = H₂ = 0.693, and K = 0.250 + 0.693 = 0.943.
 
@@ -576,7 +576,7 @@ When prices adjust, the answer depends on what is closed. If whole actors are sh
 
 with strict inequality when at least one actor remains. The same holds for CES-Bertrand, with α replaced by σ − 1 and ΔCS by the change in ln utility.
 
-*Status: proved in the text (Section 7.5). That the first-order conditions give the best response is from the literature (Caplin and Nalebuff 1991; Nocke and Schutz 2018). Checked numerically on 400 random cases, both logit and CES (`fusjonssimulering.py`, part 3). Not machine-proved.*
+*Status: Lean (`closure_price_response`) for Step 4 in Section 7.5, with the monotonicity from Step 2 as an assumption; Steps 1–3 and the strict inequality are proved in the text. That the first-order conditions give the best response is from the literature (Caplin and Nalebuff 1991; Nocke and Schutz 2018). Checked numerically on 400 random cases, both logit and CES (`fusjonssimulering.py`, part 3).*
 
 **What does this say?** If only part of an actor's product range is removed, two effects pull against each other. The rivals raise their prices, which increases the loss. But the actor itself may lower the prices on what it has left, to keep its customers, which reduces the loss. For small actors the first effect dominates; for large ones the second can. There is then no one-sided bound, and the app must compute the loss with the merger simulation.
 
@@ -590,13 +590,13 @@ where S\_g are the shares of total demand. At fixed prices the rate is −S\_f. 
 
 *Example.* With S₀ = 0.10 and four actors with shares of total of 5, 30, 25 and 30 %, the rate for the smallest is −0.068 against −0.050 at fixed prices. With 60, 10, 10 and 10 %, the rate for the largest is −0.256 against −0.600. The rates are negative, and a number further from zero means a larger loss. Closure by the small actor thus costs more than the fixed-price number says, and closure by the large actor less.
 
-*Status: proved in the text (Section 7.5); the marginal formula is checked numerically (`fusjonssimulering.py`, part 3).* With partial closure there is therefore no one-sided bound. The app then computes the loss exactly with the merger simulation in Appendix B (remove τ of the type, solve the equilibrium again), and labels the number as a model estimate.
+*Status: Lean (`partial_closure_lowers_aggregate`) for the strict fall in CS, with the monotonicity from Step 2 as an assumption; the marginal formula is proved in the text (Section 7.5) and checked numerically (`fusjonssimulering.py`, part 3).* With partial closure there is therefore no one-sided bound. The app then computes the loss exactly with the merger simulation in Appendix B (remove τ of the type, solve the equilibrium again), and labels the number as a model estimate.
 
 **What does this say?** Closing links can never increase K. And from open access, K falls by at least −ln(1 − q).
 
 *Example.* In the 2 × 2 example, q = 0.20 and −ln 0.8 = 0.223. K falls by 0.423, which is more than 0.223.
 
-**Theorem 11 (structural monotonicity).** Closing links can never increase K, because the maximum is taken over a smaller set. And from open access, the fall in K is at least −ln(1 − q). *Status: first part proved in the text; the inequality is Lean (`kl_ge_neg_log_mass`).*
+**Theorem 11 (structural monotonicity).** Closing links can never increase K, because the maximum is taken over a smaller set. And from open access, the fall in K is at least −ln(1 − q). *Status: Lean (`structural_monotone` for the first part, `kl_ge_neg_log_mass` for the inequality).*
 
 **Consequence for monetary amounts.** Closure losses are computed with ln(1 − q), never with ΔK/α. In the scenario with full refusal to supply from earlier drafts, K falls by 0.693, while the fixed-price loss is −ln(1 − q) = 0.288. Both are written here as positive numbers. ΔK is an upper measure of rerouting, not a welfare estimate. Theorem 17 makes (1/α)·ln(1 − q) a bound when whole actors are shut out. It does not make ΔK/α a bound.
 
@@ -645,7 +645,7 @@ among couplings with the shares as row and column sums and zero where A is zero.
 
 > **Proof.** (a) Let Q be permitted. Because ln P\_ij = ln u\_i + ln A\_ij + ln v\_j, and Q and P have the same row and column sums, Σ (Q\_ij − P\_ij)·ln P\_ij = Σ (Q\_ij − P\_ij)·ln A\_ij. Hence KL(Q ‖ A) − KL(P ‖ A) = Σ Q\_ij ln(Q\_ij/P\_ij), which is non-negative and zero only when Q = P (Gibbs' inequality). (b) The probability of path ω is proportional to e^(α·δ\_ω), and δ\_ω is a sum of stage terms and link terms. Summing out all other stages leaves a factor that depends only on i, the factor e^(−α·c\_ij), and a factor that depends only on j. ∎
 
-*Status: proved in the text. A2 is the binary special case, and it is Lean (`product_form_max_entropy`).*
+*Status: Lean (`friction_coupling_min_kl` for (a), `logit_product_form` for (b)). A2 is the binary special case (`product_form_max_entropy`).*
 
 Theorem 19 makes the friction level as verifiable as the structural one: the app runs Sinkhorn with A instead of B, and accepts the answer only when it has product form and correct sums. Part (b) gives the interpretation: −ln A\_ij/α is the wedge cost on the link in NOK per unit, relative to the anchors below. The lower A\_ij, the higher the wedge cost.
 
@@ -671,7 +671,7 @@ Theorem 19 makes the friction level as verifiable as the structural one: the app
 
 > **Proof.** (a) is Theorem A3. (b): two factorisations u · A · v = u′ · A′ · v′ give A′\_ij = (u\_i/u′\_i) · A\_ij · (v\_j/v′\_j). (c): write a = ln u and b = ln v. Each anchor gives the equation a\_i + b\_j = ln P\_ij. Along a path in the anchor graph, one value determines the next, so in a connected graph a and b are determined up to (a + k, b − k). That constant drops out in A\_ij = P\_ij · e^(−a\_i − b\_j). If the graph has two components, k can be chosen separately in each, and then A changes on the links between them. ∎
 
-*Status: (a) Lean (`cross_ratio_invariant`); (b) and (c) proved in the text.*
+*Status: (a) Lean (`cross_ratio_invariant`); (b) Lean (`factorization_scaling`); (c) proved in the text.*
 
 A spanning tree in the anchor graph is a set of anchors that connects all the actors without forming loops. It has n + m − 1 links, where n and m are the numbers of active actors on the two stages. With exactly a tree, the normalisation is exact, and A = 1 on the anchors by construction. With more anchors, the graph has cycles, and the assumption A = 1 can be tested: the cross-ratio around each cycle should be 1.
 
@@ -810,7 +810,7 @@ The converse does not hold. A stage can have HHI above the threshold and entropy
 
 **What does this say?** If K is low enough, at least one stage must have h\_t below the stage threshold, that is, be too concentrated. If K is high, one stage can still be a bottleneck.
 
-**Theorem 13 (chain threshold).** If K is below T·ln(1/HHI\*), at least one stage has h\_t below ln(1/HHI\*). *Status: proved in the text (the average cannot lie below all the stages).* For three stages and HHI\* = 0.18, the threshold is K = 5.15. A K above the threshold does not clear the chain, because of the bottleneck in Section 5.3.
+**Theorem 13 (chain threshold).** If K is below T·ln(1/HHI\*), at least one stage has h\_t below ln(1/HHI\*). *Status: Lean (`chain_threshold`, `chain_threshold_hhi`).* For three stages and HHI\* = 0.18, the threshold is K = 5.15. A K above the threshold does not clear the chain, because of the bottleneck in Section 5.3.
 
 ### 8.2 Change rules
 
@@ -869,7 +869,7 @@ The notation in this section:
 H_{\text{obs}} + r\ln\frac{1}{\min(m,r)} \;\le\; H_t \;\le\; H_{\text{obs}} + r\ln\frac{N}{r}
 ```
 
-*Status: lower bound Lean (`residual_entropy_ge`); the upper is standard (the uniform distribution maximises entropy).* Without a cap N, entropy is unbounded above. The HHI interval is therefore the robust one, and N can be taken from business registers.
+*Status: Lean (`residual_entropy_ge` for the lower bound, `residual_entropy_le` for the upper).* Without a cap N, entropy is unbounded above. The HHI interval is therefore the robust one, and N can be taken from business registers.
 
 **Point estimate.** If the remainder is assumed to have the same distribution as the observed actors, HHI equals Σs² + r²·Σ(s\_i/c)².
 
@@ -892,7 +892,7 @@ When the shares are known, but not who trades with whom, the mutual information 
 \max(0,\,H_t - H_{t+1}) \;\le\; h_t \;\le\; H_t , \qquad \max_t H_t \;\le\; K \;\le\; \sum_t H_t
 ```
 
-*Status: standard entropy inequalities; not machine-proved.* Each known exclusive agreement or ownership binding is entered into the access matrix and narrows the interval.
+*Status: Lean (`cond_entropy_bounds`, `joint_entropy_ge_col`, `joint_entropy_ge_row`, `joint_entropy_le_sum`); the bounds on K are formalised for two stages.* Each known exclusive agreement or ownership binding is entered into the access matrix and narrows the interval.
 
 *Example.* In the 2 × 2 example, H₁ = 0.673 and H₂ = 0.693. Then h₁ lies between 0 and 0.673, and K between 0.693 and 1.366.
 
@@ -925,12 +925,12 @@ The script `grunnlagsartikkel_eksempler.py` computes the examples in Sections 3�
 
 *Lean is a proof assistant: a program that checks every step of a mathematical proof. This section shows which theorems have been checked in this way, and which have not.*
 
-The mathematics is formalised in Lean 4.36.0 with Mathlib, in five files: `Kindex_Basic.lean`, `Kindex_Chain.lean`, `Kindex_Potential.lean`, `Kindex_Sinkhorn.lean` and `Kindex_Scaling.lean`. They contain 45 theorems and lemmas, compile without `sorry` (Lean's marker for a missing proof), and rest only on Lean's three standard axioms. The closure potential (Theorem 16) is `closure_potential`, and the theorems in Appendix A are in the last two files.
+The mathematics is formalised in Lean 4.36.0 with Mathlib, in nine files: `Kindex_Basic.lean`, `Kindex_Chain.lean`, `Kindex_Potential.lean`, `Kindex_Sinkhorn.lean`, `Kindex_Scaling.lean`, `Kindex_Paths.lean`, `Kindex_Bounds.lean`, `Kindex_Friction.lean` and `Kindex_Equilibrium.lean`. They contain 70 theorems and lemmas, compile without `sorry` (Lean's marker for a missing proof), and rest only on Lean's three standard axioms. The closure potential (Theorem 16) is `closure_potential`, and the theorems in Appendix A are in `Kindex_Sinkhorn.lean` and `Kindex_Scaling.lean`.
 
 | Theorem in the paper | Lean name | Scope |
 | --- | --- | --- |
 | 1 Mutual information ≥ 0 | `mutual_info_nonneg` | two stages, with zeros |
-| 2 The chain rule, K = Σ h\_t | `chain_rule` | two stages, with zeros |
+| 2 The chain rule, K = Σ h\_t | `chain_rule`, `chain_rule_T` | any number of stages, with zeros |
 | 3 HHI ≥ e^(−H) | `hhi_ge_exp_neg_entropy` | positive shares |
 | 4 Open access | `entropy_prod`, `path_hhi_mul` | two stages |
 | 5 The markup bound | `markup_ge_of_convex`, `markup_ge_entropy_bound` | general m |
@@ -941,18 +941,26 @@ The mathematics is formalised in Lean 4.36.0 with Mathlib, in five files: `Kinde
 | 8 The K-markup bound | `chain_amgm` | arbitrary number of stages |
 | 9 Log-sum | `logsum_decomposition` | general |
 | 10 Closure | `closure_formula`, `closure_CS` | fixed prices |
+| 11 Structural monotonicity | `feasible_mono`, `structural_monotone` | the coupling between two adjacent stages |
 | 11 −ΔK ≥ −ln(1 − q) | `kl_ge_neg_log_mass` | the core inequality |
-| 14–15 Intervals | `residual_sq_le`, `residual_sq_ge`, `residual_entropy_ge` | HHI both ways, entropy lower |
+| 13 Chain threshold | `chain_threshold`, `chain_threshold_hhi` | any number of stages |
+| 14–15 Intervals | `residual_sq_le`, `residual_sq_ge`, `residual_entropy_ge`, `residual_entropy_le` | HHI and entropy both ways |
+| 9.2 Unknown couplings | `cond_entropy_bounds`, `joint_entropy_ge_col`, `joint_entropy_ge_row`, `joint_entropy_le_sum` | two stages |
+| 17 Closure with price response | `closure_price_response` | Step 4, given the monotonicity in Step 2 |
+| 18 Partial closure | `partial_closure_lowers_aggregate` | CS falls strictly, given the monotonicity in Step 2 |
+| 19 Friction coupling | `friction_coupling_min_kl`, `logit_product_form` | (a) and (b) |
+| 20 Identification | `cross_ratio_invariant`, `factorization_scaling` | (a) and (b) |
+| B2 Identification and uniqueness | `type_identification`, `foc_markup_unique`, `equilibrium_unique` | given the monotonicity in Step 2 |
 | Path HHI ≤ the stage's HHI | `path_sq_le_marginal_sq` | two stages |
 
 **Not machine-proved:**
 
-- the extension from two to T stages for the chain rule and successive Cournot (follows by induction)
-- structural monotonicity (Theorem 11, first part) and the chain threshold (Theorem 13)
-- the upper entropy bound in Theorem 15 and the inequalities in Section 9.2
-- closure loss with price response (Theorems 17 and 18, proved in Section 7.5)
-- the friction coupling and the identification beyond the cross-ratios (Theorems 19 and 20 b–c, proved in Section 7.4)
-- unique equilibrium and identification of types in the merger simulation (Appendix B)
+- the extension from two to T stages for successive Cournot (follows by repetition)
+- the bounds on K in Section 9.2 for more than two stages
+- Steps 1–2 in Section 7.5: the common markup, and that x\_f rises and the share x\_f/𝒜 falls in 𝒜 (the Lean theorems for Theorems 17, 18 and B2 take this as an assumption)
+- existence of the equilibrium, the strict inequality in Theorem 17 and the marginal formula in Theorem 18
+- Theorem 20 (c), that a connected anchor graph determines A uniquely (proved in Section 7.4)
+- Theorem B3 and the calibration in Appendices B.1 and B.3
 - that the criterion for dead links in Theorem A8 is exhaustive
 - the logit and CES formulas for markup and the Nocke–Schutz approximation, which are taken from the literature
 - that the Sinkhorn iteration converges (see Appendix A)
@@ -1127,7 +1135,7 @@ Continue with α = 1, so that markups and prices are in units of 1/α.
 \mathcal{A}_0 = \frac{1}{S_0}, \qquad m_f = \frac{1}{1-S_f}, \qquad T_f = S_f\,\mathcal{A}_0\,e^{m_f}
 ```
 
-After any change in the types, the new equilibrium is unique. *Status: proved in the text (Section 7.5, Steps 1–3); that the first-order conditions give the best response is from the literature.*
+After any change in the types, the new equilibrium is unique. *Status: Lean (`type_identification`, `foc_markup_unique`, `equilibrium_unique`), with the monotonicity from Step 2 as an assumption for uniqueness; Steps 1–2 are proved in the text (Section 7.5), and that the first-order conditions give the best response is from the literature.*
 
 **The merger and other changes.** A merger in which both product ranges remain gives T\_m = T\_a + T\_b. A sale of stores moves a fraction of one type to another actor. Exit removes a type. Partial closure multiplies a type by 1 − τ.
 

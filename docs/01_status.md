@@ -31,12 +31,12 @@ Det som sto seg fra utkastene, er tatt inn i grunnlagsartikkelen: dekomponeringe
 
 ## Ikke formalisert i Lean
 
-- Kjederegelen og suksessiv Cournot for T ledd (bevist for to; følger ved induksjon)
-- Strukturell monotonisitet under lukking (sats 11, første del) og kjedeterskelen (sats 13)
-- Øvre entropigrense i sats 15 og ulikhetene for ukjente koblinger (del 9.2)
-- Lukkingstap med prisrespons og delvis lukking (sats 17 og 18; bevist i teksten, del 7.5)
-- Friksjonskoblingen og identifikasjonen (sats 19 og 20 b–c; bevist i teksten, del 7.4)
-- Entydig likevekt, identifikasjon av typer og lukkede former i fusjonssimuleringen (tillegg B; bevist i teksten). At førsteordensbetingelsene gir beste respons, er fra litteraturen
+- Suksessiv Cournot for T ledd (bevist for to; følger ved gjentakelse). Kjederegelen for T ledd er Lean (`chain_rule_T`)
+- Grensene for K i del 9.2 for mer enn to ledd (to ledd er Lean: `cond_entropy_bounds`)
+- Steg 1–2 i del 7.5: felles markup, og at x_f stiger og andelen x_f/𝒜 faller i 𝒜. Lean-satsene for sats 17 (`closure_price_response`), 18 (`partial_closure_lowers_aggregate`) og B2 (`equilibrium_unique`) tar dette som forutsetning
+- Eksistensen av likevekten, den strenge ulikheten i sats 17 og marginalformelen i sats 18 (bevist i teksten, del 7.5)
+- Sats 20 (c): en sammenhengende ankergraf bestemmer A entydig (bevist i teksten, del 7.4)
+- Sats B3 og kalibreringen i tillegg B.1 og B.3 (bevist i teksten). At førsteordensbetingelsene gir beste respons, er fra litteraturen
 - At Sinkhorn-iterasjonen konvergerer (appen trenger det ikke; den kontrollerer svaret)
 - At kriteriet for døde lenker er uttømmende (maks-flyt/min-kutt; etterprøvd numerisk på 21 215 lenker)
 - Logit- og CES-markupformlene og Nocke–Schutz-tilnærmingen (hentet fra litteraturen)
