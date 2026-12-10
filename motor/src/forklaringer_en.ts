@@ -450,7 +450,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     navn: 'K, realised level',
     beskrivelse: 'K from actual volume flows: what happens. No fixed ordering relative to the friction level.',
     sats: 'Section 7.4',
-    forutsetning: 'Flows are observed for all stage pairs; the path distribution is assembled as a Markov chain.',
+    forutsetning: 'Flows are observed for all stage pairs; the path distribution is assembled as a Markov chain. The actual path entropy is at most this number.',
     enhet: 'nats',
     formel: 'K = Σ_t H(i_t | i_{t+1}) from observed flows',
     latex: 'K^{\\text{realised}}',
@@ -519,7 +519,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
       'How much the marginal cost at the cheapest plant must fall for the price to remain unchanged. A requirement, not an estimate of the efficiencies.',
     sats: 'Theorem B1 (Appendix B.1)',
     forutsetning:
-      'Exists only when the parties’ combined share is below ε; otherwise c_m would have to be ≤ 0, and the app shows “does not exist”. The condition c_m = c_a + c_b − P holds for any demand form (Farrell and Shapiro 1990). The formula for more than two parties is not machine-verified.',
+      'Exists only when the parties’ combined share is below ε; otherwise c_m would have to be ≤ 0, and the app shows “does not exist”. The condition c_m = c_a + c_b − P holds for any demand form (Farrell and Shapiro 1990). With more than two parties, Δc*/P₀ = (Σ parties’ shares − the largest)/ε, also machine-verified.',
     enhet: '% of price',
     formel: 'Δc*/P₀ = s_min/ε  (in general c_m = Σ c_j − (k − 1)·P)',
   },

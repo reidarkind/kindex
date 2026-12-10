@@ -38,7 +38,7 @@ The K-index measures how many real paths goods have from raw material to consume
 - **Two channels.** Mergers are assessed with ΔHHI on the stage and with merger simulation (Appendix B). Closure (foreclosure) is assessed with the fall in h\_t and with the access loss (1/α)·ln(1 − q). The number is negative, because it is a change in consumer surplus. The loss is at least that large also when prices adjust, as long as whole actors are shut out (Theorem 17). Vertical integration without closure does not move the K-index, and it lowers markup.
 - **Friction.** From observed volume flows, the access matrix is determined up to row and column scaling. Anchor links that are assumed frictionless pin it down, when they connect the whole graph (Section 7.4).
 - **Incomplete data.** With unknown shares or couplings, the K-index gives an interval. If one observes the two largest grocery actors, HHI lies between 0.275 and 0.349.
-- **Verification.** 350 theorems and lemmas are machine-proved in Lean 4 with Mathlib. What is not machine-proved is marked.
+- **Verification.** 409 theorems and lemmas are machine-proved in Lean 4 with Mathlib. What is not machine-proved is marked.
 
 The K-index is a screening tool. It gives lower bounds and intervals, not estimates of actual markup, and it does not decide vertical acquisitions on its own. The merger simulation in Appendix B gives model estimates, and the app labels them as such.
 
@@ -298,7 +298,7 @@ M = \sum_i s_i\, m(s_i) \;\ge\; m(\mathrm{HHI}) \;\ge\; m\!\left(e^{-H}\right)
 
 - **They are bounds, not equalities.** For the dominant actor with a fringe, the logit average is 2.86/α, the HHI bound 2.11/α and the entropy bound 1.41/α. The more skewed the shares, the further below actual markup the entropy bound lies.
 - **Conduct determines the level.** Homogeneous Bertrand (m = 0) and full collusion (m = 1/ε regardless of share) are limiting cases where the theorems hold, but where concentration does not matter. The app must therefore state which conduct the numbers assume. Conduct can rarely be read off shares alone (Bresnahan 1989).
-- **Shares are endogenous.** After a merger, the parties raise prices and lose share. Theorem 6 applies at given shares. For the equilibrium effect, Nocke and Schutz (2025) show that the market-power effect of a merger in logit and CES, that is, the welfare effect without merger-specific synergies, is approximated by the naive HHI change. Simulation with this paper's model confirms it: the ratio of the approximation to the exact loss is 0.99 for two actors at 1 % each and 0.85 for two at 10 % each. The approximation thus understates the loss, and more so the larger the merger. For larger mergers, the equilibrium should be simulated (Appendix B).
+- **Shares are endogenous.** After a merger, the parties raise prices and lose share. Theorem 6 applies at given shares. For the equilibrium effect, Nocke and Schutz (2025) show that the market-power effect of a merger in logit, that is, the welfare effect without merger-specific synergies, is to leading order the naive HHI change: −α·ΔCS ≈ ΔHHI, with shares of total demand. In CES the proportionality factor is (σ − 1)/σ, not 1. For logit, Appendix B.2 gives exact bounds: the loss is at least ΔHHI/(1 + 2(S\_a + S\_b)). The approximation is good only when *all* shares are small, the rivals' included. Simulation with this paper's model gives a ratio of the approximation to the exact loss of 0.99 for two actors at 1 % each and 0.85 for two at 10 % each. With four rivals at 20 % each, the ratio is 0.78, even though the parties have only 5 % each. The approximation thus understates the loss, more so the larger the merger and the larger the rivals. Except for small mergers in fragmented markets, the equilibrium should be simulated (Appendix B).
 
 ## 5. Markup through the chain
 
@@ -584,7 +584,7 @@ When prices adjust, the answer depends on what is closed. If whole actors are sh
 
 with strict inequality when q > 0 (at least one removed actor has products) and at least one remaining actor has products. The same holds for CES-Bertrand, with α replaced by σ − 1 and ΔCS by the change in ln utility.
 
-*Status: Lean. For logit: `closure_price_response_logit` (the inequality), `closure_price_response_logit_strict` and `closure_CS_logit` (the strict inequality), and `closure_price_level` (the same claim computed from the prices). For CES: `closure_price_response_ces`, which starts from the aggregate equation in Section 7.5. Steps 1–3 in Section 7.5 are also Lean. That the first-order conditions give the best response is known from the literature (Caplin and Nalebuff 1991; Nocke and Schutz 2018) and machine-proved with the rivals' prices fixed (`logit_best_response`, `ces_best_response`). Checked numerically on 400 random cases, both logit and CES (`fusjonssimulering.py`, part 3).*
+*Status: Lean. For logit: `closure_price_response_logit` (the inequality), `closure_price_response_logit_strict` and `closure_CS_logit` (the strict inequality), and `closure_price_level` (the same claim computed from the prices). For CES: `closure_price_response_ces` for the aggregate, and `closure_welfare_ces` and `closure_cv_ces` for the change in log utility and in kroner. That the aggregate equation follows from the prices is `ces_price_level_aggregate` (Section 7.5). Steps 1–3 in Section 7.5 are also Lean. That the first-order conditions give the best response is known from the literature (Caplin and Nalebuff 1991; Nocke and Schutz 2018) and machine-proved with the rivals' prices fixed (`logit_best_response`, `ces_best_response`). Checked numerically on 400 random cases, both logit and CES (`fusjonssimulering.py`, part 3).*
 
 **What does this say?** If only part of an actor's product range is removed, two effects pull against each other. The rivals raise their prices, which increases the loss. But the actor itself may lower the prices on what it has left, to keep its customers, which reduces the loss. For small actors the first effect dominates; for large ones the second can. There is then no one-sided bound, and the app must compute the loss with the merger simulation.
 
@@ -679,7 +679,13 @@ Theorem 19 makes the friction level as verifiable as the structural one: the app
 
 > **Proof.** (a) is Theorem A3. (b): two factorisations u · A · v = u′ · A′ · v′ give A′\_ij = (u\_i/u′\_i) · A\_ij · (v\_j/v′\_j). (c): write a = ln u and b = ln v. Each anchor gives the equation a\_i + b\_j = ln P\_ij. Along a path in the anchor graph, one value determines the next, so in a connected graph a and b are determined up to (a + k, b − k). That constant drops out in A\_ij = P\_ij · e^(−a\_i − b\_j). If the graph has c components, k can be chosen separately in each. Links within a component do not notice the choice. A common constant for all components changes nothing either, so there are c − 1 free factors, and they change A only on the links between components. ∎
 
-*Status: (a) Lean (`cross_ratio_invariant`); (b) Lean (`factorization_scaling`); (c) Lean (`anchor_identification` for a connected anchor graph, `anchor_components` and `anchor_components_realizable` for several components). Lean shows the uniqueness. That a normalisation with A = 1 on all anchors exists requires the cross-ratio around every cycle to be 1 (see below), and is not formalised.*
+*Status: (a) Lean (`cross_ratio_invariant`); (b) Lean (`factorization_scaling`); (c) Lean (`anchor_identification` for a connected anchor graph, `anchor_components` and `anchor_components_realizable` for several components). Lean shows the uniqueness. Existence is treated below.*
+
+**When does the normalisation exist?** The equations a\_i + b\_j = ln P\_ij are one per anchor. With more anchors than in a tree, there are more equations than unknowns, and they do not always have a solution. The answer is this: if the anchor graph is connected, a and b exist if and only if the cross-ratio around every cycle in the anchor graph is 1. If the anchor graph is a spanning tree, they always exist. With the normalisation, Â\_ij = P\_ij · e^(−a\_i − b\_j) = 1 on every anchor.
+
+> **Proof.** Write φ(i) = a\_i for the sellers and φ(j) = −b\_j for the buyers. The anchor equation becomes ln P\_ij = φ(i) − φ(j). *Only if:* go round a cycle in the anchor graph, with sign + from seller to buyer and − back. The sum of ln P telescopes to φ(start) − φ(end) = 0. The sum is the logarithm of the cross-ratio around the cycle, so the cross-ratio is 1. This direction holds in any graph. *If:* choose a spanning tree. The map (a, b) ↦ (a\_i + b\_j) on the tree's edges has kernel {(k, −k)}, of dimension 1. Its image then has dimension n + m − 1, as many as the edges of the tree, so the equations on the tree always have a solution. An anchor (i, j) outside the tree closes a cycle together with the tree path from j to i. The sum around that cycle is ln P\_ij − a\_i − b\_j, and it is 0 by assumption. So the equation also holds on (i, j). ∎
+
+The "if" direction requires the anchor graph to be connected. If it has several components, the argument can be applied in each component separately, but this is not formalised. *Status: Lean (`normalisation_iff_cycles` and `anchor_normalisation_iff` for a connected graph, `closedWalk_sum_zero` for "only if" in any graph, `tree_normalisation` and `anchor_tree_normalisation` for the tree, `normalised_A_anchor` for Â = 1 on the anchors).*
 
 A spanning tree in the anchor graph is a set of anchors that connects all the actors without forming loops. It has n + m − 1 links, where n and m are the numbers of active actors on the two stages. With exactly a tree, the normalisation is exact, and A = 1 on the anchors by construction. With more anchors, the graph has cycles, and the assumption A = 1 can be tested: the cross-ratio around each cycle should be 1.
 
@@ -705,7 +711,7 @@ The cross-ratio for sellers 1 and 3 against buyers 1 and 3 is 6.000 in both P an
 
 **Realised K.** The realised level is computed directly from the flows. For each pair of adjacent stages, h\_t = H(i\_t | i\_(t+1)) is computed from P^(t), and h\_T is the entropy of the last stage's shares. Then K\_real = Σ h\_t. In the example, h₁ = 0.927 and I₁ = 0.102 nats, against h₁ = 1.030 when all links are frictionless. Friction thus lowers h₁: the customers face 2.53 effective suppliers instead of 2.80.
 
-If only the flows between adjacent stages are known, K\_real is the entropy of the Markov chain they define. The actual path distribution can have more binding across several stages. The actual entropy is then at most K\_real, because H(i\_1, …, i\_T) = H(i\_T) + Σ H(i\_t | i\_(t+1), …, i\_T) ≤ H(i\_T) + Σ H(i\_t | i\_(t+1)). *Status: proved in the text (conditioning reduces entropy).* If the shares on stage t + 1 from P^(t) and P^(t+1) do not agree, each h\_t is computed from its own matrix, and the discrepancy is shown.
+If only the flows between adjacent stages are known, K\_real is the entropy of the Markov chain they define. The actual path distribution can have more binding across several stages. The actual entropy is then at most K\_real, because H(i\_1, …, i\_T) = H(i\_T) + Σ H(i\_t | i\_(t+1), …, i\_T) ≤ H(i\_T) + Σ H(i\_t | i\_(t+1)). The inequality uses that conditioning reduces entropy: the inequality ln x ≥ 1 − 1/x gives H(X | Y) ≤ H(X | f(Y)) for any function f. It holds for every path distribution, Markov or not. *Status: Lean (`path_entropy_le_kReal`, with `cond_entropy_le_coarse` for conditioning reducing entropy).* If the shares on stage t + 1 from P^(t) and P^(t+1) do not agree, each h\_t is computed from its own matrix, and the discrepancy is shown.
 
 **What the friction level adds.** If Â is estimated from the same flows, K\_frikt = K\_real by construction, because P itself has product form (Theorem 19 a). The level therefore has content in two ways:
 
@@ -756,13 +762,17 @@ G_{\text{ny}}(\mathcal{A}^*) = \frac{1+\sum_{f\notin R} x_f(\mathcal{A}^*)}{\mat
 
 with strict inequality when at least one actor remains and q > 0. G\_ny is strictly decreasing and equal to 1 in the new equilibrium, so 𝒜\_ny ≤ 𝒜\*. Hence α·ΔCS = ln(𝒜\_ny/𝒜₀) ≤ ln(1 − q). ∎
 
-*CES.* With demand q\_j = a\_j·p\_j^(−σ)·Y/H, H = 1 + Σ\_j a\_j·p\_j^(1−σ) and fixed expenditure Y, the same calculation gives a common Lerner index L\_f = 1/(σ − (σ − 1)·S\_f) for the actor's products. With T\_f = Σ a\_j·c\_j^(1−σ), h\_f = T\_f·(1 − L\_f)^(σ−1) and S\_f = h\_f/H. For given H, S\_f solves the equation T\_f·((σ − 1)(1 − S)/(σ − (σ − 1)S))^(σ−1) = H·S, where the left-hand side falls and the right-hand side rises in S. Then S\_f(H) is decreasing and h\_f(H) = H·S\_f(H) is increasing in H, and Steps 3 and 4 apply unchanged with 𝒜 replaced by H. Utility is ln Y + ln H/(σ − 1) plus a constant, so (σ − 1)·Δ ln V = ln(H\_ny/H₀) ≤ ln(1 − q). ∎
+*CES.* With demand q\_j = a\_j·p\_j^(−σ)·Y/H, H = 1 + Σ\_j a\_j·p\_j^(1−σ) and fixed expenditure Y, the same calculation gives a common Lerner index L\_f = 1/(σ − (σ − 1)·S\_f) for the actor's products. With T\_f = Σ a\_j·c\_j^(1−σ), h\_f = T\_f·(1 − L\_f)^(σ−1) and S\_f = h\_f/H. For given H, S\_f solves the equation T\_f·((σ − 1)(1 − S)/(σ − (σ − 1)S))^(σ−1) = H·S, where the left-hand side falls and the right-hand side rises in S. Then S\_f(H) is decreasing and h\_f(H) = H·S\_f(H) is increasing in H, and Steps 3 and 4 apply unchanged with 𝒜 replaced by H. Indirect utility is V = Y·H^(1/(σ−1)), that is, ln V = ln Y + ln H/(σ − 1), with no constant (see below). At fixed Y, therefore, (σ − 1)·Δ ln V = ln(H\_ny/H₀) ≤ ln(1 − q). ∎
+
+*Indirect utility in CES.* Utility is U(q) = (Σ\_j a\_j^(1/σ)·q\_j^((σ−1)/σ))^(σ/(σ−1)), and the budget is Σ p\_j·q\_j ≤ Y. The outside option is a good with a = 1 and price 1; it gives the term 1 in H. Hölder's inequality with exponents σ and σ/(σ − 1) gives Σ a\_j^(1/σ)·q\_j^((σ−1)/σ) ≤ H^(1/σ)·(Σ p\_j·q\_j)^((σ−1)/σ). Raised to the power σ/(σ − 1), this becomes U(q) ≤ H^(1/(σ−1))·Σ p\_j·q\_j ≤ Y·H^(1/(σ−1)). The demand q\_j = a\_j·p\_j^(−σ)·Y/H spends the whole budget and attains the bound. So V = Y·H^(1/(σ−1)). The compensating variation, the income that keeps utility unchanged, is then Y·((H₀/H\_ny)^(1/(σ−1)) − 1). For a closure it is at least Y·((1 − q)^(−1/(σ−1)) − 1) ≥ 0.
+
+*From the prices to the aggregate equation.* With a common Lerner index, p\_j = c\_j/(1 − L\_f), so H·S\_f = Σ\_(j∈J\_f) a\_j·p\_j^(1−σ) = T\_f·(1 − L\_f)^(σ−1). With L\_f = 1/(σ − (σ − 1)·S\_f), 1 − L\_f = (σ − 1)(1 − S\_f)/(σ − (σ − 1)·S\_f). That gives exactly the equation for S\_f above.
 
 Note that h\_f here is the actor's attractiveness in the CES model, not the customer-facing entropy h\_t.
 
 *Step 5: Theorem 18.* If T\_f is lowered at given 𝒜, the left-hand side in Step 2 falls, and m\_f and s\_f fall. G then falls at every point, and the unique solution 𝒜 falls strictly. CS falls with it. For the marginal formula: implicit differentiation of the equation in Step 2 gives (that 𝒜(τ) is differentiable is proved in Lean) ∂x\_f/∂𝒜 = S\_f·D\_f and ∂x\_f/∂T\_f = (x\_f/T\_f)(1 − D\_f), where D\_f = x\_f/(x\_f + 𝒜/m\_f²). With m\_f = 1/(1 − S\_f) and x\_f = S\_f·𝒜, D\_f = S\_f/(S\_f + (1 − S\_f)²). The fixed point 𝒜 = 1 + Σ x\_g(𝒜) with T\_f(τ) = (1 − τ)·T\_f gives d𝒜/dτ = −x\_f(1 − D\_f)/(1 − Φ), where Φ = Σ S\_g·D\_g < 1 because D\_g < 1 and Σ S\_g < 1. Since α·CS = ln 𝒜, α·dCS/dτ = −S\_f(1 − D\_f)/(1 − Φ). ∎
 
-*Status: Lean for all the steps. Step 1: `step1_common_markup`. Step 2: `step2_foc_unique`, `attr_strictMonoOn`, `share_strictAntiOn`. Step 3: `equilibrium_existsUnique`, and `price_equilibrium_existsUnique` for the equilibrium in prices. Steps 4 and 5: see Theorems 17 and 18. CES: `cesShare_strictAntiOn`, `cesAttr_strictMonoOn`, `ces_equilibrium_existsUnique` and `closure_price_response_ces`. The CES part starts from the aggregate equation; the derivation from the prices and the utility formula ln V are proved in the text.*
+*Status: Lean for all the steps. Step 1: `step1_common_markup`. Step 2: `step2_foc_unique`, `attr_strictMonoOn`, `share_strictAntiOn`. Step 3: `equilibrium_existsUnique`, and `price_equilibrium_existsUnique` for the equilibrium in prices. Steps 4 and 5: see Theorems 17 and 18. CES: `cesShare_strictAntiOn`, `cesAttr_strictMonoOn`, `ces_equilibrium_existsUnique` and `closure_price_response_ces`. The derivation from the prices is `ces_foc_common_lerner` and `ces_price_level_aggregate`. Indirect utility is `ces_indirect_utility` and `ces_log_V`, and Theorem 17 in welfare form is `closure_welfare_ces`, `ces_cv_spec` and `closure_cv_ces`.*
 
 *Note on the proof.* The August draft showed uniqueness by claiming that F(𝒜) = 1 + Σ x\_f(𝒜) has F′ < 1 for all 𝒜. That follows only in equilibrium: the inequality F′ < Σ x\_f/𝒜 gives F′ < 1 only where Σ x\_f < 𝒜, and for small 𝒜, Σ x\_f/𝒜 is close to the number of actors. Step 3 above avoids the problem by writing the equilibrium in shares, where G is decreasing everywhere. The draft also stated the result as monetary amounts computed at fixed prices being lower bounds. That holds only for (1/α)·ln(1 − q) when whole actors are removed, not for ΔK/α and not for partial closure (Theorem 18). The CES variant is new.
 
@@ -935,7 +945,7 @@ The script `grunnlagsartikkel_eksempler.py` computes the examples in Sections 3�
 
 *Lean is a proof assistant: a program that checks every step of a mathematical proof. This section shows which theorems have been checked in this way, and which have not.*
 
-The mathematics is formalised in Lean 4.36.0 with Mathlib, in 16 files under `lean/Kindex/`: `Basic.lean`, `Chain.lean`, `Potential.lean`, `Sinkhorn.lean`, `Scaling.lean`, `Paths.lean`, `Bounds.lean`, `Friction.lean`, `Equilibrium.lean`, `Multistage.lean`, `DeadLinks.lean`, `SinkhornConvergence.lean`, `Calibration.lean`, `Aggregative.lean`, `CournotClosed.lean` and `CournotBestResponse.lean`. They contain 350 theorems and lemmas (declarations with `theorem` or `lemma`), compile without `sorry` (Lean's marker for a missing proof), and rest only on Lean's three standard axioms. The closure potential (Theorem 16) is `closure_potential`, and the theorems in Appendix A are in `Sinkhorn.lean`, `Scaling.lean`, `DeadLinks.lean` and `SinkhornConvergence.lean`.
+The mathematics is formalised in Lean 4.36.0 with Mathlib, in 20 files under `lean/Kindex/`: `Basic.lean`, `Chain.lean`, `Potential.lean`, `Sinkhorn.lean`, `Scaling.lean`, `Paths.lean`, `Bounds.lean`, `Friction.lean`, `Equilibrium.lean`, `Multistage.lean`, `DeadLinks.lean`, `SinkhornConvergence.lean`, `Calibration.lean`, `Aggregative.lean`, `CournotClosed.lean`, `CournotBestResponse.lean`, `Normalisation.lean`, `Remaining.lean`, `CesWelfare.lean` and `NockeSchutz.lean`. They contain 409 theorems and lemmas (declarations with `theorem` or `lemma`), compile without `sorry` (Lean's marker for a missing proof), and rest only on Lean's three standard axioms. The closure potential (Theorem 16) is `closure_potential`, and the theorems in Appendix A are in `Sinkhorn.lean`, `Scaling.lean`, `DeadLinks.lean` and `SinkhornConvergence.lean`.
 
 | Theorem in the paper | Lean name | Coverage |
 | --- | --- | --- |
@@ -958,31 +968,29 @@ The mathematics is formalised in Lean 4.36.0 with Mathlib, in 16 files under `le
 | 13 Chain threshold | `chain_threshold`, `chain_threshold_hhi` | any number of stages |
 | 14–15 Intervals | `residual_sq_le`, `residual_sq_ge`, `residual_entropy_ge`, `residual_entropy_le` | HHI and entropy in both directions |
 | 9.2 Unknown couplings | `cond_entropy_bounds`, `joint_entropy_ge_col`, `joint_entropy_ge_row`, `joint_entropy_le_sum`, `K_bounds_T`, `pathDist_K_bounds` | T stages, when adjacent stage pairs agree on the shares |
-| Section 7.5, Steps 1–3 | `step1_common_markup`, `step2_foc_unique`, `attr_strictMonoOn`, `share_strictAntiOn`, `equilibrium_existsUnique`, `price_equilibrium_existsUnique` | logit; CES from the aggregate equation |
-| 17 Closure with price response | `closure_price_response_logit`, `closure_price_response_logit_strict`, `closure_CS_logit`, `closure_price_level`, `closure_price_response_ces` | with strict inequality; logit also computed from the prices |
+| Section 7.5, Steps 1–3 | `step1_common_markup`, `step2_foc_unique`, `attr_strictMonoOn`, `share_strictAntiOn`, `equilibrium_existsUnique`, `price_equilibrium_existsUnique` | logit |
+| Section 7.5, CES | `ces_price_level_aggregate`, `ces_indirect_utility`, `ces_log_V` | from the prices to the aggregate equation, and ln V = ln Y + ln H/(σ − 1) |
+| 17 Closure with price response | `closure_price_response_logit`, `closure_price_response_logit_strict`, `closure_CS_logit`, `closure_price_level`, `closure_price_response_ces`, `closure_welfare_ces`, `closure_cv_ces` | with strict inequality; logit also computed from the prices; CES also in utility and kroner |
 | 18 Partial closure | `partial_closure_CS_logit`, `partial_closure_marginal`, `Phi_lt_one` | CS falls strictly, and the marginal formula |
 | 19 Friction coupling | `friction_coupling_min_kl`, `logit_product_form` | (a) and (b) |
-| 20 Identification | `cross_ratio_invariant`, `factorization_scaling`, `anchor_identification`, `anchor_components`, `anchor_components_realizable` | (a), (b) and the uniqueness in (c) |
+| 20 Identification | `cross_ratio_invariant`, `factorization_scaling`, `anchor_identification`, `anchor_components`, `anchor_components_realizable`, `normalisation_iff_cycles`, `anchor_normalisation_iff`, `anchor_tree_normalisation`, `normalised_A_anchor` | (a), (b), the uniqueness in (c), and existence for a connected anchor graph |
+| Realised K (Section 7.4) | `cond_entropy_le_coarse`, `path_entropy_le_kReal` | the path entropy is at most K\_real for every path distribution |
 | A8 is exhaustive | `dead_iff_exists_tight`, `engineDead_iff_dead`, `dead_iff_not_reach` | the engine's criterion |
 | A10 Sinkhorn converges | `sinkhorn_tendsto`, `sinkhorn_tendsto_max_entropy`, `sinkhorn_tendsto_after_dead_links` | positive shares, dead links removed |
 | Cournot, best response (B.1) | `best_response_interior`, `best_response_corner`, `eq_best_response` | the Kuhn–Tucker conditions are best responses, any ε > 0 |
 | B1 Cournot, closed form | `cournot_calibration`, `eq_closed_form`, `eq_unique`, `algo_sound`, `algo_complete`, `b1_price`, `b1_no_eq`, `b1_compensating`, `b1_delta_c` | calibration, equilibrium, algorithm and the theorem |
+| B.1 More parties and the loss | `compensating_general`, `compensating_cost_eq`, `compensating_cost_pos`, `compensating_delta`, `compensating_delta_two`, `cs_isoelastic`, `b1_welfare_cs`, `b1_welfare_integral`, `b1_welfare_integral_one`, `b1_welfare_bounds`, `b1_welfare` | compensating cost for m ≥ 2 parties, and ΔW |
+| Nocke–Schutz bounds (B.2) | `delta_lower`, `delta_upper`, `ns_welfare_upper`, `ns_welfare_lower`, `ns_bounds` | logit, exact bounds |
 | B2 Identification and uniqueness | `logit_calibration`, `logit_alpha_calibration`, `equilibrium_unique_logit` | without monotonicity assumptions |
 | B3 Compensating cost reduction | `logit_compensating`, `ces_compensating`, `xStar_merger` | logit and CES, when x\* > 0 |
 | B.3 Calibration in CES | `ces_calibration`, `ces_sigma_calibration` | general |
 | Path HHI ≤ the stage's HHI | `path_sq_le_marginal_sq` | two stages |
 
-**Standard results from the literature, not machine-proved:**
-
-- The Nocke–Schutz approximation α·ΔCS ≈ −ΔHHI (Section 4.3 and Appendix B.2). It is an approximation, not a precise claim.
-
 **Not formalised:**
 
-- CES in Section 7.5 computed from the prices, and the utility formula ln V (the Lean theorems start from the aggregate equation)
 - that the Sinkhorn iteration converges without first removing dead links, the rate of convergence, and the Newton phase in the engine (Appendix A.2)
-- Theorem 20 (c): that a normalisation with A = 1 on all anchors exists; only uniqueness is machine-proved
-- the consumer-surplus loss ΔW in Appendix B.1, and the engine's compensating cost reduction for more than two parties
-- that the actual path entropy is at most K\_real when only the flows between adjacent stages are known (proved in the text, Section 7.4)
+- Theorem 20 (c): the "if" direction of existence when the anchor graph is not connected (Section 7.4)
+- the remainder O(s\_max⁴) in the expansion of the Nocke–Schutz approximation, and the CES variant with factor (σ − 1)/σ (Section 4.3 and Appendix B.2); the exact bounds for logit are machine-proved
 
 **What Lean does not do.** Lean checks that a theorem follows from its assumptions. It does not check that the assumptions fit a market, or that the right theorem is applied to the right event. The error in the previous draft was of that kind.
 
@@ -1139,13 +1147,35 @@ where Δc\* is the reduction in marginal cost at the cheapest plant that keeps t
 
 *Status: Lean (`b1_price` for the price formula, including that the equilibrium is unique and that no one exits; `b1_compensating` and `b1_delta_c` for Δc\*). If ε(n − 1) ≤ 1, there is no equilibrium after the merger (`b1_no_eq`). The condition c\_m = c\_a + c\_b − P holds for any demand form (Farrell and Shapiro 1990).*
 
-The merger thus acts as if the smaller party disappears. The price effect depends directly on n, so an unobserved fringe matters a great deal. That is the reason for the range above. With more than two parties, the engine uses the generalised formula Δc\*/P₀ = (Σ the parties' shares − the largest)/ε, with the same condition: the sum of the parties' shares must be below ε. It is not machine-proved.
+The merger thus acts as if the smaller party disappears. The price effect depends directly on n, so an unobserved fringe matters a great deal. That is the reason for the range above.
+
+**More than two parties.** When the parties in R merge, the engine uses
+
+```latex
+\frac{\Delta c^*}{P_0} = \frac{\sum_{i\in R} s_i - \max_{i\in R} s_i}{\varepsilon}
+```
+
+It exists only when Σ\_R s\_i < ε. For two parties it is s\_min/ε, as in Theorem B1.
+
+> **Proof.** Take P₀ = 1, so c\_i = 1 − s\_i/ε. If the price is unchanged, the rivals' quantities are unchanged, because q\_i = ε·Q·(1 − c\_i/P). The merged firm must then produce the parties' combined quantity, with share Σ\_R s\_i. The first-order condition gives c\_m = 1 − Σ\_R s\_i/ε, that is, P − c\_m = Σ\_R (P − c\_i): the merged firm has the same total margin as the parties had. Conversely, P₀ = 1 is an equilibrium after the merger only with this c\_m. It is positive exactly when Σ\_R s\_i < ε. The cheapest plant has cost min\_R c\_i = 1 − max\_R s\_i/ε, and the difference is the formula above. ∎
+
+*Status: Lean (`compensating_general` for the equilibrium, `compensating_cost_eq` for P − c\_m = Σ\_R (P − c\_i), `compensating_cost_pos` for the condition Σ\_R s\_i < ε, `compensating_delta` for the formula and `compensating_delta_two` for two parties).* If Σ\_R s\_i ≥ ε, the app shows "does not exist".
 
 **Loss of consumer surplus.** With Q₀ = 1 at P₀ = 1,
 
 ```latex
 \Delta W = M\int_1^{P_1} x^{-\varepsilon}\,dx = M\,\frac{P_1^{\,1-\varepsilon}-1}{1-\varepsilon} \quad (\varepsilon \ne 1), \qquad \Delta W = M\ln P_1 \quad (\varepsilon = 1)
 ```
+
+> **Proof.** Demand in kroner at P₀ is M, so the demand curve is M·x^(−ε). For ε > 1, consumer surplus is CS(P) = M·∫\_P^∞ x^(−ε) dx = M·P^(1−ε)/(ε − 1), and the loss CS(1) − CS(P₁) is the integral from 1 to P₁. For ε ≤ 1, CS is infinite, but the loss is the same finite integral. The integral gives the formulas. ∎
+
+On [1, P₁], x^(−ε) lies between P₁^(−ε) and 1. Therefore
+
+```latex
+(P_1 - 1)\,P_1^{-\varepsilon} \;\le\; \frac{\Delta W}{M} \;\le\; P_1 - 1
+```
+
+The loss is thus the price increase times a quantity between Q₁ and Q₀. In the example in B.4, P₁ = 1.02 from Theorem B1 gives a loss of 19.608 mill. kr. *Status: Lean (`cs_isoelastic`, `b1_welfare_cs`, `b1_welfare_integral`, `b1_welfare_integral_one`, `b1_welfare_bounds`, and `b1_welfare` with P₁ from Theorem B1).*
 
 ### B.2 Multiproduct logit-Bertrand with outside option
 
@@ -1190,7 +1220,7 @@ With relative tolerance 10⁻¹⁴, about 50–60 halvings per root are needed. 
 ```
 
 - *Compensating cost reduction* (Theorem B3 below): α·Δc\* = ln φ, and as a fraction of the average price Δc\*/p̄ = ln φ·(1 − s̄)/ε.
-- *Control number.* Nocke and Schutz (2025): α·ΔCS ≈ −ΔHHI, with shares of total demand. The approximation is good for small mergers and gets worse for large ones (Section 4.3). It is shown as a check, not as a result.
+- *Control number.* Nocke and Schutz (2025): −α·ΔCS ≈ ΔHHI, with shares of total demand. This is leading order only when all shares are small, the rivals' included. The bounds after Theorem B3 show how far off it can be. The number is shown as a check, not as a result.
 
 **What does this say?** Consumers are as well off as before when the aggregate 𝒜 is the same as before. Then the rivals stay put, and one can compute directly how attractive the merged actor must be. The cost reduction that achieves this has a closed formula; the app does not need to search for it.
 
@@ -1205,6 +1235,32 @@ Assume x\_m\* > 0. In a pure merger this always holds, because S\_m\* = S\_a + S
 > **Proof.** CS = (1/α)·ln 𝒜, x\_g depends only on 𝒜 and T\_g (Section 7.5, Step 2), and the identification in Theorem B2 gives T from S. ∎
 
 *Status: Lean (`logit_compensating`, `xStar_merger`; `compensating` for the common form behind logit and CES). Checked against root finding (`fusjonssimulering.py`, part 3).* No outer root finding is needed; x\_g(𝒜₀) is computed with step 1 of the algorithm.
+
+**How good is the control number?** Let S\_a and S\_b be the parties' shares of total demand before the merger, so ΔHHI = 2·S\_a·S\_b. Let S\* be the share the merged actor would have at the old aggregate 𝒜₀, before the rivals respond. Set Δ = S\_a + S\_b − S\*. Δ is how much the parties' combined share falls when they start setting prices jointly. It is of second order in the shares, like ΔHHI.
+
+**Nocke–Schutz bounds (logit).** In a merger where both product ranges are kept (T\_m = T\_a + T\_b),
+
+```latex
+-\alpha\,\Delta CS \;\ge\; \Delta \;\ge\; \frac{\Delta\mathrm{HHI}}{1 + 2\,(S_a+S_b)}, \qquad (1 - \Delta - \tilde\Phi)\,(-\alpha\,\Delta CS) \;\le\; \Delta
+```
+
+Here Φ̃ = Σ\_g S\_g²/((1 − s\_g¹)² + S\_g), summed over the actors after the merger. S\_g are the shares at 𝒜₀, with S\* for the merged actor, and s\_g¹ are the shares in the new equilibrium. If 1 − Δ − Φ̃ > 0, the loss thus lies between Δ and Δ/(1 − Δ − Φ̃).
+
+> **Proof.** *Δ against ΔHHI.* By Theorem B2, T\_f = 𝒜·ρ(S\_f) with ρ(S) = S·e^(1/(1−S)). At 𝒜₀, T\_m = T\_a + T\_b therefore gives ρ(S\*) = ρ(S\_a) + ρ(S\_b). This can be written S\* = S\_a·e^(−x\_a) + S\_b·e^(−x\_b), with x = 1/(1 − S\*) − 1/(1 − S) ≥ 0. Then Δ = S\_a(1 − e^(−x\_a)) + S\_b(1 − e^(−x\_b)). The inequalities x/(1 + x) ≤ 1 − e^(−x) ≤ x give the lower bound above, and the upper bound Δ ≤ ΔHHI·(2 − S\_a − S\_b)/(2(1 − S\_a − S\_b)(1 − S\_a)(1 − S\_b)).
+>
+> *The loss is at least Δ.* Set 𝒜\* = (1 − Δ)·𝒜₀. It equals 1 plus the sum of x\_g(𝒜₀) over the actors after the merger. As in Step 4 of Section 7.5, x\_g increasing gives 𝒜₁ ≤ 𝒜\*. Hence α·ΔCS = ln(𝒜₁/𝒜₀) ≤ ln(1 − Δ) ≤ −Δ.
+>
+> *The loss is at most Δ/(1 − Δ − Φ̃).* Set r = 𝒜₀/𝒜₁ ≥ 1, so ln r = −α·ΔCS. When the aggregate falls, every actor's share rises. From the first-order condition in Step 2, the increase is at least (S\_g − S\_g²/((1 − s\_g¹)² + S\_g))·ln r. The outside share rises from 1/𝒜₀ to 1/𝒜₁, that is, by at least (1/𝒜₀)·ln r, because ln r ≤ r − 1. At 𝒜₀ the shares after the merger, with the outside share, sum to 1 − Δ. In the new equilibrium they sum to 1. The increases thus sum to Δ, and the sum of the lower bounds is (1 − Δ − Φ̃)·ln r. ∎
+
+*Status: Lean (`delta_lower`, `delta_upper`, `ns_welfare_upper`, `ns_welfare_lower`, and `ns_bounds` for everything together in the equilibria before and after).*
+
+**Leading order.** Expanding the loss in the shares gives
+
+```latex
+-\alpha\,\Delta CS \;=\; \Delta\mathrm{HHI}\cdot\Bigl(1 + \frac{S_a+S_b}{4} + \sum_{g\ne a,b} S_g^2\Bigr) + O(s_{\max}^4)
+```
+
+where s\_max is the largest share. The expansion is analytic and not formalised. It shows that −α·ΔCS ≈ ΔHHI is leading order only when *all* shares are small. The last term is the HHI among the rivals, so a large rival makes the approximation poor even for a small merger. Example: two actors at 5 % each merge, four rivals have 20 % each, and S₀ = 10 %. Then ΔHHI = 0.0050 and the exact loss is 0.0064, so the ratio is 0.78. In CES the proportionality factor in Nocke and Schutz is (σ − 1)/σ, not 1. That variant is not formalised either.
 
 ### B.3 CES-Bertrand with outside option
 
@@ -1251,7 +1307,7 @@ The distribution stage from Section 10: shares 40, 30, 20 and 10 %. Actors 3 and
 | Compensating cost reduction | 5.000 % of P₀ | 6.897 % of average price | 5.640 % of marginal cost |
 | Control number | – | −ΔHHI = −0.032 | – |
 
-The logit column shows why the Nocke–Schutz number is only a check: for a merger of 18 and 9 % of total demand, the exact loss is 0.051 against the approximation's 0.032. Here the approximation understates the loss.
+The logit column shows why the Nocke–Schutz number is only a check: for a merger of 18 and 9 % of total demand, the exact loss is 0.051 against the approximation's 0.032. Here the approximation understates the loss. The bounds in B.2 hold: Δ = 0.0329 ≤ 0.0510 ≤ Δ/(1 − Δ − Φ̃) = 0.0519.
 
 **Coop/ICA.** The script reproduces the tables in chapters 9 and 10 of `caser/Coop-ICA_K-analyse.md`, among them α·ΔCS = −0.056 at the decision with S₀ = 0.10, and a loss of NOK 3.0 billion per year at ε = 2.5. s̄ is computed per S₀ according to the definition in B.2 and is 0.273, 0.251 and 0.195 for S₀ = 2, 10 and 30 %.
 

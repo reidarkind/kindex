@@ -133,7 +133,7 @@ export const nb = {
     apent: [
       ['Åpen kildekode', 'All kode, alle data og hele metoden.'],
       ['Åpne data', 'Offentlige kilder, med kilde, dato og dekningsgrad på hvert tall.'],
-      ['Maskinbevist', '350 satser og hjelpesetninger bevist i Lean 4, uten hull.'],
+      ['Maskinbevist', '409 satser og hjelpesetninger bevist i Lean 4, uten hull.'],
       ['Kontrollerte svar', 'Feiler kontrollen, vises ingen tall.'],
       ['Dine tall blir hos deg', 'Alt regnes i nettleseren. Ingenting sendes noe sted.'],
     ] as [string, string][],

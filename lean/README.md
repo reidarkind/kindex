@@ -1,6 +1,6 @@
 # Lean-formalisering av K-index
 
-Lean 4.36.0 med Mathlib v4.36.0. 350 satser og hjelpesetninger (deklarasjoner med `theorem` eller `lemma`) i 16 filer, ingen `sorry`. Alle hviler bare på `propext`, `Classical.choice` og `Quot.sound`.
+Lean 4.36.0 med Mathlib v4.36.0. 409 satser og hjelpesetninger (deklarasjoner med `theorem` eller `lemma`) i 20 filer, ingen `sorry`. Alle hviler bare på `propext`, `Classical.choice` og `Quot.sound`.
 
 ## Bygge
 
@@ -37,19 +37,17 @@ import Kindex
 | `Kindex/Aggregative.lean` | Del 7.5 steg 1–5 uten forutsetninger: eksistens og entydighet av likevekten, sats 17 med streng ulikhet (også i priser og for CES), marginalformelen i sats 18, sats B2 |
 | `Kindex/CournotClosed.lean` | Cournot med konstant elastisitet: lukket form, entydig likevekt, sorteringsalgoritmen, sats B1 (prisformelen, ingen likevekt når ε(n − 1) ≤ 1, kompenserende kostnad) |
 | `Kindex/CournotBestResponse.lean` | Cournot med konstant elastisitet: Kuhn–Tucker-betingelsene er nøyaktig beste respons (indre løsning og hjørne) |
+| `Kindex/Normalisation.lean` | Sats 20 (c), eksistens: for en sammenhengende ankergraf finnes normeringen hvis og bare hvis hvert kryssforhold rundt en sykel er 1; for et tre finnes den alltid |
+| `Kindex/Remaining.lean` | Kompenserende kostnad for m ≥ 2 parter (Σ s < ε), tapet ΔW i sats B1 med grenser, og at veientropien er høyst K_real (del 7.4) |
+| `Kindex/CesWelfare.lean` | Indirekte nytte i CES (V = Y·H^(1/(σ−1)), via Hölder), sats 17 for CES i velferdsform og i kroner, og veien fra prisnivå til aggregatligningen |
+| `Kindex/NockeSchutz.lean` | Eksakte grenser for Nocke–Schutz-tilnærmingen i logit: −α·ΔCS ≥ Δ ≥ ΔHHI/(1 + 2(S_a + S_b)) og (1 − Δ − Φ̃)(−α·ΔCS) ≤ Δ |
 
 Tabellen over sats → Lean-navn står i `../docs/teori/grunnlagsartikkel.md`, del 11 og tillegg A.
 
 ## Ikke formalisert
 
-**Standardresultater fra litteraturen, ikke maskinbevist:** Nocke–Schutz-tilnærmingen α·ΔCS ≈ −ΔHHI (en tilnærming, ikke en presis påstand).
-
-**Ikke formalisert:**
-
-- CES i del 7.5 regnet fra prisene, og nytteformelen ln V
 - Sinkhorn uten at døde lenker er fjernet først, konvergenshastigheten og Newton-fasen
-- Sats 20 (c): at normeringen finnes (bare entydigheten er bevist)
-- Tapet ΔW i sats B1, og kompenserende kostnadsreduksjon for flere enn to parter
-- At den faktiske veientropien er høyst K_real (del 7.4)
+- Sats 20 (c): retningen «hvis» i eksistensen når ankergrafen ikke er sammenhengende
+- Restleddet O(s_max⁴) i Nocke–Schutz-utviklingen, og CES-varianten med faktoren (σ − 1)/σ
 
 Se også `../docs/01_status.md`.

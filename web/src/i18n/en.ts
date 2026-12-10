@@ -133,7 +133,7 @@ export const en: Ordbok = {
     apent: [
       ['Open source', 'All code, all data and the whole method.'],
       ['Open data', 'Public sources, with source, date and coverage for every number.'],
-      ['Machine-checked', '350 theorems and lemmas proven in Lean 4, with no gaps.'],
+      ['Machine-checked', '409 theorems and lemmas proven in Lean 4, with no gaps.'],
       ['Checked answers', 'If the check fails, no number is shown.'],
       ['Your numbers stay with you', 'Everything is computed in the browser. Nothing is sent anywhere.'],
     ],

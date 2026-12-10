@@ -32,7 +32,7 @@ Kindex is built to be a common factual basis that anyone can verify.
 | --- | --- |
 | **Open source** | All code, all data and the whole method are in this repository. |
 | **Open data** | The catalogue is built by scripts from public sources: the Directorate of Fisheries, Nkom, Statistics Norway, decisions of the Norwegian Competition Authority and industry reports. Every number has a source, a date and a coverage. |
-| **Machine-checked mathematics** | 350 theorems and lemmas are proven in Lean 4 with Mathlib, with no gaps. The calculation engine is tested against the same identities. |
+| **Machine-checked mathematics** | 409 theorems and lemmas are proven in Lean 4 with Mathlib, with no gaps. The calculation engine is tested against the same identities. |
 | **Checked answers** | Every result is checked against a mathematical recognition theorem before it is shown. If the check fails, no number is shown. |
 | **Your numbers stay with you** | Everything is computed in the browser. Companies can enter their own figures without anything being sent anywhere. |
 

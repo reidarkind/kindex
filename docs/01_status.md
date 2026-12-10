@@ -9,7 +9,7 @@
   - tillegg B: fusjonssimulering under Cournot (konstant elastisitet), multiprodukt-logit og CES, med algoritmer og testverdier (`../skript/fusjonssimulering.py`)
   - del 8: EUs nye retningslinjer (vedtatt 7. desember 2026)
   - litteraturlisten kontrollert
-- **Lean-formalisering**: 350 satser og hjelpesetninger (`theorem`- og `lemma`-deklarasjoner) i 16 filer, uten `sorry`, bare standardaksiomer (`propext`, `Classical.choice`, `Quot.sound`). Issue #13 la til suksessiv Cournot over T ledd, K-grensene i del 9.2 for T ledd, sats 20 (c), at kriteriet for døde lenker er uttømmende, at Sinkhorn konvergerer, hele del 7.5 (steg 1–5, streng sats 17, marginalformelen i sats 18), kalibreringen i tillegg B, sats B1–B3, markupformlene for logit og CES, og at førsteordensbetingelsene gir beste respons i logit, CES og Cournot. Tabellen står i grunnlagsartikkelen del 11.
+- **Lean-formalisering**: 409 satser og hjelpesetninger (`theorem`- og `lemma`-deklarasjoner) i 20 filer, uten `sorry`, bare standardaksiomer (`propext`, `Classical.choice`, `Quot.sound`). Issue #13 la til suksessiv Cournot over T ledd, K-grensene i del 9.2 for T ledd, sats 20 (c), at kriteriet for døde lenker er uttømmende, at Sinkhorn konvergerer, hele del 7.5 (steg 1–5, streng sats 17, marginalformelen i sats 18), kalibreringen i tillegg B, sats B1–B3, markupformlene for logit og CES, og at førsteordensbetingelsene gir beste respons i logit, CES og Cournot. Restpostene er nå også maskinbevist: at normeringen i sats 20 (c) finnes for en sammenhengende ankergraf, at veientropien er høyst K_real, kompenserende kostnad for flere enn to parter og tapet ΔW i sats B1, indirekte nytte i CES (ln V = ln Y + ln H/(σ − 1)) og sats 17 i velferdsform, og eksakte grenser for Nocke–Schutz-tilnærmingen i logit. Tabellen står i grunnlagsartikkelen del 11.
 - **Coop/ICA-caset, rettet** (`caser/Coop-ICA_K-analyse.md`): velferdstap og kompenserende kostnadsreduksjon regnet om med eksakt fusjonssimulering (`../skript/coopica_sim.py`). Sentralt anslag 3,0 mrd. kr/år (spenn 1,3–4,4), ned fra om lag 9. s̄ følger tillegg B.2 per S₀, så casen og appen gir samme tall.
 - **Andelsanslag** fra tolv meldinger og vedtak, pluss sektorkilder (`../data/andelsanslag.csv`).
 - **Sjømatcaset**: Fiskeridirektoratets seddeldata for torsk, 2002–2021, med Lerøy/Havfisk-analysen (2016) og α-estimering.
@@ -31,17 +31,9 @@ Det som sto seg fra utkastene, er tatt inn i grunnlagsartikkelen: dekomponeringe
 
 ## Ikke formalisert i Lean
 
-**Standardresultater fra litteraturen, ikke maskinbevist:**
-
-- Nocke–Schutz-tilnærmingen α·ΔCS ≈ −ΔHHI (en tilnærming, ikke en presis påstand)
-
-**Ikke formalisert:**
-
-- CES i del 7.5 regnet fra prisene, og nytteformelen ln V (Lean-satsene starter fra aggregatligningen)
 - At Sinkhorn konvergerer uten at døde lenker er fjernet først (matrisen konvergerer, etter Csiszár 1975), konvergenshastigheten og Newton-fasen
-- Sats 20 (c): at normeringen finnes (krever at hvert kryssforhold rundt en sykel er 1); bare entydigheten er bevist
-- Tapet ΔW i konsumentoverskudd i sats B1, og regnemotorens kompenserende kostnadsreduksjon for flere enn to parter
-- At den faktiske veientropien er høyst K_real når bare strømmene mellom naboledd er kjent (bevist i teksten, del 7.4)
+- Sats 20 (c): retningen «hvis» i eksistensen av normeringen når ankergrafen ikke er sammenhengende
+- Restleddet O(s_max⁴) i utviklingen av Nocke–Schutz-tilnærmingen, og CES-varianten med faktoren (σ − 1)/σ. De eksakte grensene for logit er maskinbevist (grunnlagsartikkelen tillegg B.2)
 
 ## Kontrollert 9. desember 2026
 
