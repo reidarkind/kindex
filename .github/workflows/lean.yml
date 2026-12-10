@@ -26,13 +26,6 @@ jobs:
       - name: Ingen sorry
         run: "! grep -rn --include=*.lean '\\bsorry\\b' Kindex Kindex.lean"
       - name: Bare standardaksiomer
-        run: |
-          {
-            echo 'import Kindex'
-            grep -hoE '^(theorem|lemma) [A-Za-z0-9_.]+' Kindex/*.lean | awk '{print "#print axioms Kindex." $2}'
-          } > Aksiomer.lean
-          lake env lean Aksiomer.lean > aksiomer.txt 2>&1 || { cat aksiomer.txt; exit 1; }
-          cat aksiomer.txt
-          if grep -E "depends on axioms" aksiomer.txt | grep -vE "\[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]"; then
-            echo "Ikke-standard aksiomer funnet"; exit 1
-          fi
+        # Går gjennom alle satser i modulene Kindex.* (uavhengig av navnerom) og krever at de bare
+        # hviler på propext, Classical.choice og Quot.sound.
+        run: lake env lean scripts/Aksiomer.lean
