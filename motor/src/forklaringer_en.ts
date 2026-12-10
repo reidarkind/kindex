@@ -23,7 +23,7 @@ const HHI_C_TEX = '\\mathrm{HHI}^{\\text{cust}}';
 export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   H: {
     navn: 'Stage entropy H_t',
-    beskrivelse: 'The Shannon entropy of the shares at the stage. e^H is the effective number of actors measured by entropy.',
+    beskrivelse: 'The Shannon entropy of the shares at the stage. e^H is the effective number of actors measured by entropy. A higher H means a more even spread and lower concentration.',
     sats: 'Section 3.1',
     forutsetning: SHARES_IN_VOLUME,
     enhet: 'nats',
@@ -37,7 +37,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   },
   HHI: {
     navn: 'HHI at the stage',
-    beskrivelse: 'The Herfindahl–Hirschman index on the 0–1 scale. Multiply by 10,000 for points.',
+    beskrivelse: 'The Herfindahl–Hirschman index on the 0–1 scale. Multiply by 10,000 for points. A higher HHI means higher concentration.',
     sats: 'Section 3.2',
     forutsetning: SHARES_IN_VOLUME,
     enhet: 'share (0–1)',
@@ -52,7 +52,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   h: {
     navn: 'Customer-facing entropy h_t',
     beskrivelse:
-      'The entropy of the choice of supplier at stage t as the customers at stage t+1 face it. K is the sum of h_t. Always show h_t per stage: K alone can hide a bottleneck (section 5.3).',
+      'The entropy of the choice of supplier at stage t as the customers at stage t+1 face it. K is the sum of h_t. A lower h_t means fewer real supplier choices, that is, more concentration. Always show h_t per stage: K alone can hide a bottleneck (section 5.3).',
     sats: 'Theorem 2',
     forutsetning: STRUCTURAL,
     enhet: 'nats',
@@ -66,7 +66,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   },
   e_minus_h: {
     navn: 'e^(−h_t)',
-    beskrivelse: 'The entropy-based concentration customers face. The customer-facing HHI is never lower (Theorems 3 and 7).',
+    beskrivelse: 'The entropy-based concentration customers face. A higher number means more concentration, the opposite of h_t. The customer-facing HHI is never lower (Theorems 3 and 7).',
     sats: 'Theorem 7',
     forutsetning: STRUCTURAL,
     enhet: 'share (0–1)',
@@ -88,14 +88,14 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   },
   K: {
     navn: 'K-index',
-    beskrivelse: 'The Shannon entropy over the paths from raw material to consumer. The sum of h_t over the stages.',
+    beskrivelse: 'The Shannon entropy over the paths from raw material to consumer. The sum of h_t over the stages. A higher K means more real paths and lower concentration.',
     sats: 'Theorems 1 and 2',
     forutsetning: `${STRUCTURAL} The chain is assembled stage by stage as a Markov chain. The chain rule is machine-verified for two stages and follows by induction for more.`,
     enhet: 'nats',
   },
   e_K: {
     navn: 'Effective paths e^K',
-    beskrivelse: 'The effective number of independent paths from raw material to consumer.',
+    beskrivelse: 'The effective number of independent paths from raw material to consumer. Fewer effective paths mean more concentration.',
     sats: 'Section 3',
     forutsetning: STRUCTURAL,
     enhet: 'count',
@@ -117,7 +117,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   sti_hhi: {
     navn: 'Path HHI',
     beskrivelse:
-      'The probability that two random units took the same path. Equal to the product of the stage HHIs under open access, and never above the HHI of any stage. It is not monotone under closure; that is why K is the main measure.',
+      'The probability that two random units took the same path. Equal to the product of the stage HHIs under open access, and never above the HHI of any stage. A higher path HHI means more concentration. The measure is not monotone under closure: it can fall when a link is closed, and then points the wrong way. That is why K is the main measure.',
     sats: 'Theorem 4, section 3.2',
     forutsetning: STRUCTURAL,
     enhet: 'share (0–1)',
@@ -125,7 +125,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   hhi_kunde: {
     navn: 'Seller HHI faced by the customer',
     beskrivelse:
-      'The customer-weighted average of the HHI in each customer’s supplier portfolio. Under Cournot, the average Lerner index at the stage is exactly this divided by ε (Theorem 7).',
+      'The customer-weighted average of the HHI in each customer’s supplier portfolio. Higher means the customers face a more concentrated stage. Under Cournot, the average Lerner index at the stage is exactly this divided by ε (Theorem 7).',
     sats: 'Theorem 7, engine specification item 5',
     forutsetning: `${STRUCTURAL} ${PER_CUSTOMER}`,
     enhet: 'share (0–1)',
@@ -144,7 +144,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   hhi_kjoper: {
     navn: 'Buyer HHI faced by the supplier',
     beskrivelse:
-      'The supplier-weighted average of the HHI in each supplier’s customer portfolio. A measure of buyer power; under Cournot oligopsony the price markdown is this divided by the supply elasticity (section 7.3).',
+      'The supplier-weighted average of the HHI in each supplier’s customer portfolio. A measure of buyer power: higher means more buyer power. Under Cournot oligopsony the price markdown is this divided by the supply elasticity (section 7.3).',
     sats: 'Section 7.3, engine specification item 5',
     forutsetning: STRUCTURAL,
     enhet: 'share (0–1)',
@@ -290,7 +290,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   kjede_cournot_K: {
     navn: 'K bound for the chain, Cournot',
     beskrivelse:
-      'Lower bound on the sum of Lerner indices from K alone. Equality requires all stages to be equally concentrated; otherwise slack (the bottleneck, section 5.3).',
+      'Lower bound on the sum of Lerner indices from K alone. Equality requires all stages to be equally concentrated; otherwise the bound lies below the actual sum (the bottleneck, section 5.3).',
     sats: 'Theorem 8',
     forutsetning: 'Cournot at every stage. With different ε per stage the largest ε is used, which gives a valid but looser bound.',
     enhet: 'Lerner index',
@@ -316,7 +316,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   maks_tilgangstap: {
     navn: 'Largest possible access loss',
     beskrivelse:
-      'An actor with share s can close links with mass at most s. The access loss is then at most (1/α)·ln(1/(1 − s)) at fixed prices. The figure is given in nats; divide by α for NOK per unit.',
+      'An actor with share s can close links with mass at most s. The access loss is then at most (1/α)·ln(1/(1 − s)) at fixed prices. The loss is written here as a positive number. The figure is given in nats; divide by α for NOK per unit.',
     sats: 'Section 6.5, Theorem 10',
     forutsetning: 'Logit over paths (section 7.1), fixed prices.',
     enhet: 'nats (α·NOK)',
@@ -360,7 +360,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   // ---- Changes -----------------------------------------------------------------------
   delta_hhi: {
     navn: 'ΔHHI',
-    beskrivelse: 'The change in the stage HHI. For a horizontal merger of a and b it is 2·s_a·s_b. Mergers are assessed by ΔHHI, never by ΔK/α.',
+    beskrivelse: 'The change in the stage HHI. A positive ΔHHI means more concentration. For a horizontal merger of a and b it is 2·s_a·s_b. Mergers are assessed by ΔHHI, never by ΔK/α.',
     sats: 'Section 6.1, Theorem 6',
     forutsetning: 'The post-merger share is the sum of the parties’ pre-merger shares (given shares).',
     enhet: 'share (0–1)',
@@ -368,7 +368,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   },
   delta_h: {
     navn: 'Δh_t',
-    beskrivelse: 'The change in customer-facing entropy at the stage. Bindings lower h_t without changing any share.',
+    beskrivelse: 'The change in customer-facing entropy at the stage. A negative Δh_t means the customers face a more concentrated stage. Bindings lower h_t without changing any share.',
     sats: 'Theorem 2',
     forutsetning: STRUCTURAL,
     enhet: 'nats',
@@ -376,7 +376,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   },
   delta_I: {
     navn: 'ΔI_t',
-    beskrivelse: 'The change in vertical binding between stages t and t+1.',
+    beskrivelse: 'The change in vertical binding between stages t and t+1. A positive ΔI_t means stronger binding.',
     sats: 'Theorem 1',
     forutsetning: STRUCTURAL,
     enhet: 'nats',
@@ -385,7 +385,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   delta_K: {
     navn: 'ΔK',
     beskrivelse:
-      'The change in K. Closure can never increase K (Theorem 11). ΔK measures rerouting and is not a welfare estimate: NOK figures are never computed as ΔK/α.',
+      'The change in K, after minus before. A negative ΔK means fewer real paths, that is, more concentration. Closure can never increase K (Theorem 11). ΔK measures rerouting and is not a welfare estimate: NOK figures are never computed as ΔK/α.',
     sats: 'Theorems 2 and 11',
     forutsetning: STRUCTURAL,
     enhet: 'nats',
@@ -410,14 +410,14 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   lukkingstap: {
     navn: 'Access loss from closure',
     beskrivelse:
-      'The change in consumer surplus when paths with mass q are closed, at fixed prices. With price responses the loss is at least as large when whole actors are foreclosed. Applies only to closure, never to mergers.',
+      'The change in consumer surplus when paths with mass q are closed, at fixed prices. The number is negative: consumer surplus falls. With price responses the loss is at least as large when whole actors are foreclosed. Applies only to closure, never to mergers.',
     sats: 'Theorem 10 (and 17)',
     forutsetning: 'Logit over paths with price sensitivity α (section 7.1). Fixed prices.',
     enhet: 'nats (α·NOK) or NOK per unit',
   },
   lukking_K_gulv: {
     navn: 'Floor for ΔK under closure from open access',
-    beskrivelse: 'From open access K falls by at least −ln(1 − q).',
+    beskrivelse: 'From open access K falls by at least −ln(1 − q). The number is the size of the fall, written as a positive number.',
     sats: 'Theorem 11',
     forutsetning: 'The starting point is open access.',
     enhet: 'nats',
@@ -426,7 +426,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   // ---- Levels and friction -----------------------------------------------------------
   K_strukturelt: {
     navn: 'K, structural level',
-    beskrivelse: 'K from shares and open/closed links: what the structure allows. Always the largest of the three levels.',
+    beskrivelse: 'K from shares and open/closed links: what the structure allows. K is always highest at this level.',
     sats: 'Section 7.4',
     forutsetning: STRUCTURAL,
     enhet: 'nats',
@@ -534,7 +534,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   fusjon_logit_tap: {
     navn: 'Loss of consumer surplus (logit)',
     beskrivelse:
-      'The change in the log-sum per purchase, α·ΔCS = ln(𝒜_after/𝒜_before), multiplied by the number of purchases and converted to NOK with 1/α.',
+      'The change in the log-sum per purchase, α·ΔCS = ln(𝒜_after/𝒜_before), multiplied by the number of purchases and converted to NOK with 1/α. The loss is shown as a positive number.',
     sats: 'Appendix B.2',
     forutsetning: 'The log-sum as a measure of consumer surplus (Small and Rosen 1981); 1/α = p̄·(1 − s̄)/ε.',
     enhet: 'NOK million/year',
@@ -581,7 +581,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   terskel_entropi: {
     navn: 'Entropy equivalent of an HHI threshold',
     beskrivelse:
-      'If h_t is below ln(10,000/HHI*), the customer-facing HHI is above HHI*. The converse does not hold: the entropy thresholds are milder than the HHI thresholds.',
+      'If h_t is below ln(10,000/HHI*), the customer-facing HHI is above HHI*. The converse does not hold: the entropy thresholds are milder than the HHI thresholds, that is, they flag fewer stages.',
     sats: 'Theorem 12',
     forutsetning: 'Follows from Theorems 3 and 7.',
     enhet: 'nats',

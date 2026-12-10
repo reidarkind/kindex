@@ -30,12 +30,12 @@ Sections 6 and 10 also use a three-stage chain with raw material, distribution a
 
 ## Summary
 
-The K-index measures how many real paths goods have from raw material to consumer. Technically, the K-index is the Shannon entropy over the paths, and e^K is the effective number of independent paths. This paper lays the mathematical foundation for the app Kindex, which computes the K-index for Norwegian value chains.
+The K-index measures how many real paths goods have from raw material to consumer. Technically, the K-index is the Shannon entropy over the paths, and e^K is the effective number of independent paths. A high K means many paths and low concentration. That is the opposite of HHI, where a high number means high concentration. This paper lays the mathematical foundation for the app Kindex, which computes the K-index for Norwegian value chains.
 
-- **One identity carries everything.** K is the sum of one number per stage, h\_t, which measures how many real suppliers the customers on the next stage have. Vertical bindings lower h\_t without changing a single market share.
-- **Markup.** Under Cournot, logit-Bertrand and CES-Bertrand, the average markup on a stage is at least m(e^(−h\_t)), where m is the model's markup function. Across the whole chain, the sum of Lerner indices is at least (T/ε)·e^(−K/T).
-- **HHI.** HHI is always at least e^(−H). A stage that is flagged on entropy is therefore also flagged on HHI. The HHI thresholds translate to entropy via ln(1/HHI).
-- **Two channels.** Mergers are assessed with ΔHHI on the stage and with merger simulation (Appendix B). Closure (foreclosure) is assessed with the fall in h\_t and with the access loss (1/α)·ln(1 − q), which is a lower bound on the loss also when prices adjust, as long as whole actors are shut out (Theorem 17). Vertical integration without closure does not move the K-index, and it lowers markup.
+- **One identity carries everything.** K is the sum of one number per stage, h\_t, which measures how many real suppliers the customers on the next stage have. Vertical bindings lower h\_t, that is, they leave customers with fewer real suppliers, without changing a single market share.
+- **Markup.** Under Cournot, logit-Bertrand and CES-Bertrand, the average markup on a stage is at least m(e^(−h\_t)), where m is the model's markup function. Across the whole chain, the sum of Lerner indices is at least (T/ε)·e^(−K/T). Both bounds rise as h\_t and K fall: fewer real alternatives give a higher markup floor.
+- **HHI.** HHI is always at least e^(−H). A stage that is flagged on entropy (h\_t too low) is therefore also flagged on HHI (HHI too high). The HHI thresholds translate to entropy via ln(1/HHI).
+- **Two channels.** Mergers are assessed with ΔHHI on the stage and with merger simulation (Appendix B). Closure (foreclosure) is assessed with the fall in h\_t and with the access loss (1/α)·ln(1 − q). The number is negative, because it is a change in consumer surplus. The loss is at least that large also when prices adjust, as long as whole actors are shut out (Theorem 17). Vertical integration without closure does not move the K-index, and it lowers markup.
 - **Friction.** From observed volume flows, the access matrix is determined up to row and column scaling. Anchor links that are assumed frictionless pin it down, when they connect the whole graph (Section 7.4).
 - **Incomplete data.** With unknown shares or couplings, the K-index gives an interval. If one observes the two largest grocery actors, HHI lies between 0.275 and 0.349.
 - **Verification.** 45 theorems are machine-proved in Lean 4 with Mathlib. What is not machine-proved is marked.
@@ -54,26 +54,27 @@ The table collects the symbols and concepts the paper uses. The concepts follow 
 | Path, ω | A sequence of actors, one per stage, that a consumed unit may have passed through. | Section 2 |
 | p(ω) | The probability that a randomly consumed unit took path ω. | Section 2 |
 | Link | A possible supply relationship from an actor on one stage to an actor on the next. | Section 2 |
-| Access matrix, A | States for each link whether it is open (1), closed (0) or impeded (between 0 and 1). | Section 2 |
+| Access matrix, A | States for each link whether it is open (1), closed (0) or impeded (between 0 and 1). Lower value = more impeded. | Section 2 |
 | Coupling | The distribution of volume over the links between two adjacent stages. | Section 2 |
 | Structural coupling | The coupling with the largest entropy among all that respect the shares and the access matrix. | Section 2, Appendix A |
 | Closure (foreclosure) | Closing links, for example through exclusive dealing, refusal to supply or ownership binding. | Sections 6, 7 |
-| Entropy, H | A measure of how unpredictable a distribution is. H\_t is the entropy of the shares on stage t. | Section 3 |
+| Entropy, H | A measure of how unpredictable a distribution is. H\_t is the entropy of the shares on stage t. Higher = more evenly spread, that is, less concentrated. | Section 3 |
 | nats | The unit of entropy when it is computed with the natural logarithm (ln). | Section 3 |
-| e^H | The effective number of actors: that many equal-sized actors would give the same entropy. | Section 3 |
-| K | The K-index: the entropy over the paths. e^K is the effective number of independent paths. | Section 3 |
-| h\_t | Customer-facing entropy: the entropy of supplier choice on stage t as the customers on the next stage face it. K = Σ h\_t. | Section 3.1 |
-| I\_t | Vertical binding (mutual information): how much knowing the customer tells you about the supplier. Never negative. | Section 3.1 |
-| HHI | The Herfindahl–Hirschman index, the sum of squared shares. The probability that two random units come from the same actor. | Section 3.2 |
-| Customer-facing HHI | The average of HHI in each customer's supplier portfolio, weighted by the customer's volume. | Section 5.2 |
-| Markup, Lerner index | Markup is price minus marginal cost. The Lerner index is markup as a fraction of price, (P − c)/P. | Section 4 |
+| e^H | The effective number of actors: that many equal-sized actors would give the same entropy. Higher = less concentrated. | Section 3 |
+| K | The K-index: the entropy over the paths. e^K is the effective number of independent paths. Higher = more real paths, that is, a less concentrated chain. | Section 3 |
+| h\_t | Customer-facing entropy: the entropy of supplier choice on stage t as the customers on the next stage face it. K = Σ h\_t. Higher = more real supplier choices for the customers. | Section 3.1 |
+| I\_t | Vertical binding (mutual information): how much knowing the customer tells you about the supplier. Never negative. Higher = stronger binding, that is, fewer real choices. | Section 3.1 |
+| HHI | The Herfindahl–Hirschman index, the sum of squared shares. The probability that two random units come from the same actor. Higher = more concentrated, that is, the opposite direction of H, h\_t and K. | Section 3.2 |
+| Customer-facing HHI | The average of HHI in each customer's supplier portfolio, weighted by the customer's volume. Higher = the customers face a more concentrated stage. | Section 5.2 |
+| Markup, Lerner index | Markup is price minus marginal cost. The Lerner index is markup as a fraction of price, (P − c)/P. Higher = more market power. | Section 4 |
 | m(s) | The markup function: the actor's markup as a function of its own share, given the mode of competition. | Section 4.1 |
-| ε | The price elasticity of demand: by how many per cent quantity falls when price rises by one per cent. | Section 4.1 |
-| α | The price sensitivity in the logit model. 1/α is an amount in NOK. | Sections 4.1, 7 |
-| σ | The elasticity of substitution in the CES model. | Section 4.1 |
+| ε | The price elasticity of demand: by how many per cent quantity falls when price rises by one per cent. Higher = lower markup. | Section 4.1 |
+| α | The price sensitivity in the logit model. 1/α is an amount in NOK. Higher α = lower markup. | Sections 4.1, 7 |
+| σ | The elasticity of substitution in the CES model. Higher = lower markup. | Section 4.1 |
 | Mode of competition | The assumption about conduct on a stage: Cournot, logit-Bertrand, CES-Bertrand or unknown. | Section 4.1 |
-| q | The volume share (probability mass) on the paths that are closed. | Section 7.1 |
-| Λ(s) | The closure potential of an actor with share s: the largest fall in K it can cause on its own towards one adjacent stage. | Section 6.6 |
+| q | The volume share (probability mass) on the paths that are closed. Higher = more of the volume is shut out. | Section 7.1 |
+| Λ(s) | The closure potential of an actor with share s: the largest fall in K it can cause on its own towards one adjacent stage. Higher = larger threat. | Section 6.6 |
+| ΔK | The change in K. In Theorems 11 and 16, ΔK denotes the size of the fall, counted as a positive number. The app shows after minus before, which is negative when K falls. | Sections 6.6, 7.1 |
 | S₀ | The outside share: the share of demand that does not buy from any actor on the stage. | Section 7.5, Appendix B |
 | Identity, bound, model estimate | The three number classes the app uses. | Section 1.1 |
 
@@ -83,13 +84,13 @@ The table collects the symbols and concepts the paper uses. The concepts follow 
 
 Competition authorities measure concentration stage by stage with HHI. That measure does not see what happens *between* the stages. Exclusive dealing, refusal to supply and vertical integration can remove most of the paths from raw material to consumer without a single market share changing.
 
-A small example shows the problem. In the 2 × 2 example, both suppliers can sell to both chains, and there are four paths. If L2 refuses to supply chain X, there are only three paths, and chain X has only one supplier. HHI on each stage is unchanged, because no share has changed. The K-index falls.
+A small example shows the problem. In the 2 × 2 example, both suppliers can sell to both chains, and there are four paths. If L2 refuses to supply chain X, there are only three paths, and chain X has only one supplier. HHI on each stage is unchanged, because no share has changed. The K-index falls, because there are fewer real paths. A fall in K thus means more concentration.
 
 Riso and Zoia (2026) propose concentration measures that take the topology of the network into account. The K-index takes a different route and measures the entropy over the paths: how unpredictable it is which path a randomly consumed product has taken through the value chain. The paper shows four things:
 
 1. K splits exactly into one number per stage, *the stage's entropy as its customers face it*. Their sum is K.
 2. Each such number gives a lower bound on markup on the stage, under any mode of competition in which an actor's markup is increasing and convex in its market share. Cournot, logit-Bertrand and CES-Bertrand are all of this kind.
-3. On a single stage without vertical bindings, the bound coincides with the HHI result in the symmetric case. Vertical bindings sharpen it by the factor e^I, where I is the mutual information between two stages.
+3. On a single stage without vertical bindings, the bound coincides with the HHI result in the symmetric case. Vertical bindings raise it by the factor e^I, where I is the mutual information between two stages. The factor is at least 1, because I is never negative.
 4. When shares or couplings are unknown, the K-index gives an interval instead of a number.
 
 **Relative to earlier drafts.** The August 2026 draft used ΔK/α as a monetary measure in NOK for mergers too. That was wrong. For mergers, the welfare effect is of second order in the shares and follows ΔHHI, not ΔK.
@@ -107,7 +108,7 @@ The paper is the foundation document for the app. The app computes only what is 
 
 **Three levels of analysis.** Each chain can be computed at three levels (Section 7.4):
 
-- *Structural level*: shares and open/closed links. What the structure permits. Always the largest.
+- *Structural level*: shares and open/closed links. What the structure permits. K is always highest at this level.
 - *Friction level*: shares and an access matrix with impeded links, estimated from observed flows. What the impediments permit.
 - *Realised level*: actual volume flows. What happens.
 
@@ -127,7 +128,7 @@ A model estimate is never shown without the mode of competition and the paramete
 
 Before the answer is shown, the app checks it against the recognition theorem (A2, A9): correct row and column sums and product form. If the check fails, the app shows no number, only that the answer is not verified. The same applies to the friction coupling (Theorem 19) and to the equilibria in the merger simulation, which are checked against the first-order conditions.
 
-**Intervals with incomplete data.** If shares or couplings are missing, the app shows intervals (Section 9), and all derived numbers inherit them. The lower HHI bound gives the conservative markup bound.
+**Intervals with incomplete data.** If shares or couplings are missing, the app shows intervals (Section 9), and all derived numbers inherit them. The lower HHI bound gives the conservative markup bound, that is, the lowest floor.
 
 **Parameters as ranges.** Elasticities (ε, α, σ) and the outside share S₀ are rarely known. The app takes them as ranges, with a central choice, and shows the result for the whole range. What does not depend on the parameters (structural numbers, ΔHHI, h\_t) is shown separately.
 
@@ -172,7 +173,7 @@ Maximum-entropy couplings in product form are also the basis of the transport mo
 
 *This section defines the K-index and shows that it splits into one number per stage. It also explains how the K-index relates to HHI, which the authorities use today.*
 
-**Entropy in words.** Entropy measures how hard it is to guess the outcome. If one actor sells everything, there is nothing to guess, and the entropy is 0. If n actors have equal shares, the entropy is ln n. The more numerous and even the actors, the higher the entropy.
+**Entropy in words.** Entropy measures how hard it is to guess the outcome. If one actor sells everything, there is nothing to guess, and the entropy is 0. If n actors have equal shares, the entropy is ln n. The more numerous and even the actors, the higher the entropy. High entropy thus means low concentration.
 
 The formula for a stage with shares s\_i is H = −Σ s\_i ln s\_i. With the natural logarithm, entropy is measured in *nats*.
 
@@ -186,7 +187,7 @@ The formula for a stage with shares s\_i is H = −Σ s\_i ln s\_i. With the nat
 K = -\sum_{\omega} p(\omega)\,\ln p(\omega)
 ```
 
-In the 2 × 2 example with open access, K = 1.366 and e^K = 3.92: almost four equally important paths. If L2 refuses to supply chain X, only three paths remain, with probabilities 0.5, 0.1 and 0.4. Then K = 0.943 and e^K = 2.57.
+In the 2 × 2 example with open access, K = 1.366 and e^K = 3.92: almost four equally important paths. If L2 refuses to supply chain X, only three paths remain, with probabilities 0.5, 0.1 and 0.4. Then K = 0.943 and e^K = 2.57. K has fallen, and the chain has become more concentrated.
 
 ### 3.1 Two decompositions
 
@@ -206,7 +207,7 @@ K = \sum_{t=1}^{T} H_t \;-\; \sum_{t=1}^{T-1} I_t , \qquad I_t \ge 0
 
 *Example.* In the 2 × 2 example, H₁ = 0.673 and H₂ = 0.693. With open access, I₁ = 0 and K = 1.366. If L2 refuses to supply X, I₁ = 0.423 and K = 1.366 − 0.423 = 0.943. The shares, and hence H₁ and H₂, are the same.
 
-**What does this say?** The next theorem packs the two terms of Theorem 1 into one number per stage, h\_t. That number answers the question: how much choice do the customers on the next stage have when they buy from this stage? It is this number the app shows per stage.
+**What does this say?** The next theorem packs the two terms of Theorem 1 into one number per stage, h\_t. That number answers the question: how much choice do the customers on the next stage have when they buy from this stage? A high h\_t means much choice. A low h\_t means the customers face a concentrated stage. It is this number the app shows per stage.
 
 **Theorem 2 (customer-facing stage entropy).** Define h\_t as the entropy of supplier choice on stage t as the customers on stage t+1 face it, and h\_T as the entropy on the last stage as consumers face it. Then
 
@@ -216,13 +217,13 @@ h_t = H(i_t \mid i_{t+1}) = H_t - I_t , \qquad K = \sum_{t=1}^{T} h_t
 
 *Status: Lean (`chain_rule`, two stages, also with zeros).* This is the paper's central identity. K is not just one number for the chain, but a sum of one number per stage. Each of them measures how many real supplier alternatives the customers on the next stage have.
 
-*Example.* If L2 refuses to supply X, chain X has only L1 to buy from (entropy 0). Chain Y buys 20 % from L1 and 80 % from L2 (entropy 0.500). The average is h₁ = 0.250, against 0.673 with open access. The last stage has h₂ = H₂ = 0.693, and K = 0.250 + 0.693 = 0.943.
+*Example.* If L2 refuses to supply X, chain X has only L1 to buy from (entropy 0). Chain Y buys 20 % from L1 and 80 % from L2 (entropy 0.500). The average is h₁ = 0.250, against 0.673 with open access. The customers thus face e^0.250 = 1.28 effective suppliers, against 1.96 before. The last stage has h₂ = H₂ = 0.693, and K = 0.250 + 0.693 = 0.943.
 
 ### 3.2 Relation to HHI
 
 *The authorities use HHI. This section shows that the K-index and HHI belong to the same family, and that a stage that looks concentrated measured with entropy also does so measured with HHI.*
 
-**HHI in words.** HHI is the sum of squared shares. It is the probability that two randomly chosen units come from the same actor. 1/HHI is also an effective number of actors. The grocery stage has HHI = 0.333, that is 3.01 effective actors, against 3.24 measured with entropy.
+**HHI in words.** HHI is the sum of squared shares. It is the probability that two randomly chosen units come from the same actor. A high HHI therefore means high concentration: HHI is 1 under monopoly and 1/n with n equal-sized actors. 1/HHI is also an effective number of actors. The grocery stage has HHI = 0.333, that is 3.01 effective actors, against 3.24 measured with entropy.
 
 Entropy has been used as a concentration measure since Theil (1967) and Hart (1971). HHI and Shannon entropy are two members of the same family. HHI is e^(−H₂), where H₂ is the Rényi entropy of order 2. Shannon is order 1 (Rényi 1961; Hannah and Kay 1977). The order says how much weight the large actors get: the higher the order, the more weight.
 
@@ -236,16 +237,16 @@ It follows that e^H is never smaller than 1/HHI, the numbers-equivalent of HHI (
 
 **Theorem 4 (open access).** If all links are open, K is the sum of the stages' entropies, and the probability that two random units took the same path is the product of the stages' HHIs. *Status: Lean (`entropy_prod`, `path_hhi_mul`).*
 
-*Example.* In the 2 × 2 example with open access, K = 0.673 + 0.693 = 1.366. The stages' HHIs are 0.52 and 0.50, so the probability of the same path is 0.26.
+*Example.* In the 2 × 2 example with open access, K = 0.673 + 0.693 = 1.366. The stages' HHIs are 0.52 and 0.50, so the probability of the same path is 0.26. That corresponds to 1/0.26 = 3.85 effective paths measured with HHI, against e^K = 3.92 measured with entropy.
 
 **Why Shannon and not order 2 over paths.** The sum of p(ω)² over paths ("path HHI") looks like the natural generalisation. It nevertheless has two shortcomings:
 
 - *It has no decomposition as in Theorems 1 and 2.* The grouping property behind the chain rule, together with symmetry and continuity, determines Shannon entropy up to a constant (Faddeev 1956). Only Shannon entropy thus splits neatly into stages.
-- *It is not monotone under closure.* If the link between two small actors (shares of 21 % on each stage) is closed, both are forced to trade with the large one. Path HHI then falls from 0.442 to 0.420, and K falls from 1.036 to 0.977. Both fall, but the two measures point in opposite directions: a higher HHI means *more* concentration, while a higher K means *less*. A fall in path HHI therefore says the chain became less concentrated, while a fall in K says it became more concentrated. Converted to an effective number of paths, 1/HHI goes *up* from 2.26 to 2.38, while e^K goes *down* from 2.82 to 2.66. Path HHI thus says the chain gained effective paths, even though a path was closed. K gives the right direction, and K is monotone under closure without exception (Section 7).
+- *It is not monotone under closure.* If the link between two small actors (shares of about 21 % on each stage: 21.2 and 21.4 %) is closed, both are forced to trade with the large one. Path HHI then falls from 0.442 to 0.420, and K falls from 1.036 to 0.977. Both fall, but the two measures point in opposite directions: a higher HHI means *more* concentration, while a higher K means *less*. A fall in path HHI therefore says the chain became less concentrated, while a fall in K says it became more concentrated. Converted to an effective number of paths, 1/HHI goes *up* from 2.26 to 2.38, while e^K goes *down* from 2.82 to 2.66. Path HHI thus says the chain gained effective paths, even though a path was closed. K gives the right direction, and K is monotone under closure without exception (Section 7).
 
 Shannon is therefore the backbone, and HHI enters through Theorem 3 and the markup bounds.
 
-Path HHI is nevertheless bounded above by each stage's HHI. *Status: Lean (`path_sq_le_marginal_sq`).*
+Path HHI is nevertheless never higher than the HHI of any single stage. Measured with HHI, the chain is thus never more concentrated than its least concentrated stage. *Status: Lean (`path_sq_le_marginal_sq`).*
 
 ## 4. Markup on a single stage
 
@@ -289,15 +290,15 @@ M = \sum_i s_i\, m(s_i) \;\ge\; m(\mathrm{HHI}) \;\ge\; m\!\left(e^{-H}\right)
 
 *Status: Lean (`markup_ge_of_convex`, `markup_ge_entropy_bound`).* The first inequality is Jensen's inequality: for a convex function, the average of the function values is at least the function of the average. The second follows from Theorem 3 and from m being increasing. Both are equalities when the shares are equal.
 
-**What does this say?** If two actors merge, and the shares otherwise stay put, average markup rises and entropy falls.
+**What does this say?** If two actors merge, and the shares otherwise stay put, average markup rises and entropy falls. Both say that the stage has become more concentrated.
 
 **Theorem 6 (merger).** If m is increasing, combining two shares raises the share-weighted markup at given shares, and it lowers entropy. *Status: Lean (`merger_raises_markup`, `merger_lowers_entropy`).*
 
 ### 4.3 What the theorems do not say
 
-- **They are bounds, not equalities.** For the dominant actor with a fringe, the logit average is 2.86/α, the HHI bound 2.11/α and the entropy bound 1.41/α. The more skewed the shares, the looser the entropy bound.
+- **They are bounds, not equalities.** For the dominant actor with a fringe, the logit average is 2.86/α, the HHI bound 2.11/α and the entropy bound 1.41/α. The more skewed the shares, the further below actual markup the entropy bound lies.
 - **Conduct determines the level.** Homogeneous Bertrand (m = 0) and full collusion (m = 1/ε regardless of share) are limiting cases where the theorems hold, but where concentration does not matter. The app must therefore state which conduct the numbers assume. Conduct can rarely be read off shares alone (Bresnahan 1989).
-- **Shares are endogenous.** After a merger, the parties raise prices and lose share. Theorem 6 applies at given shares. For the equilibrium effect, Nocke and Schutz (2025) show that the market-power effect of a merger in logit and CES, that is, the welfare effect without merger-specific synergies, is approximated by the naive HHI change. Simulation with this paper's model confirms it: the ratio is 0.99 for two actors at 1 % each and 0.85 for two at 10 % each. For larger mergers, the equilibrium should be simulated (Appendix B).
+- **Shares are endogenous.** After a merger, the parties raise prices and lose share. Theorem 6 applies at given shares. For the equilibrium effect, Nocke and Schutz (2025) show that the market-power effect of a merger in logit and CES, that is, the welfare effect without merger-specific synergies, is approximated by the naive HHI change. Simulation with this paper's model confirms it: the ratio of the approximation to the exact loss is 0.99 for two actors at 1 % each and 0.85 for two at 10 % each. The approximation thus understates the loss, and more so the larger the merger. For larger mergers, the equilibrium should be simulated (Appendix B).
 
 ## 5. Markup through the chain
 
@@ -315,7 +316,7 @@ Q = \frac{a-c}{b}\;\prod_{t=1}^{T}\frac{n_t}{n_t+1}
 
 *Status: Lean for two stages (`successive_cournot`); more stages follow by repetition.* Each stage scales the quantity down by n/(n+1). An integrated chain with n actors has only one such factor (`integrated_cournot`), and two stages always give strictly lower quantity than one (`double_marginalization`).
 
-*Example.* Two stages with 3 and 4 actors give the factor 3/4 · 4/5 = 0.60. One integrated chain with 4 actors gives 4/5 = 0.80.
+*Example.* Two stages with 3 and 4 actors give the factor 3/4 · 4/5 = 0.60. One integrated chain with 4 actors gives 4/5 = 0.80. A lower factor means lower quantity and a higher price.
 
 With constant demand elasticity ε, the price ratio becomes a product, and its logarithm a sum over the stages:
 
@@ -331,7 +332,7 @@ With constant demand elasticity ε, the price ratio becomes a product, and its l
 
 **Customer-facing HHI.** Each customer has its own HHI, computed from how much it buys from each supplier. Customer-facing HHI is the average of these, weighted by the customers' volume.
 
-**What does this say?** Under Cournot, the average Lerner index on a stage equals customer-facing HHI divided by the elasticity. It is at least e^(−h\_t)/ε. The important part is the last term in the formula: e^(−h\_t) = e^(−H\_t)·e^(I\_t). Bindings do not change the shares (H\_t), but they raise I\_t, and then the bound is multiplied by e^(I\_t).
+**What does this say?** Under Cournot, the average Lerner index on a stage equals customer-facing HHI divided by the elasticity. It is at least e^(−h\_t)/ε. The important part is the last term in the formula: e^(−h\_t) = e^(−H\_t)·e^(I\_t). Bindings do not change the shares (H\_t), but they raise I\_t, and then the bound is multiplied by e^(I\_t). Stronger bindings thus give a higher markup floor.
 
 *Example.* In the 2 × 2 example with open access, both chains face the same portfolio (60/40), so customer-facing HHI is 0.52. If L2 refuses to supply X, X has HHI 1 and Y HHI 0.68, and customer-facing HHI is 0.84. With ε = 2, the average Lerner index on the supplier stage rises from 0.26 to 0.42. The entropy bound rises from e^(−0.673)/2 = 0.255 to e^(−0.250)/2 = 0.389, a factor of e^(0.423) = 1.53.
 
@@ -363,7 +364,7 @@ For a general markup function m\_t that is increasing and convex, the bound is m
 
 **What does this say?** Two chains can have the same K, but one of them can have a stage with almost only one actor. That stage takes a high margin, and the K bound in Theorem 8 does not see it. The table shows this with ε = 2:
 
-| Actors per stage | K | Σ HHI\_t/ε | K bound |
+| Actors per stage | K (nats) | Σ HHI\_t/ε (exact sum of Lerner) | K bound (floor from Theorem 8) |
 | --- | --- | --- | --- |
 | (3, 4) | 2.485 | 0.292 | 0.289 |
 | (2, 6) | 2.485 | 0.333 | 0.289 |
@@ -371,7 +372,7 @@ For a general markup function m\_t that is increasing and convex, the bound is m
 | (4, 4, 4) | 4.159 | 0.375 | 0.375 |
 | (2, 8, 4) | 4.159 | 0.438 | 0.375 |
 
-The bound in Theorem 8 is loose when the stages differ. The same K can hide a bottleneck. The app should therefore always show h\_t per stage, and use K as the aggregate. The stage bound in Theorem 7 is the sharp one; the chain bound in Theorem 8 is the floor beneath it.
+The bound in Theorem 8 is loose when the stages differ: it then lies well below the exact sum. The same K can hide a bottleneck. The app should therefore always show h\_t per stage, and use K as the aggregate. The stage bound in Theorem 7 is the sharp one; the chain bound in Theorem 8 is the floor beneath it.
 
 ## 6. Mergers, integration and exclusivity
 
@@ -383,9 +384,9 @@ The examples use the three-stage chain in Section 10: raw material (50/30/20 %),
 
 *A horizontal merger is a combination of two actors on the same stage.*
 
-If two actors with shares a and b merge, the stage's HHI rises by 2ab (`merger_hhi`), markup rises and entropy falls (Theorem 6). If distributors 3 and 4 (20 % and 10 %) merge, HHI rises by 0.040, that is 400 points, and h₂ falls by 0.191 nats.
+If two actors with shares a and b merge, the stage's HHI rises by 2ab (`merger_hhi`), markup rises and entropy falls (Theorem 6). If distributors 3 and 4 (20 % and 10 %) merge, HHI rises by 0.040, that is 400 points, and h₂ falls by 0.191 nats. Both say that the stage becomes more concentrated: the effective number of distributors goes from 3.33 to 2.94 measured with 1/HHI, and from 3.60 to 2.97 measured with e^h.
 
-**Why ΔHHI and not ΔK.** The two measures respond differently to small mergers. The fall in entropy is of first order in the shares: it is proportional to the shares. The HHI increase and the welfare effect are of second order: they are proportional to the product of the shares. For two actors at 1 % each, ΔH is therefore 76 times the exact welfare effect.
+**Why ΔHHI and not ΔK.** The two measures respond differently to small mergers. The fall in entropy is of first order in the shares: it is proportional to the shares. The HHI increase and the welfare effect are of second order: they are proportional to the product of the shares. For two actors at 1 % each, the fall in entropy is therefore 76 times the exact welfare loss, both measured in nats.
 
 **Horizontal mergers are therefore assessed with ΔHHI on the stage, not with ΔK.** Monetary amounts and price effects are computed with merger simulation (Appendix B).
 
@@ -401,7 +402,7 @@ When only one actor integrates, the net effect is ambiguous (Salinger 1988). Tha
 
 ### 6.3 Exclusive dealing and refusal to supply
 
-Bindings put zeros in the access matrix. The shares stay put, so stage-wise HHI sees nothing. The K-index sees them through I₁ and h₁.
+Bindings put zeros in the access matrix. The shares stay put, so stage-wise HHI sees nothing. The K-index sees them through I₁ and h₁. In the table, I₁, e^(−h₁) and customer HHI rise as the bindings tighten, while h₁, K and e^K fall. All six say the same thing: more concentration.
 
 | Scenario | I₁ | h₁ | e^(−h₁) | Customer HHI, stage 1 | K | e^K |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -411,8 +412,8 @@ Bindings put zeros in the access matrix. The shares stay put, so stage-wise HHI 
 
 **How to read the table.**
 
-- *Scenario A.* The chain loses a third of its effective paths (from 29.7 to 19.4). Customer-facing concentration on the raw-material stage goes from 0.38 to 0.63.
-- *Scenario B.* Distributors 3 and 4 face only two suppliers (HHI 0.52 against 0.38 before). Their input cost is pushed up. That is "raising rivals' costs" (Ordover, Saloner and Salop 1990) expressed in the K-index.
+- *Scenario A.* The chain loses a third of its effective paths (from 29.7 to 19.4). Customer-facing HHI on the raw-material stage rises from 0.38 to 0.63.
+- *Scenario B.* Distributors 3 and 4 face only two suppliers (their customer-facing HHI rises from 0.38 to 0.52). Their input cost is pushed up. That is "raising rivals' costs" (Ordover, Saloner and Salop 1990) expressed in the K-index.
 
 Foreclosure theory is surveyed in Hart and Tirole (1990) and Rey and Tirole (2007).
 
@@ -428,7 +429,7 @@ Take scenario A as an acquisition in which raw-material actor 1 acquires distrib
 | Rivals' customer-facing HHI (distributors 2–4) | 0.380 | 0.389 |
 | Volume on links that are closed | 20 % | 0 |
 
-The margin on the stage *falls*, because 40 % of the volume now flows internally without margin, and the rivals barely face higher concentration. At the same time, raw-material actors 2 and 3 lose access to 40 % of the market. The access loss is (1/α)·ln(1 − 0.20) at fixed prices (Section 7).
+The margin on the stage *falls*, because 40 % of the volume now flows internally without margin, and the rivals barely face higher concentration. At the same time, raw-material actors 2 and 3 lose access to 40 % of the market. The access loss is (1/α)·ln(1 − 0.20) = −0.223/α at fixed prices (Section 7). The minus sign shows that consumer surplus falls.
 
 The K-index thus does not decide the case on its own. It shows the two sides of the scale with numbers from the same data. The trade-off itself belongs in case tools such as vGUPPI (Moresi and Salop 2013) and bargaining-based simulation (Sheu and Taragin 2021).
 
@@ -448,11 +449,11 @@ An example: a hundred bakeries at 1 % each supply four grocery chains (43.5/29.2
 | Buyer HHI faced by the bakeries | 0.333 | 0.333 |
 | Sum of Lerner, Cournot per stage, ε = 2 | 0.172 | 0.294 |
 
-**What K adds.** Under open access, ΔK equals the fall in entropy on the stage, here 1.96 nats. K thus says nothing new about the merger itself.
+**What K adds.** Under open access, K falls by exactly as much as the entropy on the stage, here 1.96 nats. K thus says nothing new about the merger itself.
 
 What K and h\_t capture better than ΔHHI is *gradual* consolidation. If one actor buys 49 bakeries one after another, each purchase raises HHI by between 2 and 98 points. No single step crosses a threshold of 100, but the total is 2,450. The app should therefore show level and development over time, not just the latest change.
 
-**Countervailing power.** Every link has two sides (Section 7.3). Before the merger, power lies with the chains: buyer HHI 0.333 against seller HHI 0.010. Afterwards, the link is close to balanced. The app shows both numbers, so that one can see whether a merger creates new power or evens out an imbalance (Galbraith 1952).
+**Countervailing power.** Every link has two sides (Section 7.3). Before the merger, power lies with the chains: buyer HHI 0.333 against seller HHI 0.010. A higher HHI on one side means more power on that side. Afterwards, the link is close to balanced. The app shows both numbers, so that one can see whether a merger creates new power or evens out an imbalance (Galbraith 1952).
 
 Whether the evening out benefits consumers is not decided by the K-index. The answer depends on the model:
 
@@ -464,7 +465,7 @@ Whether the evening out benefits consumers is not decided by the K-index. The an
 
 **The threat of closure.** Concentration also increases the ability to shut others out. Two simple measures follow from the model:
 
-- **Largest possible access loss.** An actor with share s can at most close links with mass s. The access loss is then at most (1/α)·ln(1/(1 − s)), by Theorem 10. For a bakery with 1 %, it is 0.010/α. For the merged one, it is 0.693/α.
+- **Largest possible access loss.** An actor with share s can at most close links with mass s. The access loss is then at most (1/α)·ln(1/(1 − s)), by Theorem 10. Here the loss is written as a positive number. For a bakery with 1 %, it is 0.010/α. For the merged one, it is 0.693/α.
 - **Indispensability.** Supplier i and customer j are mutually locked in when s\_i + c\_j > 1, where c\_j is the customer's share of its stage. Then the other suppliers cannot cover the customer's volume, and the other customers cannot absorb the supplier's. The merged bakery and the largest chain have 0.50 + 0.435 = 0.935, just below the threshold.
 
 *Status: the first measure follows from Theorem 10; indispensability is a pure volume condition at given shares. Both are proposals for what the app can show, not calibrated thresholds.* A threat is not an action. The measures say where a closure would do the most damage, and thus where the access matrix should be monitored.
@@ -480,7 +481,7 @@ Whether the evening out benefits consumers is not decided by the K-index. The an
 | Buyer HHI for the bound bakeries | 0.333 | 1.000 |
 | Seller HHI faced by the other chains | 0.010 | 0.018 |
 
-No share has changed, and half of the paths are gone. The harm is not where a seller-power analysis looks: the other chains still have 56 bakeries to choose from. It lies on the *buyer side*. The bound bakeries have one customer, and the buyer power the bakeries face has doubled.
+No share has changed, and half of the paths are gone. The harm is not where a seller-power analysis looks: the other chains still have 56 bakeries to choose from. It lies on the *buyer side*. The bound bakeries have one customer, and the buyer HHI the bakeries face has doubled, from 0.333 to 0.690.
 
 **Why the demand is credible.** The dependence is asymmetric from the outset. For a bakery with 1 %, the largest chain is 43.5 % of the market. For the chain, the bakery is 1 % of supply. It is this asymmetry that makes the demand credible. Many small suppliers may also accept exclusivity individually even though they lose from it collectively.
 
@@ -494,7 +495,7 @@ The app should therefore show the dependence on each link in both directions, s\
 
 **Binary entropy.** Λ(s) is the entropy of a yes/no question where "yes" has probability s: "did the unit pass through this actor?". It is 0 when s = 0 or s = 1, and largest, ln 2 = 0.693, when s = 50 %.
 
-**What does this say?** An actor that closes its own links can at worst split the chain in two: its own silo and the rest. It cannot do more than that on its own towards one adjacent stage. The fall in K is then at most Λ(s).
+**What does this say?** An actor that closes its own links can at worst split the chain in two: its own silo and the rest. It cannot do more than that on its own towards one adjacent stage. The fall in K is then at most Λ(s). In the theorem, ΔK denotes the size of the fall, counted as a positive number.
 
 *Example.* In the 2 × 2 example, L2 (40 %) closes the link to X. K falls by 0.423. The closure potential is Λ(0.4) = 0.673, so L2 has used 63 % of its potential.
 
@@ -510,7 +511,7 @@ with equality exactly when counterparties with combined share s are bound entire
 
 *Status: Lean. closure\_potential covers couplings where the other actors have a common distribution over counterparties, and closure\_potential\_maxent covers any coupling with maximum entropy (Appendix A). Checked numerically on 1,560 random cases.*
 
-| Actor | Share | Closure potential Λ | Largest share of paths that can be removed, one adjacent stage |
+| Actor | Share | Closure potential Λ (nats; largest possible fall in K) | Largest share of paths that can be removed, one adjacent stage |
 | --- | --- | --- | --- |
 | One small bakery | 1 % | 0.056 | 5 % |
 | Bunnpris | 3.3 % | 0.145 | 13 % |
@@ -551,9 +552,9 @@ CS = \frac{1}{\alpha}\ln\sum_{\omega} e^{\alpha\delta_\omega} \;=\; \mathbb{E}_p
 
 *Status: Lean (`logsum_decomposition`). The log-sum formula for consumer surplus is Small and Rosen (1981).* Entropy is here a component of welfare, not an indicator of it. The same structure holds in CES with α replaced by σ − 1.
 
-**What does this say?** If paths that carried a share q of purchases are closed, and prices do not change, buyers lose (1/α)·ln(1 − q) per purchase. The loss is zero when q = 0 and grows quickly as q approaches 1.
+**What does this say?** If paths that carried a share q of purchases are closed, and prices do not change, consumer surplus changes by (1/α)·ln(1 − q) per purchase. The number is negative: buyers lose (1/α)·ln(1/(1 − q)). The loss is zero when q = 0 and grows quickly as q approaches 1.
 
-*Example.* In the 2 × 2 example with open access, the link from L2 to X carries q = 0.4 · 0.5 = 0.20 of the volume. If it is closed, the loss at fixed prices is (1/α)·ln 0.8 = −0.223/α per purchase.
+*Example.* In the 2 × 2 example with open access, the link from L2 to X carries q = 0.4 · 0.5 = 0.20 of the volume. If it is closed, the change at fixed prices is (1/α)·ln 0.8 = −0.223/α per purchase, that is, a loss of 0.223/α.
 
 **Theorem 10 (closure).** If paths carrying probability mass q are closed, the change at fixed prices is
 
@@ -565,7 +566,7 @@ CS = \frac{1}{\alpha}\ln\sum_{\omega} e^{\alpha\delta_\omega} \;=\; \mathbb{E}_p
 
 When prices adjust, the answer depends on what is closed. If whole actors are shut out, the loss is at least as large (Theorem 17). If only part of an actor's product range is closed, it can be smaller (Theorem 18).
 
-**What does this say?** When a whole actor disappears, buyers lose not only the paths that actor had. The remaining actors also face less competition and raise their prices. The loss is therefore at least as large as at fixed prices. The fixed-price number is a lower bound on the loss.
+**What does this say?** When a whole actor disappears, buyers lose not only the paths that actor had. The remaining actors also face less competition and raise their prices. The loss is therefore at least as large as at fixed prices. The fixed-price number is a lower bound on the loss. In the theorem this reads ΔCS ≤ (1/α)·ln(1 − q). Both sides are negative, so the inequality says that ΔCS lies at least as far below zero.
 
 **Theorem 17 (closure with price response).** Assume Bertrand competition with logit demand, an outside option and constant marginal costs. Each actor can own several products (paths). If the entire product range of one or more actors is removed, and they had choice mass q before the change, the change in consumer surplus in the new equilibrium is
 
@@ -587,7 +588,7 @@ with strict inequality when at least one actor remains. The same holds for CES-B
 
 where S\_g are the shares of total demand. At fixed prices the rate is −S\_f. The factor (1 − D\_f)/(1 − Φ) is above 1 for small actors, where the rivals' price increase dominates, and can be well below 1 for large ones, where the actor's own remaining products are priced down.
 
-*Example.* With S₀ = 0.10 and four actors with shares of total of 5, 30, 25 and 30 %, the rate for the smallest is −0.068 against −0.050 at fixed prices. With 60, 10, 10 and 10 %, the rate for the largest is −0.256 against −0.600.
+*Example.* With S₀ = 0.10 and four actors with shares of total of 5, 30, 25 and 30 %, the rate for the smallest is −0.068 against −0.050 at fixed prices. With 60, 10, 10 and 10 %, the rate for the largest is −0.256 against −0.600. The rates are negative, and a number further from zero means a larger loss. Closure by the small actor thus costs more than the fixed-price number says, and closure by the large actor less.
 
 *Status: proved in the text (Section 7.5); the marginal formula is checked numerically (`fusjonssimulering.py`, part 3).* With partial closure there is therefore no one-sided bound. The app then computes the loss exactly with the merger simulation in Appendix B (remove τ of the type, solve the equilibrium again), and labels the number as a model estimate.
 
@@ -597,7 +598,7 @@ where S\_g are the shares of total demand. At fixed prices the rate is −S\_f. 
 
 **Theorem 11 (structural monotonicity).** Closing links can never increase K, because the maximum is taken over a smaller set. And from open access, the fall in K is at least −ln(1 − q). *Status: first part proved in the text; the inequality is Lean (`kl_ge_neg_log_mass`).*
 
-**Consequence for monetary amounts.** Closure losses are computed with ln(1 − q), never with ΔK/α. In the scenario with full refusal to supply from earlier drafts, ΔK = 0.693 while the fixed-price loss is 0.288. ΔK is an upper measure of rerouting, not a welfare estimate. Theorem 17 makes (1/α)·ln(1 − q) a bound when whole actors are shut out. It does not make ΔK/α a bound.
+**Consequence for monetary amounts.** Closure losses are computed with ln(1 − q), never with ΔK/α. In the scenario with full refusal to supply from earlier drafts, K falls by 0.693, while the fixed-price loss is −ln(1 − q) = 0.288. Both are written here as positive numbers. ΔK is an upper measure of rerouting, not a welfare estimate. Theorem 17 makes (1/α)·ln(1 − q) a bound when whole actors are shut out. It does not make ΔK/α a bound.
 
 ### 7.2 Two interpretations of the shock
 
@@ -646,7 +647,7 @@ among couplings with the shares as row and column sums and zero where A is zero.
 
 *Status: proved in the text. A2 is the binary special case, and it is Lean (`product_form_max_entropy`).*
 
-Theorem 19 makes the friction level as verifiable as the structural one: the app runs Sinkhorn with A instead of B, and accepts the answer only when it has product form and correct sums. Part (b) gives the interpretation: −ln A\_ij/α is the wedge cost on the link in NOK per unit, relative to the anchors below.
+Theorem 19 makes the friction level as verifiable as the structural one: the app runs Sinkhorn with A instead of B, and accepts the answer only when it has product form and correct sums. Part (b) gives the interpretation: −ln A\_ij/α is the wedge cost on the link in NOK per unit, relative to the anchors below. The lower A\_ij, the higher the wedge cost.
 
 **Inputs for estimation.**
 
@@ -694,7 +695,7 @@ A spanning tree in the anchor graph is a set of anchors that connects all the ac
 
 The cross-ratio for sellers 1 and 3 against buyers 1 and 3 is 6.000 in both P and Â. The link (1,3) has Â > 1 and triggers a warning in step 6.
 
-**Realised K.** The realised level is computed directly from the flows. For each pair of adjacent stages, h\_t = H(i\_t | i\_(t+1)) is computed from P^(t), and h\_T is the entropy of the last stage's shares. Then K\_real = Σ h\_t. In the example, h₁ = 0.927 and I₁ = 0.102 nats, against h₁ = 1.030 when all links are frictionless.
+**Realised K.** The realised level is computed directly from the flows. For each pair of adjacent stages, h\_t = H(i\_t | i\_(t+1)) is computed from P^(t), and h\_T is the entropy of the last stage's shares. Then K\_real = Σ h\_t. In the example, h₁ = 0.927 and I₁ = 0.102 nats, against h₁ = 1.030 when all links are frictionless. Friction thus lowers h₁: the customers face 2.53 effective suppliers instead of 2.80.
 
 If only the flows between adjacent stages are known, K\_real is the entropy of the Markov chain they define. The actual path distribution can have more binding across several stages. The actual entropy is then at most K\_real, because H(i\_1, …, i\_T) = H(i\_T) + Σ H(i\_t | i\_(t+1), …, i\_T) ≤ H(i\_T) + Σ H(i\_t | i\_(t+1)). *Status: proved in the text (conditioning reduces entropy).* If the shares on stage t + 1 from P^(t) and P^(t+1) do not agree, each h\_t is computed from its own matrix, and the discrepancy is shown.
 
@@ -759,7 +760,7 @@ Note that h\_f here is the actor's attractiveness in the CES model, not the cust
 
 *This section translates the authorities' HHI thresholds into entropy, so that the app can flag stages on the same scale the authorities use. It also shows what a flag guarantees, and what it does not.*
 
-HHI is stated here on the 0–10,000 scale (shares in per cent, squared and summed). A level threshold on HHI corresponds to 10,000/HHI effective actors and the entropy threshold ln(10,000/HHI). The thresholds are applied to h\_t, that is, to the stage as its customers face it.
+HHI is stated here on the 0–10,000 scale (shares in per cent, squared and summed). A level threshold on HHI corresponds to 10,000/HHI effective actors and the entropy threshold ln(10,000/HHI). The thresholds are applied to h\_t, that is, to the stage as its customers face it. The direction flips in the translation: a stage is above an HHI threshold when h\_t is *below* the corresponding entropy threshold.
 
 The regimes are of two types:
 
@@ -777,7 +778,7 @@ The regimes are of two types:
 
 Sources and dates: `04_terskler.md` in the handover folder. The level thresholds translate to entropy with ln(10,000/HHI):
 
-| HHI | Effective actors | Threshold for h\_t (nats) |
+| HHI (flag when above) | Effective actors | Threshold for h\_t in nats (flag when below) |
 | --- | --- | --- |
 | 1,000 | 10.0 | 2.303 |
 | 1,500 | 6.7 | 1.897 |
@@ -801,20 +802,20 @@ The app uses the EU thresholds as default, labelled "EU practice referred to by 
 
 **What does this say?** If h\_t lies below the entropy threshold, customer-facing HHI is above the HHI threshold. A flag on entropy is thus also a flag on HHI. The converse does not hold.
 
-*Example.* The threshold for HHI 1,800 (h\* = 0.18) is h\_t = ln(1/0.18) = 1.715. The raw-material stage in Section 6.3 has h₁ = 1.030 with open access, far below. Then customer-facing HHI is above 0.18; it is 0.380.
+*Example.* The threshold for HHI 1,800 (h\* = 0.18) is h\_t = ln(1/0.18) = 1.715. Note that h\* is an HHI threshold on the 0–1 scale, not an entropy. The raw-material stage in Section 6.3 has h₁ = 1.030 with open access, far below. Then customer-facing HHI is above 0.18; it is 0.380.
 
 **Theorem 12 (safe flagging).** If h\_t is below ln(1/h\*), customer-facing HHI on the stage is above h\*. *Status: follows from Theorems 3 and 7, both Lean.*
 
-The converse does not hold. A stage can have HHI above the threshold and entropy that looks healthy, typically a dominant actor with a large fringe. The entropy thresholds are thus *milder* than the HHI thresholds in level, not stricter as earlier drafts claimed. The app therefore shows both: h\_t for the chain context, customer-facing HHI for the level assessment.
+The converse does not hold. A stage can have HHI above the threshold and entropy that looks healthy, typically a dominant actor with a large fringe. The entropy thresholds are thus *milder* than the HHI thresholds in level: they flag fewer stages. They are not stricter, as earlier drafts claimed. The app therefore shows both: h\_t for the chain context, customer-facing HHI for the level assessment.
 
-**What does this say?** If K is low enough, at least one stage must be below the stage threshold. If K is high, one stage can still be a bottleneck.
+**What does this say?** If K is low enough, at least one stage must have h\_t below the stage threshold, that is, be too concentrated. If K is high, one stage can still be a bottleneck.
 
 **Theorem 13 (chain threshold).** If K is below T·ln(1/h\*), at least one stage has h\_t below ln(1/h\*). *Status: proved in the text (the average cannot lie below all the stages).* For three stages and h\* = 0.18, the threshold is K = 5.15. A K above the threshold does not clear the chain, because of the bottleneck in Section 5.3.
 
 ### 8.2 Change rules
 
 - **Horizontal mergers:** use ΔHHI on the stage directly, with the regime's own thresholds (for example an increase above 100 to a level above 1,800 in US 2023, or outside the EU safe harbours). Look at the same time at the level of h\_t and the development of K, which captures gradual consolidation where each individual acquisition is small (Section 6.5).
-- **Vertical bindings:** use the change in customer-facing HHI on the same point scale. Expressed in entropy, 100 points corresponds to an increase in I\_t of about 0.054 nats at level 1,800 and 0.039 at level 2,500.
+- **Vertical bindings:** use the change in customer-facing HHI on the same point scale. Expressed in entropy, 100 points corresponds to an increase in I\_t of about 0.054 nats at level 1,800 and 0.039 at level 2,500. h\_t falls by the same amount.
 - **Vertical flag:** I\_t above ln 2 means that the bindings have halved the customers' effective number of suppliers.
 
 The change rules for vertical bindings are a proposal. They are not calibrated against cases.
@@ -827,9 +828,9 @@ Let the null hypothesis be that a transaction does not change the competitive pi
 
 | Use | Type I risk | Type II risk | What a flag means |
 | --- | --- | --- | --- |
-| Level on a stage (h\_t against threshold) | low | real | concentration is above the threshold, also measured with HHI |
+| Level on a stage (h\_t below threshold) | low | real | concentration is above the threshold, also measured with HHI |
 | Horizontal merger (ΔHHI) | as in current practice | as in current practice | the same test the authorities use |
-| Vertical closure (fall in h\_t) | depends on the gain | low for access loss | access and customer-facing concentration are weakened; the net effect is open |
+| Vertical closure (fall in h\_t) | depends on the gain | low for access loss | access is weakened and customer-facing concentration has risen; the net effect is open |
 | Vertical integration without closure | none | real | the K-index does not flag |
 
 **Level.** The entropy bound is a floor for markup, so a flag is rarely a false alarm. Power is lower: a dominant actor with a large fringe can pass on entropy and still have high markup. Customer-facing HHI is therefore shown alongside.
@@ -897,13 +898,13 @@ When the shares are known, but not who trades with whom, the mutual information 
 
 ### 9.3 Sensitivity
 
-The app shows the interval as a function of coverage. The markup bounds in Sections 4 and 5 inherit the interval: the lower HHI bound gives the conservative markup bound. If the coverage itself is uncertain, the interval is computed for a range of c.
+The app shows the interval as a function of coverage. The markup bounds in Sections 4 and 5 inherit the interval: the lower HHI bound gives the conservative markup bound, that is, the lowest floor. If the coverage itself is uncertain, the interval is computed for a range of c.
 
 ## 10. Worked example
 
 *This section collects the numbers for the three-stage chain in one place. It shows that the bounds hold in order, and that bindings move K without moving HHI.*
 
-The chain has three stages: raw material (50/30/20 %), distribution (40/30/20/10 %) and retail (40/35/25 %). The elasticity is 2 on all stages. The sum of Lerner indices is computed under Cournot per customer.
+The chain has three stages: raw material (50/30/20 %), distribution (40/30/20/10 %) and retail (40/35/25 %). The elasticity is 2 on all stages. The sum of Lerner indices is computed under Cournot per customer. In the table, lower h and K mean more concentration, while higher numbers in the last three columns mean more market power.
 
 | Scenario | h₁ | h₂ | h₃ | K | e^K | Σ Lerner, exact | Entropy bound (Theorem 7) | K bound (Theorem 8) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1066,7 +1067,7 @@ Costs are held fixed. Entry and coordinated conduct are outside the model. The a
 - It is calibrated with one parameter, ε, which the app already uses, without an extra saturation point as linear demand requires.
 - The equilibrium has a closed form.
 
-The form is convex, and convex demand gives higher pass-through of cost increases than linear demand. The price effect is therefore larger than with linear demand at the same initial ε. In the example in B.4, linear demand gives a price increase of 1.250 % against 2.000 %. That is part of the model choice, and the reason ε is shown as a range.
+The form is convex, and convex demand gives higher pass-through of cost increases than linear demand. The price effect is therefore larger than with linear demand at the same initial ε. In the example in B.4, linear demand gives a price increase of 1.250 %, against 2.000 % with constant elasticity. That is part of the model choice, and the reason ε is shown as a range.
 
 **Calibration.** *Calibration* means choosing the unknown costs so that the observed shares become an equilibrium. Set P₀ = 1 and Q₀ = 1. The first-order condition (P − c\_i)/P = s\_i/ε gives c\_i = 1 − s\_i/ε. This requires s\_i < ε for all i.
 
@@ -1140,7 +1141,7 @@ With relative tolerance 10⁻¹⁴, about 50–60 halvings per root are needed. 
 **Outputs.**
 
 - *Price change.* For rivals, α·Δp\_f = m\_f,etter − m\_f,før. For the merged products, α·Δp = m\_m,etter − m\_a,før and m\_m,etter − m\_b,før. As a fraction of the average price: Δp/p̄ = α·Δp·(1 − s̄)/ε.
-- *Consumer surplus.* α·ΔCS = ln(𝒜\_etter/𝒜\_før) per purchase. The number of purchases is M/(p̄·(1 − S₀)), so the loss in NOK is
+- *Consumer surplus.* α·ΔCS = ln(𝒜\_etter/𝒜\_før) per purchase. The number is negative when consumers lose. The number of purchases is M/(p̄·(1 − S₀)), so the loss in NOK is
 
 ```latex
 \Delta W = \frac{M}{1-S_0}\cdot\frac{1-\bar s}{\varepsilon}\cdot\bigl|\ln(\mathcal{A}_{\text{etter}}/\mathcal{A}_{\text{før}})\bigr|
@@ -1196,7 +1197,7 @@ The distribution stage from Section 10: shares 40, 30, 20 and 10 %. Actors 3 and
 | Output | Cournot, ε = 2 | Logit, S₀ = 0.10, ε = 2 | CES, S₀ = 0.10, σ = 3 |
 | --- | --- | --- | --- |
 | Auxiliary quantities | c = (0.800, 0.850, 0.900, 0.950) | s̄ = 0.270; 𝒜₀ = 10.000; 𝒜₁ = 9.503 | H₀ = 10.000; H₁ = 9.693 |
-| Welfare per purchase | – | α·ΔCS = −0.051 | (σ − 1)·Δ ln V = −0.031 |
+| Welfare per purchase (negative = loss) | – | α·ΔCS = −0.051 | (σ − 1)·Δ ln V = −0.031 |
 | Price change actor 1 | 2.000 % (common price) | 0.884 % | 0.524 % |
 | Price change actor 2 | 2.000 % | 0.639 % | 0.367 % |
 | Price change, actor 3's products | 2.000 % | 3.883 % | 3.688 % |
@@ -1208,7 +1209,7 @@ The distribution stage from Section 10: shares 40, 30, 20 and 10 %. Actors 3 and
 | Compensating cost reduction | 5.000 % of P₀ | 6.897 % of average price | 5.640 % of marginal cost |
 | Control number | – | −ΔHHI = −0.032 | – |
 
-The logit column shows why the Nocke–Schutz number is only a check: for a merger of 18 and 9 % of total demand, the exact loss is 0.051 against the approximation's 0.032.
+The logit column shows why the Nocke–Schutz number is only a check: for a merger of 18 and 9 % of total demand, the exact loss is 0.051 against the approximation's 0.032. Here the approximation understates the loss.
 
 **Coop/ICA.** The script reproduces the tables in chapters 9 and 10 of `caser/Coop-ICA_K-analyse.md`, among them α·ΔCS = −0.056 at the decision with S₀ = 0.10, and a loss of NOK 3.0 billion per year at ε = 2.5. s̄ is computed per S₀ according to the definition in B.2 and is 0.273, 0.251 and 0.195 for S₀ = 2, 10 and 30 %.
 

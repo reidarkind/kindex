@@ -424,7 +424,7 @@ export const nb = {
     kortVeier: (n: string, omLag: boolean) =>
       `Kjeden tilsvarer ${omLag ? 'om lag ' : ''}${n} like store veier fra første ledd til kunden (effektive veier, e^K). Færre veier betyr mer konsentrasjon.`,
     kortFlaskehals: (ledd: string, n: string, omLag: boolean) =>
-      `Trangest er leddet «${ledd}»: der møter kunden det som tilsvarer ${omLag ? 'om lag ' : ''}${n} like store leverandører.`,
+      `Trangest er leddet «${ledd}»: der møter kunden det som tilsvarer ${omLag ? 'om lag ' : ''}${n} like store leverandører. Færre leverandører betyr mer konsentrasjon.`,
     kortKlikk: 'Klikk på et tall med prikket understrekning for å se formelen, forutsetningene og hva slags tall det er.',
     varsler: (n: number) => `${n} ${n === 1 ? 'varsel' : 'varsler'} fra regnemotoren`,
     nokkeltall: 'Nøkkeltall',
@@ -440,7 +440,7 @@ export const nb = {
     nivFrik: 'Friksjon: hva hemmingene tillater',
     nivReal: 'Realisert: hva som skjer',
     kunneIkke: 'Kunne ikke regnes (se varsler).',
-    nivaerMerknad: 'Strukturelt nivå er alltid størst. Mellom friksjon og realisert er det ingen fast ordning.',
+    nivaerMerknad: 'K er alltid høyest på strukturelt nivå. Mellom friksjon og realisert er det ingen fast ordning.',
     mal: {
       H: 'Entropi H_t (nats)',
       eH: 'Effektive aktører e^H',

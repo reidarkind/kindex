@@ -69,7 +69,7 @@ const KUNDEVIS =
 const NB = {
   H: {
     navn: 'Leddets entropi H_t',
-    beskrivelse: 'Shannon-entropien i andelene på leddet. e^H er det effektive antallet aktører målt med entropi.',
+    beskrivelse: 'Shannon-entropien i andelene på leddet. e^H er det effektive antallet aktører målt med entropi. Høyere H betyr jevnere fordeling og lavere konsentrasjon.',
     formel: 'H_t = −Σ_i s_i ln s_i',
     latex: 'H_t = -\\sum_i s_i \\ln s_i',
     sats: 'Del 3.1',
@@ -93,7 +93,7 @@ const NB = {
   },
   HHI: {
     navn: 'HHI på leddet',
-    beskrivelse: 'Herfindahl–Hirschman-indeksen på skalaen 0–1. Multipliser med 10 000 for punkter.',
+    beskrivelse: 'Herfindahl–Hirschman-indeksen på skalaen 0–1. Multipliser med 10 000 for punkter. Høyere HHI betyr høyere konsentrasjon.',
     formel: 'HHI_t = Σ_i s_i²',
     latex: '\\mathrm{HHI}_t = \\sum_i s_i^2',
     sats: 'Del 3.2',
@@ -118,7 +118,7 @@ const NB = {
   h: {
     navn: 'Kundemøtt entropi h_t',
     beskrivelse:
-      'Entropien i leverandørvalget på ledd t slik kundene på ledd t+1 møter det. K er summen av h_t. Vis alltid h_t per ledd: K alene kan skjule en flaskehals (del 5.3).',
+      'Entropien i leverandørvalget på ledd t slik kundene på ledd t+1 møter det. K er summen av h_t. Lavere h_t betyr færre reelle leverandørvalg, altså mer konsentrasjon. Vis alltid h_t per ledd: K alene kan skjule en flaskehals (del 5.3).',
     formel: 'h_t = H(i_t | i_{t+1}) = H_t − I_t',
     latex: 'h_t = H(i_t \\mid i_{t+1}) = H_t - I_t',
     sats: 'Sats 2',
@@ -142,7 +142,7 @@ const NB = {
   },
   e_minus_h: {
     navn: 'e^(−h_t)',
-    beskrivelse: 'Den entropibaserte konsentrasjonen kundene møter. Kundemøtt HHI er aldri lavere (sats 3 og 7).',
+    beskrivelse: 'Den entropibaserte konsentrasjonen kundene møter. Høyere tall betyr mer konsentrasjon, motsatt av h_t. Kundemøtt HHI er aldri lavere (sats 3 og 7).',
     formel: 'e^(−h_t)',
     latex: 'e^{-h_t}',
     sats: 'Sats 7',
@@ -179,7 +179,7 @@ const NB = {
   },
   K: {
     navn: 'K-index',
-    beskrivelse: 'Shannon-entropien over veiene fra råvare til forbruker. Summen av h_t over leddene.',
+    beskrivelse: 'Shannon-entropien over veiene fra råvare til forbruker. Summen av h_t over leddene. Høyere K betyr flere reelle veier og lavere konsentrasjon.',
     formel: 'K = −Σ_ω p(ω) ln p(ω) = Σ_t h_t = Σ_t H_t − Σ_t I_t',
     latex: 'K = \\sum_{t=1}^{T} h_t = \\sum_t H_t - \\sum_t I_t',
     sats: 'Sats 1 og 2',
@@ -191,7 +191,7 @@ const NB = {
   },
   e_K: {
     navn: 'Effektive veier e^K',
-    beskrivelse: 'Det effektive antallet uavhengige veier fra råvare til forbruker.',
+    beskrivelse: 'Det effektive antallet uavhengige veier fra råvare til forbruker. Færre effektive veier betyr mer konsentrasjon.',
     formel: 'e^K',
     latex: 'e^{K}',
     sats: 'Del 3',
@@ -228,7 +228,7 @@ const NB = {
   sti_hhi: {
     navn: 'Sti-HHI',
     beskrivelse:
-      'Sannsynligheten for at to tilfeldige enheter gikk samme vei. Lik produktet av leddenes HHI ved åpen tilgang, og aldri over et ledds HHI. Er ikke monoton under lukking; derfor er K bærebjelken.',
+      'Sannsynligheten for at to tilfeldige enheter gikk samme vei. Lik produktet av leddenes HHI ved åpen tilgang, og aldri over et ledds HHI. Høyere sti-HHI betyr mer konsentrasjon. Målet er ikke monotont under lukking: det kan falle når en lenke stenges, og peker da feil vei. Derfor er K bærebjelken.',
     formel: 'Σ_ω p(ω)²',
     latex: '\\sum_\\omega p(\\omega)^2',
     sats: 'Sats 4, del 3.2',
@@ -241,7 +241,7 @@ const NB = {
   hhi_kunde: {
     navn: 'Selger-HHI kunden møter',
     beskrivelse:
-      'Det kundevektede snittet av HHI i hver kundes leverandørportefølje. Under Cournot er snittets Lerner-indeks på leddet nøyaktig denne delt på ε (sats 7).',
+      'Det kundevektede snittet av HHI i hver kundes leverandørportefølje. Høyere betyr at kundene møter et mer konsentrert ledd. Under Cournot er snittets Lerner-indeks på leddet nøyaktig denne delt på ε (sats 7).',
     formel: 'HHI^kunde_t = Σ_j c_j · Σ_i (P_ij / c_j)²',
     latex: '\\mathrm{HHI}^{\\text{kunde}}_t = \\sum_j c_j \\sum_i \\left(\\frac{P_{ij}}{c_j}\\right)^2',
     sats: 'Sats 7, regnemotoren pkt. 5',
@@ -266,7 +266,7 @@ const NB = {
   hhi_kjoper: {
     navn: 'Kjøper-HHI leverandøren møter',
     beskrivelse:
-      'Det leverandørvektede snittet av HHI i hver leverandørs kundeportefølje. Mål for kjøpermakt; under Cournot-oligopsoni er prisnedslaget denne delt på tilbudselastisiteten (del 7.3).',
+      'Det leverandørvektede snittet av HHI i hver leverandørs kundeportefølje. Mål for kjøpermakt: høyere betyr mer kjøpermakt. Under Cournot-oligopsoni er prisnedslaget denne delt på tilbudselastisiteten (del 7.3).',
     formel: 'HHI^kjøper_t = Σ_i r_i · Σ_j (P_ij / r_i)²',
     latex: '\\mathrm{HHI}^{\\text{kjøper}}_t = \\sum_i r_i \\sum_j \\left(\\frac{P_{ij}}{r_i}\\right)^2',
     sats: 'Del 7.3, regnemotoren pkt. 5',
@@ -481,7 +481,7 @@ const NB = {
   kjede_cournot_K: {
     navn: 'K-grensen for kjeden, Cournot',
     beskrivelse:
-      'Nedre grense for summen av Lerner-indekser fra K alene. Likhet krever at alle ledd er like konsentrerte; ellers løs (flaskehalsen, del 5.3).',
+      'Nedre grense for summen av Lerner-indekser fra K alene. Likhet krever at alle ledd er like konsentrerte; ellers ligger grensen under den faktiske summen (flaskehalsen, del 5.3).',
     formel: 'Σ_t L̄_t ≥ (T/ε) · e^(−K/T)',
     latex: '\\sum_t \\bar L_t \\ge \\frac{T}{\\varepsilon}\\, e^{-K/T}',
     sats: 'Sats 8',
@@ -522,7 +522,7 @@ const NB = {
   maks_tilgangstap: {
     navn: 'Største mulige tilgangstap',
     beskrivelse:
-      'En aktør med andel s kan høyst stenge lenker med masse s. Tilgangstapet er da høyst (1/α)·ln(1/(1 − s)) til faste priser. Tallet er gitt i nats; del på α for kroner per enhet.',
+      'En aktør med andel s kan høyst stenge lenker med masse s. Tilgangstapet er da høyst (1/α)·ln(1/(1 − s)) til faste priser. Tapet er her skrevet som et positivt tall. Tallet er gitt i nats; del på α for kroner per enhet.',
     formel: 'α·|ΔCS| ≤ −ln(1 − s)',
     latex: '\\alpha\\,|\\Delta CS| \\le -\\ln(1-s)',
     sats: 'Del 6.5, sats 10',
@@ -590,7 +590,7 @@ const NB = {
   delta_hhi: {
     navn: 'ΔHHI',
     beskrivelse:
-      'Endringen i leddets HHI. For en horisontal fusjon av a og b er den 2·s_a·s_b. Fusjoner vurderes med ΔHHI, aldri med ΔK/α.',
+      'Endringen i leddets HHI. Positiv ΔHHI betyr mer konsentrasjon. For en horisontal fusjon av a og b er den 2·s_a·s_b. Fusjoner vurderes med ΔHHI, aldri med ΔK/α.',
     formel: 'ΔHHI = HHI_etter − HHI_før (= 2·s_a·s_b ved fusjon)',
     latex: '\\Delta\\mathrm{HHI} = 2\\,s_a s_b',
     sats: 'Del 6.1, sats 6',
@@ -602,7 +602,7 @@ const NB = {
   },
   delta_h: {
     navn: 'Δh_t',
-    beskrivelse: 'Endringen i kundemøtt entropi på leddet. Bindinger senker h_t uten å endre en andel.',
+    beskrivelse: 'Endringen i kundemøtt entropi på leddet. Negativ Δh_t betyr at kundene møter et mer konsentrert ledd. Bindinger senker h_t uten å endre en andel.',
     formel: 'Δh_t = h_t,etter − h_t,før',
     latex: '\\Delta h_t',
     sats: 'Sats 2',
@@ -614,7 +614,7 @@ const NB = {
   },
   delta_I: {
     navn: 'ΔI_t',
-    beskrivelse: 'Endringen i vertikal binding mellom ledd t og t+1.',
+    beskrivelse: 'Endringen i vertikal binding mellom ledd t og t+1. Positiv ΔI_t betyr sterkere binding.',
     formel: 'ΔI_t = I_t,etter − I_t,før',
     latex: '\\Delta I_t',
     sats: 'Sats 1',
@@ -627,7 +627,7 @@ const NB = {
   delta_K: {
     navn: 'ΔK',
     beskrivelse:
-      'Endringen i K. Lukking kan aldri øke K (sats 11). ΔK er et mål på omruting, ikke et velferdsanslag: kronetall regnes aldri som ΔK/α.',
+      'Endringen i K, etter minus før. Negativ ΔK betyr færre reelle veier, altså mer konsentrasjon. Lukking kan aldri øke K (sats 11). ΔK er et mål på omruting, ikke et velferdsanslag: kronetall regnes aldri som ΔK/α.',
     formel: 'ΔK = Σ_t Δh_t',
     latex: '\\Delta K = \\sum_t \\Delta h_t',
     sats: 'Sats 2, 11',
@@ -664,7 +664,7 @@ const NB = {
   lukkingstap: {
     navn: 'Tilgangstap ved lukking',
     beskrivelse:
-      'Endringen i konsumentoverskudd når veier med masse q stenges, til faste priser. Med prisrespons er tapet minst så stort når hele aktører stenges ute. Gjelder bare lukking, aldri fusjoner.',
+      'Endringen i konsumentoverskudd når veier med masse q stenges, til faste priser. Tallet er negativt: konsumentoverskuddet faller. Med prisrespons er tapet minst så stort når hele aktører stenges ute. Gjelder bare lukking, aldri fusjoner.',
     formel: 'ΔCS = (1/α)·ln(1 − q)',
     latex: '\\Delta CS = \\frac{1}{\\alpha}\\ln(1-q)',
     sats: 'Sats 10 (og 17)',
@@ -676,7 +676,7 @@ const NB = {
   },
   lukking_K_gulv: {
     navn: 'Gulv for ΔK ved lukking fra åpen tilgang',
-    beskrivelse: 'Fra åpen tilgang faller K minst med −ln(1 − q).',
+    beskrivelse: 'Fra åpen tilgang faller K minst med −ln(1 − q). Tallet er størrelsen på fallet, skrevet som et positivt tall.',
     formel: '−ΔK ≥ −ln(1 − q)',
     latex: '-\\Delta K \\ge -\\ln(1-q)',
     sats: 'Sats 11',
@@ -690,7 +690,7 @@ const NB = {
   // ---- Nivåer og friksjon -------------------------------------------------------------------
   K_strukturelt: {
     navn: 'K, strukturelt nivå',
-    beskrivelse: 'K fra andeler og åpne/stengte lenker: hva strukturen tillater. Alltid størst av de tre nivåene.',
+    beskrivelse: 'K fra andeler og åpne/stengte lenker: hva strukturen tillater. K er alltid høyest på dette nivået.',
     formel: 'K med A ∈ {0, 1}',
     latex: 'K^{\\text{struktur}}',
     sats: 'Del 7.4',
@@ -844,7 +844,7 @@ const NB = {
   },
   fusjon_logit_tap: {
     navn: 'Tap i konsumentoverskudd (logit)',
-    beskrivelse: 'Endringen i log-summen per kjøp, α·ΔCS = ln(𝒜_etter/𝒜_før), ganget med antall kjøp og omregnet til kroner med 1/α.',
+    beskrivelse: 'Endringen i log-summen per kjøp, α·ΔCS = ln(𝒜_etter/𝒜_før), ganget med antall kjøp og omregnet til kroner med 1/α. Tapet vises som et positivt tall.',
     formel: 'ΔW = M/(1 − S₀) · (1 − s̄)/ε · |ln(𝒜_etter/𝒜_før)|',
     latex: '\\Delta W = \\frac{M}{1-S_0}\\cdot\\frac{1-\\bar s}{\\varepsilon}\\cdot\\left|\\ln\\frac{\\mathcal{A}_{\\text{etter}}}{\\mathcal{A}_{\\text{før}}}\\right|',
     sats: 'Tillegg B.2',
@@ -908,7 +908,7 @@ const NB = {
   terskel_entropi: {
     navn: 'Entropi-ekvivalent til en HHI-terskel',
     beskrivelse:
-      'Er h_t under ln(10 000/HHI*), er kundemøtt HHI over HHI*. Det motsatte gjelder ikke: entropitersklene er mildere enn HHI-tersklene.',
+      'Er h_t under ln(10 000/HHI*), er kundemøtt HHI over HHI*. Det motsatte gjelder ikke: entropitersklene er mildere enn HHI-tersklene, altså flagger de færre ledd.',
     formel: 'h* = ln(10 000 / HHI*) = ln(1/HHI*) på skala 0–1',
     latex: 'h^* = \\ln(1/\\mathrm{HHI}^*)',
     sats: 'Sats 12',
@@ -1072,7 +1072,7 @@ export function forklaring(id: string, sprak?: Sprak): Forklaring {
 /** Type I- og type II-risiko per bruk av indeksen (grunnlagsartikkelen del 8.3). */
 export const RISIKO_PER_BRUK = [
   {
-    bruk: 'Nivå på et ledd (h_t mot terskel)',
+    bruk: 'Nivå på et ledd (h_t under terskel)',
     typeI: 'lav',
     typeII: 'reell',
     betydning: 'Konsentrasjonen er over terskelen, også målt med HHI.',
@@ -1087,7 +1087,7 @@ export const RISIKO_PER_BRUK = [
     bruk: 'Vertikal lukking (fall i h_t)',
     typeI: 'avhenger av gevinsten',
     typeII: 'lav for tilgangstap',
-    betydning: 'Tilgang og kundemøtt konsentrasjon er svekket; nettoeffekten er åpen.',
+    betydning: 'Tilgangen er svekket og kundemøtt konsentrasjon har økt; nettoeffekten er åpen.',
   },
   {
     bruk: 'Vertikal integrasjon uten lukking',
@@ -1108,7 +1108,7 @@ export interface Risikorad {
 /** Risikotabellen på engelsk (samme rekkefølge som RISIKO_PER_BRUK). */
 export const RISIKO_PER_BRUK_EN: readonly Risikorad[] = [
   {
-    bruk: 'Level at a stage (h_t against threshold)',
+    bruk: 'Level at a stage (h_t below threshold)',
     typeI: 'low',
     typeII: 'real',
     betydning: 'Concentration is above the threshold, also when measured by HHI.',
@@ -1123,7 +1123,7 @@ export const RISIKO_PER_BRUK_EN: readonly Risikorad[] = [
     bruk: 'Vertical closure (fall in h_t)',
     typeI: 'depends on the efficiency gain',
     typeII: 'low for the access loss',
-    betydning: 'Access and customer-facing concentration have weakened; the net effect is open.',
+    betydning: 'Access has weakened and customer-facing concentration has risen; the net effect is open.',
   },
   {
     bruk: 'Vertical integration without foreclosure',

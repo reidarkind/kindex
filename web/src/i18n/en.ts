@@ -424,7 +424,7 @@ export const en: Ordbok = {
     kortVeier: (n, omLag) =>
       `The chain is equivalent to ${omLag ? 'about ' : ''}${n} equally sized paths from the first stage to the customer (effective paths, e^K). Fewer paths mean more concentration.`,
     kortFlaskehals: (ledd, n, omLag) =>
-      `The tightest stage is “${ledd}”: there the customer faces the equivalent of ${omLag ? 'about ' : ''}${n} equally sized suppliers.`,
+      `The tightest stage is “${ledd}”: there the customer faces the equivalent of ${omLag ? 'about ' : ''}${n} equally sized suppliers. Fewer suppliers mean more concentration.`,
     kortKlikk: 'Click a number with a dotted underline to see its formula, its assumptions and what kind of number it is.',
     varsler: (n) => `${n} ${n === 1 ? 'warning' : 'warnings'} from the calculation engine`,
     nokkeltall: 'Key figures',
@@ -440,7 +440,7 @@ export const en: Ordbok = {
     nivFrik: 'Friction: what the impediments allow',
     nivReal: 'Realised: what happens',
     kunneIkke: 'Could not be computed (see warnings).',
-    nivaerMerknad: 'The structural level is always the largest. There is no fixed order between friction and realised.',
+    nivaerMerknad: 'K is always highest at the structural level. There is no fixed order between friction and realised.',
     mal: {
       H: 'Entropy H_t (nats)',
       eH: 'Effective firms e^H',
