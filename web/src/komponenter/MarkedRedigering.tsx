@@ -243,7 +243,7 @@ function LeddKort({ kjede, t, onEndre }: { kjede: Kjede; t: number; onEndre: (k:
         </button>
       )}
       <div className="knapperad">
-        <button type="button" className="sekundær" onClick={() => onEndre(leggTilAktor(kjede, t, r.nyAktor(ledd.aktorer.length + 1), Math.max(0, Math.round((1 - sum) * 1000) / 1000)))}>
+        <button type="button" className="sekundær" onClick={() => onEndre(leggTilAktor(kjede, t, r.nyAktor(ledd.navn || o.felles.ledd, ledd.aktorer.length + 1), Math.max(0, Math.round((1 - sum) * 1000) / 1000)))}>
           {r.leggTilAktor}
         </button>
       </div>

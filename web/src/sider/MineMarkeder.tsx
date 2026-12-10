@@ -11,8 +11,8 @@ function tomKjede(navn: string, o: Ordbok): Kjede {
     id,
     navn: n,
     aktorer: [
-      { id: `${id}-a`, navn: o.mine.standardAktor('A'), andel: 0.5 },
-      { id: `${id}-b`, navn: o.mine.standardAktor('B'), andel: 0.5 },
+      { id: `${id}-a`, navn: o.mine.standardAktor(n, 'A'), andel: 0.5 },
+      { id: `${id}-b`, navn: o.mine.standardAktor(n, 'B'), andel: 0.5 },
     ],
     malegrunnlag: 'volum',
     konkurranseform: 'ukjent',

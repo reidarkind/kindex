@@ -78,7 +78,9 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
   const px = (x: number) => M.v + (xMax === xMin ? (B - M.v - M.h) / 2 : ((x - xMin) / (xMax - xMin)) * (B - M.v - M.h));
   const py = (y: number) => H - M.u - ((y - yMin) / (yMax - yMin)) * (H - M.o - M.u);
   const yTikk = pene(yMin, yMax);
-  const xTikk = xs.length <= 12 ? xs : pene(xMin, xMax, 8);
+  // Når alle x-verdier er heltall (typisk årstall), skal aksen bare ha heltall.
+  const xHeltall = xs.every((x) => Number.isInteger(x));
+  const xTikk = xs.length <= 12 ? xs : xHeltall ? [...new Set(pene(xMin, xMax, 8).map((t) => Math.round(t)))] : pene(xMin, xMax, 8);
 
   const sti = (pts: Punkt[]) => {
     let d = '';

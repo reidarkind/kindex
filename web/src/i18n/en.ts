@@ -589,7 +589,7 @@ export const en: Ordbok = {
     bekreftSlett: (n) => `Delete “${n}” from this browser?`,
     importFeil: 'The file is not a K-index market or a chain file.',
     standardLedd: ['Producer', 'Retailer'],
-    standardAktor: (b) => `Firm ${b}`,
+    standardAktor: (ledd, b) => `${ledd} ${b}`,
   },
   marked: {
     faner: { rediger: 'Edit', analyse: 'Analysis', scenarier: 'Scenarios', kalibrering: 'Calibration', folsomhet: 'Sensitivity' },
@@ -640,7 +640,7 @@ export const en: Ordbok = {
     fjernAktor: (n) => `Remove ${n}`,
     visAlle: (n) => `Show all ${n} firms`,
     leggTilAktor: 'Add firm',
-    nyAktor: (n) => `Firm ${n}`,
+    nyAktor: (ledd, n) => `${ledd} ${n <= 26 ? String.fromCharCode(64 + n) : n}`,
     tilgang: (a, b) => `Access: ${a} → ${b}`,
     sjekk: {
       ingenLedd: 'The market has no stages.',

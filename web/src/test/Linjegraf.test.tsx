@@ -25,4 +25,14 @@ describe('Linjegraf', () => {
     await userEvent.click(knapp!);
     expect(screen.getByRole('table')).toBeInTheDocument();
   });
+
+  it('viser bare hele år på x-aksen', () => {
+    const år = Array.from({ length: 20 }, (_, i) => 2000 + i);
+    const { container } = vis(
+      <Linjegraf tittel="År" xNavn="År" yNavn="HHI" serier={[{ navn: 'HHI', punkter: år.map((x) => ({ x, y: x - 1990 })) }]} />,
+    );
+    const tekster = [...container.querySelectorAll('svg text')].map((t) => t.textContent ?? '');
+    expect(tekster.some((t) => /^20\d\d$/.test(t))).toBe(true);
+    expect(tekster.some((t) => /^20\d\d[.,]\d/.test(t))).toBe(false);
+  });
 });

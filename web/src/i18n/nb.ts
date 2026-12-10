@@ -590,7 +590,7 @@ export const nb = {
     bekreftSlett: (n: string) => `Slette «${n}» fra denne nettleseren?`,
     importFeil: 'Filen er ikke et Kindex-marked eller en kjedefil.',
     standardLedd: ['Produsent', 'Detaljist'],
-    standardAktor: (b: string) => `Aktør ${b}`,
+    standardAktor: (ledd: string, b: string) => `${ledd} ${b}`,
   },
   marked: {
     faner: { rediger: 'Rediger', analyse: 'Analyse', scenarier: 'Scenarier', kalibrering: 'Kalibrering', folsomhet: 'Følsomhet' } as Record<string, string>,
@@ -641,7 +641,7 @@ export const nb = {
     fjernAktor: (n: string) => `Fjern ${n}`,
     visAlle: (n: number) => `Vis alle ${n} aktører`,
     leggTilAktor: 'Legg til aktør',
-    nyAktor: (n: number) => `Aktør ${n}`,
+    nyAktor: (ledd: string, n: number) => `${ledd} ${n <= 26 ? String.fromCharCode(64 + n) : n}`,
     tilgang: (a: string, b: string) => `Tilgang: ${a} → ${b}`,
     sjekk: {
       ingenLedd: 'Markedet har ingen ledd.',
