@@ -13,3 +13,4 @@ import Kindex.SinkhornConvergence
 import Kindex.Calibration
 import Kindex.Aggregative
 import Kindex.CournotClosed
+import Kindex.CournotBestResponse
