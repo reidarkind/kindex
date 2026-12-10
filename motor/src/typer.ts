@@ -107,12 +107,21 @@ export interface PortefoljeHHI {
 }
 
 export interface Friksjonsresultat {
-  status: 'ok' | 'ikke_identifisert' | 'feil';
+  /**
+   * 'ok': ankergrafen er sammenhengende og A er identifisert på alle lenker med strøm.
+   * 'delvis_identifisert': ankrene deler aktørene i flere komponenter; A er identifisert innenfor hver
+   * komponent, men ikke mellom dem (sats 20 c). 'ikke_identifisert': ingen ankre.
+   */
+  status: 'ok' | 'delvis_identifisert' | 'ikke_identifisert' | 'feil';
   arsak?: string;
-  /** Estimert A per lenke med strøm, normert med ankerlenkene. */
-  A: { fra: string; til: string; verdi: number }[];
+  /**
+   * Estimert A per lenke med strøm, normert med ankerlenkene. `identifisert` er sann når selger og
+   * kjøper ligger i samme ankerkomponent; ellers er `verdi` bare én representant opp til skalering
+   * og kan bare brukes i kryssforhold.
+   */
+  A: { fra: string; til: string; verdi: number; identifisert: boolean }[];
   ankre: number;
-  /** Komponentene ankerlenkene deler aktørene i. Én komponent betyr at A er identifisert. */
+  /** Komponentene ankerlenkene deler de aktive aktørene i. Én komponent betyr at A er identifisert. */
   komponenter: string[][];
   /** Største avvik i log-skala mellom ankrene (0 når ankrene er innbyrdes konsistente). */
   ankeravvik: number;

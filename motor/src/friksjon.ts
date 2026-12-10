@@ -3,7 +3,7 @@
  *
  * Fra observerte strømmer F er A bestemt opp til rad- og kolonneskalering: F_ij = u_i·A_ij·v_j.
  * Kryssforholdene A_ij·A_kl/(A_il·A_kj) er skaleringsfrie. Ankerlenker som antas friksjonsfrie
- * (A = 1) fastlegger skaleringen når de binder sammen hele grafen. K på friksjonsnivå avhenger
+ * (A = 1) fastlegger skaleringen innenfor hver komponent de binder sammen (sats 20 c). K på friksjonsnivå avhenger
  * ikke av skaleringen, fordi Sinkhorn absorberer den; ankrene trengs bare for å lese nivået på A.
  *
  * Modellen er mettet: A fanger alt parspesifikt, også geografi og vane. Implementasjonen er
@@ -53,9 +53,12 @@ export function strommatrise(
 }
 
 /**
- * Estimerer A fra strømmene, normert med ankerlenkene. Uten ankre, eller når ankrene ikke binder
- * sammen grafen, normeres A med løftet F_ij/(R_i·C_j) delt på største løft, og status er
- * 'ikke_identifisert': da er bare kryssforholdene og K på friksjonsnivå meningsfulle.
+ * Estimerer A fra strømmene, normert med ankerlenkene (sats 20 c). Status er
+ * - 'ok' når ankergrafen er sammenhengende og når alle aktive aktører: A er identifisert på alle lenker med strøm;
+ * - 'delvis_identifisert' når ankrene deler aktørene i flere komponenter: A er identifisert på lenker
+ *   innenfor en komponent, mens lenker mellom komponenter har `identifisert: false`;
+ * - 'ikke_identifisert' uten ankre: A normeres med løftet F_ij·ΣF/(R_i·C_j) delt på største løft, og
+ *   bare kryssforholdene og K på friksjonsnivå er meningsfulle.
  */
 export function estimerFriksjon(
   selgere: string[],
@@ -135,68 +138,98 @@ export function estimerFriksjon(
     grupper.get(g)!.push(a < n ? selgere[a]! : kjopere[a - n]!);
   }
   const komponenter = [...grupper.values()];
-  const identifisert = ankre > 0 && komponenter.length === 1;
+  const status: Friksjonsresultat['status'] = ankre === 0 ? 'ikke_identifisert' : komponenter.length === 1 ? 'ok' : 'delvis_identifisert';
 
-  const A = new Float64Array(n * m);
-  let ankeravvik = 0;
-  if (identifisert) {
-    // log u_i + log v_j = log F_ij langs et utspennende tre av ankrene.
-    const lu = new Float64Array(n).fill(NaN);
-    const lv = new Float64Array(m).fill(NaN);
-    const start = R.findIndex((x) => x > 0);
-    lu[start] = 0;
-    const ko: number[] = [start];
+  // Sats 20 (c): A_ij = F_ij·e^(−a_i − b_j), der a_i + b_j = ln F_ij på ankrene. I hver komponent av
+  // ankergrafen bestemmer én verdi resten langs et utspennende tre, opp til (a + k, b − k), og k faller
+  // bort i A på lenker innenfor komponenten. Har grafen c komponenter, kan k velges for seg i hver: A er
+  // da identifisert innenfor hver komponent, mens A på lenker mellom to komponenter bare er bestemt opp
+  // til c − 1 frie faktorer (én felles faktor faller bort). Vi normerer hver ankerkomponent for seg og
+  // merker lenkene mellom komponentene som ikke identifisert. Aktører uten ankre (egne komponenter) får
+  // skaleringen fra løftet F_ij·ΣF/(R_i·C_j), delt på største løft; uten ankre i det hele tatt er det
+  // hele normeringen, som før. Alle verdier er på formen F/(u·v), så kryssforholdene og kontrollen i
+  // sats 19 a gjelder uansett.
+  let maksLoft = 0;
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < m; j++) {
+      const f = F[i * m + j]!;
+      if (f > 0) maksLoft = Math.max(maksLoft, (f * total) / (R[i]! * C[j]!));
+    }
+  const lu = new Float64Array(n).fill(NaN);
+  const lv = new Float64Array(m).fill(NaN);
+  const erAnker = (i: number, j: number): boolean => anker[i * m + j] === 1 && F[i * m + j]! > 0;
+  const harAnker = new Uint8Array(n + m);
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < m; j++)
+      if (erAnker(i, j)) {
+        harAnker[i] = 1;
+        harAnker[n + j] = 1;
+      }
+  for (let s = 0; s < n + m; s++) {
+    if (!aktiv(s) || !harAnker[s] || !Number.isNaN(s < n ? lu[s]! : lv[s - n]!)) continue;
+    // log u_i + log v_j = log F_ij langs et utspennende tre av ankrene i komponenten til s.
+    if (s < n) lu[s] = 0;
+    else lv[s - n] = 0;
+    const ko: number[] = [s];
     while (ko.length) {
       const a = ko.pop()!;
       if (a < n) {
         for (let j = 0; j < m; j++)
-          if (anker[a * m + j] && F[a * m + j]! > 0 && Number.isNaN(lv[j]!)) {
+          if (erAnker(a, j) && Number.isNaN(lv[j]!)) {
             lv[j] = Math.log(F[a * m + j]!) - lu[a]!;
             ko.push(n + j);
           }
       } else {
         const j = a - n;
         for (let i = 0; i < n; i++)
-          if (anker[i * m + j] && F[i * m + j]! > 0 && Number.isNaN(lu[i]!)) {
+          if (erAnker(i, j) && Number.isNaN(lu[i]!)) {
             lu[i] = Math.log(F[i * m + j]!) - lv[j]!;
             ko.push(i);
           }
       }
     }
-    for (let i = 0; i < n; i++)
-      for (let j = 0; j < m; j++) {
-        const f = F[i * m + j]!;
-        if (!(f > 0)) continue;
-        A[i * m + j] = Math.exp(Math.log(f) - lu[i]! - lv[j]!);
-        if (anker[i * m + j]) ankeravvik = Math.max(ankeravvik, Math.abs(Math.log(A[i * m + j]!)));
+  }
+  for (let i = 0; i < n; i++) if (R[i]! > 0 && Number.isNaN(lu[i]!)) lu[i] = Math.log(R[i]!);
+  for (let j = 0; j < m; j++) if (C[j]! > 0 && Number.isNaN(lv[j]!)) lv[j] = Math.log((C[j]! * maksLoft) / total);
+
+  const A = new Float64Array(n * m);
+  /** A er identifisert på lenken: selger og kjøper i samme ankerkomponent. */
+  const ident = new Uint8Array(n * m);
+  const komponentAv = new Map<number, number>();
+  for (let a = 0; a < n + m; a++) if (aktiv(a) && !komponentAv.has(rot(a))) komponentAv.set(rot(a), komponentAv.size);
+  const avvikPer = new Float64Array(komponenter.length);
+  const maksPer = new Float64Array(komponenter.length);
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < m; j++) {
+      const f = F[i * m + j]!;
+      if (!(f > 0)) continue;
+      // Mellom to aktører uten ankre regnes løftet direkte (samme tall som før, uten avrunding via log).
+      A[i * m + j] = harAnker[i] || harAnker[n + j] ? Math.exp(Math.log(f) - lu[i]! - lv[j]!) : (f * total) / (R[i]! * C[j]!) / maksLoft;
+      if (ankre > 0 && rot(i) === rot(n + j)) {
+        ident[i * m + j] = 1;
+        const c = komponentAv.get(rot(i))!;
+        maksPer[c] = Math.max(maksPer[c]!, A[i * m + j]!);
+        if (anker[i * m + j]) avvikPer[c] = Math.max(avvikPer[c]!, Math.abs(Math.log(A[i * m + j]!)));
       }
-    if (ankeravvik > 1e-6)
+    }
+  const ankeravvik = avvikPer.reduce((a, b) => Math.max(a, b), 0);
+  const flere = komponenter.length > 1;
+  const iKomp = (c: number) => (flere ? v(` i ankerkomponent ${c + 1} (${komponenter[c]!.slice(0, 3).join(', ')}${komponenter[c]!.length > 3 ? ', …' : ''})`, ` in anchor component ${c + 1} (${komponenter[c]!.slice(0, 3).join(', ')}${komponenter[c]!.length > 3 ? ', …' : ''})`) : '');
+  for (let c = 0; c < komponenter.length; c++) {
+    if (avvikPer[c]! > 1e-6)
       varsler.push(
         v(
-          `Ankerlenkene er ikke innbyrdes konsistente (største avvik ${ankeravvik.toFixed(3)} i log-skala): kryssforholdene langs ankrene er ikke 1. A er normert langs et utspennende tre av ankrene.`,
-          `The anchor links are not mutually consistent (largest deviation ${ankeravvik.toFixed(3)} on log scale): the cross-ratios along the anchors are not 1. A is normalised along a spanning tree of the anchors.`,
+          `Ankerlenkene${iKomp(c)} er ikke innbyrdes konsistente (største avvik ${avvikPer[c]!.toFixed(3)} i log-skala): kryssforholdene langs ankrene er ikke 1. A er normert langs et utspennende tre av ankrene.`,
+          `The anchor links${iKomp(c)} are not mutually consistent (largest deviation ${avvikPer[c]!.toFixed(3)} on log scale): the cross-ratios along the anchors are not 1. A is normalised along a spanning tree of the anchors.`,
         ),
       );
-    let maks = 0;
-    for (let k = 0; k < n * m; k++) maks = Math.max(maks, A[k]!);
-    if (maks > 1 + 1e-9)
+    if (maksPer[c]! > 1 + 1e-9)
       varsler.push(
         v(
-          `Noen lenker får A over 1 (største ${maks.toFixed(3)}): de er mer brukt enn ankrene tilsier, så ankrene er kanskje ikke de minst hemmede lenkene. Verdien er ikke klippet.`,
-          `Some links get A above 1 (largest ${maks.toFixed(3)}): they are used more than the anchors imply, so the anchors may not be the least impeded links. The value is not clipped.`,
+          `Noen lenker${iKomp(c)} får A over 1 (største ${maksPer[c]!.toFixed(3)}): de er mer brukt enn ankrene tilsier, så ankrene er kanskje ikke de minst hemmede lenkene. Verdien er ikke klippet.`,
+          `Some links${iKomp(c)} get A above 1 (largest ${maksPer[c]!.toFixed(3)}): they are used more than the anchors imply, so the anchors may not be the least impeded links. The value is not clipped.`,
         ),
       );
-  } else {
-    let maks = 0;
-    for (let i = 0; i < n; i++)
-      for (let j = 0; j < m; j++) {
-        const f = F[i * m + j]!;
-        if (f > 0) {
-          A[i * m + j] = (f * total) / (R[i]! * C[j]!);
-          maks = Math.max(maks, A[i * m + j]!);
-        }
-      }
-    for (let k = 0; k < n * m; k++) A[k] = A[k]! / maks;
   }
   // Ubrukte åpne lenker mellom aktive aktører, og kontrollen i sats 19 a.
   let ubrukte = 0;
@@ -226,9 +259,10 @@ export function estimerFriksjon(
     );
   const Aut: Friksjonsresultat['A'] = [];
   for (let i = 0; i < n; i++)
-    for (let j = 0; j < m; j++) if (F[i * m + j]! > 0) Aut.push({ fra: selgere[i]!, til: kjopere[j]!, verdi: A[i * m + j]! });
+    for (let j = 0; j < m; j++)
+      if (F[i * m + j]! > 0) Aut.push({ fra: selgere[i]!, til: kjopere[j]!, verdi: A[i * m + j]!, identifisert: ident[i * m + j] === 1 });
   const res: Friksjonsresultat & { matrise: Float64Array } = {
-    status: identifisert ? 'ok' : 'ikke_identifisert',
+    status,
     A: Aut,
     ankre,
     komponenter,
@@ -238,17 +272,19 @@ export function estimerFriksjon(
     varsler,
     matrise: A,
   };
-  if (!identifisert)
-    res.arsak =
-      ankre === 0
-        ? v(
-            'Ingen ankerlenker: A er bare bestemt opp til rad- og kolonneskalering. Verdiene er normert med største løft og kan bare sammenlignes gjennom kryssforhold. K på friksjonsnivå er likevel bestemt.',
-            'No anchor links: A is only determined up to row and column scaling. The values are normalised by the largest lift and can only be compared through cross-ratios. K at the friction level is still determined.',
-          )
-        : v(
-            `Ankerlenkene binder ikke sammen hele grafen (${komponenter.length} komponenter): A er ikke fastlagt mellom komponentene. K på friksjonsnivå er likevel bestemt.`,
-            `The anchor links do not connect the whole graph (${komponenter.length} components): A is not pinned down between the components. K at the friction level is still determined.`,
-          );
+  if (status === 'ikke_identifisert')
+    res.arsak = v(
+      'Ingen ankerlenker: A er bare bestemt opp til rad- og kolonneskalering. Verdiene er normert med største løft og kan bare sammenlignes gjennom kryssforhold. K på friksjonsnivå er likevel bestemt.',
+      'No anchor links: A is only determined up to row and column scaling. The values are normalised by the largest lift and can only be compared through cross-ratios. K at the friction level is still determined.',
+    );
+  else if (status === 'delvis_identifisert') {
+    const c = komponenter.length;
+    const nIdent = Aut.filter((x) => x.identifisert).length;
+    res.arsak = v(
+      `Ankerlenkene deler aktørene i ${c} komponenter. A er bestemt innenfor hver komponent (${nIdent} av ${Aut.length} lenker med strøm), men ${c - 1} ${c - 1 === 1 ? 'faktor' : 'faktorer'} mellom komponentene er ukjent, så A er ikke identifisert på lenkene mellom dem (sats 20 c). K på friksjonsnivå er likevel bestemt.`,
+      `The anchor links split the actors into ${c} components. A is determined within each component (${nIdent} of ${Aut.length} links with flow), but ${c - 1} ${c - 1 === 1 ? 'factor' : 'factors'} between the components ${c - 1 === 1 ? 'is' : 'are'} unknown, so A is not identified on the links between them (Theorem 20(c)). K at the friction level is still determined.`,
+    );
+  }
   return res;
 }
 

@@ -439,7 +439,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
       'K from shares and an access matrix with impeded links, estimated from observed flows: what the frictions allow.',
     sats: 'Section 7.4, Theorem A3',
     forutsetning:
-      'The model is saturated: A captures everything pair-specific, including geography and habit. The anchor links are assumed frictionless and must connect the whole graph.',
+      'The model is saturated: A captures everything pair-specific, including geography and habit. The anchor links are assumed frictionless. They are needed to read the level of A, not for K at the friction level, as long as every actor with a share has flow: Sinkhorn then absorbs the scaling.',
     enhet: 'nats',
     formel: 'K with A estimated from flows (up to row and column scaling)',
     latex: 'K^{\\text{friction}}',
@@ -462,9 +462,9 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   },
   friksjon_A: {
     navn: 'Estimated friction A_ij',
-    beskrivelse: 'The access value of the link estimated from the flows, normalised by the anchor links (A = 1 on the anchors).',
-    sats: 'Section 7.4, Theorem A3',
-    forutsetning: 'The model is saturated; the anchor links are frictionless and connect the graph.',
+    beskrivelse: 'The access value of the link estimated from the flows, normalised by the anchor links (A = 1 on the anchors). If the anchors split the actors into c components, A is determined on links within each component, while links between components are not identified: c − 1 factors between them are unknown (Theorem 20(c)).',
+    sats: 'Section 7.4, Theorems 20(c) and A3',
+    forutsetning: 'The model is saturated; the anchor links are frictionless. A is identified on links where seller and buyer are connected through anchors.',
     enhet: '0–1',
     formel: 'A_ij = F_ij / (u_i · v_j), u_i·v_j = F_ij on the anchor links',
   },

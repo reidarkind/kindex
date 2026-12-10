@@ -171,6 +171,93 @@ describe('Friksjon og realisert nivå (pkt. 9, sats A3)', () => {
     expect(p(b.nivaer.strukturelt)).toBeGreaterThanOrEqual(p(b.kjedemal.K));
     expect(p(b.nivaer.strukturelt)).toBeCloseTo(p(a.kjedemal.K), 10);
   });
+  it('sammenhengende ankre: status ok og alle lenker identifisert (uendret)', () => {
+    const f = estimerFriksjon(ider('L0', 3), ider('L1', 3), strommer);
+    expect(f.A.every((x) => x.identifisert)).toBe(true);
+    expect(f.arsak).toBeUndefined();
+  });
+  it('uten ankre: lenkene er ikke identifisert og normert med største løft (uendret)', () => {
+    const f = estimerFriksjon(ider('L0', 3), ider('L1', 3), strommer.map((s) => ({ ...s, anker: false })));
+    expect(f.A.some((x) => x.identifisert)).toBe(false);
+    const F = strommer.map((s) => s.volum);
+    const tot = F.reduce((x, y) => x + y, 0);
+    const R = [0, 1, 2].map((i) => F[3 * i]! + F[3 * i + 1]! + F[3 * i + 2]!);
+    const C = [0, 1, 2].map((j) => F[j]! + F[3 + j]! + F[6 + j]!);
+    const loft = F.map((x, k) => (x * tot) / (R[Math.floor(k / 3)]! * C[k % 3]!));
+    const maks = Math.max(...loft);
+    f.A.forEach((x, k) => expect(x.verdi).toBeCloseTo(loft[k]! / maks, 12));
+  });
+});
+
+describe('To ankerkomponenter (sats 20 c)', () => {
+  // Blokker {S0, S1} × {K0, K1} og {S2, S3} × {K2, K3} med ankre innenfor hver blokk, og hemmede
+  // lenker på kryss. Strømmene har produktform F = u·A·v med kjent A.
+  const n = 4;
+  const S = ['S0', 'S1', 'S2', 'S3'];
+  const K = ['K0', 'K1', 'K2', 'K3'];
+  const sann = [
+    [1, 1, 0.3, 0.2],
+    [0.4, 1, 0.5, 0.1],
+    [0.25, 0.6, 1, 1],
+    [0.3, 0.15, 0.7, 1],
+  ];
+  const ankre = new Set(['0,0', '0,1', '1,1', '2,2', '2,3', '3,3']);
+  const u = [2, 0.5, 3, 1.2];
+  const vv = [0.7, 4, 1.5, 0.9];
+  const strommer = S.flatMap((fra, i) => K.map((til, j) => ({ fra, til, volum: u[i]! * sann[i]![j]! * vv[j]!, anker: ankre.has(`${i},${j}`) })));
+  const f = estimerFriksjon(S, K, strommer);
+  const blokk = (a: number) => (a < 2 ? 0 : 1);
+  it('status delvis_identifisert med to komponenter og 1 ukjent faktor', () => {
+    expect(f.status).toBe('delvis_identifisert');
+    expect(f.komponenter).toHaveLength(2);
+    expect(f.ankre).toBe(6);
+    expect(f.ankeravvik).toBeLessThan(1e-9);
+    expect(f.arsak).toMatch(/2 komponenter/);
+    expect(f.arsak).toMatch(/1 faktor /);
+    expect(f.varsler.join(' ')).not.toMatch(/over 1|konsistente/);
+  });
+  it('A innenfor hver komponent er den sanne A; lenker mellom komponentene er ikke identifisert', () => {
+    expect(f.A).toHaveLength(n * n);
+    f.A.forEach((x, k) => {
+      const i = Math.floor(k / n);
+      const j = k % n;
+      expect(x.identifisert).toBe(blokk(i) === blokk(j));
+      if (x.identifisert) expect(x.verdi).toBeCloseTo(sann[i]![j]!, 10);
+    });
+  });
+  it('kryssforholdene og kontrollen i sats 19 a gjelder også over komponentene', () => {
+    expect(kryssforhold(f.matrise, n, 0, 0, 2, 3)).toBeCloseTo((sann[0]![0]! * sann[2]![3]!) / (sann[0]![3]! * sann[2]![0]!), 10);
+    expect(f.kontrollavvik!).toBeLessThan(1e-8);
+  });
+  it('varsel om A > 1 og ankeravvik gis per komponent', () => {
+    const forstyrret = strommer.map((s) => (s.fra === 'S3' && s.til === 'K2' ? { ...s, volum: s.volum * 3 } : s));
+    const g = estimerFriksjon(S, K, forstyrret, undefined, 'en');
+    expect(g.status).toBe('delvis_identifisert');
+    expect(g.varsler.join(' ')).toMatch(/Some links in anchor component 2 \(S2/);
+    const motstrid = strommer.map((s) => (s.fra === 'S2' && s.til === 'K3' ? { ...s, volum: s.volum * 2 } : s)).concat([]);
+    const h = estimerFriksjon(S, K, motstrid.map((s) => (s.fra === 'S3' && s.til === 'K2' ? { ...s, anker: true } : s)));
+    expect(h.varsler.join(' ')).toMatch(/ankerkomponent 2.*ikke innbyrdes konsistente/);
+    expect(h.varsler.join(' ')).not.toMatch(/ankerkomponent 1 /);
+  });
+  it('en aktør uten ankre blir egen komponent; lenkene dens er ikke identifisert', () => {
+    const S5 = [...S, 'S4'];
+    const ekstra = K.map((til, j) => ({ fra: 'S4', til, volum: 0.8 * vv[j]!, anker: false }));
+    const g = estimerFriksjon(S5, K, [...strommer, ...ekstra]);
+    expect(g.komponenter).toHaveLength(3);
+    expect(g.arsak).toMatch(/2 faktorer/);
+    expect(g.A.filter((x) => x.fra === 'S4').every((x) => !x.identifisert)).toBe(true);
+    g.A.filter((x) => x.identifisert).forEach((x) => expect(x.verdi).toBeCloseTo(sann[S.indexOf(x.fra)]![K.indexOf(x.til)]!, 10));
+  });
+  it('K på friksjonsnivå er lik realisert nivå, som med sammenhengende ankre', () => {
+    const tot = strommer.reduce((a, s) => a + s.volum, 0);
+    const r = S.map((id) => strommer.filter((s) => s.fra === id).reduce((a, s) => a + s.volum, 0) / tot);
+    const c = K.map((id) => strommer.filter((s) => s.til === id).reduce((a, s) => a + s.volum, 0) / tot);
+    const k = lagKjede([{ andeler: r }, { andeler: c }]);
+    k.leddpar[0]!.strommer = strommer.map((s) => ({ ...s, fra: `L0-${s.fra.slice(1)}`, til: `L1-${s.til.slice(1)}` }));
+    const a = analyser(k);
+    expect(a.leddpar[0]!.friksjon!.status).toBe('delvis_identifisert');
+    expect(p(a.nivaer.friksjon)).toBeCloseTo(p(a.nivaer.realisert), 8);
+  });
 });
 
 describe('Eksemplet i grunnlagsartikkelen del 7.4', () => {

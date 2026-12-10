@@ -639,6 +639,8 @@ export function LeddparDetaljer({ kjede, analyse }: { kjede: Kjede; analyse: Ana
                       Status: {o.analyse.friksjonStatus[p.friksjon.status]}
                       {p.friksjon.arsak && <> ({p.friksjon.arsak})</>}. {o.analyse.friksjonTekst(p.friksjon.ankre, p.friksjon.ubrukteLenker)}
                     </p>
+                    {p.friksjon.status === 'delvis_identifisert' && <p>{o.analyse.friksjonKomponenter(p.friksjon.komponenter.length)}</p>}
+                    {p.friksjon.A.length > 0 && <FriksjonListe friksjon={p.friksjon} selger={selger} kjoper={kjoper} />}
                     {p.friksjon.varsler.length > 0 && (
                       <ul className="dempet">
                         {p.friksjon.varsler.map((v, i) => (
@@ -659,6 +661,46 @@ export function LeddparDetaljer({ kjede, analyse }: { kjede: Kjede; analyse: Ana
           </section>
         );
       })}
+    </>
+  );
+}
+
+function FriksjonListe({ friksjon, selger, kjoper }: { friksjon: NonNullable<LeddparAnalyse['friksjon']>; selger: (id: string) => string; kjoper: (id: string) => string }) {
+  const o = useT();
+  const [alle, settAlle] = useState(false);
+  const lenker = friksjon.A;
+  const vis = alle ? lenker : lenker.slice(0, 15);
+  // Uten ankre er ingen lenke identifisert, og verdiene er bare løftet normert med største løft.
+  const uskalert = friksjon.status === 'ikke_identifisert';
+  return (
+    <>
+      <div className="rull">
+        <table className="tabell">
+          <thead>
+            <tr>
+              <th scope="col">{o.analyse.fra}</th>
+              <th scope="col">{o.analyse.tilKol}</th>
+              <th scope="col" className="tall">
+                {uskalert ? o.analyse.friksjonAUskalert : o.analyse.friksjonA}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {vis.map((l) => (
+              <tr key={`${l.fra}-${l.til}`}>
+                <td>{selger(l.fra)}</td>
+                <td>{kjoper(l.til)}</td>
+                <td className="tall">{l.identifisert || uskalert ? fmt(l.verdi, 3) : <span className="dempet">{o.analyse.ikkeIdentifisert}</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {lenker.length > 15 && (
+        <button type="button" className="lenkeknapp" onClick={() => settAlle((x) => !x)}>
+          {alle ? o.felles.visFaerre : o.analyse.visAlleLenker(lenker.length)}
+        </button>
+      )}
     </>
   );
 }

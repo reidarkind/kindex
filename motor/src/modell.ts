@@ -114,7 +114,8 @@ export interface Strom {
   enhet?: string;
   /**
    * Sann når lenken antas friksjonsfri (A = 1). Ankerlenkene fastlegger rad- og
-   * kolonneskaleringen når de binder sammen hele grafen (grunnlagsartikkelen del 7.4).
+   * kolonneskaleringen innenfor hver komponent de binder sammen; lenker mellom komponenter
+   * er ikke identifisert (grunnlagsartikkelen del 7.4, sats 20 c).
    */
   anker?: boolean;
 }
