@@ -1,6 +1,6 @@
 {
  "versjon": 1,
- "generert": "2026-12-09T20:18:34+00:00",
+ "generert": "2026-12-10T10:15:56+00:00",
  "kjeder": [
   {
    "id": "torsk",
@@ -299,6 +299,154 @@
    ],
    "navnEn": "Mobile: network → service provider → customer",
    "beskrivelseEn": "Norwegian mobile market 2015–2025 by subscriptions: network operators, service providers on each network, and private and business customers."
+  },
+  {
+   "id": "apotek",
+   "navn": "Apotek: grossist → apotekkjede",
+   "beskrivelse": "Legemiddelgrossister og apotekkjeder i Norge 2020–2024 og 2026 fra DMPs statistikk og apotekliste. Hver grossist leverer i all hovedsak til egen kjede (hemmede lenker).",
+   "hendelser": [
+    {
+     "aar": 2025,
+     "tekst": "NorgesGruppen kjøper McKesson Norway (NMD med Vitusapotek og Ditt Apotek). Konkurransetilsynet varslet inngrep, men henla saken 15. desember 2025 (A2025-2).",
+     "kilde": {
+      "tekst": "Konkurransetilsynet, A2025-2 Norgesgruppen ASA/McKesson Norway AS",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/12/2025_0484_87_A2025-2-Norgesgruppen-McKesson.pdf",
+      "dato": "2025-12-17"
+     }
+    }
+   ],
+   "aar": [
+    {
+     "aar": 2020,
+     "fil": "apotek/2020.json"
+    },
+    {
+     "aar": 2021,
+     "fil": "apotek/2021.json"
+    },
+    {
+     "aar": 2022,
+     "fil": "apotek/2022.json"
+    },
+    {
+     "aar": 2023,
+     "fil": "apotek/2023.json"
+    },
+    {
+     "aar": 2024,
+     "fil": "apotek/2024.json"
+    },
+    {
+     "aar": 2026,
+     "fil": "apotek/2026.json"
+    }
+   ],
+   "navnEn": "Pharmacy: wholesaler → pharmacy chain",
+   "beskrivelseEn": "Pharmaceutical wholesalers and pharmacy chains in Norway 2020–2024 and 2026 from the Norwegian Medical Products Agency (DMP). Each wholesaler supplies mainly its own chain (hampered links). Test case: NorgesGruppen/McKesson (2025)."
+  },
+  {
+   "id": "bank",
+   "navn": "Bank: allianse/kredittforetak → bankkonsern → kundemarked",
+   "beskrivelse": "Utlån fra banker og kredittforetak i Norge 2022–2025 fra Norges Banks bankstatistikk: DNB, Nordea, SpareBank 1- og Eika-alliansen med egne boligkredittforetak, og person- og næringsmarkedet.",
+   "hendelser": [
+    {
+     "aar": 2003,
+     "tekst": "DnB og Gjensidige NOR fusjonerer; godkjent på vilkår (se saken DnB/Gjensidige NOR 2003).",
+     "kilde": {
+      "tekst": "Kindex, saken dnb-gjensidige-2003",
+      "dato": "2003",
+      "merknad": "data/saker/saker/dnb-gjensidige-2003.ts"
+     }
+    },
+    {
+     "aar": 2022,
+     "tekst": "DNB kjøper Sbanken; fra 2022 er Sbanken med i DNBs andel.",
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk 2022, tabell 6, fotnote 2",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk-2022.xlsx",
+      "dato": "2022"
+     }
+    },
+    {
+     "aar": 2024,
+     "tekst": "Nordea overtar Danske Banks personkundevirksomhet i Norge (sluttført rundt årsskiftet 2024/2025).",
+     "kilde": {
+      "tekst": "Finanstilsynet, Konkurransen i det norske bankmarkedet (2024), fotnote 1",
+      "url": "https://www.finanstilsynet.no/494e0e/contentassets/57018beddcf64384ba0df63e5e00f992/finanstilsynets-rapport-om-konkurransen-i-det-norske-bankmarkedet.pdf",
+      "dato": "2024-02-02"
+     }
+    }
+   ],
+   "aar": [
+    {
+     "aar": 2022,
+     "fil": "bank/2022.json"
+    },
+    {
+     "aar": 2023,
+     "fil": "bank/2023.json"
+    },
+    {
+     "aar": 2024,
+     "fil": "bank/2024.json"
+    },
+    {
+     "aar": 2025,
+     "fil": "bank/2025.json"
+    }
+   ],
+   "navnEn": "Banking: alliance/mortgage company → bank group → retail and corporate market",
+   "beskrivelseEn": "Lending by banks and mortgage companies in Norway 2022–2025 from Norges Bank's banking statistics: DNB, Nordea, the SpareBank 1 and Eika alliances with their own covered-bond companies, and the retail and corporate markets."
+  },
+  {
+   "id": "bok",
+   "navn": "Bok: forlag → distributør → bokhandelkjede",
+   "beskrivelse": "Det norske bokmarkedet 2023–2025: forlagskonsern fra Forleggerforeningens statistikk, distribusjonssentralene og bokhandelkjedene Norli, Ark og Akademika.",
+   "hendelser": [
+    {
+     "aar": 2021,
+     "tekst": "Gyldendal kjøper Aschehougs halvdel av Forlagssentralen og får enekontroll.",
+     "kilde": {
+      "tekst": "Konkurransetilsynet, sak 2021/0103",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2021/02/2021_0103-1-OFF-Gyldendal-Norsk-Forlag-AS-Forlagssentralen-ANS.pdf",
+      "dato": "2021-02"
+     }
+    },
+    {
+     "aar": 2024,
+     "tekst": "Norli kjøper Platekompaniet.",
+     "kilde": {
+      "tekst": "Konkurransetilsynet, sak 2024/0375",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2024/07/2024_0375-1-OFF-Norli-AS-Platekompaniet-Holding-AS.pdf",
+      "dato": "2024-07"
+     }
+    },
+    {
+     "aar": 2026,
+     "tekst": "Amediastiftelsen kjøper Aschehoug med eierandelene i Forlaget Oktober og Norli (kunngjort 3. september 2026; overtakelse ventet rundt årsskiftet 2026/2027).",
+     "kilde": {
+      "tekst": "NTB Kommunikasjon, «Amediastiftelsen kjøper Aschehoug»",
+      "url": "https://kommunikasjon.ntb.no/pressemelding/19049712/amediastiftelsen-kjoper-aschehoug?lang=no",
+      "dato": "2026-09-03"
+     }
+    }
+   ],
+   "aar": [
+    {
+     "aar": 2023,
+     "fil": "bok/2023.json"
+    },
+    {
+     "aar": 2024,
+     "fil": "bok/2024.json"
+    },
+    {
+     "aar": 2025,
+     "fil": "bok/2025.json"
+    }
+   ],
+   "navnEn": "Books: publisher → distributor → bookshop chain",
+   "beskrivelseEn": "The Norwegian book market 2023–2025: publishing groups from the publishers' association statistics, the two distribution centres and the bookshop chains Norli, Ark and Akademika (by number of shops)."
   }
  ]
 }

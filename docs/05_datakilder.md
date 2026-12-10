@@ -79,3 +79,29 @@ Kontrollert og brukt av `data/bygg/bygg.py` (katalogen i `web/public/katalog/`):
 - **Menon 67/2022 og Menon for Virke (2018)**: Nordfjord Kjøtt leverer bare til Rema 1000 (eksklusiv avtale, ikke eierskap); Fatland lager egne merkevarer for både Coop og NorgesGruppen; Nortura leverer eksklusivt til NorgesGruppen gjennom Norfersk; Coop Norge leverer bare til egne butikker.
 
 Nye tall står i `../data/andelsanslag.csv` (206 rader).
+
+## Tillegg 10. desember 2026: apotek, bank og bok
+
+Kontrollert og brukt av `data/bygg/apotek.py`, `bank.py` og `bok.py`. Filene lastes ned til `data/raw/apotek/`, `data/raw/bank/` og `data/raw/bok/` (git-ignorert). Ingen av kildene under oppgir en åpen lisens (NLOD, CC BY e.l.) på siden eller i dokumentet; der det står noe, er det sagt. Tallene er gjengitt som fakta med kildehenvisning.
+
+| Kilde | Gir | År | Lisens | Brukt i |
+| --- | --- | --- | --- | --- |
+| [DMP, Landets apotek (xlsx)](https://www.dmp.no/globalassets/documents/tilvirkning-import-og-salg/apotekdrift/apotektillatelser/landets-apotek-1.xlsx) | 1 075 apotek med eier og org.nr., oppdatert 9.12.2026 | 2026 | Ikke oppgitt | apotek 2026 |
+| [DMP, Evaluering av apotekavansen 2024](https://www.dmp.no/contentassets/1258bc813b784fd3b952c74964e33754/evaluering-av-apotekavansen-2024.pdf) | Tabell 1: apotek per kjede 2020–2024 (2024 per juli); figur 1: grossistenes AIP-andeler 2020–2023; avsnitt 2.1.1: grossistene leverer «i all hovedsak» til egen kjede | 2020–2024 | Ikke oppgitt | apotek |
+| [DMP, Apotekstatistikk 2024](https://www.dmp.no/contentassets/d2d3c9392a5e469db5386b01ac666640/apotekstatistikk-2024.pdf) | Tabell 9: omsetning per grossistselskap 2022–2024 (avvikende regnskapsår). Har ikke omsetning per apotekkjede | 2022–2024 | Ikke oppgitt | apotek 2024, 2026 |
+| [Konkurransetilsynet, A2025-2 Norgesgruppen/McKesson](https://konkurransetilsynet.no/wp-content/uploads/2025/12/2025_0484_87_A2025-2-Norgesgruppen-McKesson.pdf) | Henleggelse 15.12.2025 (dokument 17.12.2025) | 2025 | Ikke oppgitt (offentlig dokument) | apotek, hendelse |
+| [Norges Bank, bankstatistikk](https://www.norges-bank.no/tema/statistikk/bankstatistikk/) (xlsx 2022, 2023, 2024, 2025) | Tabell 6: andeler av brutto utlån og innskudd, person- og næringsmarkedet, per gruppe (DNB, Nordea, filialer, SpareBank 1-alliansen, Eika, øvrige); tabell 5: antall institusjoner | 2022–2025 | Ikke oppgitt på statistikksiden (bunnteksten lenker til en side om opphavsrett, ikke kontrollert) | bank |
+| [Finanstilsynet, Konkurransen i det norske bankmarkedet (2. februar 2024)](https://www.finanstilsynet.no/494e0e/contentassets/57018beddcf64384ba0df63e5e00f992/finanstilsynets-rapport-om-konkurransen-i-det-norske-bankmarkedet.pdf) | HHI for boliglån og innskudd 1990–2023 (figur 5, bare grafikk), 3/5 største bankers andel | 1990–2023 | Ikke oppgitt | bank, kontroll |
+| [Forleggerforeningen, Bokmarkedet 2025](https://forleggerforeningen.no/wp-content/uploads/2026/06/Bransjestatistikk_2025_web_v3.pdf) | Forlagsomsetning per medlemsforlag 2023–2025 (s. 63), eierskap per 31.12.2025 (s. 64), medlemmenes andel av totalmarkedet (s. 7) | 2021–2025 | «© Den norske Forleggerforening», ingen åpen lisens | bok |
+| [Konkurransetilsynet, sak 2021/0103 Gyldendal/Forlagssentralen](https://konkurransetilsynet.no/wp-content/uploads/2021/02/2021_0103-1-OFF-Gyldendal-Norsk-Forlag-AS-Forlagssentralen-ANS.pdf) | FS og SD «omtrent like store»; andelene sladdet. Ark eid av Gyldendal ASA (151 butikker i 2019) | 2019–2021 | Ikke oppgitt | bok |
+| [Konkurransetilsynet, sak 2024/0375 Norli/Platekompaniet](https://konkurransetilsynet.no/wp-content/uploads/2024/07/2024_0375-1-OFF-Norli-AS-Platekompaniet-Holding-AS.pdf) | Norli: 202 butikker, 51 % Aschehoug / 49 % NorgesGruppen, felles kontroll. Markedsandelene (s. 12, skannet side) er sladdet | 2024 | Ikke oppgitt | bok |
+| [Bokhandlerforeningen, Årsmelding 2025](https://bokhandlerforeningen.no/wp-content/uploads/Bokhandlerforeningens-arsmelding-2025.pdf) | Antall butikker per kjede 2021–2025 (Norli, Ark, Akademika, Fri Bokhandel, kjedefrie) | 2021–2025 | Ikke oppgitt | bok |
+| [NTB Kommunikasjon, «Amediastiftelsen kjøper Aschehoug»](https://kommunikasjon.ntb.no/pressemelding/19049712/amediastiftelsen-kjoper-aschehoug?lang=no) | Kunngjort 3.9.2026, overtakelse ventet rundt årsskiftet | 2026 | Pressemelding | bok, hendelse |
+
+Merknader:
+
+- **DMP-lista** har en kolonne med navnet på apotekeren (en person). Byggeskriptet fjerner kolonnen straks fila er lest, og navnene skrives ikke noe sted.
+- **Grossistandelene** i DMPs figur 1 står som dataetiketter i hele prosent; de er merket som anslått (±0,5 prosentpoeng). Tabell 9 i Apotekstatistikk gjelder hele selskapene med avvikende regnskapsår, og for 2023 gir den andre andeler enn figur 1 (Apotek 1 Gruppen 41,5 mot 40 %, Alliance 31,8 mot 36 %).
+- **Norges Banks tabell 6** har to desimaler for 2022–2024 og hele prosent for 2025. Filene for 2021 og tidligere ligger ikke ute (prøvd 10.12.2026). Gruppene er samlegrupper; bare DNB og Nordea er konsern.
+- **Forleggerforeningens PDF** svarte 403 på direkte nedlasting med `curl` og ble hentet med et nettleserbasert verktøy. `bok.py` laster derfor ikke ned noe; tallene er skrevet av fra PDF-ene og står i skriptet med side. Bransjestatistikken dekker bare medlemsforlag (85,6 % av totalmarkedet i 2025).
+- **Amedia/Aschehoug:** kjøpet ble kunngjort i september 2026, ikke i desember 2025.

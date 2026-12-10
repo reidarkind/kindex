@@ -1,7 +1,7 @@
 """Bygger katalogen med ferdig modellerte pilotkjeder (issue #21).
 
 Kjør fra repo-roten:
-    uv run --with pandas --with numpy python data/bygg/bygg.py [kjede ...]
+    uv run --with pandas --with numpy --with openpyxl python -I data/bygg/bygg.py [kjede ...]
 
 Leser kildedata i data/ (andelsanslag.csv, sjømatdata), laster ned store råfiler til data/raw/
 (git-ignorert), og skriver web/public/katalog/index.json (Katalog) og én fil per kjede og år
@@ -14,14 +14,22 @@ from __future__ import annotations
 import shutil
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
+# Med python -I er skriptmappa ikke på sys.path; legg den til eksplisitt (bare denne mappa).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import apotek  # noqa: E402
+import bank  # noqa: E402
+import bok  # noqa: E402
 import dagligvare
 import kjott
 import mobil
 import torsk
 from felles import UT, skriv_json, valider
 
-MODULER = {"torsk": torsk, "dagligvare": dagligvare, "kjott": kjott, "mobil": mobil}
+MODULER = {"torsk": torsk, "dagligvare": dagligvare, "kjott": kjott, "mobil": mobil, "apotek": apotek,
+           "bank": bank, "bok": bok}
 
 
 # Engelske navn og beskrivelser for katalogen. Kildetekster og antakelser er på norsk.
@@ -38,6 +46,17 @@ ENGELSK = {
     "mobil": ("Mobile: network → service provider → customer",
               "Norwegian mobile market 2015–2025 by subscriptions: network operators, service providers on each "
               "network, and private and business customers."),
+    "apotek": ("Pharmacy: wholesaler → pharmacy chain",
+               "Pharmaceutical wholesalers and pharmacy chains in Norway 2020–2024 and 2026 from the Norwegian "
+               "Medical Products Agency (DMP). Each wholesaler supplies mainly its own chain (hampered links). "
+               "Test case: NorgesGruppen/McKesson (2025)."),
+    "bank": ("Banking: alliance/mortgage company → bank group → retail and corporate market",
+             "Lending by banks and mortgage companies in Norway 2022–2025 from Norges Bank's banking statistics: "
+             "DNB, Nordea, the SpareBank 1 and Eika alliances with their own covered-bond companies, and the "
+             "retail and corporate markets."),
+    "bok": ("Books: publisher → distributor → bookshop chain",
+            "The Norwegian book market 2023–2025: publishing groups from the publishers' association statistics, "
+            "the two distribution centres and the bookshop chains Norli, Ark and Akademika (by number of shops)."),
 }
 
 def main(valgte: list[str]) -> int:

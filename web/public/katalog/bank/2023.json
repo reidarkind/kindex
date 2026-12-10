@@ -1,0 +1,288 @@
+{
+ "id": "bank",
+ "navn": "Bank: allianse/kredittforetak → bankkonsern → kundemarked",
+ "beskrivelse": "Brutto utlån fra banker og kredittforetak i Norge: alliansene og deres kredittforetak, bankkonsern og person- og næringsmarkedet.",
+ "aar": 2023,
+ "ledd": [
+  {
+   "id": "allianse",
+   "navn": "Allianse/kredittforetak",
+   "marked": "Produkt- og finansieringssamarbeid (boligkreditt/OMF) bak utlån i Norge",
+   "aktorer": [
+    {
+     "id": "dnb",
+     "navn": "DNB (inkl. DNB Boligkreditt)",
+     "andel": 0.281813,
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk per 31.12.2023, tabell 6",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "Person 27.41 %, næring 29.56 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3502 og 1959 mrd. kr). Andelene er oppgitt med to desimaler."
+     },
+     "konsern": "DNB"
+    },
+    {
+     "id": "sb1",
+     "navn": "SpareBank 1-alliansen (SpareBank 1 Boligkreditt m.fl.)",
+     "andel": 0.210784,
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk per 31.12.2023, tabell 6",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "Person 22.42 %, næring 18.68 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3502 og 1959 mrd. kr). Andelene er oppgitt med to desimaler."
+     }
+    },
+    {
+     "id": "nordea",
+     "navn": "Nordea (inkl. Nordea Eiendomskreditt)",
+     "andel": 0.118832,
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk per 31.12.2023, tabell 6",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "Person 10.99 %, næring 13.48 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3502 og 1959 mrd. kr). Andelene er oppgitt med to desimaler."
+     },
+     "konsern": "Nordea"
+    },
+    {
+     "id": "eika",
+     "navn": "Eika Alliansen (Eika Boligkreditt)",
+     "andel": 0.073954,
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk per 31.12.2023, tabell 6",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "Person 9.25 %, næring 4.08 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3502 og 1959 mrd. kr). Andelene er oppgitt med to desimaler."
+     }
+    }
+   ],
+   "malegrunnlag": "annet",
+   "dekningsgrad": 0.685383,
+   "restantakelse": "atomistisk",
+   "antallTak": 156,
+   "storsteObservert": true,
+   "konkurranseform": "ukjent",
+   "kilde": {
+    "tekst": "Norges Bank, Bankstatistikk per 31.12.2023, tabell 6",
+    "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+    "dato": "2026-06-17",
+    "merknad": "Brutto utlån (beholdning). Uobservert rest: Filialer av utenlandske banker i Norge 12.7%, Øvrige sparebanker 13.6%, Øvrige forretningsbanker 5.1%. Hver av disse er en samlegruppe av mange selvstendige institusjoner, ikke ett konsern."
+   }
+  },
+  {
+   "id": "bank",
+   "navn": "Bankkonsern",
+   "marked": "Utlån fra banker og kredittforetak til kunder i Norge, konsernnivå",
+   "aktorer": [
+    {
+     "id": "dnb",
+     "navn": "DNB",
+     "andel": 0.281813,
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk per 31.12.2023, tabell 6",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "Person 27.41 %, næring 29.56 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3502 og 1959 mrd. kr). Andelene er oppgitt med to desimaler."
+     },
+     "konsern": "DNB"
+    },
+    {
+     "id": "nordea",
+     "navn": "Nordea",
+     "andel": 0.118832,
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk per 31.12.2023, tabell 6",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "Person 10.99 %, næring 13.48 %. Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3502 og 1959 mrd. kr). Andelene er oppgitt med to desimaler."
+     },
+     "konsern": "Nordea"
+    }
+   ],
+   "malegrunnlag": "annet",
+   "dekningsgrad": 0.400645,
+   "restantakelse": "atomistisk",
+   "antallTak": 125,
+   "storsteObservert": true,
+   "konkurranseform": "ukjent",
+   "kilde": {
+    "tekst": "Norges Bank, Bankstatistikk per 31.12.2023, tabell 6",
+    "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+    "dato": "2026-06-17",
+    "merknad": "Brutto utlån (beholdning). Uobservert rest: alle andre banker og filialer, også de selvstendige bankene i alliansene. Taket er antall banker og filialer i tabell 5."
+   }
+  },
+  {
+   "id": "kunde",
+   "navn": "Kundemarked",
+   "marked": "Låntakere i Norge: person- og næringsmarkedet",
+   "aktorer": [
+    {
+     "id": "person",
+     "navn": "Personmarkedet",
+     "andel": 0.641274,
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk per 31.12.2023, tabell 6",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3502 og 1959 mrd. kr). Andelene er oppgitt med to desimaler."
+     }
+    },
+    {
+     "id": "naering",
+     "navn": "Næringsmarkedet",
+     "andel": 0.358726,
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk per 31.12.2023, tabell 6",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3502 og 1959 mrd. kr). Andelene er oppgitt med to desimaler."
+     }
+    }
+   ],
+   "malegrunnlag": "annet",
+   "dekningsgrad": 1.0,
+   "konkurranseform": "ukjent",
+   "kilde": {
+    "tekst": "Norges Bank, Bankstatistikk per 31.12.2023, tabell 6",
+    "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+    "dato": "2026-06-17",
+    "merknad": "Brutto utlån til personmarkedet og næringsmarkedet; andel av samlet utlån er vektet med totalmarkedene (3502 og 1959 mrd. kr). Andelene er oppgitt med to desimaler."
+   }
+  }
+ ],
+ "leddpar": [
+  {
+   "t": 0,
+   "tilgang": [
+    {
+     "fra": "dnb",
+     "til": "dnb",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 2 og 3",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "DNB Boligkreditt og Nordea Eiendomskreditt er en del av eget konsern."
+     }
+    },
+    {
+     "fra": "dnb",
+     "til": "nordea",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 2 og 3",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "DNB Boligkreditt og Nordea Eiendomskreditt er en del av eget konsern."
+     }
+    },
+    {
+     "fra": "nordea",
+     "til": "nordea",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 2 og 3",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "DNB Boligkreditt og Nordea Eiendomskreditt er en del av eget konsern."
+     }
+    },
+    {
+     "fra": "nordea",
+     "til": "dnb",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 2 og 3",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "DNB Boligkreditt og Nordea Eiendomskreditt er en del av eget konsern."
+     }
+    },
+    {
+     "fra": "sb1",
+     "til": "dnb",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 5 og 6",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "Alliansenes kredittforetak (SpareBank 1 Boligkreditt, Eika Boligkreditt) er eid av og finansierer bare alliansens egne banker; fotnotene regner dem inn i alliansens andel. 5 SpareBank 1 SR-Bank, SpareBank 1 SMN, SpareBank 1 Østlandet, SpareBank 1 Nord-Norge + de 8 andre sparebankene i SpareBank 1-alliansen, BN Bank, SP1 Boligkreditt og SP1 Næringskreditt + 2 andre boligkredittforetak. 6 Ifølge Eika Gruppens årsrapport for 2023 består Eika Alliansen av 48 selvstendige banker, Eika Gruppen og Eika Boligkreditt. I tillegg til de 48 bankene har vi med Eika Kredittbank i stedet for bankens morselskap Eika Gruppen. I tillegg til Eika Boligkreditt har vi med SSB Boligkreditt og Totens Sparebank Boligkreditt. Skagerrak Sparebank, Andebu Sparebank og Larvikbanken som fus"
+     }
+    },
+    {
+     "fra": "sb1",
+     "til": "nordea",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 5 og 6",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "Alliansenes kredittforetak (SpareBank 1 Boligkreditt, Eika Boligkreditt) er eid av og finansierer bare alliansens egne banker; fotnotene regner dem inn i alliansens andel. 5 SpareBank 1 SR-Bank, SpareBank 1 SMN, SpareBank 1 Østlandet, SpareBank 1 Nord-Norge + de 8 andre sparebankene i SpareBank 1-alliansen, BN Bank, SP1 Boligkreditt og SP1 Næringskreditt + 2 andre boligkredittforetak. 6 Ifølge Eika Gruppens årsrapport for 2023 består Eika Alliansen av 48 selvstendige banker, Eika Gruppen og Eika Boligkreditt. I tillegg til de 48 bankene har vi med Eika Kredittbank i stedet for bankens morselskap Eika Gruppen. I tillegg til Eika Boligkreditt har vi med SSB Boligkreditt og Totens Sparebank Boligkreditt. Skagerrak Sparebank, Andebu Sparebank og Larvikbanken som fus"
+     }
+    },
+    {
+     "fra": "eika",
+     "til": "dnb",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 5 og 6",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "Alliansenes kredittforetak (SpareBank 1 Boligkreditt, Eika Boligkreditt) er eid av og finansierer bare alliansens egne banker; fotnotene regner dem inn i alliansens andel. 5 SpareBank 1 SR-Bank, SpareBank 1 SMN, SpareBank 1 Østlandet, SpareBank 1 Nord-Norge + de 8 andre sparebankene i SpareBank 1-alliansen, BN Bank, SP1 Boligkreditt og SP1 Næringskreditt + 2 andre boligkredittforetak. 6 Ifølge Eika Gruppens årsrapport for 2023 består Eika Alliansen av 48 selvstendige banker, Eika Gruppen og Eika Boligkreditt. I tillegg til de 48 bankene har vi med Eika Kredittbank i stedet for bankens morselskap Eika Gruppen. I tillegg til Eika Boligkreditt har vi med SSB Boligkreditt og Totens Sparebank Boligkreditt. Skagerrak Sparebank, Andebu Sparebank og Larvikbanken som fus"
+     }
+    },
+    {
+     "fra": "eika",
+     "til": "nordea",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Norges Bank, Bankstatistikk, tabell 6, fotnote 5 og 6",
+      "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+      "dato": "2026-06-17",
+      "merknad": "Alliansenes kredittforetak (SpareBank 1 Boligkreditt, Eika Boligkreditt) er eid av og finansierer bare alliansens egne banker; fotnotene regner dem inn i alliansens andel. 5 SpareBank 1 SR-Bank, SpareBank 1 SMN, SpareBank 1 Østlandet, SpareBank 1 Nord-Norge + de 8 andre sparebankene i SpareBank 1-alliansen, BN Bank, SP1 Boligkreditt og SP1 Næringskreditt + 2 andre boligkredittforetak. 6 Ifølge Eika Gruppens årsrapport for 2023 består Eika Alliansen av 48 selvstendige banker, Eika Gruppen og Eika Boligkreditt. I tillegg til de 48 bankene har vi med Eika Kredittbank i stedet for bankens morselskap Eika Gruppen. I tillegg til Eika Boligkreditt har vi med SSB Boligkreditt og Totens Sparebank Boligkreditt. Skagerrak Sparebank, Andebu Sparebank og Larvikbanken som fus"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1,
+   "tilgang": []
+  }
+ ],
+ "kilder": [
+  {
+   "tekst": "Norges Bank, Bankstatistikk per 31.12.2023 (xlsx), tabell 5 og 6",
+   "url": "https://www.norges-bank.no/contentassets/45538c50183a4c4cbc0d8ba93d054f38/bankstatistikk2023.xlsx",
+   "dato": "2026-06-17"
+  },
+  {
+   "tekst": "Norges Bank, Bankstatistikk (oversiktsside)",
+   "url": "https://www.norges-bank.no/tema/statistikk/bankstatistikk/",
+   "dato": "2026-12-10"
+  },
+  {
+   "tekst": "Finanstilsynet, Konkurransen i det norske bankmarkedet (2. februar 2024), figur 1 og 5",
+   "url": "https://www.finanstilsynet.no/494e0e/contentassets/57018beddcf64384ba0df63e5e00f992/finanstilsynets-rapport-om-konkurransen-i-det-norske-bankmarkedet.pdf",
+   "dato": "2024-02-02",
+   "merknad": "Kontroll: HHI for boliglån og innskudd per bank om lag 1 000–1 200 i 2022–2023; de 3 største bankene hadde 44 % av boliglånene i september 2023."
+  }
+ ],
+ "antakelser": [
+  "Målegrunnlag: brutto utlån (beholdning ved årsslutt) i kroner, ikke omsetning. Innskudd er ikke med. Andelen av samlet utlån er person- og næringsandelene vektet med totalmarkedene i tabell 6.",
+  "Ledd: tabell 6 skiller bare ut DNB og Nordea som konsern; alliansene, øvrige sparebanker, øvrige forretningsbanker og utenlandske filialer er samlegrupper. Kjeden har derfor et allianseledd (der alliansebankene opptrer samlet gjennom felles produktselskap og kredittforetak) foran bankleddet (der de er selvstendige og står i resten). DNB og Nordea har samme andel på begge ledd. Uten allianseleddet ville samlegruppene måtte behandles som konsern, noe de ikke er.",
+  "Uobservert rest: atomistisk med tak lik antall institusjoner i tabell 5. De største bankene i resten (f.eks. SpareBank 1 Sør-Norge) er mindre enn Nordea, så storsteObservert er satt.",
+  "Tilgang: DNB og Nordeas kredittforetak finansierer bare eget konsern, og alliansenes kredittforetak bare alliansens egne banker. Lenkene til DNB og Nordea er derfor stengt (eierbinding). Lenkene fra alliansene til resten er åpne, fordi alliansebankene står i resten; motoren kan ikke skille SpareBank 1-bankene fra Eika-bankene der, så h på allianseleddet er en øvre grense for leverandørvalget sett fra bankene.",
+  "Bankleddet → kundemarked: alle lenker åpne. Tabell 6 viser hvordan hver gruppe fordeler utlånet på person og næring (se merknaden per aktør), men strømmene er ikke lagt inn.",
+  "Konkurranseform ukjent på alle ledd: bankleddet kunne vært logit, men ingen elastisitet er forankret for norske utlån her.",
+  "Kontroll mot Finanstilsynet (2024, figur 5): HHI for boliglån per bank var om lag 1 000–1 050 i 2022–2023. HHI på bankleddet her er et intervall: nedre grense med DNB og Nordea og resten spredt, øvre grense med resten samlet."
+ ]
+}
