@@ -3,3 +3,7 @@ import Kindex.Chain
 import Kindex.Potential
 import Kindex.Sinkhorn
 import Kindex.Scaling
+import Kindex.Paths
+import Kindex.Bounds
+import Kindex.Friction
+import Kindex.Equilibrium
