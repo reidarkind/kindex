@@ -12,3 +12,4 @@ import Kindex.DeadLinks
 import Kindex.SinkhornConvergence
 import Kindex.Calibration
 import Kindex.Aggregative
+import Kindex.CournotClosed
