@@ -153,7 +153,23 @@ export const nb = {
     nullstill: 'Nullstill filter',
     antall: (n: number, av: number) => (n === av ? `${n} saker` : `${n} av ${av} saker`),
     ingenTreff: 'Ingen saker passer filteret.',
-    felt: { myndighet: 'Myndighet', land: 'Land', utfall: 'Utfall', sakstype: 'Sakstype', dom: 'Dom', aar: 'År', kindex: 'Kindex', sak: 'Sak' },
+    felt: {
+      myndighet: 'Myndighet',
+      land: 'Land',
+      utfall: 'Utfall',
+      sakstype: 'Sakstype',
+      utvikling: 'Hva skjedde',
+      myndighetenIEttertid: 'Myndigheten i ettertid',
+      kindexIEttertid: 'Kindex i ettertid',
+      aar: 'År',
+      kindex: 'Kindex',
+      sak: 'Sak',
+    },
+    snarveier: 'Snarveier',
+    snarvei: {
+      myndighetBommet: 'Saker der myndigheten bommet',
+      kindexBommet: 'Saker der Kindex bommet',
+    },
     myndighet: {
       konkurransetilsynet: 'Konkurransetilsynet',
       europakommisjonen: 'Europakommisjonen',
@@ -185,10 +201,15 @@ export const nb = {
       bor_undersokes: 'Bør undersøkes',
       grunnlag_for_inngrep: 'Grunnlag for inngrep',
     } as Record<string, string>,
-    dom: {
-      bekymring_bekreftet: 'Bekymringen bekreftet',
-      delvis_bekreftet: 'Delvis bekreftet',
-      bekymring_avkreftet: 'Bekymringen avkreftet',
+    hvaSkjedde: {
+      konkurransen_svekket: 'Konkurransen svekket',
+      konkurransen_holdt: 'Konkurransen holdt',
+      uavklart: 'Uavklart',
+    } as Record<string, string>,
+    ettertid: {
+      traff: 'Traff',
+      delvis: 'Delvis',
+      bommet: 'Bommet',
       uavklart: 'Uavklart',
     } as Record<string, string>,
     valg: {
@@ -199,10 +220,11 @@ export const nb = {
     matrise: {
       tittel: 'Myndigheten, Kindex og ettertiden',
       forklaring:
-        'Radene er myndighetens valg, kolonnene Kindex-beslutningen, og merket på hver sak er ettertidens dom. Saker på diagonalen er der myndigheten og Kindex var omtrent like strenge. Over diagonalen var Kindex strengere enn myndigheten, under var myndigheten strengere.',
+        'Radene er myndighetens valg, kolonnene Kindex-beslutningen, og merkene på hver sak er hva som skjedde med konkurransen etterpå og dommen over myndigheten. Saker på diagonalen er der myndigheten og Kindex var omtrent like strenge. Over diagonalen var Kindex strengere enn myndigheten, under var myndigheten strengere. Der transaksjonen ble stanset, betyr «konkurransen svekket» at det som ble observert, bekreftet faren.',
       rad: 'Myndighetens valg',
       kolonne: 'Kindex',
-      tegnforklaring: 'Ettertidens dom',
+      tegnforklaring: 'Hva skjedde',
+      tegnforklaringMyndighet: 'Myndigheten i ettertid',
     },
     // Saksside
     fantIkke: 'Fant ikke saken',
@@ -260,8 +282,15 @@ export const nb = {
     anslatt: (navn: string) => `Anslåtte andeler (merket *): ${navn}.`,
     antakelser: 'Antakelser i modelleringen',
     etterpa: 'Hva som skjedde',
-    domTittel: 'Ettertidens dom',
-    domForbehold: 'Dommen bygger bare på dokumenterte senere utviklinger og ex post-studier, aldri på Kindex alene.',
+    hvaSkjeddeTittel: 'Hva skjedde med konkurransen',
+    omgjortTittel: 'Omgjort',
+    omgjort: (av: string, aar: number) => `Vedtaket ble omgjort av ${av} i ${aar}.`,
+    omgjortFormelt: 'Omgjøringen gjaldt ikke det materielle grunnlaget, så den teller ikke som bom.',
+    domTittel: 'Dommene i ettertid',
+    regnerDom: 'Regner dommene …',
+    visEttertidsregel: 'Hvordan dommene regnes',
+    domForbehold:
+      'Hva som skjedde bygger bare på dokumenterte senere utviklinger og ex post-studier, aldri på Kindex. Dommene regnes av motoren med en åpen regel fra myndighetens utfall, Kindex-beslutningen, utviklingen og eventuell omgjøring.',
     ingenDom: 'Ingen dom ennå.',
     utvikling: (navn: string) => `${navn}: HHI per ledd over år (punkter)`,
     utviklingTekst: (aar: number) => `Katalogkjeden saken er koblet til. Linjen markerer saksåret ${aar}.`,

@@ -609,12 +609,10 @@
     "dato": "2025-12-05"
    }
   ],
-  "dom": {
-   "konklusjon": "uavklart",
-   "begrunnelse": {
-    "nb": "Tiltakene trådte i kraft i 2026, og det finnes ingen data om virkningen ennå [K3].",
-    "en": "The remedies took effect in 2026, and there are no data on their effect yet [K3]."
-   }
+  "utvikling": "uavklart",
+  "begrunnelse": {
+   "nb": "Tiltakene trådte i kraft i 2026, og det finnes ingen data om virkningen ennå [K3].",
+   "en": "The remedies took effect in 2026, and there are no data on their effect yet [K3]."
   }
  },
  "kindex": {

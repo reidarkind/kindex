@@ -631,12 +631,10 @@
     "dato": "2025"
    }
   ],
-  "dom": {
-   "konklusjon": "uavklart",
-   "begrunnelse": {
-    "nb": "Strukturen etter fusjonen har holdt seg og blitt mer konsentrert [K4, K5], men det finnes ingen ex post-studie av prisene, og de lokale tiltakenes virkning er ikke evaluert. Grunnlaget er for tynt til å si om bekymringen ble bekreftet.",
-    "en": "The post-merger structure has persisted and become more concentrated [K4, K5], but there is no ex post price study, and the effect of the local remedies has not been evaluated. The evidence is too thin to say whether the concern was confirmed."
-   }
+  "utvikling": "uavklart",
+  "begrunnelse": {
+   "nb": "Strukturen etter fusjonen har holdt seg og blitt mer konsentrert [K4, K5], men det finnes ingen ex post-studie av prisene, og de lokale tiltakenes virkning er ikke evaluert. Grunnlaget er for tynt til å si om konkurransen svekket seg eller holdt.",
+   "en": "The post-merger structure has persisted and become more concentrated [K4, K5], but there is no ex post price study, and the effect of the local remedies has not been evaluated. The evidence is too thin to say whether competition weakened or held."
   }
  },
  "kindex": {

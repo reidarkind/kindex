@@ -86,10 +86,11 @@ export const sak: Sak = {
     ),
     katalogkjede: 'mobil',
     kilder: [ref(K.K2), ref(K.K3)],
-    dom: { konklusjon: 'bekymring_avkreftet', begrunnelse: to(
-        'Den eneste ex post-studien fant ingen signifikant prisøkning [K2], og ICE ble en reell tredje operatør [K3]. Studien er en studentrapport med få observasjoner, så konklusjonen er svak.',
-        'The only ex post study found no significant price increase [K2], and ICE became a real third operator [K3]. The study is a student report with few observations, so the conclusion is weak.',
-      ) },
+    utvikling: 'konkurransen_holdt',
+    begrunnelse: to(
+      'Den eneste ex post-studien fant ingen signifikant prisøkning [K2], og ICE ble en reell tredje operatør [K3]. Studien er en studentrapport med få observasjoner, så konklusjonen er svak.',
+      'The only ex post study found no significant price increase [K2], and ICE became a real third operator [K3]. The study is a student report with few observations, so the conclusion is weak.',
+    ),
   },
   kindex: { beslutning: 'bor_undersokes', 
     prediksjon: to(

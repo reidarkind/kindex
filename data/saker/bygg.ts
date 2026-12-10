@@ -9,6 +9,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Sak, Sakskatalog } from '../../motor/src/modell.js';
+import { kindexIEttertid, myndighetenIEttertid } from '../../motor/src/saksvurdering.js';
 import { SAKER } from './saker/index.js';
 
 const rot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -31,7 +32,15 @@ const katalog: Sakskatalog = {
     sakstype: s.sakstype,
     utfall: s.utfall,
     ...(s.kindex ? { beslutning: s.kindex.beslutning } : {}),
-    ...(s.etterpa?.dom ? { dom: s.etterpa.dom.konklusjon } : {}),
+    ...(s.etterpa
+      ? {
+          utvikling: s.etterpa.utvikling,
+          ...(s.etterpa.omgjort ? { omgjort: true } : {}),
+          myndighetenIEttertid: myndighetenIEttertid(s).dom,
+          // kontroller.ts sjekker at beslutningen i filen er den motoren regner.
+          ...(s.kindex ? { kindexIEttertid: kindexIEttertid(s, s.kindex.beslutning).dom } : {}),
+        }
+      : {}),
     ...(s.etterpa?.katalogkjede ? { katalogkjede: s.etterpa.katalogkjede } : {}),
   })),
 };

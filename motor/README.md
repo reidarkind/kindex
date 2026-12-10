@@ -209,6 +209,39 @@ Kindex-regelen for saksbiblioteket (`web/public/saker`, `data/saker/README.md`).
 
 Regelen: grunnlag for inngrep når et fusjonssteg er utenfor trygg havn (USA: presumpsjon eller «warrant scrutiny») og simulert snittpris ved sentrale parametre er over 5 %, når scenariet gir nye døde lenker, når rivalenes kundemøtte HHI blir over 2 500 og høyere enn før, eller når lukkingen ikke kan oppfylles. Ingen grunn til inngrep når alle fusjonsstegene er i trygg havn, ingen lenker stenges og vertikal integrasjon er innenfor den ikke-horisontale trygge havnen. Ellers bør saken undersøkes. Regelen ser bare på tallene; myndighetene vurderer mer.
 
+### I ettertid: `myndighetenIEttertid(sak, sprak?)` og `kindexIEttertid(sak, beslutning, sprak?)`
+
+Begge gir `{ dom: 'traff' | 'bommet' | 'delvis' | 'uavklart', kode, begrunnelse }`, der `begrunnelse` er generert fra regelen. `vurderSak` legger dem på `Saksvurdering` (Kindex-dommen bruker den regnede beslutningen) når saken har `etterpa`. `ettertidsregel(sprak?)` gir regelen i ord, og forklaringen er `ettertid`. Inndata er `sak.utfall`, `sak.etterpa.utvikling` (`'konkurransen_svekket' | 'konkurransen_holdt' | 'uavklart'`, en faktabeskrivelse med kilder) og `sak.etterpa.omgjort`.
+
+Myndigheten, i rekkefølge:
+
+| Vilkår | Dom |
+| --- | --- |
+| Omgjort av klagenemnd, departement eller domstol fordi grunnlaget ikke holdt (`omgjort.feilGrunnlag` ikke `false`) | bommet, uansett utvikling |
+| Utviklingen er uavklart | uavklart |
+| Godkjent, svekket | bommet |
+| Godkjent, holdt | traff |
+| Godkjent med vilkår, svekket | bommet (vilkårene strakk ikke til) |
+| Godkjent med vilkår, holdt | traff |
+| Forbudt, stanset, trukket eller oppsplitting pålagt, svekket (faren bekreftet i det som ble observert) | traff |
+| Forbudt, stanset, trukket eller oppsplitting pålagt, holdt | uavklart (bommet bare ved omgjøring) |
+| Oppsplitting vurdert, ikke pålagt, svekket | bommet |
+| Oppsplitting vurdert, ikke pålagt, holdt | traff |
+
+Kindex:
+
+| Vilkår | Dom |
+| --- | --- |
+| Utviklingen er uavklart | uavklart |
+| Grunnlag for inngrep eller bør undersøkes, svekket | traff |
+| Ingen grunn til inngrep, svekket | bommet |
+| Ingen grunn til inngrep, holdt | traff |
+| Bør undersøkes, holdt | delvis |
+| Grunnlag for inngrep, holdt, transaksjonen godkjent som meldt (`utfall: 'godkjent'`) | bommet (falsk alarm) |
+| Grunnlag for inngrep, holdt, ellers | uavklart (det Kindex vurderte, ble aldri observert) |
+
+Omgjøring påvirker bare myndighetens dom. Utviklingen er en vurdering av kilder, ikke et modellanslag fra motoren.
+
 ## `sammenlign(for, etter, valg?) → Sammenligning`
 
 ```ts

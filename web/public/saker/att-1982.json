@@ -225,12 +225,10 @@
     "dato": "2022"
    }
   ],
-  "dom": {
-   "konklusjon": "bekymring_bekreftet",
-   "begrunnelse": {
-    "nb": "Da tilgangen ble lik, tok rivalene over halvparten av fjernsambandet på 13 år [K2], som bekrefter at kontrollen over lokalnettet holdt dem tilbake. Fallet skyldes også teknologi og regulering, og ingen studie skiller virkningene.",
-    "en": "Once access was equal, rivals took more than half of long distance in 13 years [K2], confirming that control of the local network had held them back. The fall also reflects technology and regulation, and no study separates the effects."
-   }
+  "utvikling": "konkurransen_svekket",
+  "begrunnelse": {
+   "nb": "Da tilgangen ble lik, tok rivalene over halvparten av fjernsambandet på 13 år [K2], som bekrefter at kontrollen over lokalnettet holdt dem tilbake. Fallet skyldes også teknologi og regulering, og ingen studie skiller virkningene.",
+   "en": "Once access was equal, rivals took more than half of long distance in 13 years [K2], confirming that control of the local network had held them back. The fall also reflects technology and regulation, and no study separates the effects."
   }
  },
  "kindex": {

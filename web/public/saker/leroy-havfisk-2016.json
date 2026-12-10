@@ -14210,12 +14210,10 @@
     "dato": "2025-08-25"
    }
   ],
-  "dom": {
-   "konklusjon": "bekymring_avkreftet",
-   "begrunnelse": {
-    "nb": "Lerøys andel av kjøpene holdt seg rundt 9–10 % [K3], og ingen kilde peker på konkurranseproblemer. Diskusjonen om leveringsplikt [K4] gjelder fiskeripolitikk, ikke konkurranse. Ingen ex post-studie finnes.",
-    "en": "Lerøy’s share of purchases stayed around 9–10% [K3], and no source points to competition problems. The debate on delivery obligations [K4] concerns fisheries policy, not competition. There is no ex post study."
-   }
+  "utvikling": "konkurransen_holdt",
+  "begrunnelse": {
+   "nb": "Lerøys andel av kjøpene holdt seg rundt 9–10 % [K3], og ingen kilde peker på konkurranseproblemer. Diskusjonen om leveringsplikt [K4] gjelder fiskeripolitikk, ikke konkurranse. Ingen ex post-studie finnes.",
+   "en": "Lerøy’s share of purchases stayed around 9–10% [K3], and no source points to competition problems. The debate on delivery obligations [K4] concerns fisheries policy, not competition. There is no ex post study."
   }
  },
  "kindex": {

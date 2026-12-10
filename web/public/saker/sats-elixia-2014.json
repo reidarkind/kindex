@@ -251,12 +251,10 @@
     "dato": "2015"
    }
   ],
-  "dom": {
-   "konklusjon": "delvis_bekreftet",
-   "begrunnelse": {
-    "nb": "Prisene økte og ble ensartet nasjonalt etter fusjonen [K3], som tyder på at de lokale tiltakene ikke holdt prisene nede. Det finnes ingen økonometrisk ex post-studie, og tallet på 77 % er en avisoppgave [K3].",
-    "en": "Prices rose and became uniform nationally after the merger [K3], suggesting that the local remedies did not hold prices down. There is no econometric ex post study, and the 77% figure is a newspaper report [K3]."
-   }
+  "utvikling": "konkurransen_svekket",
+  "begrunnelse": {
+   "nb": "Prisene økte og ble ensartet nasjonalt etter fusjonen [K3], som tyder på at de lokale tiltakene ikke holdt prisene nede. Det finnes ingen økonometrisk ex post-studie, og tallet på 77 % er en avisoppgave [K3].",
+   "en": "Prices rose and became uniform nationally after the merger [K3], suggesting that the local remedies did not hold prices down. There is no econometric ex post study, and the 77% figure is a newspaper report [K3]."
   }
  },
  "kindex": {

@@ -289,12 +289,10 @@
     "dato": "2009-10-28"
    }
   ],
-  "dom": {
-   "konklusjon": "uavklart",
-   "begrunnelse": {
-    "nb": "Ingen kilde dokumenterer lukking eller fravær av lukking [K3]. Ettertiden viser at Kommisjonens antakelser om inntreden ikke holdt [K1, K4], men det sier lite om lukkingsbekymringen.",
-    "en": "No source documents foreclosure or its absence [K3]. Hindsight shows that the Commission’s assumptions about entry did not hold [K1, K4], but that says little about the foreclosure concern."
-   }
+  "utvikling": "uavklart",
+  "begrunnelse": {
+   "nb": "Ingen kilde dokumenterer lukking eller fravær av lukking [K3]. Ettertiden viser at Kommisjonens antakelser om inntreden ikke holdt [K1, K4], men det sier lite om lukkingsbekymringen.",
+   "en": "No source documents foreclosure or its absence [K3]. Hindsight shows that the Commission’s assumptions about entry did not hold [K1, K4], but that says little about the foreclosure concern."
   }
  },
  "kindex": {

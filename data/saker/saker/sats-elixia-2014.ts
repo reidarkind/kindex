@@ -82,10 +82,11 @@ export const sak: Sak = {
       'The 2018 report cites VG (29.9.2014) saying that Sats Elixia raised prices by 77%, and found the same standard monthly price in all regions except Grenland [K3]. The authors read this as national pricing that made the local divestitures ineffective, but stress that it is not proven [K3]. Competitors described the divested centres as “not worth much” (Aftenposten 6.11.2015, cited in the report) [K3]. DN described the merger as demanding [K4]. Kindex’s price prediction (6–10%) was right in direction; the 77% figure applies to particular memberships and is not an average.',
     ),
     kilder: [ref(K.K3), ref(K.K4)],
-    dom: { konklusjon: 'delvis_bekreftet', begrunnelse: to(
-        'Prisene økte og ble ensartet nasjonalt etter fusjonen [K3], som tyder på at de lokale tiltakene ikke holdt prisene nede. Det finnes ingen økonometrisk ex post-studie, og tallet på 77 % er en avisoppgave [K3].',
-        'Prices rose and became uniform nationally after the merger [K3], suggesting that the local remedies did not hold prices down. There is no econometric ex post study, and the 77% figure is a newspaper report [K3].',
-      ) },
+    utvikling: 'konkurransen_svekket',
+    begrunnelse: to(
+      'Prisene økte og ble ensartet nasjonalt etter fusjonen [K3], som tyder på at de lokale tiltakene ikke holdt prisene nede. Det finnes ingen økonometrisk ex post-studie, og tallet på 77 % er en avisoppgave [K3].',
+      'Prices rose and became uniform nationally after the merger [K3], suggesting that the local remedies did not hold prices down. There is no econometric ex post study, and the 77% figure is a newspaper report [K3].',
+    ),
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 
     prediksjon: to(

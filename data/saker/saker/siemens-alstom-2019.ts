@@ -77,10 +77,11 @@ export const sak: Sak = {
       'Alstom instead bought Bombardier Transportation, cleared with conditions in July 2020, including the sale of Bombardier’s part of the Zefiro V300 platform [K3]. Hitachi bought Thales’s signalling business, cleared with conditions in 2023 [K4]. CRRC bid in a Bulgarian tender for electric trains but withdrew in March 2024 after the Commission opened an investigation under the Foreign Subsidies Regulation [K5]. No ex post study of prices or tenders has been found; Kindex’s price prediction cannot be tested because the merger was stopped.',
     ),
     kilder: [ref(K.K3), ref(K.K4), ref(K.K5)],
-    dom: { konklusjon: 'uavklart', begrunnelse: to(
-        'Fusjonen ble ikke gjennomført, og det finnes ingen ex post-studie [K3, K4]. CRRC-saken viser at kinesisk inntreden ble forsøkt, men i et annet segment og uten å lykkes [K5].',
-        'The merger did not happen, and there is no ex post study [K3, K4]. The CRRC case shows that Chinese entry was attempted, but in another segment and without success [K5].',
-      ) },
+    utvikling: 'uavklart',
+    begrunnelse: to(
+      'Fusjonen ble ikke gjennomført, og det finnes ingen ex post-studie [K3, K4]. CRRC-saken viser at kinesisk inntreden ble forsøkt, men i et annet segment og uten å lykkes [K5].',
+      'The merger did not happen, and there is no ex post study [K3, K4]. The CRRC case shows that Chinese entry was attempted, but in another segment and without success [K5].',
+    ),
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 
     prediksjon: to(

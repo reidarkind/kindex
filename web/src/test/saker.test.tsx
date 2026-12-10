@@ -45,6 +45,41 @@ describe('saksbiblioteket', () => {
     expect(await screen.findByText(`1 av ${sakskatalog.saker.length} saker`)).toBeInTheDocument();
   });
 
+  it('snarveien viser sakene der myndigheten bommet, og filteret står i adressen', async () => {
+    vis(<App />, { sti: '/saker' });
+    const n = sakskatalog.saker.filter((s) => s.myndighetenIEttertid === 'bommet').length;
+    expect(n).toBeGreaterThan(0);
+    await userEvent.click(await screen.findByRole('link', { name: `Saker der myndigheten bommet (${n})` }, T));
+    expect(await screen.findByText(`${n} av ${sakskatalog.saker.length} saker`)).toBeInTheDocument();
+    const tabell = screen.getAllByRole('table').at(-1)!;
+    expect(within(tabell).getAllByRole('row')).toHaveLength(n + 1);
+    expect(within(tabell).getAllByText('Bommet').length).toBeGreaterThanOrEqual(n);
+  });
+
+  it('listen har kolonnene for hva som skjedde og de to dommene', async () => {
+    vis(<App />, { sti: '/saker', sprak: 'en' });
+    await screen.findByRole('heading', { level: 1, name: 'Cases' }, T);
+    const tabell = screen.getAllByRole('table').at(-1)!;
+    for (const k of ['What happened', 'The authority in hindsight', 'Kindex in hindsight']) expect(within(tabell).getByRole('columnheader', { name: k })).toBeInTheDocument();
+  });
+
+  it('lag 3 viser utviklingen og begge dommene med begrunnelse fra regelen', async () => {
+    vis(<App />, { sti: '/saker/sats-elixia-2014' });
+    expect(await screen.findByRole('heading', { name: 'Dommene i ettertid' }, T)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Hva skjedde med konkurransen' })).toBeInTheDocument();
+    expect(screen.getAllByText('Konkurransen svekket').length).toBeGreaterThan(0);
+    expect(await screen.findByText(/vilkårene strakk ikke til/, {}, T)).toBeInTheDocument();
+    expect(screen.getByText(/Kindex ga «grunnlag for inngrep», og konkurransen svekket seg/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Hvordan dommene regnes' })).toBeInTheDocument();
+  });
+
+  it('omgjort vedtak vises med grunn, og myndigheten bommet uansett utviklingen', async () => {
+    vis(<App />, { sti: '/saker/airtours-first-choice-1999', sprak: 'en' });
+    expect(await screen.findByRole('heading', { name: 'Overturned' }, T)).toBeInTheDocument();
+    expect(screen.getByText(/The decision was overturned by the Court of First Instance \(T-342\/99\) in 2002\./)).toBeInTheDocument();
+    expect(await screen.findByText(/Under the rule that is a miss, whatever happened in the market/, {}, T)).toBeInTheDocument();
+  });
+
   it('fotnotelenkene hopper til kildelisten, og kildelisten lenker ut', async () => {
     vis(<App />, { sti: '/saker/coop-ica-2015' });
     await screen.findByRole('heading', { level: 1, name: 'Coop / ICA Norge' }, T);

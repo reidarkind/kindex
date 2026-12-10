@@ -88,10 +88,11 @@ export const sak: Sak = {
     ),
     katalogkjede: 'dagligvare',
     kilder: [ref(K.K4), ref(K.K5), ref(K.K6), ref(K.K7)],
-    dom: { konklusjon: 'uavklart', begrunnelse: to(
-        'Strukturen etter fusjonen har holdt seg og blitt mer konsentrert [K4, K5], men det finnes ingen ex post-studie av prisene, og de lokale tiltakenes virkning er ikke evaluert. Grunnlaget er for tynt til å si om bekymringen ble bekreftet.',
-        'The post-merger structure has persisted and become more concentrated [K4, K5], but there is no ex post price study, and the effect of the local remedies has not been evaluated. The evidence is too thin to say whether the concern was confirmed.',
-      ) },
+    utvikling: 'uavklart',
+    begrunnelse: to(
+      'Strukturen etter fusjonen har holdt seg og blitt mer konsentrert [K4, K5], men det finnes ingen ex post-studie av prisene, og de lokale tiltakenes virkning er ikke evaluert. Grunnlaget er for tynt til å si om konkurransen svekket seg eller holdt.',
+      'The post-merger structure has persisted and become more concentrated [K4, K5], but there is no ex post price study, and the effect of the local remedies has not been evaluated. The evidence is too thin to say whether competition weakened or held.',
+    ),
   },
   kindex: { beslutning: 'bor_undersokes', 
     prediksjon: to(

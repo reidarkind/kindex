@@ -66,10 +66,11 @@ export const sak: Sak = {
       'No ex post study of the two local markets has been found. Shell later sold its Norwegian fuel business to St1, cleared with conditions in V2015-29 [K2], and the stations were rebranded St1 in 2025 [K3]. The authority has since accepted commitments from Circle K, YX and Uno-X, extended in 2025 [K4]. Kindex’s prediction (monopoly and a sharp price rise at Fåvang) was never tested, because the station was left out.',
     ),
     kilder: [ref(K.K2), ref(K.K3), ref(K.K4)],
-    dom: { konklusjon: 'uavklart', begrunnelse: to(
-        'Tiltaket hindret monopolet på Fåvang [K1], og ingen senere kilde sier hva som skjedde i de lokale markedene [K2, K3].',
-        'The remedy prevented the monopoly at Fåvang [K1], and no later source says what happened in the local markets [K2, K3].',
-      ) },
+    utvikling: 'uavklart',
+    begrunnelse: to(
+      'Tiltaket hindret monopolet på Fåvang [K1], og ingen senere kilde sier hva som skjedde i de lokale markedene [K2, K3].',
+      'The remedy prevented the monopoly at Fåvang [K1], and no later source says what happened in the local markets [K2, K3].',
+    ),
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 
     prediksjon: to(

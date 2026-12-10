@@ -8,6 +8,8 @@ import {
   FORKLARINGER,
   FORKLARINGER_EN,
   forklaring,
+  kindexIEttertid,
+  myndighetenIEttertid,
   oppsplitting,
   sakensTerskelsett,
   salg,
@@ -19,6 +21,8 @@ import {
   vurderSak,
   type Kjede,
   type Sak,
+  type Utfall,
+  type Utvikling,
 } from '../src/index.js';
 import { lagKjede, p, regneeksempel } from './hjelp.js';
 
@@ -245,5 +249,71 @@ describe('vurderSak ved umulig lukking', () => {
     expect(v.scenarier[0]!.status).toBe('umulig_lukking');
     expect(v.beslutning).toBe('grunnlag_for_inngrep');
     expect(v.begrunnelser.map((b) => b.kode)).toEqual(['umulig_lukking']);
+  });
+});
+
+describe('ettertid: myndigheten og Kindex mot det som skjedde', () => {
+  const sak = (utfall: Utfall, utvikling: Utvikling, omgjort?: NonNullable<Sak['etterpa']>['omgjort']): Pick<Sak, 'utfall' | 'etterpa'> => ({
+    utfall,
+    etterpa: { tekst: { nb: 't' }, utvikling, begrunnelse: { nb: 'b' }, ...(omgjort ? { omgjort } : {}) },
+  });
+  const m = (u: Utfall, x: Utvikling) => myndighetenIEttertid(sak(u, x)).dom;
+  const k = (u: Utfall, b: Parameters<typeof kindexIEttertid>[1], x: Utvikling) => kindexIEttertid(sak(u, x), b).dom;
+
+  it('myndigheten: tabellen i regelen', () => {
+    expect(m('godkjent', 'konkurransen_svekket')).toBe('bommet');
+    expect(m('godkjent', 'konkurransen_holdt')).toBe('traff');
+    expect(m('godkjent_med_vilkar', 'konkurransen_svekket')).toBe('bommet');
+    expect(m('godkjent_med_vilkar', 'konkurransen_holdt')).toBe('traff');
+    for (const u of ['forbudt', 'stanset', 'trukket', 'oppsplitting_palagt'] as const) {
+      expect(m(u, 'konkurransen_svekket'), u).toBe('traff');
+      expect(m(u, 'konkurransen_holdt'), u).toBe('uavklart');
+    }
+    expect(m('oppsplitting_vurdert_ikke_palagt', 'konkurransen_svekket')).toBe('bommet');
+    expect(m('oppsplitting_vurdert_ikke_palagt', 'konkurransen_holdt')).toBe('traff');
+    for (const u of ['godkjent', 'forbudt', 'godkjent_med_vilkar'] as const) expect(m(u, 'uavklart'), u).toBe('uavklart');
+  });
+
+  it('myndigheten: omgjort fordi grunnlaget ikke holdt er bommet uansett, men ikke ved formelle feil', () => {
+    const o = { av: { nb: 'Retten i første instans', en: 'the Court of First Instance' }, aar: 2002, grunn: { nb: 'g' } };
+    for (const x of ['konkurransen_svekket', 'konkurransen_holdt', 'uavklart'] as const) {
+      const r = myndighetenIEttertid(sak('forbudt', x, o), 'en');
+      expect(r.dom, x).toBe('bommet');
+      expect(r.kode).toBe('omgjort');
+      expect(r.begrunnelse).toMatch(/overturned by the Court of First Instance in 2002/);
+    }
+    expect(myndighetenIEttertid(sak('forbudt', 'konkurransen_svekket', { ...o, feilGrunnlag: false })).dom).toBe('traff');
+  });
+
+  it('Kindex: tabellen i regelen', () => {
+    expect(k('godkjent', 'grunnlag_for_inngrep', 'konkurransen_svekket')).toBe('traff');
+    expect(k('godkjent', 'bor_undersokes', 'konkurransen_svekket')).toBe('traff');
+    expect(k('godkjent', 'ingen_grunn_til_inngrep', 'konkurransen_svekket')).toBe('bommet');
+    expect(k('godkjent', 'ingen_grunn_til_inngrep', 'konkurransen_holdt')).toBe('traff');
+    expect(k('godkjent', 'bor_undersokes', 'konkurransen_holdt')).toBe('delvis');
+    // Falsk alarm bare når transaksjonen ble godkjent som meldt.
+    expect(k('godkjent', 'grunnlag_for_inngrep', 'konkurransen_holdt')).toBe('bommet');
+    expect(k('godkjent_med_vilkar', 'grunnlag_for_inngrep', 'konkurransen_holdt')).toBe('uavklart');
+    expect(k('forbudt', 'grunnlag_for_inngrep', 'konkurransen_holdt')).toBe('uavklart');
+    for (const b of ['ingen_grunn_til_inngrep', 'bor_undersokes', 'grunnlag_for_inngrep'] as const) expect(k('godkjent', b, 'uavklart'), b).toBe('uavklart');
+  });
+
+  it('Kindex-dommen påvirkes ikke av omgjøring', () => {
+    const o = { av: { nb: 'domstol' }, aar: 2002, grunn: { nb: 'g' } };
+    expect(kindexIEttertid(sak('forbudt', 'uavklart', o), 'grunnlag_for_inngrep').dom).toBe('uavklart');
+  });
+
+  it('vurderSak gir begge dommene, med begrunnelse på valgt språk', () => {
+    const v = vurderSak({ ...fusjonssak([0.4, 0.35, 0.25]), ...sak('godkjent', 'konkurransen_svekket') }, { sprak: 'en' });
+    expect(v.beslutning).toBe('grunnlag_for_inngrep');
+    expect(v.myndighetenIEttertid).toMatchObject({ dom: 'bommet', kode: 'godkjent_svekket' });
+    expect(v.kindexIEttertid).toMatchObject({ dom: 'traff', kode: 'varslet_svekket' });
+    expect(v.kindexIEttertid!.begrunnelse).toMatch(/^Kindex gave “grounds for intervention”/);
+    expect(vurderSak(fusjonssak([0.4, 0.35, 0.25])).myndighetenIEttertid).toBeUndefined();
+  });
+
+  it('forklaringen finnes på begge språk', () => {
+    expect(forklaring('ettertid').navn).toBe('Myndigheten og Kindex i ettertid');
+    expect(forklaring('ettertid', 'en').navn).toBe('The authority and Kindex in hindsight');
   });
 });

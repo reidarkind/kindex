@@ -23,8 +23,12 @@
  * BØR UNDERSØKES ellers.
  *
  * Alt er modellanslag: simuleringen holder kostnadene faste, og regelen ser bare på tallene.
+ *
+ * I ETTERTID (myndighetenIEttertid og kindexIEttertid) dømmes myndighetens vedtak og
+ * Kindex-beslutningen mot det som faktisk skjedde (sak.etterpa.utvikling og sak.etterpa.omgjort).
+ * Se `ettertidsregel` og kommentarene ved funksjonene.
  */
-import type { Kjede, Ledd, Parameterspenn, Sak, Scenariosteg } from './modell.js';
+import type { Ettertidsdom, Kjede, Ledd, Parameterspenn, Sak, Scenariosteg, Utfall } from './modell.js';
 import { analyser } from './analyser.js';
 import { sammenlign } from './sammenlign.js';
 import { simulerFusjon } from './simulering.js';
@@ -153,6 +157,19 @@ export interface Saksvurdering {
   forklaring: 'saksvurdering';
   /** Kort beskrivelse av regelen på valgt språk. */
   regel: string;
+  /** Myndighetens vedtak i ettertid (mangler når saken ikke har etterpa). */
+  myndighetenIEttertid?: Ettertidsvurdering;
+  /** Kindex-beslutningen (den regnede) i ettertid (mangler når saken ikke har etterpa). */
+  kindexIEttertid?: Ettertidsvurdering;
+}
+
+/** Dommen i ettertid over myndigheten eller Kindex, med regelgrenen som slo til. */
+export interface Ettertidsvurdering {
+  dom: Ettertidsdom;
+  /** Regelgrenen, f.eks. 'omgjort', 'godkjent_svekket', 'grunnlag_holdt_observert'. */
+  kode: string;
+  /** Begrunnelse generert fra regelen, på valgt språk. */
+  begrunnelse: string;
 }
 
 /**
@@ -593,5 +610,186 @@ export function vurderSak(sak: Sak, valg: Saksvalg = {}): Saksvurdering {
     regel: saksregel(sprak),
   };
   if (statusQuo) ut.statusQuo = statusQuo;
+  if (sak.etterpa) {
+    ut.myndighetenIEttertid = myndighetenIEttertid(sak, sprak);
+    ut.kindexIEttertid = kindexIEttertid(sak, beslutning, sprak);
+  }
   return ut;
+}
+
+// ---------------------------------------------------------------------------------------------
+// I ettertid: myndigheten og Kindex mot det som skjedde
+// ---------------------------------------------------------------------------------------------
+
+/** Myndighetens valg i fire grupper for ettertidsregelen. */
+export type Valggruppe = 'godkjent' | 'vilkar' | 'stoppet' | 'ikke_oppsplitting';
+
+/** godkjent → godkjent; godkjent_med_vilkar → vilkar; forbudt, stanset, trukket, oppsplitting_palagt → stoppet; oppsplitting_vurdert_ikke_palagt → ikke_oppsplitting. */
+export function valggruppe(u: Utfall): Valggruppe {
+  if (u === 'godkjent') return 'godkjent';
+  if (u === 'godkjent_med_vilkar') return 'vilkar';
+  if (u === 'oppsplitting_vurdert_ikke_palagt') return 'ikke_oppsplitting';
+  return 'stoppet';
+}
+
+type Ettertidssak = Pick<Sak, 'utfall' | 'etterpa'>;
+
+/** Ettertidsregelen i ord, på valgt språk. */
+export function ettertidsregel(sprak?: Sprak): string {
+  return tx(sprak)(
+    'Hva som skjedde (svekket, holdt eller uavklart) bygger bare på dokumenterte senere utviklinger. Myndigheten: omgjort av klagenemnd, departement eller domstol fordi grunnlaget ikke holdt ⇒ bommet uansett. Ellers: uavklart utvikling ⇒ uavklart. Godkjent (med eller uten vilkår) og svekket ⇒ bommet; godkjent og holdt ⇒ traff. Stanset, forbudt eller oppsplitting pålagt og faren bekreftet ⇒ traff; og holdt ⇒ uavklart (bommet bare ved omgjøring). Oppsplitting vurdert, ikke pålagt, og svekket ⇒ bommet; og holdt ⇒ traff. Kindex: uavklart utvikling ⇒ uavklart. Grunnlag for inngrep eller bør undersøkes og svekket ⇒ traff; ingen grunn og svekket ⇒ bommet; ingen grunn og holdt ⇒ traff; bør undersøkes og holdt ⇒ delvis; grunnlag for inngrep og holdt ⇒ bommet (falsk alarm) bare når transaksjonen ble godkjent som meldt, ellers uavklart.',
+    'What happened (weakened, held or unresolved) rests only on documented later developments. The authority: overturned by an appeals board, ministry or court because the basis did not hold ⇒ missed, regardless. Otherwise: unresolved development ⇒ unresolved. Cleared (with or without conditions) and weakened ⇒ missed; cleared and held ⇒ hit. Stopped, prohibited or breakup ordered and the harm confirmed ⇒ hit; and held ⇒ unresolved (missed only if overturned). Breakup considered but not ordered and weakened ⇒ missed; and held ⇒ hit. Kindex: unresolved development ⇒ unresolved. Grounds for intervention or should be investigated and weakened ⇒ hit; no grounds and weakened ⇒ missed; no grounds and held ⇒ hit; should be investigated and held ⇒ partly; grounds for intervention and held ⇒ missed (false alarm) only when the transaction was cleared as notified, otherwise unresolved.',
+  );
+}
+
+/**
+ * Myndighetens vedtak i ettertid. Regelen, i rekkefølge:
+ *   1. Omgjort av klagenemnd, departement eller domstol fordi grunnlaget ikke holdt
+ *      (etterpa.omgjort, feilGrunnlag ikke usann) ⇒ bommet, uansett utviklingen.
+ *   2. Utviklingen er uavklart ⇒ uavklart.
+ *   3. Godkjent eller godkjent med vilkår: svekket ⇒ bommet (med vilkår: vilkårene strakk ikke til);
+ *      holdt ⇒ traff.
+ *   4. Forbudt, stanset, trukket eller oppsplitting pålagt: svekket (faren bekreftet i det som ble
+ *      observert) ⇒ traff; holdt ⇒ uavklart (uten omgjøring kan ikke en stanset transaksjon prøves).
+ *   5. Oppsplitting vurdert, ikke pålagt: svekket ⇒ bommet; holdt ⇒ traff.
+ */
+export function myndighetenIEttertid(sak: Ettertidssak, sprak?: Sprak): Ettertidsvurdering {
+  const v = tx(sprak);
+  const e = sak.etterpa;
+  const g = valggruppe(sak.utfall);
+  const o = e?.omgjort;
+  if (o && o.feilGrunnlag !== false) {
+    const av = sprak === 'en' ? (o.av.en ?? o.av.nb) : o.av.nb;
+    return {
+      dom: 'bommet',
+      kode: 'omgjort',
+      begrunnelse: v(
+        `Vedtaket ble omgjort av ${av} i ${o.aar} fordi grunnlaget ikke holdt. Etter regelen er det bommet, uansett hva som skjedde i markedet.`,
+        `The decision was overturned by ${av} in ${o.aar} because its basis did not hold. Under the rule that is a miss, whatever happened in the market.`,
+      ),
+    };
+  }
+  const u = e?.utvikling ?? 'uavklart';
+  if (u === 'uavklart')
+    return {
+      dom: 'uavklart',
+      kode: 'utvikling_uavklart',
+      begrunnelse: v(
+        'Det er ikke dokumentert om konkurransen svekket seg eller holdt etter vedtaket, så vedtaket kan ikke dømmes.',
+        'It is not documented whether competition weakened or held after the decision, so the decision cannot be judged.',
+      ),
+    };
+  const svekket = u === 'konkurransen_svekket';
+  switch (g) {
+    case 'godkjent':
+      return svekket
+        ? { dom: 'bommet', kode: 'godkjent_svekket', begrunnelse: v('Myndigheten godkjente uten tiltak, og konkurransen svekket seg etterpå.', 'The authority cleared without remedies, and competition weakened afterwards.') }
+        : { dom: 'traff', kode: 'godkjent_holdt', begrunnelse: v('Myndigheten godkjente uten tiltak, og konkurransen holdt.', 'The authority cleared without remedies, and competition held.') };
+    case 'vilkar':
+      return svekket
+        ? {
+            dom: 'bommet',
+            kode: 'vilkar_svekket',
+            begrunnelse: v('Myndigheten godkjente med vilkår, men konkurransen svekket seg likevel: vilkårene strakk ikke til.', 'The authority cleared with conditions, but competition weakened anyway: the conditions were not enough.'),
+          }
+        : { dom: 'traff', kode: 'vilkar_holdt', begrunnelse: v('Myndigheten godkjente med vilkår, og konkurransen holdt.', 'The authority cleared with conditions, and competition held.') };
+    case 'stoppet':
+      return svekket
+        ? {
+            dom: 'traff',
+            kode: 'stoppet_bekreftet',
+            begrunnelse: v('Myndigheten grep inn, og det som ble observert etterpå, bekrefter faren den så.', 'The authority intervened, and what was observed afterwards confirms the harm it saw.'),
+          }
+        : {
+            dom: 'uavklart',
+            kode: 'stoppet_holdt',
+            begrunnelse: v(
+              'Myndigheten grep inn, og konkurransen holdt, men det sier ikke hva transaksjonen ville gjort, og ingen klagenemnd eller domstol har omgjort vedtaket.',
+              'The authority intervened, and competition held, but that does not show what the transaction would have done, and no appeals body or court has overturned the decision.',
+            ),
+          };
+    case 'ikke_oppsplitting':
+      return svekket
+        ? {
+            dom: 'bommet',
+            kode: 'ikke_oppsplitting_svekket',
+            begrunnelse: v('Oppsplitting ble vurdert, men ikke pålagt, og konkurransen svekket seg etterpå.', 'A breakup was considered but not ordered, and competition weakened afterwards.'),
+          }
+        : {
+            dom: 'traff',
+            kode: 'ikke_oppsplitting_holdt',
+            begrunnelse: v('Oppsplitting ble vurdert, men ikke pålagt, og konkurransen holdt.', 'A breakup was considered but not ordered, and competition held.'),
+          };
+  }
+}
+
+/**
+ * Kindex-beslutningen i ettertid. Regelen, i rekkefølge:
+ *   1. Utviklingen er uavklart ⇒ uavklart.
+ *   2. Svekket: grunnlag for inngrep eller bør undersøkes ⇒ traff; ingen grunn ⇒ bommet.
+ *   3. Holdt: ingen grunn ⇒ traff; bør undersøkes ⇒ delvis; grunnlag for inngrep ⇒ bommet (falsk
+ *      alarm) når transaksjonen ble godkjent som meldt (utfall 'godkjent'), ellers uavklart, fordi
+ *      det Kindex vurderte (den meldte transaksjonen) da aldri ble observert.
+ * Omgjøring påvirker ikke Kindex-dommen.
+ */
+export function kindexIEttertid(sak: Ettertidssak, beslutning: Beslutning, sprak?: Sprak): Ettertidsvurdering {
+  const v = tx(sprak);
+  const u = sak.etterpa?.utvikling ?? 'uavklart';
+  const navn = {
+    ingen_grunn_til_inngrep: v('ingen grunn til inngrep', 'no grounds for intervention'),
+    bor_undersokes: v('bør undersøkes', 'should be investigated'),
+    grunnlag_for_inngrep: v('grunnlag for inngrep', 'grounds for intervention'),
+  }[beslutning];
+  if (u === 'uavklart')
+    return {
+      dom: 'uavklart',
+      kode: 'utvikling_uavklart',
+      begrunnelse: v(
+        `Kindex ga «${navn}», men det er ikke dokumentert om konkurransen svekket seg eller holdt.`,
+        `Kindex gave “${navn}”, but it is not documented whether competition weakened or held.`,
+      ),
+    };
+  if (u === 'konkurransen_svekket')
+    return beslutning === 'ingen_grunn_til_inngrep'
+      ? {
+          dom: 'bommet',
+          kode: 'ingen_svekket',
+          begrunnelse: v(`Kindex ga «${navn}», men konkurransen svekket seg.`, `Kindex gave “${navn}”, but competition weakened.`),
+        }
+      : {
+          dom: 'traff',
+          kode: 'varslet_svekket',
+          begrunnelse: v(
+            `Kindex ga «${navn}», og konkurransen svekket seg (eller faren ble bekreftet).`,
+            `Kindex gave “${navn}”, and competition weakened (or the harm was confirmed).`,
+          ),
+        };
+  if (beslutning === 'ingen_grunn_til_inngrep')
+    return { dom: 'traff', kode: 'ingen_holdt', begrunnelse: v(`Kindex ga «${navn}», og konkurransen holdt.`, `Kindex gave “${navn}”, and competition held.`) };
+  if (beslutning === 'bor_undersokes')
+    return {
+      dom: 'delvis',
+      kode: 'undersok_holdt',
+      begrunnelse: v(
+        `Kindex ga «${navn}», og konkurransen holdt: å undersøke var rimelig, men det var ikke grunnlag for inngrep.`,
+        `Kindex gave “${navn}”, and competition held: investigating was reasonable, but there were no grounds for intervention.`,
+      ),
+    };
+  return sak.utfall === 'godkjent'
+    ? {
+        dom: 'bommet',
+        kode: 'grunnlag_holdt_observert',
+        begrunnelse: v(
+          `Kindex ga «${navn}», men transaksjonen ble godkjent som meldt, og konkurransen holdt: falsk alarm.`,
+          `Kindex gave “${navn}”, but the transaction was cleared as notified, and competition held: a false alarm.`,
+        ),
+      }
+    : {
+        dom: 'uavklart',
+        kode: 'grunnlag_holdt_ikke_observert',
+        begrunnelse: v(
+          `Kindex ga «${navn}», og konkurransen holdt, men transaksjonen ble ikke gjennomført som meldt, så alarmen kan ikke prøves.`,
+          `Kindex gave “${navn}”, and competition held, but the transaction did not go ahead as notified, so the alarm cannot be tested.`,
+        ),
+      };
 }

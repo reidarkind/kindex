@@ -1,6 +1,6 @@
 {
  "versjon": 1,
- "generert": "2026-12-09T21:12:57+00:00",
+ "generert": "2026-12-10T07:47:10+00:00",
  "saker": [
   {
    "id": "att-1982",
@@ -15,7 +15,44 @@
    "sakstype": "oppsplitting",
    "utfall": "oppsplitting_palagt",
    "beslutning": "bor_undersokes",
-   "dom": "bekymring_bekreftet"
+   "utvikling": "konkurransen_svekket",
+   "myndighetenIEttertid": "traff",
+   "kindexIEttertid": "traff"
+  },
+  {
+   "id": "airtours-first-choice-1999",
+   "fil": "airtours-first-choice-1999.json",
+   "tittel": {
+    "nb": "Airtours / First Choice",
+    "en": "Airtours / First Choice"
+   },
+   "myndighet": "europakommisjonen",
+   "aar": 1999,
+   "land": "EU",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "forbudt",
+   "beslutning": "bor_undersokes",
+   "utvikling": "uavklart",
+   "omgjort": true,
+   "myndighetenIEttertid": "bommet",
+   "kindexIEttertid": "uavklart"
+  },
+  {
+   "id": "evanston-highland-park-2000",
+   "fil": "evanston-highland-park-2000.json",
+   "tittel": {
+    "nb": "Evanston Northwestern / Highland Park Hospital",
+    "en": "Evanston Northwestern / Highland Park Hospital"
+   },
+   "myndighet": "ftc",
+   "aar": 2000,
+   "land": "US",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent",
+   "beslutning": "bor_undersokes",
+   "utvikling": "konkurransen_svekket",
+   "myndighetenIEttertid": "bommet",
+   "kindexIEttertid": "traff"
   },
   {
    "id": "microsoft-2001",
@@ -30,7 +67,77 @@
    "sakstype": "oppsplitting",
    "utfall": "oppsplitting_vurdert_ikke_palagt",
    "beslutning": "bor_undersokes",
-   "dom": "delvis_bekreftet"
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart"
+  },
+  {
+   "id": "sas-braathens-2001",
+   "fil": "sas-braathens-2001.json",
+   "tittel": {
+    "nb": "SAS / Braathens",
+    "en": "SAS / Braathens"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2001,
+   "land": "NO",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent",
+   "beslutning": "grunnlag_for_inngrep",
+   "utvikling": "konkurransen_svekket",
+   "myndighetenIEttertid": "bommet",
+   "kindexIEttertid": "traff"
+  },
+  {
+   "id": "whirlpool-maytag-2006",
+   "fil": "whirlpool-maytag-2006.json",
+   "tittel": {
+    "nb": "Whirlpool / Maytag",
+    "en": "Whirlpool / Maytag"
+   },
+   "myndighet": "doj",
+   "aar": 2006,
+   "land": "US",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent",
+   "beslutning": "grunnlag_for_inngrep",
+   "utvikling": "konkurransen_svekket",
+   "myndighetenIEttertid": "bommet",
+   "kindexIEttertid": "traff"
+  },
+  {
+   "id": "google-doubleclick-2007",
+   "fil": "google-doubleclick-2007.json",
+   "tittel": {
+    "nb": "Google / DoubleClick",
+    "en": "Google / DoubleClick"
+   },
+   "myndighet": "ftc",
+   "aar": 2007,
+   "land": "US",
+   "sakstype": "vertikal_fusjon",
+   "utfall": "godkjent",
+   "beslutning": "bor_undersokes",
+   "utvikling": "konkurransen_svekket",
+   "myndighetenIEttertid": "bommet",
+   "kindexIEttertid": "traff"
+  },
+  {
+   "id": "miller-coors-2008",
+   "fil": "miller-coors-2008.json",
+   "tittel": {
+    "nb": "Miller / Coors (MillerCoors)",
+    "en": "Miller / Coors (MillerCoors)"
+   },
+   "myndighet": "doj",
+   "aar": 2008,
+   "land": "US",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent",
+   "beslutning": "bor_undersokes",
+   "utvikling": "konkurransen_svekket",
+   "myndighetenIEttertid": "bommet",
+   "kindexIEttertid": "traff"
   },
   {
    "id": "shell-yx-2008",
@@ -45,7 +152,9 @@
    "sakstype": "horisontal_fusjon",
    "utfall": "godkjent_med_vilkar",
    "beslutning": "grunnlag_for_inngrep",
-   "dom": "uavklart"
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart"
   },
   {
    "id": "tomtom-teleatlas-2008",
@@ -60,7 +169,26 @@
    "sakstype": "vertikal_fusjon",
    "utfall": "godkjent",
    "beslutning": "grunnlag_for_inngrep",
-   "dom": "uavklart"
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart"
+  },
+  {
+   "id": "ticketmaster-live-nation-2010",
+   "fil": "ticketmaster-live-nation-2010.json",
+   "tittel": {
+    "nb": "Ticketmaster / Live Nation",
+    "en": "Ticketmaster / Live Nation"
+   },
+   "myndighet": "doj",
+   "aar": 2010,
+   "land": "US",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent_med_vilkar",
+   "beslutning": "grunnlag_for_inngrep",
+   "utvikling": "konkurransen_svekket",
+   "myndighetenIEttertid": "bommet",
+   "kindexIEttertid": "traff"
   },
   {
    "id": "ica-ng-2013",
@@ -75,7 +203,9 @@
    "sakstype": "samarbeid",
    "utfall": "stanset",
    "beslutning": "bor_undersokes",
-   "dom": "uavklart",
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart",
    "katalogkjede": "dagligvare"
   },
   {
@@ -91,7 +221,9 @@
    "sakstype": "horisontal_fusjon",
    "utfall": "godkjent_med_vilkar",
    "beslutning": "grunnlag_for_inngrep",
-   "dom": "delvis_bekreftet"
+   "utvikling": "konkurransen_svekket",
+   "myndighetenIEttertid": "bommet",
+   "kindexIEttertid": "traff"
   },
   {
    "id": "coop-ica-2015",
@@ -106,7 +238,9 @@
    "sakstype": "horisontal_fusjon",
    "utfall": "godkjent_med_vilkar",
    "beslutning": "bor_undersokes",
-   "dom": "uavklart",
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart",
    "katalogkjede": "dagligvare"
   },
   {
@@ -122,7 +256,9 @@
    "sakstype": "horisontal_fusjon",
    "utfall": "godkjent_med_vilkar",
    "beslutning": "bor_undersokes",
-   "dom": "bekymring_avkreftet",
+   "utvikling": "konkurransen_holdt",
+   "myndighetenIEttertid": "traff",
+   "kindexIEttertid": "delvis",
    "katalogkjede": "mobil"
   },
   {
@@ -138,7 +274,9 @@
    "sakstype": "vertikal_fusjon",
    "utfall": "godkjent",
    "beslutning": "ingen_grunn_til_inngrep",
-   "dom": "bekymring_avkreftet",
+   "utvikling": "konkurransen_holdt",
+   "myndighetenIEttertid": "traff",
+   "kindexIEttertid": "traff",
    "katalogkjede": "torsk"
   },
   {
@@ -154,7 +292,9 @@
    "sakstype": "horisontal_fusjon",
    "utfall": "godkjent",
    "beslutning": "ingen_grunn_til_inngrep",
-   "dom": "bekymring_avkreftet"
+   "utvikling": "konkurransen_holdt",
+   "myndighetenIEttertid": "traff",
+   "kindexIEttertid": "traff"
   },
   {
    "id": "siemens-alstom-2019",
@@ -169,7 +309,9 @@
    "sakstype": "horisontal_fusjon",
    "utfall": "forbudt",
    "beslutning": "grunnlag_for_inngrep",
-   "dom": "uavklart"
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart"
   },
   {
    "id": "google-sok-2025",
@@ -184,7 +326,9 @@
    "sakstype": "oppsplitting",
    "utfall": "oppsplitting_vurdert_ikke_palagt",
    "beslutning": "grunnlag_for_inngrep",
-   "dom": "uavklart"
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart"
   },
   {
    "id": "infomedia-retriever-2025",
@@ -199,7 +343,9 @@
    "sakstype": "horisontal_fusjon",
    "utfall": "godkjent_med_vilkar",
    "beslutning": "grunnlag_for_inngrep",
-   "dom": "bekymring_bekreftet"
+   "utvikling": "konkurransen_svekket",
+   "myndighetenIEttertid": "bommet",
+   "kindexIEttertid": "traff"
   },
   {
    "id": "slb-championx-2025",
@@ -214,7 +360,9 @@
    "sakstype": "vertikal_fusjon",
    "utfall": "godkjent_med_vilkar",
    "beslutning": "grunnlag_for_inngrep",
-   "dom": "uavklart"
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart"
   }
  ]
 }

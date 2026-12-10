@@ -1,12 +1,13 @@
-import type { Utfall } from '@kindex/motor/modell';
+import type { Ettertidsdom, Utfall, Utvikling } from '@kindex/motor/modell';
 import { useT } from '../i18n';
 
 export type Beslutning = 'ingen_grunn_til_inngrep' | 'bor_undersokes' | 'grunnlag_for_inngrep';
-export type Dom = 'bekymring_bekreftet' | 'delvis_bekreftet' | 'bekymring_avkreftet' | 'uavklart';
+export type { Ettertidsdom, Utvikling };
 export type Myndighetsvalg = 'ingen_inngrep' | 'tiltak' | 'stoppet';
 
 export const BESLUTNINGER: Beslutning[] = ['ingen_grunn_til_inngrep', 'bor_undersokes', 'grunnlag_for_inngrep'];
-export const DOMMER: Dom[] = ['bekymring_bekreftet', 'delvis_bekreftet', 'bekymring_avkreftet', 'uavklart'];
+export const UTVIKLINGER: Utvikling[] = ['konkurransen_svekket', 'konkurransen_holdt', 'uavklart'];
+export const ETTERTIDSDOMMER: Ettertidsdom[] = ['traff', 'delvis', 'bommet', 'uavklart'];
 export const MYNDIGHETSVALG: Myndighetsvalg[] = ['ingen_inngrep', 'tiltak', 'stoppet'];
 
 /** Myndighetens valg i tre trinn, i samme rekkefølge som Kindex-beslutningene (svakest først). */
@@ -16,11 +17,18 @@ export function myndighetsvalg(u: Utfall): Myndighetsvalg {
   return 'stoppet';
 }
 
-/** Symbol for ettertidens dom, så merket kan leses uten farge. */
-export const DOMSYMBOL: Record<Dom, string> = {
-  bekymring_bekreftet: '●',
-  delvis_bekreftet: '◐',
-  bekymring_avkreftet: '○',
+/** Symbol for hva som skjedde, så merket kan leses uten farge. */
+export const UTVIKLINGSSYMBOL: Record<Utvikling, string> = {
+  konkurransen_svekket: '▼',
+  konkurransen_holdt: '■',
+  uavklart: '?',
+};
+
+/** Symbol for dommen i ettertid. */
+export const DOMSYMBOL: Record<Ettertidsdom, string> = {
+  traff: '✓',
+  delvis: '◐',
+  bommet: '✗',
   uavklart: '?',
 };
 
@@ -29,13 +37,29 @@ export function BeslutningMerke({ b }: { b: Beslutning }) {
   return <span className={`saksmerke beslutning-${b}`}>{o.saker.beslutning[b]}</span>;
 }
 
-export function DomMerke({ d, kort = false }: { d: Dom | undefined; kort?: boolean }) {
+/** Hva som skjedde med konkurransen etterpå (sak.etterpa.utvikling). */
+export function UtviklingMerke({ u, kort = false }: { u: Utvikling | undefined; kort?: boolean }) {
+  const o = useT();
+  if (!u) return <span className="dempet">–</span>;
+  const navn = o.saker.hvaSkjedde[u];
+  return (
+    <span className={`saksmerke utvikling-${u}`} title={navn}>
+      <span aria-hidden="true">{UTVIKLINGSSYMBOL[u]}</span>
+      {kort ? <span className="skjult">{navn}</span> : <> {navn}</>}
+    </span>
+  );
+}
+
+/** Dommen i ettertid over myndigheten eller Kindex (motoren: myndighetenIEttertid, kindexIEttertid). */
+export function EttertidMerke({ d, hvem, kort = false }: { d: Ettertidsdom | undefined; hvem?: 'myndigheten' | 'kindex'; kort?: boolean }) {
   const o = useT();
   if (!d) return <span className="dempet">–</span>;
+  const navn = o.saker.ettertid[d];
+  const tittel = hvem ? `${hvem === 'myndigheten' ? o.saker.felt.myndighetenIEttertid : o.saker.felt.kindexIEttertid}: ${navn}` : navn;
   return (
-    <span className={`saksmerke dom-${d}`} title={o.saker.dom[d]}>
+    <span className={`saksmerke ettertid-${d}`} title={tittel}>
       <span aria-hidden="true">{DOMSYMBOL[d]}</span>
-      {kort ? <span className="skjult">{o.saker.dom[d]}</span> : <> {o.saker.dom[d]}</>}
+      {kort ? <span className="skjult">{tittel}</span> : <> {navn}</>}
     </span>
   );
 }

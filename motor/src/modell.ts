@@ -241,6 +241,29 @@ export type Utfall =
   | 'oppsplitting_vurdert_ikke_palagt';
 
 /**
+ * Hva som skjedde med konkurransen etter saken: svekket (eller, der transaksjonen ble stanset,
+ * faren bekreftet), holdt, eller uavklart.
+ */
+export type Utvikling = 'konkurransen_svekket' | 'konkurransen_holdt' | 'uavklart';
+
+/** Dommen i ettertid over myndighetens vedtak eller Kindex-beslutningen (motoren, saksvurdering.ts). */
+export type Ettertidsdom = 'traff' | 'bommet' | 'delvis' | 'uavklart';
+
+/** En klagenemnd, et departement eller en domstol omgjorde eller annullerte vedtaket. */
+export interface Omgjoring {
+  /** Hvem som omgjorde, f.eks. «Retten i første instans (T-342/99)». */
+  av: Tospraklig;
+  aar: number;
+  /** Hvorfor, med kildehenvisninger [Kn]. */
+  grunn: Tospraklig;
+  /**
+   * Sann (standard) når vedtaket ble omgjort fordi grunnlaget ikke holdt (bevis, analyse,
+   * markedsavgrensning). Usann ved formelle feil eller en ren politisk avveining.
+   */
+  feilGrunnlag?: boolean;
+}
+
+/**
  * En konkurransesak modellert med Kindex: markedet før, den meldte transaksjonen og
  * vedtaket som scenarier, og hva som skjedde etterpå.
  */
@@ -276,13 +299,17 @@ export interface Sak {
     /** Ex post-studier og senere hendelser. */
     kilder?: Kilde[];
     /**
-     * Hva ettertiden viste om bekymringen i saken (eller om fraværet av bekymring ved godkjenning).
-     * Bygger bare på dokumenterte senere utviklinger og ex post-studier, aldri på Kindex alene.
+     * Hva som faktisk skjedde med konkurransen etterpå (priser, andeler, exit, senere
+     * monopolsaker, rettsavgjørelser). Bygger bare på dokumenterte senere utviklinger, aldri på
+     * Kindex alene. Der transaksjonen ble stanset, gjelder det som faktisk ble observert (markedet
+     * etter forbudet, at strukturen åpnet seg etter oppsplitting); 'konkurransen_svekket' betyr da
+     * at faren ble bekreftet. Ellers 'uavklart'.
      */
-    dom?: {
-      konklusjon: 'bekymring_bekreftet' | 'delvis_bekreftet' | 'bekymring_avkreftet' | 'uavklart';
-      begrunnelse: Tospraklig;
-    };
+    utvikling: Utvikling;
+    /** Begrunnelse for utviklingen, med kildehenvisninger [Kn]. */
+    begrunnelse: Tospraklig;
+    /** Når en klagenemnd, et departement eller en domstol omgjorde eller annullerte vedtaket. */
+    omgjort?: Omgjoring;
   };
   /**
    * Lag 2: hva Kindex ville konkludert ut fra tallene før vedtaket. Beslutningen regnes av
@@ -320,8 +347,14 @@ export interface Sakskatalog {
     utfall: Utfall;
     /** Kindex-beslutningen (sak.kindex.beslutning), til filtre og oversikter. */
     beslutning?: NonNullable<Sak['kindex']>['beslutning'];
-    /** Ettertidens dom (sak.etterpa.dom.konklusjon). */
-    dom?: NonNullable<NonNullable<Sak['etterpa']>['dom']>['konklusjon'];
+    /** Hva som skjedde (sak.etterpa.utvikling). */
+    utvikling?: Utvikling;
+    /** Sann når vedtaket ble omgjort (sak.etterpa.omgjort). */
+    omgjort?: boolean;
+    /** Myndighetens vedtak i ettertid, regnet av motoren (myndighetenIEttertid). */
+    myndighetenIEttertid?: Ettertidsdom;
+    /** Kindex-beslutningen i ettertid, regnet av motoren (kindexIEttertid). */
+    kindexIEttertid?: Ettertidsdom;
     /** Katalogkjeden saken er koblet til (sak.etterpa.katalogkjede). */
     katalogkjede?: string;
   }[];

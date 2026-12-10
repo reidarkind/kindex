@@ -75,10 +75,11 @@ export const sak: Sak = {
     ),
     katalogkjede: 'dagligvare',
     kilder: [ref(K.K3), ref(K.K5), ref(K.K6)],
-    dom: { konklusjon: 'uavklart', begrunnelse: to(
-        'Samarbeidet ble aldri gjennomført, så ettertiden viser ikke hva det ville gjort [K2, K3]. Det som skjedde i stedet, ICAs exit og høyere konsentrasjon [K3, K5], sier ikke om stansen var riktig.',
-        'The cooperation was never implemented, so hindsight does not show what it would have done [K2, K3]. What happened instead, ICA’s exit and higher concentration [K3, K5], does not say whether stopping it was right.',
-      ) },
+    utvikling: 'uavklart',
+    begrunnelse: to(
+      'Samarbeidet ble aldri gjennomført, så ettertiden viser ikke hva det ville gjort [K2, K3]. Det som skjedde i stedet, ICAs exit og høyere konsentrasjon [K3, K5], sier ikke om stansen var riktig.',
+      'The cooperation was never implemented, so hindsight does not show what it would have done [K2, K3]. What happened instead, ICA’s exit and higher concentration [K3, K5], does not say whether stopping it was right.',
+    ),
   },
   kindex: { beslutning: 'bor_undersokes', 
     prediksjon: to(

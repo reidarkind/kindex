@@ -214,12 +214,10 @@
     "dato": "2013-03-06"
    }
   ],
-  "dom": {
-   "konklusjon": "delvis_bekreftet",
-   "begrunnelse": {
-    "nb": "Ansvaret ble stadfestet [K2], og EU måtte senere gripe inn mot den samme bindingen [K3, K4]. Om en oppsplitting ville virket bedre enn forliket, kan ikke avgjøres.",
-    "en": "Liability was affirmed [K2], and the EU later had to act against the same tie [K3, K4]. Whether a breakup would have worked better than the settlement cannot be determined."
-   }
+  "utvikling": "uavklart",
+  "begrunnelse": {
+   "nb": "Ansvaret ble stadfestet [K2], og EU måtte senere gripe inn mot den samme bindingen [K3, K4], så bindingen var fortsatt et problem. Kildene i saken viser ikke om konkurransen om nettlesere svekket seg eller holdt etter forliket, og om en oppsplitting ville virket bedre, kan ikke avgjøres. Utviklingen er derfor uavklart.",
+   "en": "Liability was affirmed [K2], and the EU later had to act against the same tie [K3, K4], so the tie remained a problem. The sources in the case do not show whether browser competition weakened or held after the settlement, and whether a breakup would have worked better cannot be determined. The development is therefore unresolved."
   }
  },
  "kindex": {

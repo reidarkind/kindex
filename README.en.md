@@ -55,32 +55,43 @@ An example from the catalogue: the Coop/ICA merger in 2015 reduced the effective
 
 ## The case library
 
-The app has a library of 14 well-known competition cases from Norway, the EU and the US, computed with Kindex. Each case has three layers:
+The app has a library of 21 well-known competition cases from Norway, the EU and the US, computed with Kindex. Each case has three layers:
 
 1. **What the authority did:** the case, the market, the assessment, the outcome and the authority's own figures.
 2. **What Kindex would have concluded:** an open rule in the engine (`vurderSak`) turns the figures before the decision into one of three decisions: no grounds for intervention, should be investigated, or grounds for intervention. It uses the threshold set in force when the decision was taken, merger simulation and the vertical measures, and shows the scenarios (notified transaction and the decision with remedies) side by side.
-3. **With hindsight:** what happened later, with ex post studies and later shares, and a verdict on whether the concern was confirmed.
+3. **With hindsight:** what happened to competition afterwards (weakened, held or unresolved), with ex post studies, later shares, later cases and judgments, and whether an appeals body or court overturned the decision. From this the engine computes two verdicts: whether the authority got it right, and whether Kindex did.
 
-Every factual claim has a source reference, and the check script (`data/saker/kontroller.ts`) fails if a source is missing. The rule looks only at the figures; the authorities also assess local markets, buyer power, innovation and synergies. The verdicts rest only on documented later developments, never on Kindex alone, and many cases are still unresolved.
+Every factual claim has a source reference, and the check script (`data/saker/kontroller.ts`) fails if a source is missing. The rule looks only at the figures; the authorities also assess local markets, buyer power, innovation and synergies.
 
-| Case | Authority | Year | Outcome | Kindex | Verdict of hindsight |
-| --- | --- | --- | --- | --- | --- |
-| United States v. AT&T: the breakup of the Bell System | DOJ | 1982 | Breakup ordered | Should be investigated | Concern confirmed |
-| United States v. Microsoft | Court (US) | 2001 | Breakup considered, not ordered | Should be investigated | Partly confirmed |
-| Shell / 92 YX stations | Norwegian Competition Authority | 2008 | Cleared with conditions | Grounds for intervention | Unresolved |
-| TomTom / Tele Atlas | European Commission | 2008 | Cleared | Grounds for intervention | Unresolved |
-| ICA Norway / NorgesGruppen: purchasing and distribution cooperation | Norwegian Competition Authority | 2013 | Blocked | Should be investigated | Unresolved |
-| Elixia / SATS | Norwegian Competition Authority | 2014 | Cleared with conditions | Grounds for intervention | Partly confirmed |
-| Coop / ICA Norway | Norwegian Competition Authority | 2015 | Cleared with conditions | Should be investigated | Unresolved |
-| TeliaSonera / Tele2 Norway | Norwegian Competition Authority | 2015 | Cleared with conditions | Should be investigated | Concern refuted |
-| Lerøy Seafood / Havfisk and Norway Seafoods | Norwegian Competition Authority | 2016 | Cleared | No grounds for intervention | Concern refuted |
-| Amazon / Whole Foods | FTC | 2017 | Cleared | No grounds for intervention | Concern refuted |
-| Siemens / Alstom | European Commission | 2019 | Prohibited | Grounds for intervention | Unresolved |
-| United States v. Google (search) | Court (US) | 2025 | Breakup considered, not ordered | Grounds for intervention | Unresolved |
-| Retriever / Infomedia | Norwegian Competition Authority | 2025 | Cleared with conditions | Grounds for intervention | Concern confirmed |
-| Schlumberger (SLB) / ChampionX | Norwegian Competition Authority | 2025 | Cleared with conditions | Grounds for intervention | Unresolved |
+| Case | Authority, year | Outcome | Kindex | What happened | The authority in hindsight | Kindex in hindsight |
+| --- | --- | --- | --- | --- | --- | --- |
+| United States v. AT&T: the breakup of the Bell System | DOJ, 1982 | Breakup ordered | Should be investigated | Competition weakened | Hit | Hit |
+| Airtours / First Choice | European Commission, 1999 | Prohibited (overturned) | Should be investigated | Unresolved | **Missed** | Unresolved |
+| Evanston Northwestern / Highland Park Hospital | FTC, 2000 | Cleared | Should be investigated | Competition weakened | **Missed** | Hit |
+| United States v. Microsoft | Court (US), 2001 | Breakup considered, not ordered | Should be investigated | Unresolved | Unresolved | Unresolved |
+| SAS / Braathens | Norwegian Competition Authority, 2001 | Cleared | Grounds for intervention | Competition weakened | **Missed** | Hit |
+| Whirlpool / Maytag | DOJ, 2006 | Cleared | Grounds for intervention | Competition weakened | **Missed** | Hit |
+| Google / DoubleClick | FTC, 2007 | Cleared | Should be investigated | Competition weakened | **Missed** | Hit |
+| Miller / Coors (MillerCoors) | DOJ, 2008 | Cleared | Should be investigated | Competition weakened | **Missed** | Hit |
+| Shell / 92 YX stations | Norwegian Competition Authority, 2008 | Cleared with conditions | Grounds for intervention | Unresolved | Unresolved | Unresolved |
+| TomTom / Tele Atlas | European Commission, 2008 | Cleared | Grounds for intervention | Unresolved | Unresolved | Unresolved |
+| Ticketmaster / Live Nation | DOJ, 2010 | Cleared with conditions | Grounds for intervention | Competition weakened | **Missed** | Hit |
+| ICA Norway / NorgesGruppen: purchasing and distribution cooperation | Norwegian Competition Authority, 2013 | Blocked | Should be investigated | Unresolved | Unresolved | Unresolved |
+| Elixia / SATS | Norwegian Competition Authority, 2014 | Cleared with conditions | Grounds for intervention | Competition weakened | **Missed** | Hit |
+| Coop / ICA Norway | Norwegian Competition Authority, 2015 | Cleared with conditions | Should be investigated | Unresolved | Unresolved | Unresolved |
+| TeliaSonera / Tele2 Norway | Norwegian Competition Authority, 2015 | Cleared with conditions | Should be investigated | Competition held | Hit | Partly |
+| Lerøy Seafood / Havfisk and Norway Seafoods | Norwegian Competition Authority, 2016 | Cleared | No grounds for intervention | Competition held | Hit | Hit |
+| Amazon / Whole Foods | FTC, 2017 | Cleared | No grounds for intervention | Competition held | Hit | Hit |
+| Siemens / Alstom | European Commission, 2019 | Prohibited | Grounds for intervention | Unresolved | Unresolved | Unresolved |
+| United States v. Google (search) | Court (US), 2025 | Breakup considered, not ordered | Grounds for intervention | Unresolved | Unresolved | Unresolved |
+| Retriever / Infomedia | Norwegian Competition Authority, 2025 | Cleared with conditions | Grounds for intervention | Competition weakened | **Missed** | Hit |
+| Schlumberger (SLB) / ChampionX | Norwegian Competition Authority, 2025 | Cleared with conditions | Grounds for intervention | Unresolved | Unresolved | Unresolved |
 
-See `data/saker/README.md` (in Norwegian) for the rule and how the cases are modelled.
+**How the verdicts are computed.** What happened rests only on documented later developments, never on Kindex. Where the authority intervened, “competition weakened” means that what was observed confirmed the harm (AT&T: rivals grew once the structure was broken up). The authority *missed* when it cleared (with or without conditions) and competition weakened, or when an appeals body or court overturned the decision because its basis did not hold. It *hit* when it cleared and competition held, or intervened and what was observed confirmed the harm. Kindex *hit* when it flagged the case (grounds for intervention or should be investigated) and competition weakened, or did not flag it and competition held. It *missed* when it did not flag the case and competition weakened, or gave grounds for intervention in a case cleared as notified where competition held. Should be investigated and held gives *partly*. If the development is unresolved, so is the verdict. The full rule is in `data/saker/README.md`.
+
+Read the table with care. Seven of the cases were chosen because the authority by all accounts got it wrong, so the table is not a representative measure of how often authorities or Kindex get it right. Nor does a weakening of competition after a clearance always mean the decision caused it, and several of the findings are disputed. The reasoning in each case says how strong the evidence is.
+
+See `data/saker/README.md` for the rules and how the cases are modelled.
 
 ## What Kindex is not
 

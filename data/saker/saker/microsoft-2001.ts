@@ -84,10 +84,11 @@ export const sak: Sak = {
       'In 2009 the Commission accepted commitments to show a browser choice screen in the EEA for five years [K3], and fined Microsoft €561m in 2013 because the screen was missing for 15 million users from May 2011 to July 2012 [K4]. The tie between Windows and the browser was thus still a competition problem a decade after the judgment.',
     ),
     kilder: [ref(K.K3), ref(K.K4)],
-    dom: { konklusjon: 'delvis_bekreftet', begrunnelse: to(
-        'Ansvaret ble stadfestet [K2], og EU måtte senere gripe inn mot den samme bindingen [K3, K4]. Om en oppsplitting ville virket bedre enn forliket, kan ikke avgjøres.',
-        'Liability was affirmed [K2], and the EU later had to act against the same tie [K3, K4]. Whether a breakup would have worked better than the settlement cannot be determined.',
-      ) },
+    utvikling: 'uavklart',
+    begrunnelse: to(
+      'Ansvaret ble stadfestet [K2], og EU måtte senere gripe inn mot den samme bindingen [K3, K4], så bindingen var fortsatt et problem. Kildene i saken viser ikke om konkurransen om nettlesere svekket seg eller holdt etter forliket, og om en oppsplitting ville virket bedre, kan ikke avgjøres. Utviklingen er derfor uavklart.',
+      'Liability was affirmed [K2], and the EU later had to act against the same tie [K3, K4], so the tie remained a problem. The sources in the case do not show whether browser competition weakened or held after the settlement, and whether a breakup would have worked better cannot be determined. The development is therefore unresolved.',
+    ),
   },
   kindex: { beslutning: 'bor_undersokes', 
     prediksjon: to(

@@ -948,6 +948,21 @@ const NB = {
     klasse: 'modellanslag',
     enhet: 'beslutning',
   },
+  ettertid: {
+    navn: 'Myndigheten og Kindex i ettertid',
+    beskrivelse:
+      'En åpen regel som dømmer myndighetens vedtak og Kindex-beslutningen mot det som faktisk skjedde: traff, bommet, delvis eller uavklart. Hva som skjedde (konkurransen svekket, holdt eller uavklart) bygger bare på dokumenterte senere utviklinger med kilder, aldri på Kindex. Er utviklingen uavklart, er dommen uavklart.',
+    formel:
+      'Myndigheten: omgjort pga. feil grunnlag ⇒ bommet; godkjent (med eller uten vilkår) og svekket ⇒ bommet, og holdt ⇒ traff; stanset og faren bekreftet ⇒ traff, og holdt ⇒ uavklart; oppsplitting ikke pålagt og svekket ⇒ bommet, og holdt ⇒ traff. Kindex: varslet (grunnlag eller bør undersøkes) og svekket ⇒ traff; ingen grunn og svekket ⇒ bommet; ingen grunn og holdt ⇒ traff; bør undersøkes og holdt ⇒ delvis; grunnlag og holdt ⇒ bommet bare når godkjent som meldt.',
+    latex: '\\text{dom} = f(\\text{utfall}, \\text{beslutning}, \\text{utvikling}, \\text{omgjort})',
+    sats: 'Del 8.3',
+    lean: [],
+    status: 'definisjon',
+    forutsetning:
+      'Utviklingen er en vurdering av dokumenterte kilder (ex post-studier, senere vedtak og dommer, andeler og priser), og mange saker er uavklarte. Uten kontrafaktisk sammenligning kan en svekkelse også ha andre årsaker enn vedtaket. Omgjøring påvirker bare myndighetens dom.',
+    klasse: 'modellanslag',
+    enhet: 'dom',
+  },
 } as const satisfies Record<string, Omit<Forklaring, 'anker'>>;
 
 export type ForklaringId = keyof typeof NB;
@@ -1023,6 +1038,7 @@ const DEL: Record<ForklaringId, string> = {
   terskel_entropi: '8.1',
   terskel_kjede: '8.1',
   saksvurdering: '8.3',
+  ettertid: '8.3',
 };
 
 const IDER = Object.keys(NB) as ForklaringId[];

@@ -96,10 +96,11 @@ export const sak: Sak = {
       'TomTom wrote down Tele Atlas by more than €1bn in its 2008 accounts [K3]. The Commission assumed that Google was unlikely to build its own maps and that phones were complements to PNDs [K1]; Google launched free turn-by-turn navigation on Android in October 2009 [K4]. No ex post study of foreclosure has been found. Kindex’s prediction (ability to foreclose) was never tested; the market was reshaped by entry the Commission had considered unlikely.',
     ),
     kilder: [ref(K.K2), ref(K.K3), ref(K.K4)],
-    dom: { konklusjon: 'uavklart', begrunnelse: to(
-        'Ingen kilde dokumenterer lukking eller fravær av lukking [K3]. Ettertiden viser at Kommisjonens antakelser om inntreden ikke holdt [K1, K4], men det sier lite om lukkingsbekymringen.',
-        'No source documents foreclosure or its absence [K3]. Hindsight shows that the Commission’s assumptions about entry did not hold [K1, K4], but that says little about the foreclosure concern.',
-      ) },
+    utvikling: 'uavklart',
+    begrunnelse: to(
+      'Ingen kilde dokumenterer lukking eller fravær av lukking [K3]. Ettertiden viser at Kommisjonens antakelser om inntreden ikke holdt [K1, K4], men det sier lite om lukkingsbekymringen.',
+      'No source documents foreclosure or its absence [K3]. Hindsight shows that the Commission’s assumptions about entry did not hold [K1, K4], but that says little about the foreclosure concern.',
+    ),
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 
     prediksjon: to(

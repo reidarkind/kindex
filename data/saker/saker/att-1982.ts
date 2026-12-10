@@ -92,10 +92,11 @@ export const sak: Sak = {
       'After the local companies were separated and required to give equal access, AT&T’s share of long distance fell from 90.1% in 1984 to 44.5% in 1997, while MCI grew to 19.4%; the HHI fell from 8,155 to 2,508 [K2]. Patenting in US telecom rose by 19% after the breakup [K3]. Local rates rose, and the regional companies were gradually merged again; SBC bought AT&T in 2005 [K1].',
     ),
     kilder: [ref(K.K2), ref(K.K3)],
-    dom: { konklusjon: 'bekymring_bekreftet', begrunnelse: to(
-        'Da tilgangen ble lik, tok rivalene over halvparten av fjernsambandet på 13 år [K2], som bekrefter at kontrollen over lokalnettet holdt dem tilbake. Fallet skyldes også teknologi og regulering, og ingen studie skiller virkningene.',
-        'Once access was equal, rivals took more than half of long distance in 13 years [K2], confirming that control of the local network had held them back. The fall also reflects technology and regulation, and no study separates the effects.',
-      ) },
+    utvikling: 'konkurransen_svekket',
+    begrunnelse: to(
+      'Da tilgangen ble lik, tok rivalene over halvparten av fjernsambandet på 13 år [K2], som bekrefter at kontrollen over lokalnettet holdt dem tilbake. Fallet skyldes også teknologi og regulering, og ingen studie skiller virkningene.',
+      'Once access was equal, rivals took more than half of long distance in 13 years [K2], confirming that control of the local network had held them back. The fall also reflects technology and regulation, and no study separates the effects.',
+    ),
   },
   kindex: { beslutning: 'bor_undersokes', 
     prediksjon: to(

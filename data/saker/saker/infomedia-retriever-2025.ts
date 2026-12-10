@@ -69,10 +69,11 @@ export const sak: Sak = {
       'Infomedia Norway went bankrupt in February 2026, and Denmark’s Hypefactors bought the business out of the estate [K3]. In April 2026 the authority appointed a trustee and called the market highly concentrated; Retriever was the only bidder in several public tenders, and Innlandet county cancelled a tender because the price was considerably higher than expected [K4]. Kindex’s price prediction (5–21% for the parties) was for the notified merger; the outcome resembles it: competition from Infomedia Norway weakened, and public customers faced fewer bids and higher prices.',
     ),
     kilder: [ref(K.K3), ref(K.K4)],
-    dom: { konklusjon: 'bekymring_bekreftet', begrunnelse: to(
-        'Tiltaket skulle bevare Infomedia Norge som konkurrent [K1], men selskapet gikk konkurs, og Retriever ble eneste tilbyder i flere anbud med høyere priser [K3, K4]. Kildene er pressen, ikke en ex post-studie.',
-        'The remedy was meant to keep Infomedia Norway as a competitor [K1], but the company went bankrupt, and Retriever became the only bidder in several tenders with higher prices [K3, K4]. The sources are press reports, not an ex post study.',
-      ) },
+    utvikling: 'konkurransen_svekket',
+    begrunnelse: to(
+      'Tiltaket skulle bevare Infomedia Norge som konkurrent [K1], men selskapet gikk konkurs, og Retriever ble eneste tilbyder i flere anbud med høyere priser [K3, K4]. Kildene er pressen, ikke en ex post-studie.',
+      'The remedy was meant to keep Infomedia Norway as a competitor [K1], but the company went bankrupt, and Retriever became the only bidder in several tenders with higher prices [K3, K4]. The sources are press reports, not an ex post study.',
+    ),
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 
     prediksjon: to(

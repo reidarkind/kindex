@@ -11,7 +11,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { analyser, vurderSak, sakensTerskelsett, type Analyse, type Beslutning, type Tall } from '../../motor/src/index.js';
+import { analyser, vurderSak, sakensTerskelsett, type Analyse, type Beslutning, type Saksvurdering, type Tall } from '../../motor/src/index.js';
 import type { Kilde, Kjede, Ledd, Sak, Sakskatalog, Tospraklig } from '../../motor/src/modell.js';
 
 const rot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -24,7 +24,7 @@ const sakmappe = join(rot, 'web', 'public', 'saker');
 const MYNDIGHET = ['konkurransetilsynet', 'europakommisjonen', 'ftc', 'doj', 'cma', 'domstol', 'annen'];
 const SAKSTYPE = ['horisontal_fusjon', 'vertikal_fusjon', 'samarbeid', 'oppsplitting', 'atferd'];
 const UTFALL = ['godkjent', 'godkjent_med_vilkar', 'forbudt', 'trukket', 'stanset', 'oppsplitting_palagt', 'oppsplitting_vurdert_ikke_palagt'];
-const DOM = ['bekymring_bekreftet', 'delvis_bekreftet', 'bekymring_avkreftet', 'uavklart'];
+const UTVIKLING = ['konkurransen_svekket', 'konkurransen_holdt', 'uavklart'];
 const BESLUTNING = ['ingen_grunn_til_inngrep', 'bor_undersokes', 'grunnlag_for_inngrep'];
 const FORM = ['cournot', 'logit', 'ces', 'ukjent'];
 const MALEGRUNNLAG = ['volum', 'omsetning', 'abonnement', 'trafikk', 'annet'];
@@ -113,7 +113,9 @@ function sjekkHenvisninger(f: string[], s: Sak): void {
     ['kindex.prediksjon', s.kindex?.prediksjon, false],
     ['kindex.motMyndigheten', s.kindex?.motMyndigheten, false],
     ['etterpa.tekst', s.etterpa?.tekst, true],
-    ['etterpa.dom.begrunnelse', s.etterpa?.dom?.begrunnelse, true],
+    ['etterpa.begrunnelse', s.etterpa?.begrunnelse, true],
+    ['etterpa.omgjort.grunn', s.etterpa?.omgjort?.grunn, true],
+    ['etterpa.omgjort.av', s.etterpa?.omgjort?.av, false],
     ...s.scenarier.map((sc): [string, Tospraklig | undefined, boolean] => [`scenario ${sc.id}.beskrivelse`, sc.beskrivelse, false]),
     ...(s.myndighetensTall ?? []).map((m, i): [string, Tospraklig | undefined, boolean] => [`myndighetensTall[${i}].navn`, m.navn, false]),
   ];
@@ -177,8 +179,17 @@ function sjekkSak(s: Sak, fil: string): string[] {
   else {
     sjekkTo(f, 'etterpa.tekst', s.etterpa.tekst);
     (s.etterpa.kilder ?? []).forEach((k, i) => sjekkKilde(f, `etterpa.kilder[${i}]`, k, true));
-    if (!s.etterpa.dom || !DOM.includes(s.etterpa.dom.konklusjon)) f.push('etterpa.dom mangler eller ugyldig');
-    else sjekkTo(f, 'etterpa.dom.begrunnelse', s.etterpa.dom.begrunnelse);
+    if (!UTVIKLING.includes(s.etterpa.utvikling)) f.push(`etterpa.utvikling mangler eller ugyldig: ${String(s.etterpa.utvikling)}`);
+    sjekkTo(f, 'etterpa.begrunnelse', s.etterpa.begrunnelse);
+    if ('dom' in s.etterpa) f.push('etterpa.dom er erstattet av etterpa.utvikling og etterpa.begrunnelse');
+    const o = s.etterpa.omgjort;
+    if (o) {
+      sjekkTo(f, 'etterpa.omgjort.av', o.av);
+      sjekkTo(f, 'etterpa.omgjort.grunn', o.grunn);
+      if (typeof o.aar !== 'number' || o.aar < s.aar) f.push(`etterpa.omgjort.aar ugyldig: ${String(o.aar)}`);
+      if (o.feilGrunnlag !== undefined && typeof o.feilGrunnlag !== 'boolean') f.push('etterpa.omgjort.feilGrunnlag må være boolsk');
+    }
+    for (const k of Object.keys(s.etterpa)) if (!['tekst', 'katalogkjede', 'kilder', 'utvikling', 'begrunnelse', 'omgjort'].includes(k)) f.push(`etterpa: ukjent felt ${k}`);
   }
   if (!s.kindex) f.push('kindex mangler');
   else {
@@ -221,7 +232,7 @@ function oppsummerAnalyse(a: Analyse, k: Kjede): string[] {
   return ut;
 }
 
-function kjor(sak: Sak): { feil: string[]; beslutning?: Beslutning; sett?: string } {
+function kjor(sak: Sak): { feil: string[]; beslutning?: Beslutning; sett?: string; vurdering?: Saksvurdering } {
   const feil: string[] = [];
   const sett = sakensTerskelsett(sak);
   const a0 = analyser(sak.kjede, { terskelsett: [sett] });
@@ -272,7 +283,9 @@ function kjor(sak: Sak): { feil: string[]; beslutning?: Beslutning; sett?: strin
   for (const b of vurdering.begrunnelser) console.log(`    – ${b.tekst}`);
   if (sak.kindex && sak.kindex.beslutning !== vurdering.beslutning)
     feil.push(`kindex.beslutning i filen (${sak.kindex.beslutning}) ≠ regelen (${vurdering.beslutning})`);
-  return { feil, beslutning: vurdering.beslutning, sett };
+  if (vurdering.myndighetenIEttertid) console.log(`  MYNDIGHETEN I ETTERTID: ${vurdering.myndighetenIEttertid.dom} (${vurdering.myndighetenIEttertid.kode})`);
+  if (vurdering.kindexIEttertid) console.log(`  KINDEX I ETTERTID: ${vurdering.kindexIEttertid.dom} (${vurdering.kindexIEttertid.kode})`);
+  return { feil, beslutning: vurdering.beslutning, sett, vurdering };
 }
 
 function main(): void {
@@ -297,15 +310,18 @@ function main(): void {
     for (const k of ['id', 'myndighet', 'aar', 'land', 'sakstype', 'utfall'] as const)
       if (o[k] !== sak[k]) f.push(`index.json avviker for ${k}: ${String(o[k])} ≠ ${String(sak[k])}`);
     if (o.beslutning !== sak.kindex?.beslutning) f.push('index.json avviker for beslutning');
-    if (o.dom !== sak.etterpa?.dom?.konklusjon) f.push('index.json avviker for dom');
+    if (o.utvikling !== sak.etterpa?.utvikling) f.push('index.json avviker for utvikling');
+    if (!!o.omgjort !== !!sak.etterpa?.omgjort) f.push('index.json avviker for omgjort');
     if (o.katalogkjede !== sak.etterpa?.katalogkjede) f.push('index.json avviker for katalogkjede');
     if (o.tittel.nb !== sak.tittel.nb || o.tittel.en !== sak.tittel.en) f.push('index.json: tittel avviker');
     const r = kjor(sak);
     f.push(...r.feil);
+    if (o.myndighetenIEttertid !== r.vurdering?.myndighetenIEttertid?.dom) f.push('index.json avviker for myndighetenIEttertid');
+    if (o.kindexIEttertid !== r.vurdering?.kindexIEttertid?.dom) f.push('index.json avviker for kindexIEttertid');
     feil.push(...f.map((x) => `${sak.id}: ${x}`));
-    tabell.push(`${sak.id.padEnd(28)} ${sak.myndighet.padEnd(19)} ${sak.aar} ${(r.sett ?? '').padEnd(8)} ${sak.utfall.padEnd(34)} ${(r.beslutning ?? '–').padEnd(24)} ${sak.etterpa?.dom?.konklusjon ?? '–'}`);
+    tabell.push(`${sak.id.padEnd(28)} ${sak.myndighet.padEnd(19)} ${sak.aar} ${(r.sett ?? '').padEnd(8)} ${sak.utfall.padEnd(34)} ${(r.beslutning ?? '–').padEnd(24)} ${(sak.etterpa?.utvikling ?? '–').padEnd(21)} ${(r.vurdering?.myndighetenIEttertid?.dom ?? '–').padEnd(9)} ${r.vurdering?.kindexIEttertid?.dom ?? '–'}`);
   }
-  console.log('\nSak                          Myndighet           År   Sett     Utfall                             Kindex                   Dom');
+  console.log('\nSak                          Myndighet           År   Sett     Utfall                             Kindex                   Utvikling             Myndighet Kindex');
   tabell.forEach((x) => console.log(x));
   if (feil.length) {
     console.log(`\n${feil.length} feil:`);

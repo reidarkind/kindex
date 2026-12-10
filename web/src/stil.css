@@ -1349,26 +1349,52 @@ input:invalid {
   font-weight: 600;
 }
 
-.dom-bekymring_bekreftet,
-.dom-delvis_bekreftet,
-.dom-bekymring_avkreftet,
-.dom-uavklart {
+.utvikling-konkurransen_svekket,
+.utvikling-konkurransen_holdt,
+.utvikling-uavklart,
+.ettertid-traff,
+.ettertid-delvis,
+.ettertid-bommet,
+.ettertid-uavklart {
   color: var(--tekst);
   background: var(--flate);
   border-color: var(--linje);
 }
 
-.dom-bekymring_bekreftet span[aria-hidden],
-.dom-delvis_bekreftet span[aria-hidden] {
+.utvikling-konkurransen_svekket span[aria-hidden],
+.ettertid-bommet span[aria-hidden] {
   color: var(--fare);
 }
 
-.dom-bekymring_avkreftet span[aria-hidden] {
+.utvikling-konkurransen_holdt span[aria-hidden],
+.ettertid-traff span[aria-hidden] {
   color: var(--identitet);
 }
 
-.dom-uavklart span[aria-hidden] {
+.ettertid-delvis span[aria-hidden] {
+  color: var(--modell);
+}
+
+.utvikling-uavklart span[aria-hidden],
+.ettertid-uavklart span[aria-hidden] {
   color: var(--dempet);
+}
+
+.ettertid-bommet {
+  font-weight: 600;
+}
+
+.snarveier {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.ettertidsdommer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
 }
 
 .matrisetabell td,

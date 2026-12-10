@@ -238,12 +238,10 @@
     "dato": "2025-07-21"
    }
   ],
-  "dom": {
-   "konklusjon": "uavklart",
-   "begrunnelse": {
-    "nb": "Vilkårene gjelder i fem år, og det finnes ennå ingen dokumentert erfaring med dem [K2, K3].",
-    "en": "The conditions run for five years, and there is no documented experience with them yet [K2, K3]."
-   }
+  "utvikling": "uavklart",
+  "begrunnelse": {
+   "nb": "Vilkårene gjelder i fem år, og det finnes ennå ingen dokumentert erfaring med dem [K2, K3].",
+   "en": "The conditions run for five years, and there is no documented experience with them yet [K2, K3]."
   }
  },
  "kindex": {

@@ -104,10 +104,11 @@ export const sak: Sak = {
       'The final judgment of 5 December 2025 requires default agreements to last no more than one year and qualified competitors to be certified annually [K3]. It is too early to see effects on shares, and Kindex’s prediction that the ban on exclusive agreements achieves little while Google has 89% cannot yet be tested.',
     ),
     kilder: [ref(K.K3)],
-    dom: { konklusjon: 'uavklart', begrunnelse: to(
-        'Tiltakene trådte i kraft i 2026, og det finnes ingen data om virkningen ennå [K3].',
-        'The remedies took effect in 2026, and there are no data on their effect yet [K3].',
-      ) },
+    utvikling: 'uavklart',
+    begrunnelse: to(
+      'Tiltakene trådte i kraft i 2026, og det finnes ingen data om virkningen ennå [K3].',
+      'The remedies took effect in 2026, and there are no data on their effect yet [K3].',
+    ),
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 
     prediksjon: to(

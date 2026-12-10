@@ -37,6 +37,23 @@ Regelen gir `kindex.beslutning` for den meldte transaksjonen (det første scenar
 - Simuleringen holder kostnadene faste: ingen synergier, ingen nyetablering, ingen koordinerte virkninger.
 - Regelen ser bare på tallene. Myndighetene vurderer i tillegg lokale markeder, kjøpermakt, innovasjon, synergier og «failing firm». Uenighet mellom regelen og myndigheten er et signal, ikke en dom.
 
+## I ettertid: hva skjedde, og hvem traff
+
+`etterpa.utvikling` beskriver hva som faktisk skjedde med konkurransen etterpå, med begrunnelse i `etterpa.begrunnelse` (nb og en, med [Kn]):
+
+- `konkurransen_svekket`: priser opp, andeler samlet, rivaler ute, senere monopolsak eller dom som fant skade. Der transaksjonen ble stanset eller strukturen splittet opp, brukes det som faktisk ble observert: `konkurransen_svekket` betyr da at faren ble bekreftet (f.eks. at rivalene vokste da strukturen ble brutt opp).
+- `konkurransen_holdt`: ex post-studier eller senere andeler og priser viser ingen svekkelse.
+- `uavklart`: ingen dokumentasjon som avgjør det, eller blandede funn.
+
+`etterpa.omgjort` (`{ av, aar, grunn, feilGrunnlag? }`) føres når en klagenemnd, et departement eller en domstol omgjorde eller annullerte vedtaket. `feilGrunnlag` er sann som standard (grunnlaget holdt ikke); sett den til `false` ved formelle feil eller en ren politisk avveining.
+
+Motoren regner to dommer fra dette med en åpen regel (`myndighetenIEttertid` og `kindexIEttertid` i `motor/src/saksvurdering.ts`, tabellene i `motor/README.md`):
+
+- **Myndigheten:** omgjort fordi grunnlaget ikke holdt ⇒ bommet uansett. Ellers: uavklart utvikling ⇒ uavklart; godkjent (med eller uten vilkår) og svekket ⇒ bommet, og holdt ⇒ traff; stanset, forbudt eller oppsplitting pålagt og faren bekreftet ⇒ traff, og holdt ⇒ uavklart; oppsplitting vurdert, ikke pålagt, og svekket ⇒ bommet, og holdt ⇒ traff.
+- **Kindex:** uavklart utvikling ⇒ uavklart; grunnlag for inngrep eller bør undersøkes og svekket ⇒ traff; ingen grunn og svekket ⇒ bommet; ingen grunn og holdt ⇒ traff; bør undersøkes og holdt ⇒ delvis; grunnlag for inngrep og holdt ⇒ bommet (falsk alarm) bare når transaksjonen ble godkjent som meldt, ellers uavklart.
+
+Dommene skrives ikke i saksfilene. `bygg.ts` regner dem inn i `index.json`, og `kontroller.ts` feiler hvis de avviker fra motoren. En svekkelse etter en godkjenning er ikke bevis for at vedtaket var årsaken; begrunnelsen skal si hvor sterkt grunnlaget er (fagfellevurdert studie, myndighetens egen etterprøving, presse).
+
 ## Filene
 
 | Fil | Innhold |
@@ -55,7 +72,7 @@ npx tsx data/saker/kontroller.ts # kontroller og regn nøkkeltall (én sak: legg
 
 ## Kilder
 
-Hver sak har alle kilder i `kilder` med id K1, K2, … Tekstene viser til dem med `[K1]` eller `[K1, K4]`, med samme id-er på norsk og engelsk. Kilder på aktører, ledd, myndighetens tall og `etterpa.kilder` har id og finnes i `kilder`. Kontrollskriptet feiler når en henvisning mangler, en kilde ikke er brukt, eller en tekst med faktapåstander (sammendrag, vurdering, etterpå, dom) er uten henvisning. Kindex-tallene regnes av motoren og har ingen ekstern kilde, men inndataene har.
+Hver sak har alle kilder i `kilder` med id K1, K2, … Tekstene viser til dem med `[K1]` eller `[K1, K4]`, med samme id-er på norsk og engelsk. Kilder på aktører, ledd, myndighetens tall og `etterpa.kilder` har id og finnes i `kilder`. Kontrollskriptet feiler når en henvisning mangler, en kilde ikke er brukt, eller en tekst med faktapåstander (sammendrag, vurdering, etterpå, begrunnelsen for utviklingen, grunnen til omgjøring) er uten henvisning. Kindex-tallene regnes av motoren og har ingen ekstern kilde, men inndataene har.
 
 ## Modellering av tiltak
 

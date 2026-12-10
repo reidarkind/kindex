@@ -281,12 +281,10 @@
     "dato": "2024-03"
    }
   ],
-  "dom": {
-   "konklusjon": "uavklart",
-   "begrunnelse": {
-    "nb": "Fusjonen ble ikke gjennomført, og det finnes ingen ex post-studie [K3, K4]. CRRC-saken viser at kinesisk inntreden ble forsøkt, men i et annet segment og uten å lykkes [K5].",
-    "en": "The merger did not happen, and there is no ex post study [K3, K4]. The CRRC case shows that Chinese entry was attempted, but in another segment and without success [K5]."
-   }
+  "utvikling": "uavklart",
+  "begrunnelse": {
+   "nb": "Fusjonen ble ikke gjennomført, og det finnes ingen ex post-studie [K3, K4]. CRRC-saken viser at kinesisk inntreden ble forsøkt, men i et annet segment og uten å lykkes [K5].",
+   "en": "The merger did not happen, and there is no ex post study [K3, K4]. The CRRC case shows that Chinese entry was attempted, but in another segment and without success [K5]."
   }
  },
  "kindex": {

@@ -91,10 +91,11 @@ export const sak: Sak = {
       'SLB completed the acquisition on 16 July 2025 [K3], and LongRange Capital took over US Synthetic on 21 July 2025 [K4]. The supply agreements with Baker Hughes and Weatherford and the licensee were approved on 14 July 2025 [K2]. No reports of breaches of the supply obligation have been found. Kindex’s prediction concerns what would have happened without a supply obligation; it cannot be tested.',
     ),
     kilder: [ref(K.K2), ref(K.K3), ref(K.K4)],
-    dom: { konklusjon: 'uavklart', begrunnelse: to(
-        'Vilkårene gjelder i fem år, og det finnes ennå ingen dokumentert erfaring med dem [K2, K3].',
-        'The conditions run for five years, and there is no documented experience with them yet [K2, K3].',
-      ) },
+    utvikling: 'uavklart',
+    begrunnelse: to(
+      'Vilkårene gjelder i fem år, og det finnes ennå ingen dokumentert erfaring med dem [K2, K3].',
+      'The conditions run for five years, and there is no documented experience with them yet [K2, K3].',
+    ),
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 
     prediksjon: to(

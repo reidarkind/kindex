@@ -17,7 +17,7 @@ import { Kjedediagram } from '../komponenter/Kjedediagram';
 import { Linjegraf, type Serie } from '../komponenter/Linjegraf';
 import { useForklar } from '../komponenter/Forklaring';
 import { KildeLenke, SakTekst, useTospraklig, kildeAnker } from '../komponenter/Kildetekst';
-import { BeslutningMerke, DomMerke, UtfallMerke } from '../komponenter/Saksmerker';
+import { BeslutningMerke, EttertidMerke, UtfallMerke, UtviklingMerke } from '../komponenter/Saksmerker';
 
 const HHI = { skala: 10000, desimaler: 0 } as const;
 const PST1 = { desimaler: 1, suffiks: ' %' } as const;
@@ -230,17 +230,27 @@ export function SakSide() {
         </h2>
         <h3>{o.saker.etterpa}</h3>
         <SakTekst t={sak.etterpa?.tekst} kilder={kilder} />
-        <h3>{o.saker.domTittel}</h3>
-        {sak.etterpa?.dom ? (
+        <h3>{o.saker.hvaSkjeddeTittel}</h3>
+        {sak.etterpa ? (
           <>
             <p>
-              <DomMerke d={sak.etterpa.dom.konklusjon} />
+              <UtviklingMerke u={sak.etterpa.utvikling} />
             </p>
-            <SakTekst t={sak.etterpa.dom.begrunnelse} kilder={kilder} />
+            <SakTekst t={sak.etterpa.begrunnelse} kilder={kilder} />
           </>
         ) : (
           <p className="dempet">{o.saker.ingenDom}</p>
         )}
+        {sak.etterpa?.omgjort && (
+          <>
+            <h3>{o.saker.omgjortTittel}</h3>
+            <p>{o.saker.omgjort(velg(sak.etterpa.omgjort.av)?.tekst ?? '', sak.etterpa.omgjort.aar)}</p>
+            <SakTekst t={sak.etterpa.omgjort.grunn} kilder={kilder} />
+            {sak.etterpa.omgjort.feilGrunnlag === false && <p className="dempet liten">{o.saker.omgjortFormelt}</p>}
+          </>
+        )}
+        <h3>{o.saker.domTittel}</h3>
+        {sak.etterpa ? <Ettertidsdommer tilstand={vurdering} /> : <p className="dempet">{o.saker.ingenDom}</p>}
         <p className="dempet liten">{o.saker.domForbehold}</p>
         {sak.etterpa?.katalogkjede && <Utvikling kjedeId={sak.etterpa.katalogkjede} aar={sak.aar} />}
       </section>
@@ -266,6 +276,49 @@ export function SakSide() {
       </section>
       {velg(sak.tittel)?.bareNorsk && <p className="dempet liten">{o.saker.bareNorsk}</p>}
     </article>
+  );
+}
+
+/** Myndigheten og Kindex i ettertid, regnet av motoren (myndighetenIEttertid, kindexIEttertid). */
+function Ettertidsdommer({ tilstand }: { tilstand: Lasting<Saksvurdering> }) {
+  const o = useT();
+  const forklar = useForklar();
+  if (tilstand.status === 'laster')
+    return (
+      <p className="laster" role="status">
+        {o.saker.regnerDom}
+      </p>
+    );
+  if (tilstand.status === 'feil')
+    return (
+      <p className="feil" role="alert">
+        {o.saker.motorFeil(tilstand.feil)}
+      </p>
+    );
+  const v = tilstand.data;
+  const dommer = [
+    { hvem: 'myndigheten' as const, navn: o.saker.felt.myndighetenIEttertid, d: v.myndighetenIEttertid },
+    { hvem: 'kindex' as const, navn: o.saker.felt.kindexIEttertid, d: v.kindexIEttertid },
+  ];
+  return (
+    <>
+      <div className="ettertidsdommer">
+        {dommer.map((x) => (
+          <div key={x.hvem} className="panel ettertidsdom">
+            <h4>{x.navn}</h4>
+            <p>
+              <EttertidMerke d={x.d?.dom} />
+            </p>
+            {x.d && <p className="liten">{x.d.begrunnelse}</p>}
+          </div>
+        ))}
+      </div>
+      <p className="liten">
+        <button type="button" className="lenkeknapp" onClick={() => forklar({ forklaring: 'ettertid' })}>
+          {o.saker.visEttertidsregel}
+        </button>
+      </p>
+    </>
   );
 }
 

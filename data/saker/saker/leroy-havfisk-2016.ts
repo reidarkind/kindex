@@ -95,10 +95,11 @@ export const sak: Sak = {
     ),
     katalogkjede: 'torsk',
     kilder: [ref(K.K3), ref(K.K4)],
-    dom: { konklusjon: 'bekymring_avkreftet', begrunnelse: to(
-        'Lerøys andel av kjøpene holdt seg rundt 9–10 % [K3], og ingen kilde peker på konkurranseproblemer. Diskusjonen om leveringsplikt [K4] gjelder fiskeripolitikk, ikke konkurranse. Ingen ex post-studie finnes.',
-        'Lerøy’s share of purchases stayed around 9–10% [K3], and no source points to competition problems. The debate on delivery obligations [K4] concerns fisheries policy, not competition. There is no ex post study.',
-      ) },
+    utvikling: 'konkurransen_holdt',
+    begrunnelse: to(
+      'Lerøys andel av kjøpene holdt seg rundt 9–10 % [K3], og ingen kilde peker på konkurranseproblemer. Diskusjonen om leveringsplikt [K4] gjelder fiskeripolitikk, ikke konkurranse. Ingen ex post-studie finnes.',
+      'Lerøy’s share of purchases stayed around 9–10% [K3], and no source points to competition problems. The debate on delivery obligations [K4] concerns fisheries policy, not competition. There is no ex post study.',
+    ),
   },
   kindex: { beslutning: 'ingen_grunn_til_inngrep', 
     prediksjon: to(

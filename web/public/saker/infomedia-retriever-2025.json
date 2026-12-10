@@ -185,12 +185,10 @@
     "dato": "2026-04-17"
    }
   ],
-  "dom": {
-   "konklusjon": "bekymring_bekreftet",
-   "begrunnelse": {
-    "nb": "Tiltaket skulle bevare Infomedia Norge som konkurrent [K1], men selskapet gikk konkurs, og Retriever ble eneste tilbyder i flere anbud med høyere priser [K3, K4]. Kildene er pressen, ikke en ex post-studie.",
-    "en": "The remedy was meant to keep Infomedia Norway as a competitor [K1], but the company went bankrupt, and Retriever became the only bidder in several tenders with higher prices [K3, K4]. The sources are press reports, not an ex post study."
-   }
+  "utvikling": "konkurransen_svekket",
+  "begrunnelse": {
+   "nb": "Tiltaket skulle bevare Infomedia Norge som konkurrent [K1], men selskapet gikk konkurs, og Retriever ble eneste tilbyder i flere anbud med høyere priser [K3, K4]. Kildene er pressen, ikke en ex post-studie.",
+   "en": "The remedy was meant to keep Infomedia Norway as a competitor [K1], but the company went bankrupt, and Retriever became the only bidder in several tenders with higher prices [K3, K4]. The sources are press reports, not an ex post study."
   }
  },
  "kindex": {

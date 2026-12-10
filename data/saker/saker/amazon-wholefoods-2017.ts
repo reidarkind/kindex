@@ -67,10 +67,11 @@ export const sak: Sak = {
       'Gordon Haskett tracked a basket in one Whole Foods store: in September 2018 it was 0.8% cheaper than at the announcement in June 2017, but 1.3% more expensive than right after the first price cuts [K3]. Two years on the basket was about $10 cheaper for Prime members [K4]. The prediction (no price increase) was borne out.',
     ),
     kilder: [ref(K.K3), ref(K.K4)],
-    dom: { konklusjon: 'bekymring_avkreftet', begrunnelse: to(
-        'Prisene i Whole Foods falt litt, ikke opp [K3, K4]. Målingene gjelder én butikk og er ikke en ex post-studie.',
-        'Whole Foods prices fell slightly rather than rising [K3, K4]. The measurements cover one store and are not an ex post study.',
-      ) },
+    utvikling: 'konkurransen_holdt',
+    begrunnelse: to(
+      'Prisene i Whole Foods falt litt, ikke opp [K3, K4]. Målingene gjelder én butikk og er ikke en ex post-studie.',
+      'Whole Foods prices fell slightly rather than rising [K3, K4]. The measurements cover one store and are not an ex post study.',
+    ),
   },
   kindex: { beslutning: 'ingen_grunn_til_inngrep', 
     prediksjon: to(

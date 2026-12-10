@@ -243,12 +243,10 @@
     "dato": "2025"
    }
   ],
-  "dom": {
-   "konklusjon": "bekymring_avkreftet",
-   "begrunnelse": {
-    "nb": "Den eneste ex post-studien fant ingen signifikant prisøkning [K2], og ICE ble en reell tredje operatør [K3]. Studien er en studentrapport med få observasjoner, så konklusjonen er svak.",
-    "en": "The only ex post study found no significant price increase [K2], and ICE became a real third operator [K3]. The study is a student report with few observations, so the conclusion is weak."
-   }
+  "utvikling": "konkurransen_holdt",
+  "begrunnelse": {
+   "nb": "Den eneste ex post-studien fant ingen signifikant prisøkning [K2], og ICE ble en reell tredje operatør [K3]. Studien er en studentrapport med få observasjoner, så konklusjonen er svak.",
+   "en": "The only ex post study found no significant price increase [K2], and ICE became a real third operator [K3]. The study is a student report with few observations, so the conclusion is weak."
   }
  },
  "kindex": {

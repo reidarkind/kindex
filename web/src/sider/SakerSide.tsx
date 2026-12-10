@@ -8,17 +8,20 @@ import { useSprak, useT } from '../i18n';
 import {
   BESLUTNINGER,
   BeslutningMerke,
-  DOMMER,
   DOMSYMBOL,
-  DomMerke,
+  ETTERTIDSDOMMER,
+  EttertidMerke,
   MYNDIGHETSVALG,
+  UTVIKLINGER,
+  UTVIKLINGSSYMBOL,
   UtfallMerke,
+  UtviklingMerke,
   myndighetsvalg,
   type Beslutning,
 } from '../komponenter/Saksmerker';
 
 type Oppforing = Sakskatalog['saker'][number];
-const FILTRE = ['myndighet', 'land', 'utfall', 'sakstype', 'dom'] as const;
+const FILTRE = ['myndighet', 'land', 'utfall', 'sakstype', 'utvikling', 'myndighetenIEttertid', 'kindexIEttertid'] as const;
 type Filter = (typeof FILTRE)[number];
 
 export function SakerSide() {
@@ -41,7 +44,17 @@ export function SakerSide() {
     land: (v) => o.saker.land[v] ?? v,
     utfall: (v) => o.saker.utfall[v] ?? v,
     sakstype: (v) => o.saker.sakstype[v] ?? v,
-    dom: (v) => o.saker.dom[v] ?? v,
+    utvikling: (v) => o.saker.hvaSkjedde[v] ?? v,
+    myndighetenIEttertid: (v) => o.saker.ettertid[v] ?? v,
+    kindexIEttertid: (v) => o.saker.ettertid[v] ?? v,
+  };
+  const snarvei = (k: Filter, v: string, tekst: string) => {
+    const aktiv = sp.get(k) === v && FILTRE.every((f) => f === k || !sp.get(f));
+    return (
+      <Link to={`/saker?${k}=${v}`} aria-current={aktiv ? 'page' : undefined} className={aktiv ? 'aktiv' : undefined}>
+        {tekst} ({katalog.status === 'ok' ? katalog.data.saker.filter((s) => s[k] === v).length : 0})
+      </Link>
+    );
   };
 
   if (katalog.status === 'laster')
@@ -71,6 +84,10 @@ export function SakerSide() {
     <section className="sakerside">
       <h1>{o.saker.tittel}</h1>
       <p className="ingress">{o.saker.ingress}</p>
+      <nav className="snarveier" aria-label={o.saker.snarveier}>
+        {snarvei('myndighetenIEttertid', 'bommet', o.saker.snarvei.myndighetBommet)}
+        {snarvei('kindexIEttertid', 'bommet', o.saker.snarvei.kindexBommet)}
+      </nav>
 
       <fieldset className="filter">
         <legend>{o.saker.filter}</legend>
@@ -118,7 +135,9 @@ export function SakerSide() {
                 </th>
                 <th scope="col">{o.saker.felt.utfall}</th>
                 <th scope="col">{o.saker.felt.kindex}</th>
-                <th scope="col">{o.saker.felt.dom}</th>
+                <th scope="col">{o.saker.felt.utvikling}</th>
+                <th scope="col">{o.saker.felt.myndighetenIEttertid}</th>
+                <th scope="col">{o.saker.felt.kindexIEttertid}</th>
               </tr>
             </thead>
             <tbody>
@@ -137,7 +156,13 @@ export function SakerSide() {
                   </td>
                   <td>{s.beslutning ? <BeslutningMerke b={s.beslutning} /> : '–'}</td>
                   <td>
-                    <DomMerke d={s.dom} />
+                    <UtviklingMerke u={s.utvikling} />
+                  </td>
+                  <td>
+                    <EttertidMerke d={s.myndighetenIEttertid} />
+                  </td>
+                  <td>
+                    <EttertidMerke d={s.kindexIEttertid} />
                   </td>
                 </tr>
               ))}
@@ -149,7 +174,7 @@ export function SakerSide() {
   );
 }
 
-/** Myndighetens valg × Kindex-beslutningen, med ettertidens dom som merke på hver sak. */
+/** Myndighetens valg × Kindex-beslutningen, med hva som skjedde og myndigheten i ettertid som merker på hver sak. */
 function Matrise({ saker, tittel }: { saker: Oppforing[]; tittel: (s: Oppforing) => string }) {
   const o = useT();
   const m = o.saker.matrise;
@@ -185,7 +210,8 @@ function Matrise({ saker, tittel }: { saker: Oppforing[]; tittel: (s: Oppforing)
                       <ul>
                         {her.map((s) => (
                           <li key={s.id}>
-                            <DomMerke d={s.dom} kort /> <Link to={`/saker/${s.id}`}>{tittel(s)}</Link> <span className="dempet liten">{s.aar}</span>
+                            <UtviklingMerke u={s.utvikling} kort /> <EttertidMerke d={s.myndighetenIEttertid} hvem="myndigheten" kort />{' '}
+                            <Link to={`/saker/${s.id}`}>{tittel(s)}</Link> <span className="dempet liten">{s.aar}</span>
                           </li>
                         ))}
                       </ul>
@@ -199,9 +225,17 @@ function Matrise({ saker, tittel }: { saker: Oppforing[]; tittel: (s: Oppforing)
       </div>
       <p className="tegnforklaring-dom liten">
         <strong>{m.tegnforklaring}:</strong>{' '}
-        {DOMMER.map((d) => (
-          <span key={d} className={`saksmerke dom-${d}`}>
-            <span aria-hidden="true">{DOMSYMBOL[d]}</span> {o.saker.dom[d]}
+        {UTVIKLINGER.map((u) => (
+          <span key={u} className={`saksmerke utvikling-${u}`}>
+            <span aria-hidden="true">{UTVIKLINGSSYMBOL[u]}</span> {o.saker.hvaSkjedde[u]}
+          </span>
+        ))}
+      </p>
+      <p className="tegnforklaring-dom liten">
+        <strong>{m.tegnforklaringMyndighet}:</strong>{' '}
+        {ETTERTIDSDOMMER.map((d) => (
+          <span key={d} className={`saksmerke ettertid-${d}`}>
+            <span aria-hidden="true">{DOMSYMBOL[d]}</span> {o.saker.ettertid[d]}
           </span>
         ))}
       </p>

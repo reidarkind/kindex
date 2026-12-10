@@ -200,12 +200,10 @@
     "dato": "2019-07-10"
    }
   ],
-  "dom": {
-   "konklusjon": "bekymring_avkreftet",
-   "begrunnelse": {
-    "nb": "Prisene i Whole Foods falt litt, ikke opp [K3, K4]. Målingene gjelder én butikk og er ikke en ex post-studie.",
-    "en": "Whole Foods prices fell slightly rather than rising [K3, K4]. The measurements cover one store and are not an ex post study."
-   }
+  "utvikling": "konkurransen_holdt",
+  "begrunnelse": {
+   "nb": "Prisene i Whole Foods falt litt, ikke opp [K3, K4]. Målingene gjelder én butikk og er ikke en ex post-studie.",
+   "en": "Whole Foods prices fell slightly rather than rising [K3, K4]. The measurements cover one store and are not an ex post study."
   }
  },
  "kindex": {

@@ -55,32 +55,43 @@ Et eksempel fra katalogen: Coop/ICA-fusjonen i 2015 reduserte antallet effektive
 
 ## Saksbiblioteket
 
-Appen har et bibliotek med 14 kjente konkurransesaker fra Norge, EU og USA, regnet med Kindex. Hver sak har tre lag:
+Appen har et bibliotek med 21 kjente konkurransesaker fra Norge, EU og USA, regnet med Kindex. Hver sak har tre lag:
 
 1. **Hva myndigheten gjorde:** saken, markedet, vurderingen, utfallet og myndighetens egne tall.
 2. **Hva Kindex ville konkludert:** en åpen regel i motoren (`vurderSak`) gjør tallene før vedtaket om til én av tre beslutninger: ingen grunn til inngrep, bør undersøkes eller grunnlag for inngrep. Den bruker terskelsettet som gjaldt da vedtaket ble fattet, fusjonssimulering og de vertikale målene, og viser scenariene (meldt transaksjon og vedtaket med tiltak) side om side.
-3. **I etterpåklokskapens lys:** hva som skjedde senere, med ex post-studier og senere andeler, og en dom over om bekymringen ble bekreftet.
+3. **I etterpåklokskapens lys:** hva som skjedde med konkurransen etterpå (svekket, holdt eller uavklart), med ex post-studier, senere andeler, senere saker og dommer, og om en klagenemnd eller domstol omgjorde vedtaket. Ut fra dette regner motoren to dommer: om myndigheten traff, og om Kindex traff.
 
-Hver faktapåstand har en kildehenvisning, og kontrollskriptet (`data/saker/kontroller.ts`) feiler hvis en kilde mangler. Regelen ser bare på tallene; myndighetene vurderer også lokale markeder, kjøpermakt, innovasjon og synergier. Dommene bygger bare på dokumenterte senere utviklinger, aldri på Kindex alene, og mange saker er fortsatt uavklarte.
+Hver faktapåstand har en kildehenvisning, og kontrollskriptet (`data/saker/kontroller.ts`) feiler hvis en kilde mangler. Regelen ser bare på tallene; myndighetene vurderer også lokale markeder, kjøpermakt, innovasjon og synergier.
 
-| Sak | Myndighet | År | Utfall | Kindex | Ettertidens dom |
-| --- | --- | --- | --- | --- | --- |
-| United States v. AT&T: oppsplittingen av Bell-systemet | DOJ | 1982 | Oppsplitting pålagt | Bør undersøkes | Bekymringen bekreftet |
-| United States v. Microsoft | Domstol (USA) | 2001 | Oppsplitting vurdert, ikke pålagt | Bør undersøkes | Delvis bekreftet |
-| Shell / 92 YX-stasjoner | Konkurransetilsynet | 2008 | Godkjent med vilkår | Grunnlag for inngrep | Uavklart |
-| TomTom / Tele Atlas | Europakommisjonen | 2008 | Godkjent | Grunnlag for inngrep | Uavklart |
-| ICA Norge / NorgesGruppen: samarbeid om innkjøp og distribusjon | Konkurransetilsynet | 2013 | Stanset | Bør undersøkes | Uavklart |
-| Elixia / SATS | Konkurransetilsynet | 2014 | Godkjent med vilkår | Grunnlag for inngrep | Delvis bekreftet |
-| Coop / ICA Norge | Konkurransetilsynet | 2015 | Godkjent med vilkår | Bør undersøkes | Uavklart |
-| TeliaSonera / Tele2 Norge | Konkurransetilsynet | 2015 | Godkjent med vilkår | Bør undersøkes | Bekymringen avkreftet |
-| Lerøy Seafood / Havfisk og Norway Seafoods | Konkurransetilsynet | 2016 | Godkjent | Ingen grunn til inngrep | Bekymringen avkreftet |
-| Amazon / Whole Foods | FTC | 2017 | Godkjent | Ingen grunn til inngrep | Bekymringen avkreftet |
-| Siemens / Alstom | Europakommisjonen | 2019 | Forbudt | Grunnlag for inngrep | Uavklart |
-| United States v. Google (søk) | Domstol (USA) | 2025 | Oppsplitting vurdert, ikke pålagt | Grunnlag for inngrep | Uavklart |
-| Retriever / Infomedia | Konkurransetilsynet | 2025 | Godkjent med vilkår | Grunnlag for inngrep | Bekymringen bekreftet |
-| Schlumberger (SLB) / ChampionX | Konkurransetilsynet | 2025 | Godkjent med vilkår | Grunnlag for inngrep | Uavklart |
+| Sak | Myndighet, år | Utfall | Kindex | Hva skjedde | Myndigheten i ettertid | Kindex i ettertid |
+| --- | --- | --- | --- | --- | --- | --- |
+| United States v. AT&T: oppsplittingen av Bell-systemet | DOJ, 1982 | Oppsplitting pålagt | Bør undersøkes | Konkurransen svekket | Traff | Traff |
+| Airtours / First Choice | Europakommisjonen, 1999 | Forbudt (omgjort) | Bør undersøkes | Uavklart | **Bommet** | Uavklart |
+| Evanston Northwestern / Highland Park Hospital | FTC, 2000 | Godkjent | Bør undersøkes | Konkurransen svekket | **Bommet** | Traff |
+| United States v. Microsoft | Domstol (USA), 2001 | Oppsplitting vurdert, ikke pålagt | Bør undersøkes | Uavklart | Uavklart | Uavklart |
+| SAS / Braathens | Konkurransetilsynet, 2001 | Godkjent | Grunnlag for inngrep | Konkurransen svekket | **Bommet** | Traff |
+| Whirlpool / Maytag | DOJ, 2006 | Godkjent | Grunnlag for inngrep | Konkurransen svekket | **Bommet** | Traff |
+| Google / DoubleClick | FTC, 2007 | Godkjent | Bør undersøkes | Konkurransen svekket | **Bommet** | Traff |
+| Miller / Coors (MillerCoors) | DOJ, 2008 | Godkjent | Bør undersøkes | Konkurransen svekket | **Bommet** | Traff |
+| Shell / 92 YX-stasjoner | Konkurransetilsynet, 2008 | Godkjent med vilkår | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
+| TomTom / Tele Atlas | Europakommisjonen, 2008 | Godkjent | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
+| Ticketmaster / Live Nation | DOJ, 2010 | Godkjent med vilkår | Grunnlag for inngrep | Konkurransen svekket | **Bommet** | Traff |
+| ICA Norge / NorgesGruppen: samarbeid om innkjøp og distribusjon | Konkurransetilsynet, 2013 | Stanset | Bør undersøkes | Uavklart | Uavklart | Uavklart |
+| Elixia / SATS | Konkurransetilsynet, 2014 | Godkjent med vilkår | Grunnlag for inngrep | Konkurransen svekket | **Bommet** | Traff |
+| Coop / ICA Norge | Konkurransetilsynet, 2015 | Godkjent med vilkår | Bør undersøkes | Uavklart | Uavklart | Uavklart |
+| TeliaSonera / Tele2 Norge | Konkurransetilsynet, 2015 | Godkjent med vilkår | Bør undersøkes | Konkurransen holdt | Traff | Delvis |
+| Lerøy Seafood / Havfisk og Norway Seafoods | Konkurransetilsynet, 2016 | Godkjent | Ingen grunn til inngrep | Konkurransen holdt | Traff | Traff |
+| Amazon / Whole Foods | FTC, 2017 | Godkjent | Ingen grunn til inngrep | Konkurransen holdt | Traff | Traff |
+| Siemens / Alstom | Europakommisjonen, 2019 | Forbudt | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
+| United States v. Google (søk) | Domstol (USA), 2025 | Oppsplitting vurdert, ikke pålagt | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
+| Retriever / Infomedia | Konkurransetilsynet, 2025 | Godkjent med vilkår | Grunnlag for inngrep | Konkurransen svekket | **Bommet** | Traff |
+| Schlumberger (SLB) / ChampionX | Konkurransetilsynet, 2025 | Godkjent med vilkår | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
 
-Se `data/saker/README.md` for regelen og hvordan sakene er modellert.
+**Slik regnes dommene.** Hva som skjedde, bygger bare på dokumenterte senere utviklinger, aldri på Kindex. Der myndigheten grep inn, betyr «konkurransen svekket» at det som ble observert, bekreftet faren (AT&T: rivalene vokste da strukturen ble brutt opp). Myndigheten *bommet* når den godkjente (med eller uten vilkår) og konkurransen svekket seg, eller når en klagenemnd eller domstol omgjorde vedtaket fordi grunnlaget ikke holdt. Den *traff* når den godkjente og konkurransen holdt, eller grep inn og det som ble observert, bekreftet faren. Kindex *traff* når den varslet (grunnlag for inngrep eller bør undersøkes) og konkurransen svekket seg, eller ikke varslet og konkurransen holdt. Den *bommet* når den ikke varslet og konkurransen svekket seg, eller ga grunnlag for inngrep i en sak som ble godkjent som meldt og konkurransen holdt. Bør undersøkes og holdt gir *delvis*. Er utviklingen uavklart, er dommen uavklart. Hele regelen står i `data/saker/README.md`.
+
+Les tabellen med forbehold. Sju av sakene er valgt fordi myndigheten etter alt å dømme tok feil, så tabellen er ikke et representativt mål på hvor ofte myndigheter eller Kindex treffer. At konkurransen svekket seg etter en godkjenning, betyr heller ikke alltid at vedtaket var årsaken, og flere av funnene er omstridt. Begrunnelsen i hver sak sier hvor sterkt grunnlaget er.
+
+Se `data/saker/README.md` for reglene og hvordan sakene er modellert.
 
 ## Hva Kindex ikke er
 
