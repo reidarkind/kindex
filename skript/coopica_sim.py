@@ -79,3 +79,9 @@ for syn in [0.02, 0.03, 0.05]:
 hhi = lambda s: (np.asarray(s)/np.sum(s))**2
 pre = inn; post = [inn[0]+f_ng*inn[3], inn[1]+(1-f_ng-f_bp)*inn[3], inn[2], inn[4]+f_bp*inn[3]]
 print(f"\nHHI før {1e4*hhi(pre).sum():.0f}, etter vedtaket {1e4*hhi(post).sum():.0f}, endring {1e4*(hhi(post).sum()-hhi(pre).sum()):.0f} punkter")
+
+print("\nKap. 8: friksjon A = exp(-eps/(1-sbar) * dp/p), sbar per S0 (tillegg B.2)")
+print("            eps:  " + "  ".join(f"{e:>5}" for e in [2, 2.5, 4]))
+for dp in [0.15, 0.05]:
+    for S0, r in res.items():
+        print(f"dp/p={100*dp:2.0f} %, S0={S0:4.2f}: " + "  ".join(f"{np.exp(-e/(1 - r['sbar'])*dp):5.3f}" for e in [2, 2.5, 4]))

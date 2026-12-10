@@ -4,7 +4,7 @@
 
 *Rettet versjon, 24. november 2026. Første utkast august 2026. Metodegrunnlag: «K-index: grunnlagsartikkel» (november 2026).*
 
-> **Hva er rettet.** Augustutgaven regnet velferdstap og kompenserende synergi som ΔK/α og sammenlignet ΔK med en terskel på 0,10. Begge deler var feil: for fusjoner er velferdseffekten av andre orden i andelene og følger ΔHHI, ikke entropiendringen (grunnlagsartikkelen del 6.1). Kap. 9 og 10 er nå regnet med eksakt fusjonssimulering i multiprodukt-logit (`../../skript/coopica_sim.py`). Kronetallene er om lag en tredel av de gamle, og vurderingen av kompenserende synergi er ikke lenger robust. Strukturtallene i kap. 5–7 står. *Desember 2026:* s̄ i omregningen til kroner følger nå definisjonen i grunnlagsartikkelen tillegg B.2 (s̄ = Σ S\_f²/Σ S\_f, regnet per S₀: 0,273, 0,251 og 0,195 for S₀ = 2, 10 og 30 %) i stedet for en fast s̄ = 0,288. Kronetallene og kostnadskravene i kap. 9 og 10 er 2–13 % høyere enn i novemberutgaven, og casen gir nå samme tall som appen.
+> **Hva er rettet.** Augustutgaven regnet velferdstap og kompenserende synergi som ΔK/α og sammenlignet ΔK med en terskel på 0,10. Begge deler var feil: for fusjoner er velferdseffekten av andre orden i andelene og følger ΔHHI, ikke entropiendringen (grunnlagsartikkelen del 6.1). Kap. 9 og 10 er nå regnet med eksakt fusjonssimulering i multiprodukt-logit (`../../skript/coopica_sim.py`). Kronetallene er om lag en tredel av de gamle, og vurderingen av kompenserende synergi er ikke lenger robust. Strukturtallene i kap. 5–7 står. *Desember 2026:* s̄ i omregningen til kroner følger nå definisjonen i grunnlagsartikkelen tillegg B.2 (s̄ = Σ S\_f²/Σ S\_f, regnet per S₀: 0,273, 0,251 og 0,195 for S₀ = 2, 10 og 30 %) i stedet for en fast s̄ = 0,288. Kronetallene og kostnadskravene i kap. 9 og 10 er 2–13 % høyere enn i novemberutgaven, og casen gir nå samme tall som appen. Friksjonstabellen i kap. 8 er regnet om med samme s̄ per S₀; A-verdiene stiger med 0,00–0,05, og konklusjonen står.
 
 ---
 
@@ -22,7 +22,7 @@
 
 6. **Kompenserende kostnadsreduksjon: 2,9–8,7 prosent** av Coops kostnader etter fusjonen, sentralt 6,2 % (ε = 2,5, utenforandel 10 %). Det er reduksjonen som ville holdt forbrukerne skadesløse. Om Coop kunne dokumentert det, er åpent; kravet er lavere enn augustutgaven antok, og konklusjonen avhenger nå av elastisiteten.
 
-7. **Friksjonsnivået er estimerbart fra publiserte kilder.** Konkurransetilsynets innkjøpspriskartlegginger 2017–2025 (NorgesGruppen systematisk lavest; forskjeller i enkelttilfeller over 15 prosent tidlig i perioden, betydelig redusert men «ikke uvesentlige» i 2025) kalibrerer friksjonen på leverandør→kjede-lenkene til A ≈ 0,43–0,87 avhengig av elastisitet og prisgap. Bevissikringen i november 2019 er en direkte realisering av rammeverkets «razzia-scenario»; volumdataene derfra ville tillate eksakt Sinkhorn-identifikasjon.
+7. **Friksjonsnivået er estimerbart fra publiserte kilder.** Konkurransetilsynets innkjøpspriskartlegginger 2017–2025 (NorgesGruppen systematisk lavest; forskjeller i enkelttilfeller over 15 prosent tidlig i perioden, betydelig redusert men «ikke uvesentlige» i 2025) kalibrerer friksjonen på leverandør→kjede-lenkene til A ≈ 0,44–0,88 avhengig av elastisitet, prisgap og utenforandel. Bevissikringen i november 2019 er en direkte realisering av rammeverkets «razzia-scenario»; volumdataene derfra ville tillate eksakt Sinkhorn-identifikasjon.
 
 8. **Robusthet.** Strukturtallene og terskelvurderingene er parameterfrie. Tap over 1 mrd. kr/år holder for ε under 5,2–8,7 avhengig av utenforandelen. Vurderingen av kompenserende synergi er ikke robust: med dokumenterbare synergier på 3 % snur den ved ε mellom 3,8 og 5,8. Se kap. 10.
 
@@ -117,14 +117,18 @@ Samarbeidet ville konsentrert grossistleddet omtrent like mye som oppkjøpet end
 
 ## 8. Nivå 2: Friksjonskalibrering fra innkjøpspriskartleggingene
 
-Innkjøpsprisforskjellene [K12]–[K14] er de facto-friksjoner på leverandør→kjede-lenkene: rivalene betaler mer enn NorgesGruppen for samme varer. Med logit-ruting er friksjonskostnaden c = ε/(1−s̄) · (Δp/p):
+Innkjøpsprisforskjellene [K12]–[K14] er de facto-friksjoner på leverandør→kjede-lenkene: rivalene betaler mer enn NorgesGruppen for samme varer. Med logit-ruting er friksjonskostnaden α·Δp = ε/(1−s̄) · (Δp/p) og A = e^(−α·Δp), med s̄ = Σ S\_f²/Σ S\_f per S₀ som i kap. 9 (grunnlagsartikkelen tillegg B.2; 0,273, 0,251 og 0,195 for S₀ = 2, 10 og 30 %):
 
-| Δp/p | ε = 2,0 | ε = 2,5 | ε = 4,0 |
-|---|---|---|---|
-| 15 % (tidlig periode, enkelttilfeller) | A = 0,66 | A = 0,59 | A = 0,43 |
-| 5 % (illustrativt, sen periode) | A = 0,87 | A = 0,84 | A = 0,75 |
+| Δp/p | S₀ | ε = 2,0 | ε = 2,5 | ε = 4,0 |
+|---|---|---|---|---|
+| 15 % (tidlig periode, enkelttilfeller) | 2 % | A = 0,66 | A = 0,60 | A = 0,44 |
+| | 10 % | A = 0,67 | A = 0,61 | A = 0,45 |
+| | 30 % | A = 0,69 | A = 0,63 | A = 0,47 |
+| 5 % (illustrativt, sen periode) | 2 % | A = 0,87 | A = 0,84 | A = 0,76 |
+| | 10 % | A = 0,88 | A = 0,85 | A = 0,77 |
+| | 30 % | A = 0,88 | A = 0,86 | A = 0,78 |
 
-Lesning: i tilfellene med 15 % prisgap opererte rivalenes lenker til de aktuelle leverandørene med 40–60 % «stengningsgrad» relativt til NorgesGruppens. Dette gir en strukturell drivkraft mot ytterligere andelskonsentrasjon — konsistent med observert utvikling (NG 39,9 % → 43,5 %) og med at K har fortsatt å falle etter 2015. Kartleggingenes reduserte gap over tid tilsier fallende friksjon, men 2025-rapporten [K14] viser at utjevningen har stagnert på et «ikke uvesentlig» nivå.
+Lesning: i tilfellene med 15 % prisgap opererte rivalenes lenker til de aktuelle leverandørene med om lag 30–55 % «stengningsgrad» relativt til NorgesGruppens. Dette gir en strukturell drivkraft mot ytterligere andelskonsentrasjon — konsistent med observert utvikling (NG 39,9 % → 43,5 %) og med at K har fortsatt å falle etter 2015. Kartleggingenes reduserte gap over tid tilsier fallende friksjon, men 2025-rapporten [K14] viser at utjevningen har stagnert på et «ikke uvesentlig» nivå.
 
 **Sinkhorn-identifikasjon:** Kartleggingene publiserer ikke lenkevise volumstrømmer, så full identifikasjon av friksjonsmatrisen kan ikke gjøres fra åpne kilder. Bevissikringen i november 2019 [K15] innebærer imidlertid at leverandørreskontro og strømdata foreligger hos tilsynet. Metoden i grunnlagsartikkelen del 7.4 (sats 19 og 20: Sinkhorn-faktorisering med gruppeinterne lenker som friksjonsfrie ankre) er direkte anvendbar på det materialet. Den gir estimert A per leverandør–kjede-lenke og et implisert prisgap −ln A/α i forhold til ankrene, uten behov for prisdata. To betingelser må holde: ankerlenkene må binde sammen alle leverandører og kjeder i én sammenhengende graf, og ankrene må faktisk være de minst hemmede lenkene. Med siloer der hver leverandør bare har gruppeinterne ankre mot én kjede, er grafen ikke sammenhengende; da trengs minst ett anker på tvers per kjede, for eksempel en lenke der prisene er kjent å være like, og ellers gir metoden bare kryssforholdene. Dette er et konkret, gjennomførbart forslag til tilsynet.
 
@@ -185,7 +189,7 @@ Reduksjonen gjelder hele Coop etter fusjonen, om lag 32 % av markedet. Coops anf
 
 Augustutgaven konkluderte med at dommen bare snudde «i et hjørne». Det holder ikke. Med 3 % synergier snur den innenfor det elastisitetsintervallet notatet selv bruker.
 
-**Friksjonsmodulen (kap. 8)** er uendret: den kvalitative konklusjonen om vesentlig de facto-friksjon på rivalenes leverandørlenker i tidlig periode holder for ε mellom 2 og 4.
+**Friksjonsmodulen (kap. 8)** avhenger lite av S₀ (A endres med høyst 0,04 fra S₀ = 2 % til 30 %): den kvalitative konklusjonen om vesentlig de facto-friksjon på rivalenes leverandørlenker i tidlig periode holder for ε mellom 2 og 4.
 
 ## 11. Begrensninger og forbehold
 
@@ -255,15 +259,17 @@ gross_pre = [39.9 + 3.4, 22.9, 23.1, 10.4]          # H = 1.275
 gross_samarbeid = [39.9 + 3.4 + 10.4, 22.9, 23.1]   # H = 1.010
 gross_oppkjop = [39.9 + 3.4 + til_NG, 22.9 + til_Coop, 23.1]  # H = 1.064
 
-# --- Nivaa 2: friksjon fra innkjoepsprisgap ---
-def friksjon(eps, dp, sbar=0.29):
-    c = eps / (1 - sbar) * dp
-    return c, np.exp(-c)
-
-# --- Kardinalisering (kap. 9 og 10) ---
-# Velferdstap og kompenserende kostnadsreduksjon regnes med fusjonssimulering i
-# skript/coopica_sim.py, med sbar per S0 etter grunnlagsartikkelen tillegg B.2:
+# --- sbar per S0 etter grunnlagsartikkelen tillegg B.2 (kap. 8, 9 og 10) ---
 def sbar(S0, andeler=pre):
     S = np.array(andeler, float); S = S / S.sum() * (1 - S0)
     return (S**2).sum() / S.sum()          # 0.273, 0.251, 0.195 for S0 = 0.02, 0.10, 0.30
+
+# --- Nivaa 2: friksjon fra innkjoepsprisgap ---
+def friksjon(eps, dp, S0):
+    c = eps / (1 - sbar(S0)) * dp          # alpha * dp
+    return c, np.exp(-c)                   # A; f.eks. (2.5, 0.15, 0.10) -> A = 0.606
+
+# --- Kardinalisering (kap. 9 og 10) ---
+# Velferdstap og kompenserende kostnadsreduksjon regnes med fusjonssimulering i
+# skript/coopica_sim.py, med sbar(S0) over.
 ```
