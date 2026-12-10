@@ -178,7 +178,7 @@ const NB = {
     enhet: 'nats',
   },
   K: {
-    navn: 'K-indeksen',
+    navn: 'K-index',
     beskrivelse: 'Shannon-entropien over veiene fra råvare til forbruker. Summen av h_t over leddene.',
     formel: 'K = −Σ_ω p(ω) ln p(ω) = Σ_t h_t = Σ_t H_t − Σ_t I_t',
     latex: 'K = \\sum_{t=1}^{T} h_t = \\sum_t H_t - \\sum_t I_t',

@@ -1,5 +1,5 @@
 /**
- * Datamodellen for K-indeksen. Delt kontrakt mellom regnemotoren, katalogbyggingen
+ * Datamodellen for K-index. Delt kontrakt mellom regnemotoren, katalogbyggingen
  * (som skriver kjedefiler i dette formatet som JSON) og webflaten.
  * Begrepene følger GLOSSARY.md.
  */

@@ -3,7 +3,7 @@ import Kindex.Basic
 import Kindex.Chain
 
 /-!
-# K-indeksen, del 3: lukkingspotensial
+# K-index, del 3: lukkingspotensial
 
 * `closure_potential` — Sats 16: stenger én aktør (rad `i0`, andel `s`) egne
   lenker mot ett naboledd, er den gjensidige informasjonen høyst den binære

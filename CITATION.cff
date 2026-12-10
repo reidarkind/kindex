@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Hvis du bruker Kindex, siter det gjerne slik. / If you use Kindex, please cite it as below."
-title: "Kindex: K-indeksen for konsentrasjon og markedsmakt i verdikjeder"
+title: "Kindex: K-index for konsentrasjon og markedsmakt i verdikjeder"
 abstract: "An open, browser-based tool that measures concentration and market power along value chains with the K-index: the entropy over paths from raw material to consumer, split into one number per stage, with proven lower bounds on markup, merger simulation and a case library of competition decisions."
 type: software
 authors:

@@ -2,7 +2,7 @@ import Mathlib
 import Kindex.Sinkhorn
 
 /-!
-# K-indeksen, tillegg: døde lenker og eksistens av skaleringen
+# K-index, tillegg: døde lenker og eksistens av skaleringen
 
 * `dead_link_of_tight`            — en mettet delmengde gjør lenker døde
 * `product_form_max_entropy_dead` — gjenkjenning når døde lenker er fjernet

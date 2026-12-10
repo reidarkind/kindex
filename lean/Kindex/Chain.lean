@@ -2,7 +2,7 @@ import Mathlib
 import Kindex.Basic
 
 /-!
-# K-indeksen, del 2: kjederegel, markup-grenser og ufullstendige data
+# K-index, del 2: kjederegel, markup-grenser og ufullstendige data
 
 * `chain_rule`               — K = H(nedstrøms) + Σ_j c_j · H(oppstrøms | j), også med nuller
 * `mutual_info_nonneg`       — I(oppstrøms; nedstrøms) ≥ 0, også med nuller

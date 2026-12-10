@@ -1,5 +1,5 @@
 /**
- * @kindex/motor – regnemotoren for K-indeksen. Se motor/README.md.
+ * @kindex/motor – regnemotoren for K-index. Se motor/README.md.
  */
 export * from './modell.js';
 export * from './typer.js';

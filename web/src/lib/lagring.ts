@@ -82,7 +82,7 @@ export function eksporter(m: LagretMarked): void {
   URL.revokeObjectURL(a.href);
 }
 
-export async function importer(fil: File, feiltekst = 'Filen er ikke et K-indeks-marked eller en kjedefil.'): Promise<LagretMarked> {
+export async function importer(fil: File, feiltekst = 'Filen er ikke et Kindex-marked eller en kjedefil.'): Promise<LagretMarked> {
   const data = JSON.parse(await fil.text()) as Partial<Eksportfil> & { ledd?: unknown };
   let marked: LagretMarked;
   if (data.format === 'kindex-marked' && data.marked) {

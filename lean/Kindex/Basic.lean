@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# K-indeksen: maskinverifiserte kjerneresultater (proof of concept)
+# K-index: maskinverifiserte kjerneresultater (proof of concept)
 
 Formaliserer de algebraiske kjerneresultatene i working paper-en:
 

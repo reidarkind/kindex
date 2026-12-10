@@ -1,4 +1,4 @@
-# Lean-formalisering av K-indeksen
+# Lean-formalisering av K-index
 
 Lean 4.36.0 med Mathlib v4.36.0. 45 satser og hjelpesetninger, ingen `sorry`. Alle hviler bare på `propext`, `Classical.choice` og `Quot.sound`.
 

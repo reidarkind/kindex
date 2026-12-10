@@ -107,7 +107,7 @@ export const nb = {
     ] as [string, string][],
     hvaTittel: 'Hva Kindex gjør',
     hva: [
-      ['Ett tall per ledd.', 'K-indeksen deler seg eksakt i ett tall per ledd, så en flaskehals vises der den er.'],
+      ['Ett tall per ledd.', 'K-index deler seg eksakt i ett tall per ledd, så en flaskehals vises der den er.'],
       ['Bindinger blir synlige.', 'Eierskap og avtaler senker leddets tall selv om andelene står stille. Døde lenker vises med begrunnelse.'],
       ['Markedsmakt som nedre grense.', 'Bevist, ikke anslått, under Cournot-, logit- og CES-konkurranse.'],
       ['Scenarier.', 'Fusjon, vertikalt oppkjøp, eksklusivavtale, exit: endringen per ledd, mot EUs og USAs terskler.'],
@@ -552,7 +552,7 @@ export const nb = {
     eksporterNavn: (n: string) => `Eksporter ${n}`,
     slettNavn: (n: string) => `Slett ${n}`,
     bekreftSlett: (n: string) => `Slette «${n}» fra denne nettleseren?`,
-    importFeil: 'Filen er ikke et K-indeks-marked eller en kjedefil.',
+    importFeil: 'Filen er ikke et Kindex-marked eller en kjedefil.',
     standardLedd: ['Produsent', 'Detaljist'],
     standardAktor: (b: string) => `Aktør ${b}`,
   },

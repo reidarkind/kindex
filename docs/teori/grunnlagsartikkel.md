@@ -1,10 +1,10 @@
-# K-indeksen: grunnlagsartikkel
+# K-index: grunnlagsartikkel
 
 Dec 9, 2026 · @Reidar Kind
 
 ## Sammendrag
 
-K-indeksen er Shannon-entropien over veiene fra råvare til forbruker, og e^K er det effektive antallet uavhengige veier. Artikkelen legger det matematiske grunnlaget for en app som regner indeksen for norske verdikjeder.
+K-index er Shannon-entropien over veiene fra råvare til forbruker, og e^K er det effektive antallet uavhengige veier. Artikkelen legger det matematiske grunnlaget for en app som regner indeksen for norske verdikjeder.
 
 - **Én identitet bærer alt.** K er summen av ett tall per ledd, h\_t, som måler hvor mange reelle leverandører kundene på neste ledd har. Vertikale bindinger senker h\_t uten å endre en eneste markedsandel.
 - **Markup.** Under Cournot, logit-Bertrand og CES-Bertrand er gjennomsnittlig markup på et ledd minst m(e^(−h\_t)), der m er modellens markup-funksjon. Over hele kjeden er summen av Lerner-indekser minst (T/ε)·e^(−K/T).
@@ -20,7 +20,7 @@ Indeksen er et screeningverktøy. Den gir nedre grenser og intervaller, ikke ans
 
 Konkurransetilsyn måler konsentrasjon ledd for ledd med HHI. Det målet ser ikke det som skjer *mellom* leddene: eksklusivavtaler, leveringsnekt og vertikal integrasjon kan fjerne de fleste veiene fra råvare til forbruker uten at en eneste markedsandel endres.
 
-K-indeksen er Shannon-entropien over veiene et tilfeldig forbrukt produkt kan ha tatt gjennom verdikjeden. Artikkelen viser fire ting:
+K-index er Shannon-entropien over veiene et tilfeldig forbrukt produkt kan ha tatt gjennom verdikjeden. Artikkelen viser fire ting:
 
 1. K deler seg eksakt i ett tall per ledd, *leddets entropi slik kundene møter det*. Summen av dem er K.
 2. Hvert slikt tall gir en nedre grense for markup på leddet, under enhver konkurranseform der en bedrifts markup er stigende og konveks i markedsandelen. Cournot, logit-Bertrand og CES-Bertrand er alle slike.

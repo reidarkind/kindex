@@ -18,7 +18,7 @@ Tre kjedegrupper står for 97 prosent av dagligvaresalget i Norge, og hver av de
 
 Kindex måler hvor mange reelle veier en vare har gjennom verdikjeden, og hvor makten sitter.
 
-- **Ett tall per ledd.** K-indeksen er entropien over alle veier fra råvare til forbruker. Den deler seg eksakt i ett tall per ledd. Tallet sier hvor mange reelle leverandører kundene på neste ledd har, så en flaskehals vises der den er.
+- **Ett tall per ledd.** K-index er entropien over alle veier fra råvare til forbruker. Den deler seg eksakt i ett tall per ledd. Tallet sier hvor mange reelle leverandører kundene på neste ledd har, så en flaskehals vises der den er.
 - **Bindinger blir synlige.** Når en kjede eier grossisten, eller en avtale stenger en lenke, faller leddets tall, selv om andelene står stille. Appen finner også *døde lenker*: lenker som ser åpne ut, men som en binding et annet sted i kjeden i praksis har stengt.
 - **Markedsmakt som nedre grense.** Tallet for hvert ledd gir en nedre grense for markup under Cournot-, logit- og CES-konkurranse. Grensene er bevist, ikke anslått.
 - **Scenarier.** Hva skjer ved en fusjon, et vertikalt oppkjøp, en eksklusivavtale eller en exit? Appen viser endringen i HHI og per ledd, kronetall for lukking og fusjonssimulering, og vurderer endringen mot EUs og USAs terskler.

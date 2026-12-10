@@ -2,7 +2,7 @@ import Mathlib
 import Kindex.Potential
 
 /-!
-# K-indeksen, tillegg: den strukturelle koblingen (Sinkhorn)
+# K-index, tillegg: den strukturelle koblingen (Sinkhorn)
 
 * `Feasible`                     — koblinger med gitte andeler og stengte lenker
 * `exists_max_entropy_coupling`  — en kobling med størst entropi finnes

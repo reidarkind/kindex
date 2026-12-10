@@ -2,7 +2,7 @@
   "name": "@kindex/motor",
   "version": "0.1.0",
   "private": true,
-  "description": "Regnemotoren for K-indeksen. Ren TypeScript, kjører i nettleseren.",
+  "description": "Regnemotoren for K-index. Ren TypeScript, kjører i nettleseren.",
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",

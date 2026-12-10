@@ -1,6 +1,6 @@
 # @kindex/motor
 
-Regnemotoren for K-indeksen. Ren TypeScript uten avhengigheter, kjører i nettleseren (ADR 0001). Den regner det `docs/02_regnemotor.md` beskriver, og hvert tall den gir er merket med tallklasse og en nøkkel inn i en forklaringstabell. Webflaten trenger ingen egen kunnskap om teorien.
+Regnemotoren for K-index. Ren TypeScript uten avhengigheter, kjører i nettleseren (ADR 0001). Den regner det `docs/02_regnemotor.md` beskriver, og hvert tall den gir er merket med tallklasse og en nøkkel inn i en forklaringstabell. Webflaten trenger ingen egen kunnskap om teorien.
 
 ```ts
 import { analyser, sammenlign, horisontalFusjon, simulerFusjon, forklaring, type Sprak } from '@kindex/motor';
@@ -47,7 +47,7 @@ terskelsett('usa2023', 'en').nivaer[1].navn; // 'highly concentrated (above 1,80
 
 | Norsk | Engelsk |
 | --- | --- |
-| K-indeksen | K-index |
+| K-index | K-index |
 | kundemøtt entropi h_t | customer-facing entropy h_t |
 | vertikal binding I_t (gjensidig informasjon) | vertical binding I_t (mutual information) |
 | lukking | closure (foreclosure i forklarende tekst) |

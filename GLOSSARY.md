@@ -1,4 +1,4 @@
-# K-indeksen
+# K-index
 
 Måler konsentrasjon og markedsmakt i verdikjeder som entropi over veiene fra råvare til forbruker, ledd for ledd.
 
@@ -95,9 +95,13 @@ A_ij·A_kl/(A_il·A_kj) for to aktører på hvert av to naboledd. Bestemt av str
 
 ## Mål
 
-**K**:
-Shannon-entropien over veiene, i nats. e^K er det effektive antallet uavhengige veier.
-_Avoid_: K-index, kjedeentropi
+**K-index (K)**:
+Shannon-entropien over veiene, i nats. e^K er det effektive antallet uavhengige veier. Heter «K-index» også i norsk tekst, uten bøyning.
+_Avoid_: K-indeksen, K-indeks, kjedeentropi
+
+**Kindex**:
+Appen og repoet som regner K-index for verdikjeder.
+_Avoid_: K-index (om appen), kind-x
 
 **Kundemøtt entropi (h_t)**:
 Entropien i leverandørvalget på ledd t slik kundene på neste ledd møter det. K er summen av h_t.

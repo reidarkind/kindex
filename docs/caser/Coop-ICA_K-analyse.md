@@ -2,7 +2,7 @@
 
 ## Casestudie-notat med fullstendige beregninger og kilder
 
-*Rettet versjon, 24. november 2026. Første utkast august 2026. Metodegrunnlag: «K-indeksen: grunnlagsartikkel» (november 2026).*
+*Rettet versjon, 24. november 2026. Første utkast august 2026. Metodegrunnlag: «K-index: grunnlagsartikkel» (november 2026).*
 
 > **Hva er rettet.** Augustutgaven regnet velferdstap og kompenserende synergi som ΔK/α og sammenlignet ΔK med en terskel på 0,10. Begge deler var feil: for fusjoner er velferdseffekten av andre orden i andelene og følger ΔHHI, ikke entropiendringen (grunnlagsartikkelen del 6.1). Kap. 9 og 10 er nå regnet med eksakt fusjonssimulering i multiprodukt-logit (`../../skript/coopica_sim.py`). Kronetallene er om lag en tredel av de gamle, og vurderingen av kompenserende synergi er ikke lenger robust. Strukturtallene i kap. 5–7 står. *Desember 2026:* s̄ i omregningen til kroner følger nå definisjonen i grunnlagsartikkelen tillegg B.2 (s̄ = Σ S\_f²/Σ S\_f, regnet per S₀: 0,273, 0,251 og 0,195 for S₀ = 2, 10 og 30 %) i stedet for en fast s̄ = 0,288. Kronetallene og kostnadskravene i kap. 9 og 10 er 2–13 % høyere enn i novemberutgaven, og casen gir nå samme tall som appen.
 
@@ -30,7 +30,7 @@
 
 ## 1. Formål
 
-Notatet anvender K-indeksen på et kjent norsk vedtak for å teste tre ting: (i) om indeksen kan beregnes fra offentlig tilgjengelige data alene, (ii) om den gir vurderinger som skiller seg substansielt fra leddvis HHI-analyse, og (iii) om vurderingene er konsistente med den faglige etterpåklokskapen om saken. Alle tre besvares bekreftende nedenfor.
+Notatet anvender K-index på et kjent norsk vedtak for å teste tre ting: (i) om indeksen kan beregnes fra offentlig tilgjengelige data alene, (ii) om den gir vurderinger som skiller seg substansielt fra leddvis HHI-analyse, og (iii) om vurderingene er konsistente med den faglige etterpåklokskapen om saken. Alle tre besvares bekreftende nedenfor.
 
 ## 2. Saken: tidslinje
 
