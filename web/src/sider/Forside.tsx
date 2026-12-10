@@ -15,7 +15,7 @@ export function Forside() {
   return (
     <div className="forside">
       <section className="helt" aria-labelledby="forside-t">
-        <img className="forside-ordmerke" src={`${import.meta.env.BASE_URL}kindex-ordmerke.svg`} alt={f.ordmerkeAlt} width={312} height={72} />
+        <img className="forside-ordmerke" src={`${import.meta.env.BASE_URL}${o.forside.ordmerkeFil}`} alt={f.ordmerkeAlt} width={520} height={120} />
         <h1 id="forside-t">{f.tittel}</h1>
         <p className="hva-er">{f.hvaEr}</p>
         <div className="start-rad">

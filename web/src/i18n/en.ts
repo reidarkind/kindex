@@ -107,6 +107,7 @@ export const en: Ordbok = {
     velgHjelp: (x) => `Click in the chart to choose ${x.toLowerCase()}. With a keyboard: the arrow keys move between the values, Enter selects.`,
   },
   forside: {
+    ordmerkeFil: 'kindex-ordmerke-en.svg',
     ordmerkeAlt: 'Kindex – concentration in value chains',
     hvaEr:
       'Kindex is an open screening tool. It measures concentration and market power along the whole value chain with the K-index: how many real paths a product has from producer to consumer, and where the chain is tightest.',
@@ -137,7 +138,7 @@ export const en: Ordbok = {
       ['Your numbers stay with you', 'Everything is computed in the browser. Nothing is sent anywhere.'],
     ],
     kort: [
-      { til: '/katalog', tittel: 'The catalogue', tekst: 'Four full value chains over several years (cod, groceries, meat and mobile), plus the chain from every case.' },
+      { til: '/katalog', tittel: 'The catalogue', tekst: 'Seven full value chains over several years (cod, groceries, meat, mobile, pharmacies, banking and books), plus the chain from every case.' },
       { til: '/saker', tittel: 'The cases', tekst: 'Well-known competition cases in three layers: what the authority did, what Kindex would have said, and what hindsight showed.' },
       { til: '/mine', tittel: 'Build a market', tekst: 'Your own stages, firms, shares and access. Create scenarios. The numbers stay in your browser.' },
       { til: '/metode', tittel: 'The method', tekst: 'The foundation paper: definitions, theorems and what is machine-checked.' },

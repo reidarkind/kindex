@@ -720,8 +720,9 @@ input[type='number'] {
 }
 .forside-ordmerke {
   display: block;
+  width: 100%;
   height: auto;
-  max-width: 14rem;
+  max-width: 24rem;
   margin-bottom: 0.5rem;
 }
 .forside h1 {

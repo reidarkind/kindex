@@ -107,6 +107,7 @@ export const nb = {
     velgHjelp: (x: string) => `Klikk i grafen for å velge ${x.toLowerCase()}. Med tastatur: piltastene flytter mellom verdiene, Enter velger.`,
   },
   forside: {
+    ordmerkeFil: 'kindex-ordmerke.svg',
     ordmerkeAlt: 'Kindex – konsentrasjon i verdikjeder',
     hvaEr:
       'Kindex er et åpent screeningverktøy. Det måler konsentrasjon og markedsmakt gjennom hele verdikjeden med K-index: hvor mange reelle veier en vare har fra produsent til forbruker, og hvor kjeden er trangest.',
@@ -137,7 +138,7 @@ export const nb = {
       ['Dine tall blir hos deg', 'Alt regnes i nettleseren. Ingenting sendes noe sted.'],
     ] as [string, string][],
     kort: [
-      { til: '/katalog', tittel: 'Katalogen', tekst: 'Fire fulle verdikjeder over flere år (torsk, dagligvare, kjøtt og mobil), pluss kjeden fra hver sak.' },
+      { til: '/katalog', tittel: 'Katalogen', tekst: 'Sju fulle verdikjeder over flere år (torsk, dagligvare, kjøtt, mobil, apotek, bank og bøker), pluss kjeden fra hver sak.' },
       { til: '/saker', tittel: 'Sakene', tekst: 'Kjente konkurransesaker i tre lag: hva myndigheten gjorde, hva Kindex ville sagt, og hva ettertiden viste.' },
       { til: '/mine', tittel: 'Bygg et marked', tekst: 'Egne ledd, aktører, andeler og tilgang. Lag scenarier. Tallene blir i nettleseren.' },
       { til: '/metode', tittel: 'Metoden', tekst: 'Grunnlagsartikkelen: definisjoner, satser og hva som er maskinbevist.' },
