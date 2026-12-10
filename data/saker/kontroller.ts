@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { analyser, vurderSak, sakensTerskelsett, type Analyse, type Beslutning, type Saksvurdering, type Tall } from '../../motor/src/index.js';
 import type { Kilde, Kjede, Ledd, Sak, Sakskatalog, Tospraklig } from '../../motor/src/modell.js';
+import { kjedekort } from './hjelp.js';
 
 const rot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const sakmappe = join(rot, 'web', 'public', 'saker');
@@ -327,6 +328,7 @@ function main(): void {
     if (!!o.omgjort !== !!sak.etterpa?.omgjort) f.push('index.json avviker for omgjort');
     if (o.katalogkjede !== sak.etterpa?.katalogkjede) f.push('index.json avviker for katalogkjede');
     if (o.tittel.nb !== sak.tittel.nb || o.tittel.en !== sak.tittel.en) f.push('index.json: tittel avviker');
+    if (JSON.stringify(o.kjede) !== JSON.stringify(kjedekort(sak))) f.push('index.json avviker for kjede (kjedekortet)');
     const r = kjor(sak);
     f.push(...r.feil);
     if (o.myndighetenIEttertid !== r.vurdering?.myndighetenIEttertid?.dom) f.push('index.json avviker for myndighetenIEttertid');

@@ -81,6 +81,14 @@ export function SakSide() {
   // Filteret leseren kom fra i sakslisten, så veien tilbake ikke nullstiller det.
   const filter = (useLocation().state as { filter?: string } | null)?.filter;
   const tilSaker = filter ? `/saker?${filter}` : '/saker';
+  // Lenker som /saker/<id>#kjeden (fra katalogen) hopper til ankeret når saken er lastet.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash || !sak) return;
+    const mål = document.getElementById(decodeURIComponent(hash.slice(1)));
+    mål?.scrollIntoView?.({ block: 'start' });
+    mål?.focus({ preventScroll: true });
+  }, [hash, sak]);
 
   if (katalog.status === 'laster' || (oppf && sakL.status === 'laster'))
     return (
@@ -245,7 +253,9 @@ export function SakSide() {
             {sprak === 'en' && <p className="dempet">{o.saker.bareNorsk}</p>}
           </details>
         )}
-        <h3>{o.saker.markedFor}</h3>
+        <h3 id="kjeden" tabIndex={-1}>
+          {o.saker.markedFor}
+        </h3>
         <Kjedediagram kjede={sak.kjede} />
         <h3>{o.saker.scenarier}</h3>
         <p className="dempet liten">{o.saker.scenarierForklaring}</p>

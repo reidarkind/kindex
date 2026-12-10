@@ -1839,3 +1839,33 @@ main:focus {
 .saksliste th[scope='row'] .dempet {
   font-weight: 400;
 }
+
+/* Katalogen: fulle verdikjeder og kjeder fra saker */
+.katalogdel {
+  margin-top: 1.6rem;
+}
+.katalogdel > h2 {
+  margin-bottom: 0.2rem;
+}
+.katalogkort {
+  display: flex;
+  flex-direction: column;
+}
+.katalogkort p {
+  margin: 0.3rem 0;
+}
+.katalogkort .katalogmerker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+.saksmerke.fra-sak {
+  color: var(--aksent);
+  background: var(--aksent-lys);
+}
+.saksmerke.anslatt {
+  color: var(--modell);
+  background: var(--modell-bg);
+}

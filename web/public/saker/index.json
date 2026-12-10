@@ -1,6 +1,6 @@
 {
  "versjon": 1,
- "generert": "2026-12-10T08:29:15+00:00",
+ "generert": "2026-12-10T09:32:46+00:00",
  "saker": [
   {
    "id": "att-1982",
@@ -17,7 +17,14 @@
    "beslutning": "bor_undersokes",
    "utvikling": "konkurransen_svekket",
    "myndighetenIEttertid": "traff",
-   "kindexIEttertid": "traff"
+   "kindexIEttertid": "traff",
+   "kjede": {
+    "navn": "Fjernsamband → lokal aksess, USA 1984",
+    "ledd": 2,
+    "aktorer": 4,
+    "storsteAndel": 0.901,
+    "anslatt": true
+   }
   },
   {
    "id": "arla-gefleorten-1991",
@@ -34,7 +41,13 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
-   "kindexIEttertid": "uavklart"
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Konsummelk Gävle–Stockholm 1990",
+    "ledd": 1,
+    "aktorer": 2,
+    "storsteAndel": 0.9
+   }
   },
   {
    "id": "svedala-skega-1995",
@@ -51,7 +64,14 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
-   "kindexIEttertid": "uavklart"
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Gummifôringer i Sverige 1995",
+    "ledd": 1,
+    "aktorer": 2,
+    "storsteAndel": 0.463,
+    "anslatt": true
+   }
   },
   {
    "id": "color-larvik-1996",
@@ -68,7 +88,13 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
-   "kindexIEttertid": "uavklart"
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Ferjer fra Sør- og Østlandet 1996",
+    "ledd": 1,
+    "aktorer": 5,
+    "storsteAndel": 0.4
+   }
   },
   {
    "id": "airtours-first-choice-1999",
@@ -86,7 +112,13 @@
    "utvikling": "uavklart",
    "omgjort": true,
    "myndighetenIEttertid": "bommet",
-   "kindexIEttertid": "uavklart"
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Pakkereiser Storbritannia 1998",
+    "ledd": 1,
+    "aktorer": 7,
+    "storsteAndel": 0.307
+   }
   },
   {
    "id": "evanston-highland-park-2000",
@@ -103,7 +135,13 @@
    "beslutning": "bor_undersokes",
    "utvikling": "konkurransen_svekket",
    "myndighetenIEttertid": "bommet",
-   "kindexIEttertid": "traff"
+   "kindexIEttertid": "traff",
+   "kjede": {
+    "navn": "Sykehus, Chicago North Shore 1999",
+    "ledd": 1,
+    "aktorer": 6,
+    "storsteAndel": 0.3448
+   }
   },
   {
    "id": "microsoft-2001",
@@ -120,7 +158,13 @@
    "beslutning": "bor_undersokes",
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
-   "kindexIEttertid": "uavklart"
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Operativsystem → nettleser, 1998",
+    "ledd": 2,
+    "aktorer": 3,
+    "storsteAndel": 0.95
+   }
   },
   {
    "id": "sas-braathens-2001",
@@ -137,7 +181,14 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "konkurransen_svekket",
    "myndighetenIEttertid": "bommet",
-   "kindexIEttertid": "traff"
+   "kindexIEttertid": "traff",
+   "kjede": {
+    "navn": "Norsk innenriksluftfart 2001",
+    "ledd": 1,
+    "aktorer": 2,
+    "storsteAndel": 0.5,
+    "anslatt": true
+   }
   },
   {
    "id": "dnb-gjensidige-2003",
@@ -154,7 +205,13 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "konkurransen_holdt",
    "myndighetenIEttertid": "traff",
-   "kindexIEttertid": "uavklart"
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Utlån til personkunder på Østlandet 2002",
+    "ledd": 1,
+    "aktorer": 10,
+    "storsteAndel": 0.276
+   }
   },
   {
    "id": "gilde-prior-2006",
@@ -172,7 +229,14 @@
    "utvikling": "konkurransen_holdt",
    "omgjort": true,
    "myndighetenIEttertid": "bommet",
-   "kindexIEttertid": "delvis"
+   "kindexIEttertid": "delvis",
+   "kjede": {
+    "navn": "Foredlede fjørfeprodukter 2005",
+    "ledd": 1,
+    "aktorer": 4,
+    "storsteAndel": 0.58,
+    "anslatt": true
+   }
   },
   {
    "id": "whirlpool-maytag-2006",
@@ -189,7 +253,13 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
-   "kindexIEttertid": "uavklart"
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Tørketromler USA 2006",
+    "ledd": 1,
+    "aktorer": 7,
+    "storsteAndel": 0.488
+   }
   },
   {
    "id": "google-doubleclick-2007",
@@ -206,7 +276,14 @@
    "beslutning": "bor_undersokes",
    "utvikling": "konkurransen_svekket",
    "myndighetenIEttertid": "bommet",
-   "kindexIEttertid": "traff"
+   "kindexIEttertid": "traff",
+   "kjede": {
+    "navn": "Annonseteknologi 2006",
+    "ledd": 2,
+    "aktorer": 5,
+    "storsteAndel": 0.45,
+    "anslatt": true
+   }
   },
   {
    "id": "miller-coors-2008",
@@ -223,7 +300,13 @@
    "beslutning": "bor_undersokes",
    "utvikling": "konkurransen_svekket",
    "myndighetenIEttertid": "bommet",
-   "kindexIEttertid": "traff"
+   "kindexIEttertid": "traff",
+   "kjede": {
+    "navn": "Øl USA 2008",
+    "ledd": 1,
+    "aktorer": 9,
+    "storsteAndel": 0.3652
+   }
   },
   {
    "id": "shell-yx-2008",
@@ -240,7 +323,14 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
-   "kindexIEttertid": "uavklart"
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Drivstoff Fåvang 2007",
+    "ledd": 1,
+    "aktorer": 2,
+    "storsteAndel": 0.55,
+    "anslatt": true
+   }
   },
   {
    "id": "tomtom-teleatlas-2008",
@@ -257,7 +347,14 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
-   "kindexIEttertid": "uavklart"
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Digitale kart → bærbare navigasjonsenheter, EØS 2006",
+    "ledd": 2,
+    "aktorer": 7,
+    "storsteAndel": 0.6,
+    "anslatt": true
+   }
   },
   {
    "id": "ticketmaster-live-nation-2010",
@@ -274,7 +371,13 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "konkurransen_svekket",
    "myndighetenIEttertid": "bommet",
-   "kindexIEttertid": "traff"
+   "kindexIEttertid": "traff",
+   "kjede": {
+    "navn": "Primærbillettsalg store konsertarenaer USA 2009",
+    "ledd": 1,
+    "aktorer": 2,
+    "storsteAndel": 0.66
+   }
   },
   {
    "id": "ica-ng-2013",
@@ -292,7 +395,14 @@
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
    "kindexIEttertid": "uavklart",
-   "katalogkjede": "dagligvare"
+   "katalogkjede": "dagligvare",
+   "kjede": {
+    "navn": "Dagligvare 2012: grossist → kjedegruppe",
+    "ledd": 2,
+    "aktorer": 9,
+    "storsteAndel": 0.385,
+    "anslatt": true
+   }
   },
   {
    "id": "sats-elixia-2014",
@@ -309,7 +419,14 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "konkurransen_svekket",
    "myndighetenIEttertid": "bommet",
-   "kindexIEttertid": "traff"
+   "kindexIEttertid": "traff",
+   "kjede": {
+    "navn": "Treningssentre Stavanger/Sandnes 2012",
+    "ledd": 1,
+    "aktorer": 7,
+    "storsteAndel": 0.45,
+    "anslatt": true
+   }
   },
   {
    "id": "coop-ica-2015",
@@ -327,7 +444,14 @@
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
    "kindexIEttertid": "uavklart",
-   "katalogkjede": "dagligvare"
+   "katalogkjede": "dagligvare",
+   "kjede": {
+    "navn": "Dagligvare 2013: grossist → kjedegruppe",
+    "ledd": 2,
+    "aktorer": 9,
+    "storsteAndel": 0.39,
+    "anslatt": true
+   }
   },
   {
    "id": "telia-tele2-2015",
@@ -345,7 +469,13 @@
    "utvikling": "konkurransen_holdt",
    "myndighetenIEttertid": "traff",
    "kindexIEttertid": "delvis",
-   "katalogkjede": "mobil"
+   "katalogkjede": "mobil",
+   "kjede": {
+    "navn": "Mobil 2013: sluttbrukermarkedet",
+    "ledd": 1,
+    "aktorer": 3,
+    "storsteAndel": 0.517
+   }
   },
   {
    "id": "leroy-havfisk-2016",
@@ -363,7 +493,13 @@
    "utvikling": "konkurransen_holdt",
    "myndighetenIEttertid": "traff",
    "kindexIEttertid": "traff",
-   "katalogkjede": "torsk"
+   "katalogkjede": "torsk",
+   "kjede": {
+    "navn": "Torsk 2015: fartøy → kjøper (katalogkjeden)",
+    "ledd": 2,
+    "aktorer": 319,
+    "storsteAndel": 0.221847
+   }
   },
   {
    "id": "amazon-wholefoods-2017",
@@ -380,7 +516,13 @@
    "beslutning": "ingen_grunn_til_inngrep",
    "utvikling": "konkurransen_holdt",
    "myndighetenIEttertid": "traff",
-   "kindexIEttertid": "traff"
+   "kindexIEttertid": "traff",
+   "kjede": {
+    "navn": "Dagligvare USA 2017",
+    "ledd": 1,
+    "aktorer": 4,
+    "storsteAndel": 0.145
+   }
   },
   {
    "id": "siemens-alstom-2019",
@@ -397,7 +539,14 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
-   "kindexIEttertid": "uavklart"
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Svært høyhastighetstog, EØS og Sveits, 2008–2018",
+    "ledd": 1,
+    "aktorer": 8,
+    "storsteAndel": 0.55,
+    "anslatt": true
+   }
   },
   {
    "id": "google-sok-2025",
@@ -414,7 +563,13 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
-   "kindexIEttertid": "uavklart"
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Søkemotor → tilgangspunkt, USA 2020",
+    "ledd": 2,
+    "aktorer": 9,
+    "storsteAndel": 0.892
+   }
   },
   {
    "id": "infomedia-retriever-2025",
@@ -431,7 +586,14 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "konkurransen_svekket",
    "myndighetenIEttertid": "bommet",
-   "kindexIEttertid": "traff"
+   "kindexIEttertid": "traff",
+   "kjede": {
+    "navn": "Medieovervåking Norge 2023",
+    "ledd": 1,
+    "aktorer": 3,
+    "storsteAndel": 0.577,
+    "anslatt": true
+   }
   },
   {
    "id": "slb-championx-2025",
@@ -448,7 +610,14 @@
    "beslutning": "grunnlag_for_inngrep",
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
-   "kindexIEttertid": "uavklart"
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Kvartssensorer → retningsboring på norsk sokkel",
+    "ledd": 2,
+    "aktorer": 4,
+    "storsteAndel": 0.95,
+    "anslatt": true
+   }
   }
  ]
 }

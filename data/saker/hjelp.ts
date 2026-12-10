@@ -2,7 +2,7 @@
  * Hjelpere for saksfilene i data/saker/saker/. Hver sak er en `Sak` i TypeScript, slik at
  * `tsc` kontrollerer formatet; bygg.ts skriver dem som JSON til web/public/saker/.
  */
-import type { Aktor, Kilde, Parameterspenn, Tospraklig } from '../../motor/src/modell.js';
+import type { Aktor, Kilde, Kjedekort, Parameterspenn, Sak, Tospraklig } from '../../motor/src/modell.js';
 
 /** Kildeliste med id-ene K1, K2, … i rekkefølge. */
 export function kilder<T extends Record<string, Omit<Kilde, 'id'>>>(k: T): { [P in keyof T]: Kilde } & { alle: Kilde[] } {
@@ -27,3 +27,15 @@ export function aktor(id: string, navn: string, andel: number, kilde: Kilde, eks
 /** Standard parameterspenn i katalogen: logit med ε 2–4 (sentralt 2,5) og S₀ 2–30 % (sentralt 10 %). */
 export const LOGIT_EPS: Parameterspenn = { min: 2, max: 4, sentral: 2.5, type: 'epsilon' };
 export const S0_STANDARD: Parameterspenn = { min: 0.02, max: 0.3, sentral: 0.1 };
+
+/** Det katalogkortet viser om sakens kjede: navn, ledd, aktører, største andel og om noe er anslått. */
+export function kjedekort(s: Sak): Kjedekort {
+  const aktorer = s.kjede.ledd.flatMap((l) => l.aktorer);
+  return {
+    navn: s.kjede.navn,
+    ledd: s.kjede.ledd.length,
+    aktorer: aktorer.length,
+    storsteAndel: Math.max(0, ...aktorer.map((a) => a.andel)),
+    ...(aktorer.some((a) => a.anslatt) ? { anslatt: true } : {}),
+  };
+}

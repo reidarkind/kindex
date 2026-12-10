@@ -9,6 +9,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Sak, Sakskatalog } from '../../motor/src/modell.js';
+import { kjedekort } from './hjelp.js';
 import { kindexIEttertid, myndighetenIEttertid } from '../../motor/src/saksvurdering.js';
 import { SAKER } from './saker/index.js';
 
@@ -42,6 +43,7 @@ const katalog: Sakskatalog = {
         }
       : {}),
     ...(s.etterpa?.katalogkjede ? { katalogkjede: s.etterpa.katalogkjede } : {}),
+    kjede: kjedekort(s),
   })),
 };
 writeFileSync(join(mappe, 'index.json'), JSON.stringify(katalog, null, 1) + '\n');
