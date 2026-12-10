@@ -80,7 +80,9 @@ Tolv dokumenter er lest for de fire pilotkjedene. Tallene ligger i `../data/ande
 
 Konklusjon: nyhetsarkiver egner seg til å finne enkeltsaker og tall manuelt, ikke til automatisk innhenting. Fusjonsmeldingene og tilsynets rapporter er den skalerbare kilden.
 
-## Neste steg
+## Neste steg (fra kartleggingen, november 2026)
+
+Punktene under ble skrevet før katalogen og saksbiblioteket ble bygget. Kildene som faktisk er brukt, står i `05_datakilder.md` og i hver sak.
 
 1. Lese Copenhagen Economics (2019), marginstudien del 2 og NOU 2011:4 for tall.
 2. Utvide `../data/andelsanslag.csv`: lese Colruyt/NG/Coop/Aera, resten av V2026-4 og nyere dagligvarerapporter; hente Nkoms mobilandeler for flere år.

@@ -1,6 +1,6 @@
 # Appspesifikasjon
 
-Funksjonene under er Reidars ønsker (24. november 2026), ordnet og koblet til regnemotoren. Teknologivalg er åpne.
+Funksjonene under er Reidars ønsker (24. november 2026), ordnet og koblet til regnemotoren. Dokumentet er beholdt som historikk: appen er bygget (React, Vite og TypeScript, se `adr/0001-typescript-motor-i-nettleseren.md`), og hva den gjør i dag, står i `01_status.md`.
 
 ## Brukere
 
@@ -68,8 +68,8 @@ Funksjonene under er Reidars ønsker (24. november 2026), ordnet og koblet til r
 - Personvern: aksjonærdata er personopplysninger (se `05_datakilder.md`); egne bedriftstall er forretningshemmeligheter
 - Norsk språk i brukerflaten
 
-## Åpne spørsmål
+## Avklart (10. desember 2026)
 
-- Hvem eier appen, og skal den være åpen eller lukket?
-- Skal Konkurransetilsynet involveres tidlig (de har egne dataressurser og en kontaktperson for kildedata)?
-- Hvor mye av historikken skal bygges før første versjon?
+- **Eierskap og åpenhet:** Kindex er et privat initiativ fra Reidar Kind, åpent på GitHub (MIT for kode, CC BY 4.0 for tekst og data).
+- **Konkurransetilsynet:** ikke involvert. Appen bygger på offentlige kilder.
+- **Historikk:** katalogen har 81 kjede-år over sju kjeder (se `01_status.md`).

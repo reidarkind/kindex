@@ -1,18 +1,39 @@
-# Status per 9. desember 2026
+# Status per 10. desember 2026
+
+Kindex er i drift på https://reidarkind.github.io/kindex/ (norsk og engelsk). Kildekoden er åpen på GitHub (MIT for kode, CC BY 4.0 for tekst og data). Alle issues er lukket.
 
 ## Ferdig
 
-- **Grunnlagsartikkelen** (`teori/grunnlagsartikkel.md`). Definerer K som Shannon-entropi over veier, deler den i ett tall per ledd (h_t), knytter hvert tall til nedre grenser for markup under Cournot, logit og CES, og behandler fusjoner, vertikal integrasjon, eksklusivavtaler begge veier, lukkingspotensial, terskler og ufullstendige data. Artikkelen er nå selvstendig:
-  - del 1.1: hvordan appen bruker metoden (nivåer, tallklasser, kontroll, intervaller, spenn, terskler)
-  - sats 17 og 18 (del 7.1, bevis i 7.5): lukkingstap med prisrespons, i logit og CES. Beviset fra august var ufullstendig (entydighet forutsatte F′ < 1 overalt) og for bredt formulert (gjelder ikke delvis lukking); begge deler er rettet
-  - del 7.4, sats 19 og 20: estimering av friksjonsmatrisen fra strømmer, med ankerlenker, betingelse om sammenhengende ankergraf, algoritme og eksempel, og definisjon av realisert K
-  - tillegg B: fusjonssimulering under Cournot (konstant elastisitet), multiprodukt-logit og CES, med algoritmer og testverdier (`../skript/fusjonssimulering.py`)
-  - del 8: EUs nye retningslinjer (vedtatt 7. desember 2026)
-  - litteraturlisten kontrollert
-- **Lean-formalisering**: 409 satser og hjelpesetninger (`theorem`- og `lemma`-deklarasjoner) i 20 filer, uten `sorry`, bare standardaksiomer (`propext`, `Classical.choice`, `Quot.sound`). Issue #13 la til suksessiv Cournot over T ledd, K-grensene i del 9.2 for T ledd, sats 20 (c), at kriteriet for døde lenker er uttømmende, at Sinkhorn konvergerer, hele del 7.5 (steg 1–5, streng sats 17, marginalformelen i sats 18), kalibreringen i tillegg B, sats B1–B3, markupformlene for logit og CES, og at førsteordensbetingelsene gir beste respons i logit, CES og Cournot. Restpostene er nå også maskinbevist: at normeringen i sats 20 (c) finnes for en sammenhengende ankergraf, at veientropien er høyst K_real, kompenserende kostnad for flere enn to parter og tapet ΔW i sats B1, indirekte nytte i CES (ln V = ln Y + ln H/(σ − 1)) og sats 17 i velferdsform, og eksakte grenser for Nocke–Schutz-tilnærmingen i logit. Tabellen står i grunnlagsartikkelen del 11.
-- **Coop/ICA-caset, rettet** (`caser/Coop-ICA_K-analyse.md`): velferdstap og kompenserende kostnadsreduksjon regnet om med eksakt fusjonssimulering (`../skript/coopica_sim.py`). Sentralt anslag 3,0 mrd. kr/år (spenn 1,3–4,4), ned fra om lag 9. s̄ følger tillegg B.2 per S₀, så casen og appen gir samme tall.
-- **Andelsanslag** fra tolv meldinger og vedtak, pluss sektorkilder (`../data/andelsanslag.csv`).
-- **Sjømatcaset**: Fiskeridirektoratets seddeldata for torsk, 2002–2021, med Lerøy/Havfisk-analysen (2016) og α-estimering.
+- **Appen** (React + Vite, regnemotoren i en Web Worker, alt regnes i nettleseren):
+  - *Katalog:* sju fulle verdikjeder over flere år, 81 kjede-år, alle med status ok i regnemotoren:
+    - torsk (fartøy → kjøper → eksportør, 2002–2025)
+    - dagligvare (leverandør → grossist → kjede, 2004–2025)
+    - kjøtt (bonde → slakteri → foredling → kjede, 2015–2025)
+    - mobil (nett → tjenesteleverandør → kunde, 2015–2025)
+    - apotek (2020–2026)
+    - bank (2022–2025)
+    - bøker (2023–2025)
+
+    Anslag er merket og har kilde, og usikkerheten vises som intervaller. Datagrunnlaget står i `05_datakilder.md`.
+  - *Saker:* 27 konkurransesaker fra Norge, Sverige, EU og USA i tre lag: hva myndigheten gjorde, hva Kindex ville sagt, og hva ettertiden viste. Uavklarte saker forklarer hva som vil avgjøre dem. Hver sak har vurdering under alle terskelsett, og priseffekten av salgsvilkår der det er relevant.
+  - *Mine markeder:* egne kjeder med fusjon, salg, oppsplitting, inn- og utgang som scenariosteg, kalibrering mot marginer, følsomhet og veiviser.
+  - *Grenseverdier:* seks terskelsett (EU 2004 og 2026, USA 1982, 1992/1997, 2010 og 2023), valgt etter vedtaksår.
+  - *Metode og Begreper:* grunnlagsartikkelen og 46 begreper på enkelt språk.
+- **Grunnlagsartikkelen** (`teori/grunnlagsartikkel.md`, engelsk utgave `teori/foundation-paper.en.md`). Den er skrevet for lesere med mastergrad, med lesehjelp, notasjonstabell og eksempler. Litteraturlisten er kontrollert, og 40 av 42 referanser har DOI, URL eller ISBN.
+- **Lean-formalisering:** 409 satser og hjelpesetninger (`theorem`- og `lemma`-deklarasjoner) i 20 filer, uten `sorry`. CI kontrollerer at alle satsene i `Kindex.*` bare hviler på `propext`, `Classical.choice` og `Quot.sound` (`lean/scripts/Aksiomer.lean`). Issue #13 la til:
+  - suksessiv Cournot over T ledd og K-grensene i del 9.2 for T ledd
+  - sats 20 (c), både entydighet og eksistens
+  - at kriteriet for døde lenker er uttømmende, og at Sinkhorn konvergerer
+  - hele del 7.5, med streng sats 17 og marginalformelen i sats 18
+  - kalibreringen i tillegg B og sats B1–B3, med m parter og ΔW
+  - markupformlene for logit og CES, og at førsteordensbetingelsene gir beste respons i logit, CES og Cournot
+  - indirekte nytte i CES og sats 17 i velferdsform
+  - at veientropien er høyst K_real
+  - eksakte grenser for Nocke–Schutz-tilnærmingen i logit
+
+  Tabellen står i grunnlagsartikkelen del 11.
+- **Kvalitet og drift:** tester for regnemotor og app, typekontroll og bygg kjøres i CI ved hver push. Sakskontrollen (`data/saker/kontroller.ts`) kjøres lokalt når saker endres. Lean bygges i egen CI-jobb. Siden publiseres med GitHub Pages, med 77 forhåndsgenererte sider for søkemotorer, sitemap og metadata.
+- **Coop/ICA-caset, rettet** (`caser/Coop-ICA_K-analyse.md`): velferdstap og kompenserende kostnadsreduksjon er regnet om med eksakt fusjonssimulering. Sentralt anslag er 3,0 mrd. kr/år (spenn 1,3–4,4), ned fra om lag 9.
 
 ## Rettede feil fra tidligere utkast
 
@@ -47,7 +68,12 @@ Det som sto seg fra utkastene, er tatt inn i grunnlagsartikkelen: dekomponeringe
 
 ## Gjenstår
 
-1. Datakartlegging (påbegynt: `05_datakilder.md`, `06_fusjoner_forskning_nyheter.md`, `../data/andelsanslag.csv`)
-2. Pilot på tre–fire kjeder (`07_pilotkjeder.md`)
-3. Regnemotor, testet mot de maskinbeviste identitetene og testverdiene i grunnlagsartikkelen del 7.4, del 10 og tillegg B.4 (`02_regnemotor.md`)
-4. Brukerflate (`03_app_spesifikasjon.md`)
+Ingenting av dette hindrer bruk av appen.
+
+1. **Datatekster bare på norsk.** I katalogen gjelder det leddnavn, markedsbeskrivelser, hendelser og 607 antakelser. I sakene gjelder det antakelser, kjedenavn og kildemerknader. Alle tospråklige felt i sakene har engelsk tekst.
+2. **Svake anslag i katalogen** (se `05_datakilder.md`):
+   - Torsk: kjøperleddet 2022–2025 er fordelt etter kjøpermiksen fra 2019–2021, med bare 32 % treff på enkeltkjøper. Eksportleddet har under 30 % dekning før 2010.
+   - Dagligvare: leverandørandelen 0,8 har ikke kilde, og omtrent 46 OCR-tall er ikke avstemt. 2004–2009 er holdt konstant.
+   - Kjøtt: foredlingsleddet er anslag fra ett år.
+3. **Ankerlenker i dataene.** Delvis identifisering av A (sats 20 c) gir først utslag når kjedene får ankerlenker. Ingen kjede har det i dag.
+4. **Lean:** postene i «Ikke formalisert i Lean» over.

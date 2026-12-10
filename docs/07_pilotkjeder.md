@@ -18,20 +18,23 @@ Alternativ: **byggevarer** (produsent → grossist/kjede → proff/forbruker). M
 - **Kjøtt:** HHI-nivåer fra 2013 og grove andeler fra Ruralis; bedriftsandeler mangler.
 - **Mobil:** andeler H1 2021 per segment; tidsserie mangler.
 
-## Status 9. desember 2026: katalogen er bygget
+## Status 10. desember 2026: katalogen er bygget
 
-`data/bygg/bygg.py` skriver `web/public/katalog/` (kjør med `uv run --with pandas --with numpy python data/bygg/bygg.py`). Antakelsene står i hver kjedefil.
+`data/bygg/bygg.py` skriver `web/public/katalog/`. Antakelsene og kildene står i hver kjedefil, og metoden for anslagene i `05_datakilder.md`. Alle 81 kjede-år gir status ok i regnemotoren.
 
-| Kjede | År | Ledd (aktører) | Mangler |
+| Kjede | År | Ledd | Svakheter |
 | --- | --- | --- | --- |
-| Torsk | 2002–2021 | Fartøy (111–151) → kjøper (190–191), med strømmer per lenke | Eksportledd (krever tolldata); rederi/konsern på fartøyleddet; Havfisk er bare de tre GADUS-trålerne; kjøper-ID mangler etter 2021 |
-| Dagligvare | 2004, 2009–2025 | Grossist (3–4, avledet fra siloene) → kjede (4–5) | Leverandørleddet; målte grossistandeler; 2005–2008 |
-| Kjøtt | 2025 | Bonde (atomistisk) → slakteri (3, dekning 0,86) → foredling (4, dekning 0,74) → kjede (4) | Andeler for de fleste private slakterier og foredlere; foredling har blandet målegrunnlag og delvis anslåtte andeler; tidsserie |
-| Mobil | 2015–2025 | Nett (2–3) → tjenesteleverandør (13–17) → kunde (privat/bedrift) | Vertsnett per år for tjenesteleverandørene; nettandeler 2023–2025 er beregnet |
+| Torsk | 2002–2025 | Fartøy → kjøper → eksportør, med strømmer fartøy → kjøper | Kjøper-ID mangler etter 2021, så kjøperleddet 2022–2025 er fordelt etter miksen 2019–2021. Eksportleddet er anslått (integrerte kjøpere og driftsinntekter) |
+| Dagligvare | 2004–2025 | Leverandør → grossist → kjede | Leverandørleddet er anslått fra årsrapporter. Grossistleddet er avledet fra siloene |
+| Kjøtt | 2015–2025 | Bonde → slakteri og import → foredling → kjede | Foredlingsleddet er anslag fra ett år |
+| Mobil | 2015–2025 | Nett → tjenesteleverandør → kunde, med vertsnett per år | Vertsnett ukjent for to små tjenesteleverandører |
+| Apotek | 2020–2026 | Grossist → apotekkjede | |
+| Bank | 2022–2025 | Allianse/kredittforetak → bankkonsern → kundemarked | |
+| Bøker | 2023–2025 | Forlag → distributør → bokhandelkjede | |
 
 Funn underveis: Rema 1000 eier ikke Nordfjord Kjøtt, men har en eksklusiv leveringsavtale (Menon 2022). Fatland er knyttet til Coop, men lager også egne merkevarer for NorgesGruppen.
 
-## Anbefalt rekkefølge
+## Anbefalt rekkefølge (november 2026, gjennomført)
 
 1. **Torsk:** eneste kjede med observerte strømmer. Tester friksjonsnivået og identifikasjonen.
 2. **Dagligvare:** tester strukturnivået mot en kjent sak, og retter de gamle kronetallene.
