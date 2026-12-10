@@ -14,3 +14,7 @@ import Kindex.Calibration
 import Kindex.Aggregative
 import Kindex.CournotClosed
 import Kindex.CournotBestResponse
+import Kindex.Normalisation
+import Kindex.Remaining
+import Kindex.CesWelfare
+import Kindex.NockeSchutz
