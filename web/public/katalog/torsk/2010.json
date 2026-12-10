@@ -1,7 +1,7 @@
 {
  "id": "torsk",
- "navn": "Torsk: fartøy → kjøper",
- "beskrivelse": "Førstehåndsomsetning av torsk i Norge: fartøy og fartøygrupper som lander, og kjøperne (fiskemottak, foredlere, eksportører) som tar imot. Strømmene er observert per seddel.",
+ "navn": "Torsk: fartøy → kjøper → eksportør",
+ "beskrivelse": "Førstehåndsomsetning av torsk i Norge: fartøy og fartøygrupper som lander, og kjøperne (fiskemottak, foredlere, eksportører) som tar imot. Strømmene er observert per seddel. Eksportleddet er anslått (se antakelsene).",
  "aar": 2010,
  "ledd": [
   {
@@ -605,18 +605,21 @@
     {
      "id": "norway-seafoods",
      "navn": "Norway Seafoods / Aker Seafoods (Aker-sfæren)",
-     "andel": 0.078577
+     "andel": 0.078577,
+     "konsern": "Aker-sfæren"
     },
     {
      "id": "nergard",
      "navn": "Nergård",
-     "andel": 0.065362
+     "andel": 0.065362,
+     "konsern": "Nergård"
     },
     {
      "id": "k-990831386",
      "navn": "Ståle Nilsen Seafood As",
      "andel": 0.026267,
-     "orgnr": "990831386"
+     "orgnr": "990831386",
+     "konsern": "Ståle Nilsen Seafood As"
     },
     {
      "id": "k-890375472",
@@ -634,7 +637,8 @@
      "id": "k-852342072",
      "navn": "Normarine As",
      "andel": 0.020066,
-     "orgnr": "852342072"
+     "orgnr": "852342072",
+     "konsern": "Normarine As"
     },
     {
      "id": "k-911807939",
@@ -646,7 +650,8 @@
      "id": "k-882856712",
      "navn": "Scanfish Norway As",
      "andel": 0.016527,
-     "orgnr": "882856712"
+     "orgnr": "882856712",
+     "konsern": "Scanfish Norway As"
     },
     {
      "id": "k-923957413",
@@ -658,7 +663,8 @@
      "id": "k-989118927",
      "navn": "Myre Fiskemottak As",
      "andel": 0.015582,
-     "orgnr": "989118927"
+     "orgnr": "989118927",
+     "konsern": "Myre Fiskemottak As"
     },
     {
      "id": "k-979841345",
@@ -706,7 +712,8 @@
      "id": "k-974534630",
      "navn": "Drevik International As",
      "andel": 0.011083,
-     "orgnr": "974534630"
+     "orgnr": "974534630",
+     "konsern": "Drevik International As"
     },
     {
      "id": "k-988875708",
@@ -784,7 +791,8 @@
      "id": "k-980953319",
      "navn": "Troms Seafood As",
      "andel": 0.00707,
-     "orgnr": "980953319"
+     "orgnr": "980953319",
+     "konsern": "Troms Seafood As"
     },
     {
      "id": "k-976768965",
@@ -832,7 +840,8 @@
      "id": "k-968789139",
      "navn": "Aalesund Seafood As",
      "andel": 0.006083,
-     "orgnr": "968789139"
+     "orgnr": "968789139",
+     "konsern": "Aalesund Seafood As"
     },
     {
      "id": "k-985921180",
@@ -880,7 +889,8 @@
      "id": "k-950452110",
      "navn": "Scan Mar As",
      "andel": 0.005417,
-     "orgnr": "950452110"
+     "orgnr": "950452110",
+     "konsern": "Scan Mar As"
     },
     {
      "id": "k-989588648",
@@ -1006,7 +1016,8 @@
      "id": "k-979557272",
      "navn": "Nor Seafoods As",
      "andel": 0.00351,
-     "orgnr": "979557272"
+     "orgnr": "979557272",
+     "konsern": "Nor Seafoods As"
     },
     {
      "id": "k-974343746",
@@ -1053,7 +1064,8 @@
     {
      "id": "leroy",
      "navn": "Lerøy Seafood Group",
-     "andel": 0.003006
+     "andel": 0.003006,
+     "konsern": "Lerøy Seafood Group"
     },
     {
      "id": "k-981676726",
@@ -1071,7 +1083,8 @@
      "id": "k-889695722",
      "navn": "Feldt'S Fisk & Skalldyr As",
      "andel": 0.002858,
-     "orgnr": "889695722"
+     "orgnr": "889695722",
+     "konsern": "Feldt'S Fisk & Skalldyr As"
     },
     {
      "id": "k-979336284",
@@ -1125,7 +1138,8 @@
      "id": "k-990583943",
      "navn": "Båly Fisk As",
      "andel": 0.002477,
-     "orgnr": "990583943"
+     "orgnr": "990583943",
+     "konsern": "Båly Fisk As"
     },
     {
      "id": "k-992225599",
@@ -1179,7 +1193,8 @@
      "id": "k-982266149",
      "navn": "Arctic Linefish As",
      "andel": 0.001925,
-     "orgnr": "982266149"
+     "orgnr": "982266149",
+     "konsern": "Arctic Linefish As"
     },
     {
      "id": "k-984370644",
@@ -1203,13 +1218,15 @@
      "id": "k-976889754",
      "navn": "Nor Companiet As",
      "andel": 0.00152,
-     "orgnr": "976889754"
+     "orgnr": "976889754",
+     "konsern": "Nor Companiet As"
     },
     {
      "id": "k-994292587",
      "navn": "Andreas Bjørge Seafood As",
      "andel": 0.001505,
-     "orgnr": "994292587"
+     "orgnr": "994292587",
+     "konsern": "Andreas Bjørge Seafood As"
     },
     {
      "id": "k-910035673",
@@ -1251,25 +1268,29 @@
      "id": "k-989557548",
      "navn": "Dønna Fiskemottak As",
      "andel": 0.001366,
-     "orgnr": "989557548"
+     "orgnr": "989557548",
+     "konsern": "Dønna Fiskemottak As"
     },
     {
      "id": "k-876982382",
      "navn": "Sandefisk As",
      "andel": 0.001272,
-     "orgnr": "876982382"
+     "orgnr": "876982382",
+     "konsern": "Sandefisk As"
     },
     {
      "id": "k-914499151",
      "navn": "As Møre Codfish Comp",
      "andel": 0.001263,
-     "orgnr": "914499151"
+     "orgnr": "914499151",
+     "konsern": "As Møre Codfish Comp"
     },
     {
      "id": "k-943704430",
      "navn": "Marine Sales As",
      "andel": 0.001226,
-     "orgnr": "943704430"
+     "orgnr": "943704430",
+     "konsern": "Marine Sales As"
     },
     {
      "id": "k-894702222",
@@ -1287,7 +1308,8 @@
      "id": "k-990049513",
      "navn": "Steigen Sjømat As",
      "andel": 0.001095,
-     "orgnr": "990049513"
+     "orgnr": "990049513",
+     "konsern": "Steigen Sjømat As"
     },
     {
      "id": "k-914088186",
@@ -1299,7 +1321,8 @@
      "id": "k-959010536",
      "navn": "Benjamin Jensen As",
      "andel": 0.001071,
-     "orgnr": "959010536"
+     "orgnr": "959010536",
+     "konsern": "Benjamin Jensen As"
     },
     {
      "id": "k-948409755",
@@ -1317,7 +1340,8 @@
      "id": "k-967791377",
      "navn": "Midtco As",
      "andel": 0.001016,
-     "orgnr": "967791377"
+     "orgnr": "967791377",
+     "konsern": "Midtco As"
     },
     {
      "id": "k-971006242",
@@ -1353,7 +1377,8 @@
      "id": "k-976719492",
      "navn": "Nordic Seaco As",
      "andel": 0.000899,
-     "orgnr": "976719492"
+     "orgnr": "976719492",
+     "konsern": "Nordic Seaco As"
     },
     {
      "id": "k-976270746",
@@ -1377,7 +1402,8 @@
      "id": "k-980954846",
      "navn": "Ice Fish As",
      "andel": 0.000843,
-     "orgnr": "980954846"
+     "orgnr": "980954846",
+     "konsern": "Ice Fish As"
     },
     {
      "id": "k-958855036",
@@ -1389,7 +1415,8 @@
      "id": "k-976217454",
      "navn": "Lorentz A Lossius As",
      "andel": 0.000745,
-     "orgnr": "976217454"
+     "orgnr": "976217454",
+     "konsern": "Lorentz A Lossius As"
     },
     {
      "id": "k-995471175",
@@ -1419,7 +1446,8 @@
      "id": "k-990976244",
      "navn": "A&O Seafood Export As",
      "andel": 0.00067,
-     "orgnr": "990976244"
+     "orgnr": "990976244",
+     "konsern": "A&O Seafood Export As"
     },
     {
      "id": "ovrige-troms-og-finnmark",
@@ -1471,7 +1499,8 @@
      "id": "k-990406987",
      "navn": "Seløy Fisk As",
      "andel": 0.000499,
-     "orgnr": "990406987"
+     "orgnr": "990406987",
+     "konsern": "Seløy Fisk As"
     },
     {
      "id": "k-935989183",
@@ -1499,7 +1528,8 @@
      "id": "k-992097450",
      "navn": "Coldwater Prawns Of Norway As",
      "andel": 0.000457,
-     "orgnr": "992097450"
+     "orgnr": "992097450",
+     "konsern": "Coldwater Prawns Of Norway As"
     },
     {
      "id": "ovrige-agder",
@@ -1510,7 +1540,8 @@
      "id": "k-934696379",
      "navn": "Brødrene J T B Olsen As",
      "andel": 0.000432,
-     "orgnr": "934696379"
+     "orgnr": "934696379",
+     "konsern": "Brødrene J T B Olsen As"
     },
     {
      "id": "k-989672487",
@@ -1540,7 +1571,8 @@
      "id": "k-984134886",
      "navn": "Bofisk As",
      "andel": 0.000362,
-     "orgnr": "984134886"
+     "orgnr": "984134886",
+     "konsern": "Bofisk As"
     },
     {
      "id": "k-952493329",
@@ -1552,13 +1584,15 @@
      "id": "k-969073390",
      "navn": "Norwegian Russian Seafood As",
      "andel": 0.000311,
-     "orgnr": "969073390"
+     "orgnr": "969073390",
+     "konsern": "Norwegian Russian Seafood As"
     },
     {
      "id": "k-979615310",
      "navn": "Seashell As",
      "andel": 0.00029,
-     "orgnr": "979615310"
+     "orgnr": "979615310",
+     "konsern": "Seashell As"
     },
     {
      "id": "k-974410907",
@@ -1623,7 +1657,8 @@
      "id": "k-994003453",
      "navn": "Taste Of North As",
      "andel": 0.000197,
-     "orgnr": "994003453"
+     "orgnr": "994003453",
+     "konsern": "Taste Of North As"
     },
     {
      "id": "k-972414204",
@@ -1694,19 +1729,22 @@
      "id": "k-984680147",
      "navn": "Superfish Norway As",
      "andel": 0.000159,
-     "orgnr": "984680147"
+     "orgnr": "984680147",
+     "konsern": "Superfish Norway As"
     },
     {
      "id": "k-959946833",
      "navn": "Brødrene Andreassen As",
      "andel": 0.000159,
-     "orgnr": "959946833"
+     "orgnr": "959946833",
+     "konsern": "Brødrene Andreassen As"
     },
     {
      "id": "k-986850562",
      "navn": "Hitramat As",
      "andel": 0.000144,
-     "orgnr": "986850562"
+     "orgnr": "986850562",
+     "konsern": "Hitramat As"
     },
     {
      "id": "ovrige-trondelag",
@@ -1740,6 +1778,554 @@
     "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2010.csv.zip",
     "dato": "2010",
     "merknad": "Mottaker ID (orgnr) slått opp i Enhetsregisteret med navnet som gjaldt i året. Markedsstørrelse = sum «Beløp for fisker» for alle torskesedler i året."
+   }
+  },
+  {
+   "id": "eksportor",
+   "navn": "Eksportør",
+   "marked": "Eksport av torsk fra Norge, alle produktformer. Andelene er anslått: andel av landet volum (rundvekt) som antas eksportert av samme foretak, og for rene eksportører andel av eksportverdien (SSB)",
+   "aktorer": [
+    {
+     "id": "norway-seafoods",
+     "navn": "Norway Seafoods / Aker Seafoods (Aker-sfæren)",
+     "andel": 0.078577,
+     "konsern": "Aker-sfæren",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Norway Seafoods (fra 2016 Lerøy Norway Seafoods AS): foredler og eksportør av hvitfisk; melding Lerøy/Havfisk/Norway Seafoods 2016",
+      "url": "https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf",
+      "dato": "2010",
+      "merknad": "Anslag: andelen er konsernets andel av førstehåndskjøpet (rundvekt), antatt eksportert selv."
+     }
+    },
+    {
+     "id": "nergard",
+     "navn": "Nergård",
+     "andel": 0.065362,
+     "konsern": "Nergård",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Nergård AS, årsregnskap 2025, note 2: segmentene Hvitfisk og Salg (salgsselskapet Nergård Seafood AS, 100 % eid)",
+      "url": "https://nergard.no/wp-content/uploads/2026/04/Nergard_2025_Arsregnskap.pdf",
+      "dato": "2010",
+      "merknad": "Anslag: andelen er konsernets andel av førstehåndskjøpet (rundvekt), antatt eksportert selv."
+     }
+    },
+    {
+     "id": "k-990831386",
+     "navn": "Ståle Nilsen Seafood As",
+     "andel": 0.026267,
+     "konsern": "Ståle Nilsen Seafood As",
+     "anslatt": true,
+     "orgnr": "990831386",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990831386",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-852342072",
+     "navn": "Normarine As",
+     "andel": 0.020066,
+     "konsern": "Normarine As",
+     "anslatt": true,
+     "orgnr": "852342072",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/852342072",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-882856712",
+     "navn": "Scanfish Norway As",
+     "andel": 0.016527,
+     "konsern": "Scanfish Norway As",
+     "anslatt": true,
+     "orgnr": "882856712",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/882856712",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-989118927",
+     "navn": "Myre Fiskemottak As",
+     "andel": 0.015582,
+     "konsern": "Myre Fiskemottak As",
+     "anslatt": true,
+     "orgnr": "989118927",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/989118927",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-974534630",
+     "navn": "Drevik International As",
+     "andel": 0.011083,
+     "konsern": "Drevik International As",
+     "anslatt": true,
+     "orgnr": "974534630",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/974534630",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-980953319",
+     "navn": "Troms Seafood As",
+     "andel": 0.00707,
+     "konsern": "Troms Seafood As",
+     "anslatt": true,
+     "orgnr": "980953319",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/980953319",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-968789139",
+     "navn": "Aalesund Seafood As",
+     "andel": 0.006083,
+     "konsern": "Aalesund Seafood As",
+     "anslatt": true,
+     "orgnr": "968789139",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/968789139",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-950452110",
+     "navn": "Scan Mar As",
+     "andel": 0.005417,
+     "konsern": "Scan Mar As",
+     "anslatt": true,
+     "orgnr": "950452110",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/950452110",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-979557272",
+     "navn": "Nor Seafoods As",
+     "andel": 0.00351,
+     "konsern": "Nor Seafoods As",
+     "anslatt": true,
+     "orgnr": "979557272",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/979557272",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "leroy",
+     "navn": "Lerøy Seafood Group",
+     "andel": 0.003006,
+     "konsern": "Lerøy Seafood Group",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Lerøy Seafood Group, årsrapport 2024, note G2.1 (hvitfisk 4 537 mill. kr i 2024) og eierskap 100 % i Lerøy Norway Seafoods og salgsselskapet Lerøy Seafood AS",
+      "url": "https://www.leroyseafood.com/globalassets/02--documents/english/annual-reports/lsg-annual-report-2024.pdf",
+      "dato": "2010",
+      "merknad": "Anslag: andelen er konsernets andel av førstehåndskjøpet (rundvekt), antatt eksportert selv."
+     }
+    },
+    {
+     "id": "k-889695722",
+     "navn": "Feldt'S Fisk & Skalldyr As",
+     "andel": 0.002858,
+     "konsern": "Feldt'S Fisk & Skalldyr As",
+     "anslatt": true,
+     "orgnr": "889695722",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/889695722",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-990583943",
+     "navn": "Båly Fisk As",
+     "andel": 0.002477,
+     "konsern": "Båly Fisk As",
+     "anslatt": true,
+     "orgnr": "990583943",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990583943",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-982266149",
+     "navn": "Arctic Linefish As",
+     "andel": 0.001925,
+     "konsern": "Arctic Linefish As",
+     "anslatt": true,
+     "orgnr": "982266149",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/982266149",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-976889754",
+     "navn": "Nor Companiet As",
+     "andel": 0.00152,
+     "konsern": "Nor Companiet As",
+     "anslatt": true,
+     "orgnr": "976889754",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/976889754",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-994292587",
+     "navn": "Andreas Bjørge Seafood As",
+     "andel": 0.001505,
+     "konsern": "Andreas Bjørge Seafood As",
+     "anslatt": true,
+     "orgnr": "994292587",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/994292587",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-989557548",
+     "navn": "Dønna Fiskemottak As",
+     "andel": 0.001366,
+     "konsern": "Dønna Fiskemottak As",
+     "anslatt": true,
+     "orgnr": "989557548",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/989557548",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-876982382",
+     "navn": "Sandefisk As",
+     "andel": 0.001272,
+     "konsern": "Sandefisk As",
+     "anslatt": true,
+     "orgnr": "876982382",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/876982382",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-914499151",
+     "navn": "As Møre Codfish Comp",
+     "andel": 0.001263,
+     "konsern": "As Møre Codfish Comp",
+     "anslatt": true,
+     "orgnr": "914499151",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/914499151",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-943704430",
+     "navn": "Marine Sales As",
+     "andel": 0.001226,
+     "konsern": "Marine Sales As",
+     "anslatt": true,
+     "orgnr": "943704430",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/943704430",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-990049513",
+     "navn": "Steigen Sjømat As",
+     "andel": 0.001095,
+     "konsern": "Steigen Sjømat As",
+     "anslatt": true,
+     "orgnr": "990049513",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990049513",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-959010536",
+     "navn": "Benjamin Jensen As",
+     "andel": 0.001071,
+     "konsern": "Benjamin Jensen As",
+     "anslatt": true,
+     "orgnr": "959010536",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/959010536",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-967791377",
+     "navn": "Midtco As",
+     "andel": 0.001016,
+     "konsern": "Midtco As",
+     "anslatt": true,
+     "orgnr": "967791377",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/967791377",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-976719492",
+     "navn": "Nordic Seaco As",
+     "andel": 0.000899,
+     "konsern": "Nordic Seaco As",
+     "anslatt": true,
+     "orgnr": "976719492",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/976719492",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-980954846",
+     "navn": "Ice Fish As",
+     "andel": 0.000843,
+     "konsern": "Ice Fish As",
+     "anslatt": true,
+     "orgnr": "980954846",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/980954846",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-976217454",
+     "navn": "Lorentz A Lossius As",
+     "andel": 0.000745,
+     "konsern": "Lorentz A Lossius As",
+     "anslatt": true,
+     "orgnr": "976217454",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/976217454",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-990976244",
+     "navn": "A&O Seafood Export As",
+     "andel": 0.00067,
+     "konsern": "A&O Seafood Export As",
+     "anslatt": true,
+     "orgnr": "990976244",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990976244",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-990406987",
+     "navn": "Seløy Fisk As",
+     "andel": 0.000499,
+     "konsern": "Seløy Fisk As",
+     "anslatt": true,
+     "orgnr": "990406987",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990406987",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-992097450",
+     "navn": "Coldwater Prawns Of Norway As",
+     "andel": 0.000457,
+     "konsern": "Coldwater Prawns Of Norway As",
+     "anslatt": true,
+     "orgnr": "992097450",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/992097450",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-934696379",
+     "navn": "Brødrene J T B Olsen As",
+     "andel": 0.000432,
+     "konsern": "Brødrene J T B Olsen As",
+     "anslatt": true,
+     "orgnr": "934696379",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/934696379",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-984134886",
+     "navn": "Bofisk As",
+     "andel": 0.000362,
+     "konsern": "Bofisk As",
+     "anslatt": true,
+     "orgnr": "984134886",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/984134886",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-969073390",
+     "navn": "Norwegian Russian Seafood As",
+     "andel": 0.000311,
+     "konsern": "Norwegian Russian Seafood As",
+     "anslatt": true,
+     "orgnr": "969073390",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/969073390",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-979615310",
+     "navn": "Seashell As",
+     "andel": 0.00029,
+     "konsern": "Seashell As",
+     "anslatt": true,
+     "orgnr": "979615310",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/979615310",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-994003453",
+     "navn": "Taste Of North As",
+     "andel": 0.000197,
+     "konsern": "Taste Of North As",
+     "anslatt": true,
+     "orgnr": "994003453",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/994003453",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-984680147",
+     "navn": "Superfish Norway As",
+     "andel": 0.000159,
+     "konsern": "Superfish Norway As",
+     "anslatt": true,
+     "orgnr": "984680147",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/984680147",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-959946833",
+     "navn": "Brødrene Andreassen As",
+     "andel": 0.000159,
+     "konsern": "Brødrene Andreassen As",
+     "anslatt": true,
+     "orgnr": "959946833",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/959946833",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-986850562",
+     "navn": "Hitramat As",
+     "andel": 0.000144,
+     "konsern": "Hitramat As",
+     "anslatt": true,
+     "orgnr": "986850562",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/986850562",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    }
+   ],
+   "malegrunnlag": "volum",
+   "dekningsgrad": 0.283311,
+   "restantakelse": "som_observert",
+   "antallTak": 444,
+   "konkurranseform": "ukjent",
+   "markedsstorrelseMnok": 5474,
+   "kilde": {
+    "tekst": "Anslag. Markedsstørrelse: SSB 08801, eksport av torsk 2010. Tak på antall aktører: NFD, høringsnotat om Sjømatrådet 2015 (444 registrerte eksportører i 2014, Menons undersøkelse, PDF s. 11)",
+    "url": "https://www.regjeringen.no/contentassets/beaae00e345a426ca500597cd4f80d2d/horingsnotat-sjomatradet-130215.pdf",
+    "dato": "2010",
+    "merknad": "Uobservert rest: kjøpere som ikke er identifisert som eksportører (foredlere som eksporterer selv eller selger til eksportører, og mindre handelshus)."
    }
   }
  ],
@@ -12195,6 +12781,429 @@
     }
    ],
    "strommerDekning": 0.9927
+  },
+  {
+   "t": 1,
+   "tilgang": [
+    {
+     "fra": "norway-seafoods",
+     "til": "norway-seafoods",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "nergard",
+     "til": "nergard",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-990831386",
+     "til": "k-990831386",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-852342072",
+     "til": "k-852342072",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-882856712",
+     "til": "k-882856712",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-989118927",
+     "til": "k-989118927",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-974534630",
+     "til": "k-974534630",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-980953319",
+     "til": "k-980953319",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-968789139",
+     "til": "k-968789139",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-950452110",
+     "til": "k-950452110",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-979557272",
+     "til": "k-979557272",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "leroy",
+     "til": "leroy",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-889695722",
+     "til": "k-889695722",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-990583943",
+     "til": "k-990583943",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-982266149",
+     "til": "k-982266149",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-976889754",
+     "til": "k-976889754",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-994292587",
+     "til": "k-994292587",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-989557548",
+     "til": "k-989557548",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-876982382",
+     "til": "k-876982382",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-914499151",
+     "til": "k-914499151",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-943704430",
+     "til": "k-943704430",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-990049513",
+     "til": "k-990049513",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-959010536",
+     "til": "k-959010536",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-967791377",
+     "til": "k-967791377",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-976719492",
+     "til": "k-976719492",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-980954846",
+     "til": "k-980954846",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-976217454",
+     "til": "k-976217454",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-990976244",
+     "til": "k-990976244",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-990406987",
+     "til": "k-990406987",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-992097450",
+     "til": "k-992097450",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-934696379",
+     "til": "k-934696379",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-984134886",
+     "til": "k-984134886",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-969073390",
+     "til": "k-969073390",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-979615310",
+     "til": "k-979615310",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-994003453",
+     "til": "k-994003453",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-984680147",
+     "til": "k-984680147",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-959946833",
+     "til": "k-959946833",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-986850562",
+     "til": "k-986850562",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2010",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    }
+   ]
   }
  ],
  "kilder": [
@@ -12216,6 +13225,12 @@
    "tekst": "Melding Lerøy/Havfisk/Norway Seafoods 2016 (offentlig versjon)",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf",
    "dato": "2016"
+  },
+  {
+   "tekst": "SSB, tabell 08801 Utenrikshandel med varer: eksport av torsk (47 varenumre for Gadus morhua), alle land, verdi",
+   "url": "https://www.ssb.no/statbank/table/08801",
+   "dato": "2010",
+   "merknad": "Lisens NLOD/CC BY 4.0. Hentet via PxWebApi v2 10.12.2026."
   }
  ],
  "antakelser": [
@@ -12229,6 +13244,9 @@
   "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 0.993); antatt fordelt som de observerte (restantakelse som_observert). Strømmer finnes bare for sedler med kjøper-ID.",
   "Havfisk er bare representert ved de tre GADUS-trålerne (navneidentifisert som i sjømatnotatet); resten av Havfisk-flåten er ikke koblet. Eierbindingen GADUS → Lerøy (fra 2016) og GADUS → Norway Seafoods (2014–2015, Aker-sfæren) er markert med verdi 1 (ikke stengt), fordi strømmene viser leveranser også til andre kjøpere. Eierforhold før 2014 er ikke kontrollert og ikke markert.",
   "Konkurranseform: fartøyleddet er satt til ukjent, fordi kvantum er bestemt av kvoter og prisgulvet av salgslagenes minstepris. Kjøperleddet er logit med α = 0,047–0,127 per kr/kg (sentralt 0,087), ±1 SE rundt OLS-estimatet for fersk torsk sløyd uten hode i Råfisklagets distrikt 2014–2018 (sjømatnotatet kap. 6.1). Estimatet gjelder kystflåtens kjøpervalg og overføres her til hele leddet og alle år.",
-  "Eksportleddet er ikke bygget. SSBs åpne utenrikshandel (tabell 08801 og bulkfila) gir eksport per varenummer og land, men ikke per eksportør. Eksport per foretak finnes bare i tolldeklarasjonene (Tolletaten/SSB), som er søknadspliktige mikrodata. Sjømatrådets åpne rapporter gir marked og produktform, ikke eksportør. Meldingen Lerøy/Havfisk 2016 har ingen eksportørandeler. Det finnes altså ingen åpne eksportørandeler å bygge leddet på."
+  "ANSLAG: eksportleddet er ikke observert. Eksport per foretak finnes bare i tolldeklarasjonene, som ikke er åpne. Leddet er bygget slik: (1) Integrerte kjøpere eksporterer eget volum, og andelen deres på eksportleddet er lik andelen på kjøperleddet (rundvekt). Integrert er konsernene Lerøy (og Norway Seafoods før 2016) og Nergård, dokumentert med årsrapportene, og kjøpere som har næringskode 46.322 (hoved- eller bikode) Engroshandel med fisk i Enhetsregisteret (handelshus og mottak som selger videre selv). I år: 3 konsern og 35 handelshus. (2) Rene eksportører uten eget mottak får for 2023–2025 en andel fra regnskapet: driftsinntekter × torskeandel / SSBs eksportverdi for torsk, med torskeandel 0,4 (spenn 0,2–0,6), fordi omsetningen ikke er delt på art. For andre år er de i resten. (3) Resten er uobservert: foredlere som eksporterer selv eller selger videre, og mindre eksportører. Dekningsgrad 0,283; restantakelse som_observert med tak N = 444 (NFD, høringsnotat om Sjømatrådet 2015 (444 registrerte eksportører i 2014, Menons undersøkelse, PDF s. 11)).",
+  "Antakelser bak tallene: all landet torsk eksporteres (hjemmemarkedet er lite og ikke trukket fra), og verdien per kg er lik for alle eksportører, slik at volumandeler og verdiandeler kan blandes. Næringskoden er dagens (SN2025), også for tidligere år. Vesterålen Shipping AS (stor kjøper av frosne landinger, næringskode 52.100 Lagring) er ikke regnet som eksportør, fordi rollen ikke er dokumentert. Konsern ut over Lerøy og Nergård er ikke konsolidert (f.eks. Nergårds 52,3 % i Lofoten Viking, Insula med Båtsfjordbruket og Nordic Group, Coast/Br. Karlsen/Gunnar Klo i North Coast).",
+  "Tilgang kjøper → eksportør: integrerte kjøpere har eierbinding (markert, ikke stengt) til seg selv på eksportleddet; øvrige lenker er åpne. Ingen strømmer: volumet mellom kjøper og eksportør er ikke observert.",
+  "Følsomhet (se docs/05_datakilder.md): smal integrasjon (bare konsernene), bred (alle navngitte kjøpere), torskeandel 0,2 og 0,6, lukking av integrerte kjøpere mot andre eksportører, tak N halvert og doblet, og restantakelse atomistisk. Restantakelsen er valgt som_observert fordi atomistisk rest med tak N legger punktet på øvre grense (N like store eksportører); intervallet fra taket N vises uansett."
  ]
 }

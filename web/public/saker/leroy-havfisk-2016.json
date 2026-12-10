@@ -69,7 +69,7 @@
  "kjede": {
   "id": "torsk-2015",
   "navn": "Torsk 2015: fartøy → kjøper (katalogkjeden)",
-  "beskrivelse": "Førstehåndsomsetning av torsk i Norge: fartøy og fartøygrupper som lander, og kjøperne (fiskemottak, foredlere, eksportører) som tar imot. Strømmene er observert per seddel.",
+  "beskrivelse": "Førstehåndsomsetning av torsk i Norge: fartøy og fartøygrupper som lander, og kjøperne (fiskemottak, foredlere, eksportører) som tar imot. Strømmene er observert per seddel. Eksportleddet er anslått (se antakelsene).",
   "aar": 2015,
   "ledd": [
    {
@@ -757,13 +757,15 @@
      {
       "id": "nergard",
       "navn": "Nergård",
-      "andel": 0.058416
+      "andel": 0.058416,
+      "konsern": "Nergård"
      },
      {
       "id": "k-980953319",
       "navn": "Troms Seafood As",
       "andel": 0.038665,
-      "orgnr": "980953319"
+      "orgnr": "980953319",
+      "konsern": "Troms Seafood As"
      },
      {
       "id": "k-947823930",
@@ -781,13 +783,15 @@
       "id": "k-882856712",
       "navn": "Scanfish Norway As",
       "andel": 0.027499,
-      "orgnr": "882856712"
+      "orgnr": "882856712",
+      "konsern": "Scanfish Norway As"
      },
      {
       "id": "k-989118927",
       "navn": "Myre Fiskemottak As",
       "andel": 0.02456,
-      "orgnr": "989118927"
+      "orgnr": "989118927",
+      "konsern": "Myre Fiskemottak As"
      },
      {
       "id": "k-890375472",
@@ -805,7 +809,8 @@
       "id": "k-852342072",
       "navn": "Normarine As",
       "andel": 0.021867,
-      "orgnr": "852342072"
+      "orgnr": "852342072",
+      "konsern": "Normarine As"
      },
      {
       "id": "k-979841345",
@@ -817,7 +822,8 @@
       "id": "k-990831386",
       "navn": "Ståle Nilsen Seafood As",
       "andel": 0.015926,
-      "orgnr": "990831386"
+      "orgnr": "990831386",
+      "konsern": "Ståle Nilsen Seafood As"
      },
      {
       "id": "k-929205634",
@@ -841,7 +847,8 @@
       "id": "k-985774854",
       "navn": "Phlservice As",
       "andel": 0.010814,
-      "orgnr": "985774854"
+      "orgnr": "985774854",
+      "konsern": "Phlservice As"
      },
      {
       "id": "k-977503078",
@@ -877,13 +884,15 @@
       "id": "k-950452110",
       "navn": "Scan Mar As",
       "andel": 0.00779,
-      "orgnr": "950452110"
+      "orgnr": "950452110",
+      "konsern": "Scan Mar As"
      },
      {
       "id": "k-968789139",
       "navn": "Aalesund Seafood As",
       "andel": 0.007714,
-      "orgnr": "968789139"
+      "orgnr": "968789139",
+      "konsern": "Aalesund Seafood As"
      },
      {
       "id": "k-937642903",
@@ -900,7 +909,8 @@
      {
       "id": "leroy",
       "navn": "Lerøy Seafood Group",
-      "andel": 0.007371
+      "andel": 0.007371,
+      "konsern": "Lerøy Seafood Group"
      },
      {
       "id": "k-916611889",
@@ -930,7 +940,8 @@
       "id": "k-998044383",
       "navn": "Maredeus Norway As",
       "andel": 0.006934,
-      "orgnr": "998044383"
+      "orgnr": "998044383",
+      "konsern": "Maredeus Norway As"
      },
      {
       "id": "k-923957413",
@@ -954,7 +965,8 @@
       "id": "k-980954846",
       "navn": "Ice Fish As",
       "andel": 0.006525,
-      "orgnr": "980954846"
+      "orgnr": "980954846",
+      "konsern": "Ice Fish As"
      },
      {
       "id": "k-976907396",
@@ -990,13 +1002,15 @@
       "id": "k-889695722",
       "navn": "Feldt'S Fisk & Skalldyr As",
       "andel": 0.005934,
-      "orgnr": "889695722"
+      "orgnr": "889695722",
+      "konsern": "Feldt'S Fisk & Skalldyr As"
      },
      {
       "id": "k-998229391",
       "navn": "Polar Seafrozen As",
       "andel": 0.005765,
-      "orgnr": "998229391"
+      "orgnr": "998229391",
+      "konsern": "Polar Seafrozen As"
      },
      {
       "id": "k-994492772",
@@ -1020,7 +1034,8 @@
       "id": "k-995498278",
       "navn": "Andenes Fiskemottak As",
       "andel": 0.005196,
-      "orgnr": "995498278"
+      "orgnr": "995498278",
+      "konsern": "Andenes Fiskemottak As"
      },
      {
       "id": "k-812716042",
@@ -1050,13 +1065,15 @@
       "id": "k-967791377",
       "navn": "Norwegian Seafood Company As",
       "andel": 0.004832,
-      "orgnr": "967791377"
+      "orgnr": "967791377",
+      "konsern": "Norwegian Seafood Company As"
      },
      {
       "id": "k-974534630",
       "navn": "Drevik International As",
       "andel": 0.0048,
-      "orgnr": "974534630"
+      "orgnr": "974534630",
+      "konsern": "Drevik International As"
      },
      {
       "id": "k-961773202",
@@ -1068,7 +1085,8 @@
       "id": "k-979557272",
       "navn": "Nor Seafoods As",
       "andel": 0.00467,
-      "orgnr": "979557272"
+      "orgnr": "979557272",
+      "konsern": "Nor Seafoods As"
      },
      {
       "id": "k-995144484",
@@ -1098,7 +1116,8 @@
       "id": "k-914499151",
       "navn": "As Møre Codfish Comp",
       "andel": 0.004282,
-      "orgnr": "914499151"
+      "orgnr": "914499151",
+      "konsern": "As Møre Codfish Comp"
      },
      {
       "id": "k-933344886",
@@ -1134,7 +1153,8 @@
       "id": "k-982266149",
       "navn": "Arctic Linefish As",
       "andel": 0.003607,
-      "orgnr": "982266149"
+      "orgnr": "982266149",
+      "konsern": "Arctic Linefish As"
      },
      {
       "id": "k-912009181",
@@ -1146,13 +1166,15 @@
       "id": "k-914549434",
       "navn": "Nordic Wildfish As",
       "andel": 0.003491,
-      "orgnr": "914549434"
+      "orgnr": "914549434",
+      "konsern": "Nordic Wildfish As"
      },
      {
       "id": "k-912191346",
       "navn": "Gadus Norway As",
       "andel": 0.003466,
-      "orgnr": "912191346"
+      "orgnr": "912191346",
+      "konsern": "Gadus Norway As"
      },
      {
       "id": "k-989307711",
@@ -1338,7 +1360,8 @@
       "id": "k-969073390",
       "navn": "Norwegian Russian Seafood As",
       "andel": 0.001775,
-      "orgnr": "969073390"
+      "orgnr": "969073390",
+      "konsern": "Norwegian Russian Seafood As"
      },
      {
       "id": "k-913811992",
@@ -1380,7 +1403,8 @@
       "id": "k-994292587",
       "navn": "Andreas Bjørge Seafood As",
       "andel": 0.001296,
-      "orgnr": "994292587"
+      "orgnr": "994292587",
+      "konsern": "Andreas Bjørge Seafood As"
      },
      {
       "id": "k-979436661",
@@ -1410,7 +1434,8 @@
       "id": "k-943704430",
       "navn": "Marine Sales As",
       "andel": 0.001166,
-      "orgnr": "943704430"
+      "orgnr": "943704430",
+      "konsern": "Marine Sales As"
      },
      {
       "id": "k-997254015",
@@ -1422,7 +1447,8 @@
       "id": "k-876982382",
       "navn": "Sandefisk As",
       "andel": 0.001153,
-      "orgnr": "876982382"
+      "orgnr": "876982382",
+      "konsern": "Sandefisk As"
      },
      {
       "id": "k-928889483",
@@ -1458,7 +1484,8 @@
       "id": "k-995733811",
       "navn": "Lorentzen Export As",
       "andel": 0.000888,
-      "orgnr": "995733811"
+      "orgnr": "995733811",
+      "konsern": "Lorentzen Export As"
      },
      {
       "id": "k-995471175",
@@ -1470,7 +1497,8 @@
       "id": "k-990583943",
       "navn": "Båly Fisk As",
       "andel": 0.000866,
-      "orgnr": "990583943"
+      "orgnr": "990583943",
+      "konsern": "Båly Fisk As"
      },
      {
       "id": "k-912253287",
@@ -1517,7 +1545,8 @@
       "id": "k-976719492",
       "navn": "Nordic Seaco As",
       "andel": 0.000624,
-      "orgnr": "976719492"
+      "orgnr": "976719492",
+      "konsern": "Nordic Seaco As"
      },
      {
       "id": "k-911657937",
@@ -1565,7 +1594,8 @@
       "id": "k-989557548",
       "navn": "Dønna Fiskemottak As",
       "andel": 0.000506,
-      "orgnr": "989557548"
+      "orgnr": "989557548",
+      "konsern": "Dønna Fiskemottak As"
      },
      {
       "id": "k-930083593",
@@ -1612,7 +1642,8 @@
       "id": "k-912490025",
       "navn": "Icenor As",
       "andel": 0.000398,
-      "orgnr": "912490025"
+      "orgnr": "912490025",
+      "konsern": "Icenor As"
      },
      {
       "id": "k-960558456",
@@ -1635,7 +1666,8 @@
       "id": "k-990049513",
       "navn": "Steigen Sjømat As",
       "andel": 0.00033,
-      "orgnr": "990049513"
+      "orgnr": "990049513",
+      "konsern": "Steigen Sjømat As"
      },
      {
       "id": "k-969460947",
@@ -1653,7 +1685,8 @@
       "id": "k-959010536",
       "navn": "Benjamin Jensen As",
       "andel": 0.000304,
-      "orgnr": "959010536"
+      "orgnr": "959010536",
+      "konsern": "Benjamin Jensen As"
      },
      {
       "id": "ovrige-ukjent-region",
@@ -1693,7 +1726,8 @@
       "id": "k-990976244",
       "navn": "A&O Seafood Export As",
       "andel": 0.000226,
-      "orgnr": "990976244"
+      "orgnr": "990976244",
+      "konsern": "A&O Seafood Export As"
      },
      {
       "id": "k-912678679",
@@ -1732,7 +1766,8 @@
       "id": "k-919356626",
       "navn": "As Aalesundfisk",
       "andel": 0.00018,
-      "orgnr": "919356626"
+      "orgnr": "919356626",
+      "konsern": "As Aalesundfisk"
      },
      {
       "id": "k-985699267",
@@ -1762,7 +1797,8 @@
       "id": "k-984657501",
       "navn": "K-Fisk As",
       "andel": 0.00015,
-      "orgnr": "984657501"
+      "orgnr": "984657501",
+      "konsern": "K-Fisk As"
      },
      {
       "id": "k-955750802",
@@ -1774,19 +1810,22 @@
       "id": "k-984134886",
       "navn": "Bofisk As",
       "andel": 0.000142,
-      "orgnr": "984134886"
+      "orgnr": "984134886",
+      "konsern": "Bofisk As"
      },
      {
       "id": "k-990406987",
       "navn": "Seløy Fisk As",
       "andel": 0.00014,
-      "orgnr": "990406987"
+      "orgnr": "990406987",
+      "konsern": "Seløy Fisk As"
      },
      {
       "id": "k-946768871",
       "navn": "Skagerakfisk Sa",
       "andel": 0.000139,
-      "orgnr": "946768871"
+      "orgnr": "946768871",
+      "konsern": "Skagerakfisk Sa"
      },
      {
       "id": "k-996533999",
@@ -1804,7 +1843,8 @@
       "id": "k-979615310",
       "navn": "Seashell As",
       "andel": 0.00013,
-      "orgnr": "979615310"
+      "orgnr": "979615310",
+      "konsern": "Seashell As"
      },
      {
       "id": "k-965896511",
@@ -1822,7 +1862,8 @@
       "id": "k-934696379",
       "navn": "Brødrene J T B Olsen As",
       "andel": 0.000123,
-      "orgnr": "934696379"
+      "orgnr": "934696379",
+      "konsern": "Brødrene J T B Olsen As"
      },
      {
       "id": "k-911942917",
@@ -1846,13 +1887,15 @@
       "id": "k-994003453",
       "navn": "Taste Of North As",
       "andel": 0.000111,
-      "orgnr": "994003453"
+      "orgnr": "994003453",
+      "konsern": "Taste Of North As"
      },
      {
       "id": "k-953264560",
       "navn": "Fjordfisk As",
       "andel": 0.000103,
-      "orgnr": "953264560"
+      "orgnr": "953264560",
+      "konsern": "Fjordfisk As"
      },
      {
       "id": "ovrige-rogaland",
@@ -14079,7 +14122,8 @@
       "til": "ovrige-vestland",
       "volum": 10.384
      }
-    ]
+    ],
+    "strommerDekning": 0.9961
    }
   ],
   "antakelser": [
@@ -14093,7 +14137,10 @@
    "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 0.996); antatt fordelt som de observerte (restantakelse som_observert). Strømmer finnes bare for sedler med kjøper-ID.",
    "Havfisk er bare representert ved de tre GADUS-trålerne (navneidentifisert som i sjømatnotatet); resten av Havfisk-flåten er ikke koblet. Eierbindingen GADUS → Lerøy (fra 2016) og GADUS → Norway Seafoods (2014–2015, Aker-sfæren) er markert med verdi 1 (ikke stengt), fordi strømmene viser leveranser også til andre kjøpere. Eierforhold før 2014 er ikke kontrollert og ikke markert.",
    "Konkurranseform: fartøyleddet er satt til ukjent, fordi kvantum er bestemt av kvoter og prisgulvet av salgslagenes minstepris. Kjøperleddet er logit med α = 0,047–0,127 per kr/kg (sentralt 0,087), ±1 SE rundt OLS-estimatet for fersk torsk sløyd uten hode i Råfisklagets distrikt 2014–2018 (sjømatnotatet kap. 6.1). Estimatet gjelder kystflåtens kjøpervalg og overføres her til hele leddet og alle år.",
-   "Eksportleddet er ikke bygget: eksport per foretak krever søknadspliktige tolldata, og SSBs åpne utenrikshandel har ikke eksportør."
+   "ANSLAG: eksportleddet er ikke observert. Eksport per foretak finnes bare i tolldeklarasjonene, som ikke er åpne. Leddet er bygget slik: (1) Integrerte kjøpere eksporterer eget volum, og andelen deres på eksportleddet er lik andelen på kjøperleddet (rundvekt). Integrert er konsernene Lerøy (og Norway Seafoods før 2016) og Nergård, dokumentert med årsrapportene, og kjøpere som har næringskode 46.322 (hoved- eller bikode) Engroshandel med fisk i Enhetsregisteret (handelshus og mottak som selger videre selv). I år: 3 konsern og 41 handelshus. (2) Rene eksportører uten eget mottak får for 2023–2025 en andel fra regnskapet: driftsinntekter × torskeandel / SSBs eksportverdi for torsk, med torskeandel 0,4 (spenn 0,2–0,6), fordi omsetningen ikke er delt på art. For andre år er de i resten. (3) Resten er uobservert: foredlere som eksporterer selv eller selger videre, og mindre eksportører. Dekningsgrad 0,373; restantakelse som_observert med tak N = 441 (NFD, høringsnotat om Sjømatrådet 2015 (441 registrerte eksportører, avsn. 2.2)).",
+   "Antakelser bak tallene: all landet torsk eksporteres (hjemmemarkedet er lite og ikke trukket fra), og verdien per kg er lik for alle eksportører, slik at volumandeler og verdiandeler kan blandes. Næringskoden er dagens (SN2025), også for tidligere år. Vesterålen Shipping AS (stor kjøper av frosne landinger, næringskode 52.100 Lagring) er ikke regnet som eksportør, fordi rollen ikke er dokumentert. Konsern ut over Lerøy og Nergård er ikke konsolidert (f.eks. Nergårds 52,3 % i Lofoten Viking, Insula med Båtsfjordbruket og Nordic Group, Coast/Br. Karlsen/Gunnar Klo i North Coast).",
+   "Tilgang kjøper → eksportør: integrerte kjøpere har eierbinding (markert, ikke stengt) til seg selv på eksportleddet; øvrige lenker er åpne. Ingen strømmer: volumet mellom kjøper og eksportør er ikke observert.",
+   "Følsomhet (se docs/05_datakilder.md): smal integrasjon (bare konsernene), bred (alle navngitte kjøpere), torskeandel 0,2 og 0,6, lukking av integrerte kjøpere mot andre eksportører, tak N halvert og doblet, og restantakelse atomistisk. Restantakelsen er valgt som_observert fordi atomistisk rest med tak N legger punktet på øvre grense (N like store eksportører); intervallet fra taket N vises uansett."
   ]
  },
  "scenarier": [
@@ -14265,7 +14312,10 @@
   "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 0.996); antatt fordelt som de observerte (restantakelse som_observert). Strømmer finnes bare for sedler med kjøper-ID.",
   "Havfisk er bare representert ved de tre GADUS-trålerne (navneidentifisert som i sjømatnotatet); resten av Havfisk-flåten er ikke koblet. Eierbindingen GADUS → Lerøy (fra 2016) og GADUS → Norway Seafoods (2014–2015, Aker-sfæren) er markert med verdi 1 (ikke stengt), fordi strømmene viser leveranser også til andre kjøpere. Eierforhold før 2014 er ikke kontrollert og ikke markert.",
   "Konkurranseform: fartøyleddet er satt til ukjent, fordi kvantum er bestemt av kvoter og prisgulvet av salgslagenes minstepris. Kjøperleddet er logit med α = 0,047–0,127 per kr/kg (sentralt 0,087), ±1 SE rundt OLS-estimatet for fersk torsk sløyd uten hode i Råfisklagets distrikt 2014–2018 (sjømatnotatet kap. 6.1). Estimatet gjelder kystflåtens kjøpervalg og overføres her til hele leddet og alle år.",
-  "Eksportleddet er ikke bygget: eksport per foretak krever søknadspliktige tolldata, og SSBs åpne utenrikshandel har ikke eksportør."
+  "ANSLAG: eksportleddet er ikke observert. Eksport per foretak finnes bare i tolldeklarasjonene, som ikke er åpne. Leddet er bygget slik: (1) Integrerte kjøpere eksporterer eget volum, og andelen deres på eksportleddet er lik andelen på kjøperleddet (rundvekt). Integrert er konsernene Lerøy (og Norway Seafoods før 2016) og Nergård, dokumentert med årsrapportene, og kjøpere som har næringskode 46.322 (hoved- eller bikode) Engroshandel med fisk i Enhetsregisteret (handelshus og mottak som selger videre selv). I år: 3 konsern og 41 handelshus. (2) Rene eksportører uten eget mottak får for 2023–2025 en andel fra regnskapet: driftsinntekter × torskeandel / SSBs eksportverdi for torsk, med torskeandel 0,4 (spenn 0,2–0,6), fordi omsetningen ikke er delt på art. For andre år er de i resten. (3) Resten er uobservert: foredlere som eksporterer selv eller selger videre, og mindre eksportører. Dekningsgrad 0,373; restantakelse som_observert med tak N = 441 (NFD, høringsnotat om Sjømatrådet 2015 (441 registrerte eksportører, avsn. 2.2)).",
+  "Antakelser bak tallene: all landet torsk eksporteres (hjemmemarkedet er lite og ikke trukket fra), og verdien per kg er lik for alle eksportører, slik at volumandeler og verdiandeler kan blandes. Næringskoden er dagens (SN2025), også for tidligere år. Vesterålen Shipping AS (stor kjøper av frosne landinger, næringskode 52.100 Lagring) er ikke regnet som eksportør, fordi rollen ikke er dokumentert. Konsern ut over Lerøy og Nergård er ikke konsolidert (f.eks. Nergårds 52,3 % i Lofoten Viking, Insula med Båtsfjordbruket og Nordic Group, Coast/Br. Karlsen/Gunnar Klo i North Coast).",
+  "Tilgang kjøper → eksportør: integrerte kjøpere har eierbinding (markert, ikke stengt) til seg selv på eksportleddet; øvrige lenker er åpne. Ingen strømmer: volumet mellom kjøper og eksportør er ikke observert.",
+  "Følsomhet (se docs/05_datakilder.md): smal integrasjon (bare konsernene), bred (alle navngitte kjøpere), torskeandel 0,2 og 0,6, lukking av integrerte kjøpere mot andre eksportører, tak N halvert og doblet, og restantakelse atomistisk. Restantakelsen er valgt som_observert fordi atomistisk rest med tak N legger punktet på øvre grense (N like store eksportører); intervallet fra taket N vises uansett."
  ],
  "datakvalitet": {
   "nb": "Andelene er observerte volumer fra sluttsedlene [K3], ikke tall fra saken; meldingens andeler er sladdet [K1]. Bare tre av Havfisks tråler er identifisert, så Havfisks andel på fartøyleddet er undervurdert [K3].",

@@ -128,14 +128,14 @@ Kontrollert og brukt av `data/bygg/torsk.py`, `torsk_aggreger.py`, `dagligvare.p
 ### #7 Torsk etter 2021 og eksportledd
 
 - **Kjøper-ID.** Fiskeridirektoratet har ikke et nyere åpent uttrekk med kjøper: årsfilene 2022–2025 (lastet ned 10.12.2026) har Mottaker ID tom for 98,5 % av torskevolumet i 2022 og 100 % i 2024 og 2025. **Mottaksstasjon** er derimot fylt ut (99,4–99,9 % av volumet) og er Mattilsynets godkjenningsnummer for anlegget.
-- **Avledning.** Kjøperregisteret gir godkjenningsnummer → hovedenhetens orgnr. Fryselagre og terminaler (kjøpsstedtype `FROZEN_STORAGE_FACILITY_T` eller stasjonsnummer 9000–9999) tar imot frosne landinger for mange kjøpere og blir uobservert rest (42 % av volumet i 2021). Stasjoner som ikke står i registeret, får kjøperen de hadde i 2019–2021 når én kjøper hadde minst 90 % der. Kontroll på 2021 med historikk fra 2018–2020: riktig kjøper for 96,5 % av det avledede volumet, som er 44 % av alt volum. Dekningsgraden på kjøperleddet blir 45–49 % i 2022–2025 (96 % i 2021).
+- **Avledning.** Kjøperregisteret gir godkjenningsnummer → hovedenhetens orgnr. Fryselagre og terminaler (kjøpsstedtype `FROZEN_STORAGE_FACILITY_T` eller stasjonsnummer 9000–9999) tar imot frosne landinger for mange kjøpere (42 % av volumet i 2021). De var uobservert rest; nå er volumet anslått fordelt (se tillegget under). Stasjoner som ikke står i registeret, får kjøperen de hadde i 2019–2021 når én kjøper hadde minst 90 % der. Kontroll på 2021 med historikk fra 2018–2020: riktig kjøper for 96,5 % av det avledede volumet, som er 44 % av alt volum. Dekningsgraden på kjøperleddet blir 45–49 % i 2022–2025 (96 % i 2021).
 - **Brudd i serien.** Bygget på samme måte gir 2021 K = 8,175 mot 7,992 med observert kjøper. Kjøperleddet 2022–2025 er derfor ikke direkte sammenlignbart med 2002–2021. Registeret viser eierskap i desember 2026; eierskifter i 2022–2025 er ikke fanget.
-- **Eksportleddet er ikke mulig med åpne data.** SSBs utenrikshandel har varenummer og land, ikke eksportør. Eksport per foretak finnes bare i tolldeklarasjonene (Tolletaten/SSB, søknadspliktige mikrodata). Sjømatrådets åpne månedsstatistikk og analyser gir marked og produktform, ikke eksportør. Meldingen Lerøy/Havfisk 2016 har ingen eksportørandeler. Ingen åpen kilde med eksportørandeler for torsk ble funnet.
+- **Eksportleddet kan ikke observeres med åpne data** (løst med anslag, se tillegget under om anslag for #7 og #8). SSBs utenrikshandel har varenummer og land, ikke eksportør. Eksport per foretak finnes bare i tolldeklarasjonene (Tolletaten/SSB, søknadspliktige mikrodata). Sjømatrådets åpne månedsstatistikk og analyser gir marked og produktform, ikke eksportør. Meldingen Lerøy/Havfisk 2016 har ingen eksportørandeler. Ingen åpen kilde med eksportørandeler for torsk ble funnet.
 
 ### #8 Dagligvare: leverandørledd og 2005–2008
 
 - **2005–2008 er lagt til** fra Nielsens pressenotat om Dagligvarerapporten 2009. NorgesGruppen omfatter Bunnpris og andre assosierte kjeder i paraplytallene; Bunnpris er trukket ut for 2007 (3,3 %) og 2008 (3,6 %), der Nielsen oppgir den. For 2005–2006 ligger Bunnpris i NorgesGruppen (som i 2004). Serien stemmer med NOU 2011:4 figur 3.6 innen 0,2 prosentpoeng og med 2004-tallene i Coop/ICA-meldingen innen 0,1.
-- **Leverandørleddet er ikke mulig.** Ingen åpen kilde gir leverandørandeler samlet. NOU 2011:4, særskilt vedlegg 12, har omtrentlige andeler per varegruppe for 2008–2010 (melk: Tine ca. 85 %; pølser: Nortura over 70 %; sjokolade: Freia drøyt 50 %; øl: Ringnes over 50 %). Konkurransetilsynets dagligvarerapporter 2022–2025 har bare enkelttall (Tine over 70 % av melk i 2022). SØA for Virke (2026) viser leverandørandeler per kategori uten navn og tall. Kontrollert uten treff: Konkurransetilsynets rapport om innkjøpsbetingelser (2019), Menon 67/2022. Ikke kontrollert: Menon for Virke (2018) om leverandørsiden, NorgesGruppens «Dagligvaremarkedet».
+- **Leverandørleddet kan ikke observeres** (løst med anslag, se tillegget under om anslag for #7 og #8). Ingen åpen kilde gir leverandørandeler samlet. NOU 2011:4, særskilt vedlegg 12, har omtrentlige andeler per varegruppe for 2008–2010 (melk: Tine ca. 85 %; pølser: Nortura over 70 %; sjokolade: Freia drøyt 50 %; øl: Ringnes over 50 %). Konkurransetilsynets dagligvarerapporter 2022–2025 har bare enkelttall (Tine over 70 % av melk i 2022). SØA for Virke (2026) viser leverandørandeler per kategori uten navn og tall. Kontrollert uten treff: Konkurransetilsynets rapport om innkjøpsbetingelser (2019), Menon 67/2022. Ikke kontrollert: Menon for Virke (2018) om leverandørsiden, NorgesGruppens «Dagligvaremarkedet».
 - **Grossistleddet** er fortsatt avledet fra silostrukturen (uendret).
 
 ### #9 Kjøtt som tidsserie, med import og flere private aktører
@@ -151,3 +151,91 @@ Kontrollert og brukt av `data/bygg/torsk.py`, `torsk_aggreger.py`, `dagligvare.p
 - Vertsnett er kartlagt for alle tilbydere i Nkom-fila unntatt Bitpro og BT Solutions (ukjent). Kilde per tilbyder og år står i `VERTSNETT` i `mobil.py`. Bytter: Chili Telenor → Telia (2017), Phonero Telenor → Telia (første halvår 2018, M15-analysen 2020 avsn. 505), Fjordkraft Telenor → Telia (2023), Lycamobile Telia → Telenor (2024), og Ice' nasjonale gjesting Telia → Telenor (fra 1.1.2025).
 - Vertsnettet gir strømmer nett → tjenesteleverandør (abonnement) fra 2017, og Nkom-fila gir strømmer tjenesteleverandør → kundesegment for alle år. 2015–2016 har ikke strømmer nett → tjenesteleverandør, fordi Phonero-kundene på Telenor-nettet ligger i Telia-tallene.
 - Nettandeler for helår 2023–2025 er ikke publisert av Nkom (siste er første halvår 2023: Telenor 47,7 %, Telia 38,7 %, Ice 13,6 %); de er fortsatt regnet fra tilbydernes abonnement og vertsnettet.
+
+## Tillegg 10. desember 2026: anslag for issue #7 og #8 (eksportledd, kjøpere fra 2022, leverandørledd)
+
+Eieren besluttet at #7 og #8 skal løses med merkede anslag, fordi de virkelige dataene ikke kan skaffes (tolldeklarasjoner per eksportør, NielsenIQs leverandørandeler, kjøper-ID i seddeldataene fra 2022). Alt som er anslått, har `anslatt: true` på aktøren, en kilde med metode og inndata, og en antakelse i kjedefila som begynner med «ANSLAG». Intervallene kommer fra motorens rest med tak N (sats 14–15). Følsomheten er regnet med skript i scratch (`t7/folsomhet.py`, `t8/folsomhet.py`), ikke i repoet.
+
+### #7 Torsk: kjøpere 2022–2025 (fryselagrene)
+
+- **Metode.** Volum på stasjoner uten avledet kjøper (fryselagre, terminaler, flerkjøperstasjoner og stasjoner som ikke finnes i kjøperregisteret) fordeles på kjøpere etter kjøperfordelingen i 2019–2021, ført videre uendret. Nøkkel i fallende presisjon: fartøy × stasjon, fartøy, stasjon, nasjonalitet × lengdegruppe × redskap (`torsk_aggreger.fordel()`). Det fordelte volumet gir ingen strømmer. Kjøpere med fordelt volum er merket anslått, med fordelt andel i kilden.
+- **Omfang.** Fordelt andel av volumet: 51 % (2022) til 53 % (2025). Avledet fra stasjonen: 47–48 %. Resten (uten treff) er under 0,1 %. Kjøpere merket anslått har 74–77 % av volumet.
+- **Kontroll utenfor utvalget (2021, historikk 2018–2020, mot observert kjøper).** Riktig kjøper på radnivå for bare 32 % av det fordelte volumet, men kjøperfordelingen treffer 74 % (Σ min). Kjøperleddets H blir 3,977 mot observert 4,013 (HHI 0,035 mot 0,042), og K for fartøy → kjøper 7,956 mot 7,992. Med fryselagrene som uobservert rest (metoden før) ble K 8,175. Anslaget er altså brukbart for nivået, ikke for enkeltkjøpere. Vekting av nyere år (3-2-1) forbedret treffet med bare 1 prosentpoeng og er ikke brukt.
+- **Intervall uten anslaget.** Kjedefila oppgir per år intervallet når det fordelte volumet regnes som rest: for 2025 H ∈ [2,374; 5,944] (sats 15, N = 904 hovedenheter i kjøperregisteret), eller [2,192; 5,944] hvis resten kan gå til kjente kjøpere; anslaget gir 3,975. HHI ∈ [0,011; 0,344], anslaget 0,034.
+- **Brudd i serien.** 2002–2021 har observert kjøper; 2022–2025 er halvt avledet og halvt anslått. Kontrollen tyder på at anslaget gir litt for lav H (−0,04 i 2021) og for lav HHI.
+
+### #7 Torsk: eksportleddet
+
+- **Metode.** Nytt ledd «Eksportør» etter kjøperleddet (kjeden heter nå «Torsk: fartøy → kjøper → eksportør»). (1) Integrerte kjøpere eksporterer eget volum; andelen er lik andelen på kjøperleddet. Integrert er Lerøy (og Norway Seafoods før 2016) og Nergård, dokumentert med årsrapportene (Lerøy 2024 note G2.1; Nergård 2025 note 2), og kjøpere med næringskode 46.322 Engroshandel med fisk (hoved- eller bikode) i Enhetsregisteret. (2) Rene eksportører uten eget mottak får for 2023–2025 en andel fra regnskapet: driftsinntekter × torskeandel / SSBs eksportverdi for torsk, med torskeandel 0,4 (spenn 0,2–0,6), fordi omsetningen ikke er delt på art: Nor Seafoods, Norwegian Seafood Company, Nordic Group og Coast Tromsø. Er foretaket også kjøper, brukes det største av de to anslagene, og tillegget tas fra resten. (3) Resten er uobservert, med restantakelse som_observert og tak N = antall godkjente sjømateksportører.
+- **Tilgang.** Integrert kjøper → seg selv på eksportleddet: eierbinding, markert (verdi 1). Øvrige lenker åpne. Ingen strømmer.
+- **Dekning.** 6 % (2002), 28 % (2010), 43 % (2021), 64 % (2025). Den lave dekningen tidlig skyldes delvis at næringskoden er dagens: slettede foretak mangler ofte kode. Før om lag 2010 er leddet i praksis bare rest.
+- **Svakheter.** All landet torsk antas eksportert, og volum- og verdiandeler blandes. Vesterålen Shipping AS (inntil 14 % av førstehåndskjøpet, næringskode 52.100 Lagring) er ikke regnet som eksportør, fordi rollen ikke er dokumentert. Konsern ut over Lerøy og Nergård er ikke konsolidert (Lofoten Viking 52,3 % Nergård; Insula med Båtsfjordbruket og Nordic Group; North Coast med Coast, Br. Karlsen og Gunnar Klo). Lerøys hvitfiskomsetning (4,5 mrd. kr i 2024) tilsier en høyere eksportandel enn andelen av førstehåndskjøpet (5 %), men hvitfisk er ikke bare torsk.
+- **Friksjonsnivået.** Motoren regner K på friksjonsnivå bare når alle leddpar har strømmer. Eksportleddet har ingen, så K_friksjon for hele kjeden faller bort; friksjonen for fartøy → kjøper vises fortsatt per leddpar.
+- **Saken Lerøy/Havfisk 2016** leser `katalog/torsk/2015.json` og får nå tre ledd. Beslutningen er uendret («ingen grunn til inngrep»), og `data/saker/kontroller.ts` passerer for alle 27 saker. Sakens kjedenavn sier fortsatt «fartøy → kjøper».
+
+| Kilde | Gir | År | Lisens | Brukt i |
+| --- | --- | --- | --- | --- |
+| [SSB tabell 08801](https://www.ssb.no/statbank/table/08801) (PxWebApi v2) | Eksportverdi for torsk, 47 varenumre for Gadus morhua, alle land | 2002–2025 | NLOD / CC BY 4.0 | torsk: markedsstørrelse og nevner for rene eksportører |
+| [Sjømatrådet, månedsstatistikk desember 2024](https://seafood.no/globalassets/markedsinnsikt/apne-rapporter/manedsstatistikk/2024/manedsstatistikk-desember-20242.pdf), s. 16 | Kontroll: torsk 11 677 mill. kr (2024), 12 214 (2023); avvik mot SSB-summen 0,2–0,3 mrd. kr (saltet filet, annen torsk) | 2023–2024 | Ikke oppgitt | kontroll |
+| [Sjømatrådet, årsberetning 2023](https://seafood.no/globalassets/om-norges-sjomatrad/arsmeldinger-og-generalforsamlinger/norges-sjomatrad-arsberetning-og-regnskap-2023.pdf), note 1 | 504 godkjente eksportører 31.12.2023 | 2023 | Ikke oppgitt | tak N 2020–2025 |
+| [NFD, høringsnotat markedsavgiften (6.10.2016)](https://www.regjeringen.no/contentassets/9a8956192b3a4ef0aeb5d807f70d82db/horingsnotat-forsalg-om-endringer-i-markedsavgiften.pdf), avsn. 1.2 | 453 registrerte eksportører 8.6.2016 | 2016 | Offentlig dokument | tak N 2016–2019 |
+| [NFD, høringsnotat om Sjømatrådet (2015)](https://www.regjeringen.no/contentassets/beaae00e345a426ca500597cd4f80d2d/horingsnotat-sjomatradet-130215.pdf) | 441 (2015) og 444 (2014) eksportører | 2014–2015 | Offentlig dokument | tak N 2002–2015 |
+| Regnskapsregisteret, åpent API (`/regnskapsregisteret/regnskap/{orgnr}`) | Driftsinntekter 2023–2025 for eksportørene | 2023–2025 | Åpne data (API-et er merket midlertidig) | rene eksportører |
+| Enhetsregisteret, næringskode (mellomlagret i `data/raw/brreg_nace.json`) | SN2025-kode for kjøperne, slik den står i dag | 2026 | NLOD | integrerte kjøpere |
+| [Lerøy, årsrapport 2024](https://www.leroyseafood.com/globalassets/02--documents/english/annual-reports/lsg-annual-report-2024.pdf), note G2.1; [Nergård, årsregnskap 2025](https://nergard.no/wp-content/uploads/2026/04/Nergard_2025_Arsregnskap.pdf), note 2 | Integrasjon mottak–salg; hvitfiskomsetning | 2023–2025 | Ikke oppgitt | integrerte konsern |
+
+**Følsomhet, torsk** (motoren; punkt og intervall; h for eksportleddet er lik H fordi det er siste ledd):
+
+| Variant | K 2002 | h eksport 2002 | K 2025 | h kjøper 2025 | h eksport 2025 |
+| --- | --- | --- | --- | --- | --- |
+| Sentral | 9,743 [6,508; ∞] | 2,102 [0,356; 6,029] | 11,343 [10,307; 12,480] | 3,975 | 3,554 [2,518; 4,691] |
+| Smal integrasjon (bare konsern) | 8,376 | 0,735 [0,089; 6,085] | 10,082 [9,021; 13,031] | 3,975 | 2,293 [1,233; 5,242] |
+| Bred (alle navngitte kjøpere eksporterer selv) | 12,201 | 4,560 [3,062; 5,206] | 11,702 | 3,975 | 3,913 |
+| Torskeandel 0,2 | – | – | 11,447 | 3,975 | 3,659 [2,296; 5,090] |
+| Torskeandel 0,6 | – | – | 11,161 | 3,975 | 3,372 [2,657; 4,210] |
+| Uten rene eksportører | – | – | 11,379 | 3,975 | 3,590 [2,070; 5,264] |
+| Lukking (integrerte stengt mot andre) | 9,740 | 2,102 | 10,686 | 3,318 | 3,554 |
+| Tak N halvert / doblet | 9,743 | øvre 5,344 / 6,695 | 11,343 | 3,975 | øvre 4,388 / 4,964 |
+| Rest atomistisk | 13,670 | 6,029 | 12,480 | 3,975 | 4,691 |
+
+Torskeandelen og de rene eksportørene virker bare 2023–2025. Det som flytter mest, er hvem som regnes som integrert og restantakelsen: h for eksportleddet i 2025 spenner fra 2,3 til 4,7. Før 2010 er punktanslaget nesten uten innhold (dekning under 30 %), og intervallet er det som gjelder. Før/etter: K 2002 7,641 → 9,743 og K 2025 8,044 → 11,343, mest fordi et nytt ledd er lagt til. Kjøperleddet 2025 gikk fra H 4,230 [2,374; ∞] til 3,975 (punkt, dekning 1).
+
+### #8 Dagligvare: leverandørleddet
+
+- **Metode.** Nytt første ledd «Leverandør» (kjeden heter nå «Dagligvare: leverandør → grossist → kjede»). Andel = omsetning fra regnskapet × dagligvareandel / markedet i innkjøpspris. Markedet i innkjøpspris = dagligvaremarkedet eks. mva. (Nielsen/NIQ, som på kjedeleddet) × (1 − kjedenes bruttomargin 0,30). Bruttomarginen er Konkurransetilsynets egen antakelse (dagligvarerapport 2023, fotnote 31). Dagligvareandelen 0,8 er en antakelse uten kilde: resten antas å gå til storhusholdning, industri og eksport. Bama Dagligvare får 1,0. Konsernomsetning for Tine (2013–2015) og Nortura (2018, 2023–2025) er skalert til Norge med andelen i år der begge tall finnes (Tine 0,785 fra 2016; Nortura 0,69 fra 2019–2022).
+- **Leverandører (24).** Tine, Nortura, Orkla (Foods + Snacks), Bama, Ringnes, Coca-Cola Europacific Partners, Mondelez, Kavli (O. Kavli + Q-Meieriene), Mills, Synnøve Finden, Hansa Borg, Nestlé, Grilstad, Diplom-Is, Hennig-Olsen, Norgesmøllene, Norsk Kylling, Bakehuset, Joh. Johannson Kaffe, Coops industri (Goman, Røra, Coop Norge Industri), Lerøy (salg i Norge, 2020–2024), og for 2023–2025 bare Fatland, Findus og Nordfjord Kjøtt. Inndata med kilde, side og kontrollstatus per tall: `../data/dagligvare_leverandorer.csv` (337 rader).
+- **År og konstant struktur.** Regnskap finnes for 2010–2025 for de fleste (2023–2025 fra Regnskapsregisterets API; 2010–2022 fra skannede årsregnskap, lest med OCR og kontrollert mot salg + annen driftsinntekt der det gikk). Der et år mangler, holdes leverandørens andel konstant fra nærmeste år med regnskap, og det står i kilden og antakelsene («HOLDT KONSTANT»). Det gjelder hele leddet 2004–2009 (holdt fra 2010), Tine 2010–2012 (fra 2013), Nortura 2010–2017 (fra 2018), Mills før 2017 og Coops industri før 2023. Fatland, Findus, Nordfjord Kjøtt og Lerøy holdes ikke konstant; de er i resten utenfor årene med regnskap. Markedet eks. mva. for 2009–2012 er interpolert geometrisk mellom 2008 og 2013.
+- **Rest.** Dekning 46–59 %. Resten er uobservert: mindre leverandører, importører og kjedenes egne importer. Restantakelse som_observert, tak N = 1 414 bedrifter i matindustrien (2008, NOU 2011:4 s. 43) til 2015 og 2 191 (2016, NIBIO via Menon 67/2022) fra 2016. Som_observert gir trolig for lav entropi og atomistisk for høy.
+- **Tilgang.** Åpen, unntatt: Norsk Kylling (Reitan fra 2011) stengt mot andre enn Rema Distribusjon («hovedsakelig selges hos REMA 1000», forenklet melding Spekeloftet 2026); Bakehuset (NorgesGruppen fra 2011), Joh. Johannson Kaffe (NorgesGruppen) og Coops industri har markert eierbinding til egen grossist; Nordfjord Kjøtt leverer bare til Rema (eksklusiv avtale, Menon 67/2022). EMV (24,5 % i 2023–2025) er ikke regnet som integrasjon. Unil er utelatt (dobbelttelling). Bama (NorgesGruppen 46 %, Reitan 20 %) har ingen binding.
+- **Kontroll av nivået.** Konkurransetilsynet anslår at de sammenlignbare varene fra 16 store merkevareleverandører er om lag 30 % av kjedenes innkjøp i 2022, og at disse varelinjene for de fleste er over 70 % av leverandørens kjedesalg (dagligvarerapport 2023, s. 19–20). Ti av de 16 har her til sammen 36,7 % i 2022, altså samme størrelsesorden. NOU 2011:4, særskilt vedlegg 12, gir CR3 over 80 % og HHI 1 800–7 700 innen de fleste varegruppene i 2008–2010. Leverandørleddet her samler alle varegrupper (HHI 0,05–0,07) og er derfor ikke et relevant marked; det måler bredden i leverandørbasen, ikke makten i hver kategori.
+
+**Følsomhet, dagligvare** (motoren):
+
+| Variant | K 2010 | h leverandør 2010 | K 2025 | h leverandør 2025 |
+| --- | --- | --- | --- | --- |
+| Sentral | 4,568 [3,261; 7,144] | 3,127 [1,820; 5,703] | 4,516 [3,402; 6,577] | 3,338 [2,223; 5,398] |
+| Bruttomargin 0,23 | 4,558 | 3,117 [1,708; 5,896] | 4,533 | 3,354 [2,095; 5,680] |
+| Dagligvareandel 0,65 | 4,546 | 3,105 [1,597; 6,071] | 4,529 | 3,350 [1,972; 5,911] |
+| Dagligvareandel 0,95 | 4,562 | 3,121 [2,015; 5,308] | 4,458 | 3,279 [2,431; 4,843] |
+| Lukking (kjedeeide stengt mot andre) | 4,550 | 3,109 | 4,492 | 3,313 |
+| Tak N halvert / doblet | 4,568 | øvre 5,324 / 6,079 | 4,516 | øvre 5,107 / 5,687 |
+| Rest atomistisk | 7,144 | 5,703 | 6,577 | 5,398 |
+
+Margin, dagligvareandel og lukking flytter punktet lite (under 0,07), men flytter grensene. Restantakelsen er det som teller: K 2025 er 4,5 med som_observert og 6,6 med atomistisk rest. Før/etter: K 2004 [1,438; ∞] → [3,259; ∞] (kjede- og grossistleddet har fortsatt atomistisk rest uten tak i 2004–2009 og 2014–2015), og K 2025 1,179 → 4,516 [3,402; 6,577], fordi et nytt ledd er lagt til.
+
+| Kilde | Gir | År | Lisens | Brukt i |
+| --- | --- | --- | --- | --- |
+| Regnskapsregisteret, åpent API, og årsregnskap (kopi) `https://data.brreg.no/regnskapsregisteret/regnskap/aarsregnskap/kopi/{orgnr}/{år}` | Driftsinntekter per leverandør 2010–2025 (kopiene er skannet; OCR) | 2010–2025 | Åpne data (API-et er merket midlertidig) | leverandørleddet |
+| Tine, årsrapporter 2017–2025, note 2 | Salg ferdigvarer Norge (konsern) 2016–2025 | 2013–2025 | Ikke oppgitt | Tine |
+| Nortura, årsmeldinger 2019–2022 | Salg dagligvare, storhusholdning, KBS og industri (Norge) 2019–2022; konsern 2018 | 2018–2022 | Ikke oppgitt | Nortura |
+| Lerøy, årsrapporter 2021–2024 | Driftsinntekter fra kunder i Norge 2020–2024 | 2020–2024 | Ikke oppgitt | Lerøy |
+| [Konkurransetilsynet, dagligvarerapport 2023](https://konkurransetilsynet.no/wp-content/uploads/2024/01/Konkurransetilsynets-dagligvarerapport-2023.pdf), s. 19–20 og fotnote 31 | Bruttomargin 30 % (antakelse); 16 leverandører ≈ 30 % av innkjøpene | 2022 | Ikke oppgitt | nevner, kontroll |
+| SSB tabell 12938 | Bruttofortjeneste 47.111 og 46.390 (spennet 0,23–0,30) | 2019–2024 | CC BY 4.0 | følsomhet |
+| [Samfunnsøkonomisk analyse R15-2023](https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf) | Kjedenes eierskap i leverandører (2022) | 2022 | Ikke oppgitt | eierbindinger |
+| NOU 2011:4, kap. 3.5 og særskilt vedlegg 11–12 | 1 414 bedrifter i matindustrien (2008); CR3/HHI per varegruppe 2008–2010; Rema i Nordfjord Kjøtt, Coop i Goman (2010) | 2008–2010 | Offentlig dokument | tak N, kontroll |
+| Menon Economics 67/2022 | 2 191 bedrifter i matindustrien (2016, NIBIO); Nordfjord Kjøtt eksklusivt til Rema | 2016–2021 | Ikke oppgitt | tak N, tilgang |
+| Forenklet melding Stanges Gårdsprodukter/Spekeloftet (14.6.2026), avsn. 21–33 | Norsk Kylling selges hovedsakelig hos Rema 1000 | 2026 | Offentlig dokument | tilgang |
+
+### #8 d) Grossistleddet er en antakelse
+
+Grossistleddet er fortsatt **ikke målt**. Hver grossists andel er satt lik andelen til kjedegruppen som eier den (ASKO + Bunnpris), og tilgangen følger silostrukturen (Menon for Virke 2018). Ingen kilde oppgir grossistandeler i dagligvare. Det står nå i kjedefila som «ANTAKELSE» både i leddets kilde og i antakelsene. Grossistaktørene er nå merket `anslatt`, og leddets kilde sier at leddet er avledet.

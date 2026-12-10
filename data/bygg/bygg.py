@@ -34,14 +34,17 @@ MODULER = {"torsk": torsk, "dagligvare": dagligvare, "kjott": kjott, "mobil": mo
 
 # Engelske navn og beskrivelser for katalogen. Kildetekster og antakelser er på norsk.
 ENGELSK = {
-    "torsk": ("Cod: vessel → buyer",
+    "torsk": ("Cod: vessel → buyer → exporter",
               "Norwegian first-hand cod sales 2002–2025 from the Directorate of Fisheries' sales notes, "
-              "with observed flows per link. From 2022 the open extract lacks the buyer ID; the buyer is then "
-              "derived from the receiving station for about half the volume. Test case: Lerøy's acquisition of "
-              "Havfisk (2016)."),
-    "dagligvare": ("Groceries: wholesaler → retail chain",
+              "with observed flows per link, and an estimated export stage. From 2022 the open extract lacks the "
+              "buyer ID; the buyer is then derived from the receiving station for about half the volume and "
+              "estimated for the rest (cold stores). The export stage is estimated from integrated buyers, industry "
+              "codes and company accounts. Test case: Lerøy's acquisition of Havfisk (2016)."),
+    "dagligvare": ("Groceries: supplier → wholesaler → retail chain",
                    "Norwegian grocery retail 2004–2025 at chain-group level, with silos where each chain "
-                   "owns its wholesaler. Test cases: ICA/NorgesGruppen (2013) and Coop/ICA (2015)."),
+                   "owns its wholesaler, and an estimated supplier stage from the suppliers' accounts. The "
+                   "wholesaler stage is derived from the chain shares (an assumption). Test cases: "
+                   "ICA/NorgesGruppen (2013) and Coop/ICA (2015)."),
     "kjott": ("Meat: farmer → slaughterhouse → processing → retail chain",
               "Red meat and pork in Norway 2015–2025: the Nortura, Fatland, Furuseth and Nordfjord Kjøtt pillars, "
               "the smaller private slaughterhouses and imports, and their ties to the grocery chains. Private "

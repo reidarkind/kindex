@@ -78,7 +78,10 @@ const fil = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'web', 'pu
 
 describe.skipIf(!existsSync(fil))('Torsk 2019 (katalogen)', () => {
   it('friksjonsnivået konvergerer og består kontrollen', () => {
-    const kjede: Kjede = JSON.parse(readFileSync(fil, 'utf8'));
+    const hel: Kjede = JSON.parse(readFileSync(fil, 'utf8'));
+    // Bare fartøy → kjøper, der strømmene er observert. Det anslåtte eksportleddet har ingen strømmer,
+    // og da regner motoren ikke K på friksjonsnivå for hele kjeden.
+    const kjede: Kjede = { ...hel, ledd: hel.ledd.slice(0, 2), leddpar: hel.leddpar.slice(0, 1) };
     const t0 = performance.now();
     const a = analyser(kjede);
     const ms = performance.now() - t0;

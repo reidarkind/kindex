@@ -1,7 +1,7 @@
 {
  "id": "torsk",
- "navn": "Torsk: fartøy → kjøper",
- "beskrivelse": "Førstehåndsomsetning av torsk i Norge: fartøy og fartøygrupper som lander, og kjøperne (fiskemottak, foredlere, eksportører) som tar imot. Strømmene er observert per seddel.",
+ "navn": "Torsk: fartøy → kjøper → eksportør",
+ "beskrivelse": "Førstehåndsomsetning av torsk i Norge: fartøy og fartøygrupper som lander, og kjøperne (fiskemottak, foredlere, eksportører) som tar imot. Strømmene er observert per seddel. Eksportleddet er anslått (se antakelsene).",
  "aar": 2024,
  "ledd": [
   {
@@ -760,16 +760,70 @@
    "marked": "Kjøp av torsk i førstehånd i Norge (sluttsedler), rundvekt",
    "aktorer": [
     {
-     "id": "k-989118927",
-     "navn": "Myre Fiskemottak As",
-     "andel": 0.045188,
-     "orgnr": "989118927"
+     "id": "k-879418712",
+     "navn": "Vesterålen Shipping As",
+     "andel": 0.09382,
+     "orgnr": "879418712",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "leroy",
      "navn": "Lerøy Seafood Group",
-     "andel": 0.044033,
+     "andel": 0.09204,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "52,2 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
      "konsern": "Lerøy Seafood Group"
+    },
+    {
+     "id": "nergard",
+     "navn": "Nergård",
+     "andel": 0.058826,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "44,3 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Nergård"
+    },
+    {
+     "id": "k-989118927",
+     "navn": "Myre Fiskemottak As",
+     "andel": 0.045188,
+     "orgnr": "989118927",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "0,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Myre Fiskemottak As"
+    },
+    {
+     "id": "k-916153120",
+     "navn": "Brødrene Sperre As",
+     "andel": 0.033138,
+     "orgnr": "916153120",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "84,3 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-890375472",
@@ -778,21 +832,161 @@
      "orgnr": "890375472"
     },
     {
-     "id": "nergard",
-     "navn": "Nergård",
-     "andel": 0.032772
-    },
-    {
      "id": "k-947823930",
      "navn": "Jangaard Export As",
-     "andel": 0.026503,
-     "orgnr": "947823930"
+     "andel": 0.029095,
+     "orgnr": "947823930",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "8,9 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-882856712",
+     "navn": "Scanfish Norway As",
+     "andel": 0.028327,
+     "orgnr": "882856712",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Scanfish Norway As"
+    },
+    {
+     "id": "k-893369252",
+     "navn": "Karlsøybruket As",
+     "andel": 0.028256,
+     "orgnr": "893369252",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "46,5 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-990831386",
+     "navn": "Ståle Nilsen Seafood As",
+     "andel": 0.026453,
+     "orgnr": "990831386",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Ståle Nilsen Seafood As"
+    },
+    {
+     "id": "k-979841345",
+     "navn": "Prestfjord As",
+     "andel": 0.026037,
+     "orgnr": "979841345",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-967791377",
+     "navn": "Norwegian Seafood Company As",
+     "andel": 0.019759,
+     "orgnr": "967791377",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Norwegian Seafood Company As"
+    },
+    {
+     "id": "k-914549434",
+     "navn": "Nordic Wildfish Sales As",
+     "andel": 0.018924,
+     "orgnr": "914549434",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Nordic Wildfish Sales As"
+    },
+    {
+     "id": "k-979557272",
+     "navn": "Nor Seafoods As",
+     "andel": 0.018566,
+     "orgnr": "979557272",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Nor Seafoods As"
     },
     {
      "id": "k-924010762",
      "navn": "Øksfjord Fiskeindustri As",
      "andel": 0.017762,
-     "orgnr": "924010762"
+     "orgnr": "924010762",
+     "konsern": "Øksfjord Fiskeindustri As"
+    },
+    {
+     "id": "k-985774854",
+     "navn": "Phl Seagold As",
+     "andel": 0.017586,
+     "orgnr": "985774854",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Phl Seagold As"
+    },
+    {
+     "id": "k-852342072",
+     "navn": "Normarine As",
+     "andel": 0.017384,
+     "orgnr": "852342072",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Normarine As"
+    },
+    {
+     "id": "k-975922081",
+     "navn": "Sufi As",
+     "andel": 0.016291,
+     "orgnr": "975922081",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "4,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-988875708",
@@ -801,16 +995,32 @@
      "orgnr": "988875708"
     },
     {
-     "id": "k-975922081",
-     "navn": "Sufi As",
-     "andel": 0.015643,
-     "orgnr": "975922081"
+     "id": "k-998229391",
+     "navn": "Polar Seafrozen As",
+     "andel": 0.015681,
+     "orgnr": "998229391",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Polar Seafrozen As"
     },
     {
-     "id": "k-893369252",
-     "navn": "Karlsøybruket As",
-     "andel": 0.015112,
-     "orgnr": "893369252"
+     "id": "k-980953319",
+     "navn": "Troms Seafood As",
+     "andel": 0.01477,
+     "orgnr": "980953319",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Troms Seafood As"
     },
     {
      "id": "k-928492885",
@@ -825,10 +1035,37 @@
      "orgnr": "989842668"
     },
     {
+     "id": "k-910633376",
+     "navn": "Jacob Bjørge As",
+     "andel": 0.009873,
+     "orgnr": "910633376",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
      "id": "k-993270040",
      "navn": "Arctic Catch As",
      "andel": 0.009719,
      "orgnr": "993270040"
+    },
+    {
+     "id": "k-974534630",
+     "navn": "Drevik International As",
+     "andel": 0.008473,
+     "orgnr": "974534630",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Drevik International As"
     },
     {
      "id": "k-929205634",
@@ -837,10 +1074,50 @@
      "orgnr": "929205634"
     },
     {
+     "id": "k-924101342",
+     "navn": "Grytestranda Fiskeindustri As",
+     "andel": 0.007839,
+     "orgnr": "924101342",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-913110277",
+     "navn": "Sjømatkompaniet As",
+     "andel": 0.007057,
+     "orgnr": "913110277",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Sjømatkompaniet As"
+    },
+    {
      "id": "k-933654931",
      "navn": "Joh H Pettersen As",
      "andel": 0.006927,
      "orgnr": "933654931"
+    },
+    {
+     "id": "k-923584145",
+     "navn": "Gunnar Klo As",
+     "andel": 0.006763,
+     "orgnr": "923584145",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "98,6 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-977503078",
@@ -849,22 +1126,117 @@
      "orgnr": "977503078"
     },
     {
+     "id": "k-998367654",
+     "navn": "Halstensen Granit As",
+     "andel": 0.006609,
+     "orgnr": "998367654",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "8,5 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-923957413",
+     "navn": "Fjordlaks As",
+     "andel": 0.00651,
+     "orgnr": "923957413",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "92,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-982266149",
+     "navn": "Ervik Seafood As",
+     "andel": 0.006471,
+     "orgnr": "982266149",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Ervik Seafood As"
+    },
+    {
      "id": "k-993559180",
      "navn": "Kvalstein As",
      "andel": 0.006273,
      "orgnr": "993559180"
     },
     {
-     "id": "k-998367654",
-     "navn": "Halstensen Granit As",
-     "andel": 0.006049,
-     "orgnr": "998367654"
+     "id": "k-998044383",
+     "navn": "Maredeus Norway As",
+     "andel": 0.006227,
+     "orgnr": "998044383",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Maredeus Norway As"
+    },
+    {
+     "id": "k-957067492",
+     "navn": "Lofoten Viking As",
+     "andel": 0.0061,
+     "orgnr": "957067492",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "37,9 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-919356626",
+     "navn": "As Aalesundfisk",
+     "andel": 0.005776,
+     "orgnr": "919356626",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "87,4 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "As Aalesundfisk"
+    },
+    {
+     "id": "k-920767443",
+     "navn": "Ramoen As",
+     "andel": 0.00552,
+     "orgnr": "920767443",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-961554934",
      "navn": "Vesterålen Havbruk Produksjonslag As",
      "andel": 0.005503,
-     "orgnr": "961554934"
+     "orgnr": "961554934",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "0,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-978688292",
@@ -873,22 +1245,37 @@
      "orgnr": "978688292"
     },
     {
+     "id": "k-966240326",
+     "navn": "Nils Sperre As",
+     "andel": 0.005476,
+     "orgnr": "966240326",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "93,1 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
      "id": "k-995498278",
      "navn": "Andenes Fiskemottak As",
      "andel": 0.005349,
-     "orgnr": "995498278"
+     "orgnr": "995498278",
+     "konsern": "Andenes Fiskemottak As"
     },
     {
      "id": "k-952151800",
      "navn": "John Greger As",
-     "andel": 0.005223,
-     "orgnr": "952151800"
-    },
-    {
-     "id": "k-916153120",
-     "navn": "Brødrene Sperre As",
-     "andel": 0.005189,
-     "orgnr": "916153120"
+     "andel": 0.005246,
+     "orgnr": "952151800",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "0,4 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-957008526",
@@ -897,10 +1284,43 @@
      "orgnr": "957008526"
     },
     {
+     "id": "k-937642903",
+     "navn": "Gustav Stokke As",
+     "andel": 0.004804,
+     "orgnr": "937642903",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
      "id": "k-996712702",
      "navn": "Saga Fisk As",
-     "andel": 0.004641,
-     "orgnr": "996712702"
+     "andel": 0.004645,
+     "orgnr": "996712702",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "0,1 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-933344886",
+     "navn": "Sigurd Folland As",
+     "andel": 0.004638,
+     "orgnr": "933344886",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "97,7 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-995671603",
@@ -921,10 +1341,31 @@
      "orgnr": "921107110"
     },
     {
-     "id": "k-957067492",
-     "navn": "Lofoten Viking As",
-     "andel": 0.00379,
-     "orgnr": "957067492"
+     "id": "k-999212743",
+     "navn": "Brødr Aarseth As",
+     "andel": 0.003746,
+     "orgnr": "999212743",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-914499151",
+     "navn": "As Møre Codfish Comp",
+     "andel": 0.003746,
+     "orgnr": "914499151",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "As Møre Codfish Comp"
     },
     {
      "id": "k-967435147",
@@ -942,7 +1383,8 @@
      "id": "k-912191346",
      "navn": "Gadus Norway As",
      "andel": 0.00353,
-     "orgnr": "912191346"
+     "orgnr": "912191346",
+     "konsern": "Gadus Norway As"
     },
     {
      "id": "k-920952089",
@@ -954,13 +1396,54 @@
      "id": "k-916081308",
      "navn": "Coast Kjøllefjord As",
      "andel": 0.003417,
-     "orgnr": "916081308"
+     "orgnr": "916081308",
+     "konsern": "Coast Kjøllefjord As"
+    },
+    {
+     "id": "k-914360862",
+     "navn": "Rekin Jan Mozolewski I Wspolnicy Spolka Jawna Nuf",
+     "andel": 0.003134,
+     "orgnr": "914360862",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-912009181",
      "navn": "As Glea",
      "andel": 0.003109,
      "orgnr": "912009181"
+    },
+    {
+     "id": "k-950452110",
+     "navn": "Scan Mar As",
+     "andel": 0.003084,
+     "orgnr": "950452110",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "99,7 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Scan Mar As"
+    },
+    {
+     "id": "k-914589967",
+     "navn": "Klo Holding As",
+     "andel": 0.002997,
+     "orgnr": "914589967",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-894702222",
@@ -972,7 +1455,8 @@
      "id": "k-918375139",
      "navn": "Dragøy Grossist As",
      "andel": 0.002838,
-     "orgnr": "918375139"
+     "orgnr": "918375139",
+     "konsern": "Dragøy Grossist As"
     },
     {
      "id": "k-968486667",
@@ -1011,16 +1495,57 @@
      "orgnr": "982856841"
     },
     {
+     "id": "k-997254015",
+     "navn": "Leinebris As",
+     "andel": 0.002362,
+     "orgnr": "997254015",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
      "id": "k-923015159",
      "navn": "Fonn Egersund As",
      "andel": 0.002331,
      "orgnr": "923015159"
     },
     {
+     "id": "k-969073390",
+     "navn": "Nr Seafood As",
+     "andel": 0.002313,
+     "orgnr": "969073390",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Nr Seafood As"
+    },
+    {
      "id": "k-990808023",
      "navn": "Jentoft As",
      "andel": 0.00227,
      "orgnr": "990808023"
+    },
+    {
+     "id": "k-912490025",
+     "navn": "Icenor As",
+     "andel": 0.002103,
+     "orgnr": "912490025",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Icenor As"
     },
     {
      "id": "k-924283114",
@@ -1037,8 +1562,29 @@
     {
      "id": "k-913243536",
      "navn": "Skjervøy Fisk Og Skalldyr As",
-     "andel": 0.001907,
-     "orgnr": "913243536"
+     "andel": 0.001908,
+     "orgnr": "913243536",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "0,1 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-913054733",
+     "navn": "Svolvær Seafood As",
+     "andel": 0.001902,
+     "orgnr": "913054733",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Svolvær Seafood As"
     },
     {
      "id": "k-980557855",
@@ -1047,10 +1593,51 @@
      "orgnr": "980557855"
     },
     {
+     "id": "k-980954846",
+     "navn": "Ice Fish As",
+     "andel": 0.001817,
+     "orgnr": "980954846",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Ice Fish As"
+    },
+    {
+     "id": "k-889695722",
+     "navn": "Feldt'S Fisk & Skalldyr As",
+     "andel": 0.001729,
+     "orgnr": "889695722",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Feldt'S Fisk & Skalldyr As"
+    },
+    {
      "id": "k-979610599",
      "navn": "Myremar As",
      "andel": 0.00162,
      "orgnr": "979610599"
+    },
+    {
+     "id": "k-917786828",
+     "navn": "Aalesundfisk Skarsvåg As",
+     "andel": 0.001573,
+     "orgnr": "917786828",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-913214439",
@@ -1071,10 +1658,51 @@
      "orgnr": "989307711"
     },
     {
+     "id": "k-919871814",
+     "navn": "Aalesundfisk Vardø As",
+     "andel": 0.001443,
+     "orgnr": "919871814",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Aalesundfisk Vardø As"
+    },
+    {
      "id": "k-929336828",
      "navn": "Bø Fiskemottak As",
      "andel": 0.001392,
      "orgnr": "929336828"
+    },
+    {
+     "id": "k-968789139",
+     "navn": "Aalesund Seafood As",
+     "andel": 0.00138,
+     "orgnr": "968789139",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Aalesund Seafood As"
+    },
+    {
+     "id": "k-910035673",
+     "navn": "Brødr Aarseth As",
+     "andel": 0.001283,
+     "orgnr": "910035673",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-925617385",
@@ -1086,7 +1714,8 @@
      "id": "k-943704430",
      "navn": "Marine Sales As",
      "andel": 0.001065,
-     "orgnr": "943704430"
+     "orgnr": "943704430",
+     "konsern": "Marine Sales As"
     },
     {
      "id": "k-994423800",
@@ -1101,10 +1730,64 @@
      "orgnr": "979916868"
     },
     {
+     "id": "k-999276032",
+     "navn": "Domstein Fish As",
+     "andel": 0.000939,
+     "orgnr": "999276032",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Domstein Fish As"
+    },
+    {
+     "id": "k-833676342",
+     "navn": "Karsten Flem As",
+     "andel": 0.000896,
+     "orgnr": "833676342",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
      "id": "k-891310692",
      "navn": "Henry Johansen Drift As",
      "andel": 0.000886,
      "orgnr": "891310692"
+    },
+    {
+     "id": "k-917686440",
+     "navn": "Karls Fisk & Skalldyr As",
+     "andel": 0.000879,
+     "orgnr": "917686440",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "2,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-994292587",
+     "navn": "Andreas Bjørge Seafood As",
+     "andel": 0.000874,
+     "orgnr": "994292587",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Andreas Bjørge Seafood As"
     },
     {
      "id": "k-979436661",
@@ -1113,16 +1796,37 @@
      "orgnr": "979436661"
     },
     {
-     "id": "k-917686440",
-     "navn": "Karls Fisk & Skalldyr As",
-     "andel": 0.000862,
-     "orgnr": "917686440"
+     "id": "k-929445260",
+     "navn": "Ole Løvold As",
+     "andel": 0.000864,
+     "orgnr": "929445260",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "93,2 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-990583943",
      "navn": "Båly Fisk As",
      "andel": 0.000808,
-     "orgnr": "990583943"
+     "orgnr": "990583943",
+     "konsern": "Båly Fisk As"
+    },
+    {
+     "id": "k-930186635",
+     "navn": "Strømsholm Fiskeindustri As",
+     "andel": 0.000794,
+     "orgnr": "930186635",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "73,7 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-984029586",
@@ -1131,10 +1835,31 @@
      "orgnr": "984029586"
     },
     {
-     "id": "k-919356626",
-     "navn": "As Aalesundfisk",
-     "andel": 0.000725,
-     "orgnr": "919356626"
+     "id": "k-995471175",
+     "navn": "Mathias Bjørge As",
+     "andel": 0.000773,
+     "orgnr": "995471175",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-976719492",
+     "navn": "Nordic Seaco As",
+     "andel": 0.000672,
+     "orgnr": "976719492",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Nordic Seaco As"
     },
     {
      "id": "k-946366056",
@@ -1149,16 +1874,51 @@
      "orgnr": "919212942"
     },
     {
+     "id": "k-988407992",
+     "navn": "Villa Seafood As",
+     "andel": 0.000605,
+     "orgnr": "988407992",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Villa Seafood As"
+    },
+    {
      "id": "k-989557548",
      "navn": "Dønna Fiskemottak As",
      "andel": 0.000527,
-     "orgnr": "989557548"
+     "orgnr": "989557548",
+     "konsern": "Dønna Fiskemottak As"
     },
     {
-     "id": "k-923957413",
-     "navn": "Fjordlaks As",
-     "andel": 0.000524,
-     "orgnr": "923957413"
+     "id": "k-930083593",
+     "navn": "Johan Giskeødegård As",
+     "andel": 0.000523,
+     "orgnr": "930083593",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-958514956",
+     "navn": "Træna Seafood As",
+     "andel": 0.000515,
+     "orgnr": "958514956",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "14,9 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-966227419",
@@ -1169,8 +1929,16 @@
     {
      "id": "k-876982382",
      "navn": "Finefish As",
-     "andel": 0.000474,
-     "orgnr": "876982382"
+     "andel": 0.000488,
+     "orgnr": "876982382",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "2,9 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Finefish As"
     },
     {
      "id": "k-930344370",
@@ -1179,16 +1947,49 @@
      "orgnr": "930344370"
     },
     {
+     "id": "k-986630376",
+     "navn": "Primex Norway As",
+     "andel": 0.000466,
+     "orgnr": "986630376",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
      "id": "k-982097207",
      "navn": "Isanlegget As",
      "andel": 0.000466,
      "orgnr": "982097207"
     },
     {
-     "id": "k-958514956",
-     "navn": "Træna Seafood As",
-     "andel": 0.000438,
-     "orgnr": "958514956"
+     "id": "k-975792811",
+     "navn": "Nordkyn Seafood As",
+     "andel": 0.000453,
+     "orgnr": "975792811",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-978614817",
+     "navn": "Babord Seafood As",
+     "andel": 0.000443,
+     "orgnr": "978614817",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-816128692",
@@ -1197,10 +1998,42 @@
      "orgnr": "816128692"
     },
     {
-     "id": "k-966240326",
-     "navn": "Nils Sperre As",
-     "andel": 0.000376,
-     "orgnr": "966240326"
+     "id": "ovrige-troms-og-finnmark",
+     "navn": "Øvrige kjøpere, Troms og Finnmark",
+     "andel": 0.000408,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "49,2 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-921000839",
+     "navn": "Norcoast As",
+     "andel": 0.000401,
+     "orgnr": "921000839",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "21,8 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-985349428",
+     "navn": "Waterline As",
+     "andel": 0.000382,
+     "orgnr": "985349428",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-976270746",
@@ -1215,16 +2048,91 @@
      "orgnr": "974404648"
     },
     {
-     "id": "k-921000839",
-     "navn": "Norcoast As",
-     "andel": 0.000313,
-     "orgnr": "921000839"
+     "id": "k-915515614",
+     "navn": "Norvaco As",
+     "andel": 0.000337,
+     "orgnr": "915515614",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Norvaco As"
+    },
+    {
+     "id": "k-918600957",
+     "navn": "Nordic Fish As",
+     "andel": 0.000305,
+     "orgnr": "918600957",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Nordic Fish As"
+    },
+    {
+     "id": "k-879497752",
+     "navn": "Snorre Seafood As",
+     "andel": 0.000305,
+     "orgnr": "879497752",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "23,7 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-935989183",
+     "navn": "Ingolf Engeset As",
+     "andel": 0.000301,
+     "orgnr": "935989183",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-926534041",
+     "navn": "Karl Viktor Fisk As",
+     "andel": 0.000291,
+     "orgnr": "926534041",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-911678047",
+     "navn": "Nordkyn Eiendom As",
+     "andel": 0.000284,
+     "orgnr": "911678047",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-959010536",
      "navn": "Benjamin Jensen As",
      "andel": 0.000273,
-     "orgnr": "959010536"
+     "orgnr": "959010536",
+     "konsern": "Benjamin Jensen As"
     },
     {
      "id": "k-932397528",
@@ -1233,52 +2141,130 @@
      "orgnr": "932397528"
     },
     {
+     "id": "ovrige-nordland",
+     "navn": "Øvrige kjøpere, Nordland",
+     "andel": 0.000245,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "54,2 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-944593950",
+     "navn": "Smefa As",
+     "andel": 0.000238,
+     "orgnr": "944593950",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Smefa As"
+    },
+    {
      "id": "k-965896511",
      "navn": "Yngve Olsen As",
      "andel": 0.000237,
      "orgnr": "965896511"
     },
     {
-     "id": "k-879497752",
-     "navn": "Snorre Seafood As",
-     "andel": 0.000233,
-     "orgnr": "879497752"
-    },
-    {
-     "id": "k-930186635",
-     "navn": "Strømsholm Fiskeindustri As",
+     "id": "k-987364637",
+     "navn": "Atlantic Longline As",
      "andel": 0.000209,
-     "orgnr": "930186635"
+     "orgnr": "987364637",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-997420470",
      "navn": "Domstein Sjømat As",
      "andel": 0.000198,
-     "orgnr": "997420470"
+     "orgnr": "997420470",
+     "konsern": "Domstein Sjømat As"
     },
     {
      "id": "k-979615310",
      "navn": "Seashell As",
      "andel": 0.000187,
-     "orgnr": "979615310"
+     "orgnr": "979615310",
+     "konsern": "Seashell As"
+    },
+    {
+     "id": "k-991409246",
+     "navn": "Mikkelsen Eksport As",
+     "andel": 0.000179,
+     "orgnr": "991409246",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Mikkelsen Eksport As"
     },
     {
      "id": "k-989094823",
      "navn": "Pelagia As",
-     "andel": 0.000172,
-     "orgnr": "989094823"
+     "andel": 0.000173,
+     "orgnr": "989094823",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "0,2 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-951787264",
      "navn": "Veidholmen Fisk As",
      "andel": 0.000171,
-     "orgnr": "951787264"
+     "orgnr": "951787264",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "0,4 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-984134886",
      "navn": "Bofisk As",
-     "andel": 0.000156,
-     "orgnr": "984134886"
+     "andel": 0.000161,
+     "orgnr": "984134886",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "3,5 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Bofisk As"
+    },
+    {
+     "id": "k-980728110",
+     "navn": "Peder B Sørvik As",
+     "andel": 0.000157,
+     "orgnr": "980728110",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-987260874",
@@ -1287,34 +2273,103 @@
      "orgnr": "987260874"
     },
     {
+     "id": "ovrige-more-og-romsdal",
+     "navn": "Øvrige kjøpere, Møre og Romsdal",
+     "andel": 0.000155,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "45,8 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-914693349",
+     "navn": "Nowaco Norway Nuf",
+     "andel": 0.000152,
+     "orgnr": "914693349",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Nowaco Norway Nuf"
+    },
+    {
+     "id": "k-994985108",
+     "navn": "Abs As",
+     "andel": 0.000132,
+     "orgnr": "994985108",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "89,7 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
      "id": "k-988409065",
      "navn": "Nordhordland Fisk As",
+     "andel": 0.000129,
+     "orgnr": "988409065",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "0,8 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Nordhordland Fisk As"
+    },
+    {
+     "id": "ovrige-vestland",
+     "navn": "Øvrige kjøpere, Vestland",
      "andel": 0.000128,
-     "orgnr": "988409065"
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "50,6 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-990406987",
      "navn": "Seløy Fisk As",
      "andel": 0.000116,
-     "orgnr": "990406987"
+     "orgnr": "990406987",
+     "konsern": "Seløy Fisk As"
+    },
+    {
+     "id": "k-987364718",
+     "navn": "Polarbris As",
+     "andel": 0.000115,
+     "orgnr": "987364718",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-990049513",
      "navn": "Steigen Sjømat As",
      "andel": 0.000114,
-     "orgnr": "990049513"
-    },
-    {
-     "id": "k-933344886",
-     "navn": "Sigurd Folland As",
-     "andel": 0.000109,
-     "orgnr": "933344886"
+     "orgnr": "990049513",
+     "konsern": "Steigen Sjømat As"
     },
     {
      "id": "k-934696379",
      "navn": "Brødrene J T B Olsen As",
      "andel": 0.000106,
-     "orgnr": "934696379"
+     "orgnr": "934696379",
+     "konsern": "Brødrene J T B Olsen As"
     },
     {
      "id": "k-989531360",
@@ -1326,7 +2381,8 @@
      "id": "k-984657501",
      "navn": "K-Fisk As",
      "andel": 0.000102,
-     "orgnr": "984657501"
+     "orgnr": "984657501",
+     "konsern": "K-Fisk As"
     },
     {
      "id": "k-920397603",
@@ -1341,22 +2397,64 @@
      "orgnr": "969460947"
     },
     {
-     "id": "k-923584145",
-     "navn": "Gunnar Klo As",
-     "andel": 9.6e-05,
-     "orgnr": "923584145"
-    },
-    {
      "id": "k-945271906",
      "navn": "Grande Sjømat As",
-     "andel": 8.7e-05,
-     "orgnr": "945271906"
+     "andel": 9.5e-05,
+     "orgnr": "945271906",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "8,3 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-963632770",
+     "navn": "Roar Dagsvold",
+     "andel": 9.3e-05,
+     "orgnr": "963632770",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-960592611",
+     "navn": "Seafood Partners As",
+     "andel": 9.2e-05,
+     "orgnr": "960592611",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Seafood Partners As"
     },
     {
      "id": "k-920741436",
      "navn": "Frøya Gourmet As",
      "andel": 8.7e-05,
-     "orgnr": "920741436"
+     "orgnr": "920741436",
+     "konsern": "Frøya Gourmet As"
+    },
+    {
+     "id": "k-992783729",
+     "navn": "Prima Torsk As",
+     "andel": 7.9e-05,
+     "orgnr": "992783729",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-981469291",
@@ -1368,7 +2466,47 @@
      "id": "k-956866944",
      "navn": "Fiskesalg As",
      "andel": 7.6e-05,
-     "orgnr": "956866944"
+     "orgnr": "956866944",
+     "konsern": "Fiskesalg As"
+    },
+    {
+     "id": "k-920380697",
+     "navn": "Lyng Seafood As",
+     "andel": 7.2e-05,
+     "orgnr": "920380697",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-913784456",
+     "navn": "Fiskhandler'N Heimdal As",
+     "andel": 7e-05,
+     "orgnr": "913784456",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-977198631",
+     "navn": "Nordfjord Havfiske As",
+     "andel": 6.8e-05,
+     "orgnr": "977198631",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-920882692",
@@ -1383,28 +2521,95 @@
      "orgnr": "958596758"
     },
     {
-     "id": "k-929445260",
-     "navn": "Ole Løvold As",
+     "id": "k-920434207",
+     "navn": "Krasauskas",
+     "andel": 6.1e-05,
+     "orgnr": "920434207",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "ovrige-trondelag",
+     "navn": "Øvrige kjøpere, Trøndelag",
      "andel": 5.9e-05,
-     "orgnr": "929445260"
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "37,6 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-979439776",
+     "navn": "Ocean Products As",
+     "andel": 5.7e-05,
+     "orgnr": "979439776",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     },
+     "konsern": "Ocean Products As"
     },
     {
      "id": "k-953960079",
      "navn": "Fiskernes Salgslag Grimstad Sa",
      "andel": 5.4e-05,
-     "orgnr": "953960079"
+     "orgnr": "953960079",
+     "konsern": "Fiskernes Salgslag Grimstad Sa"
     },
     {
      "id": "k-940315468",
      "navn": "Johs. H. Giæver A/S",
-     "andel": 5e-05,
-     "orgnr": "940315468"
+     "andel": 5.3e-05,
+     "orgnr": "940315468",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "6,3 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "ovrige-vestfold-og-telemark",
+     "navn": "Øvrige kjøpere, Vestfold og Telemark",
+     "andel": 4.9e-05,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "0,1 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-917203563",
+     "navn": "Østerfjord As",
+     "andel": 4.9e-05,
+     "orgnr": "917203563",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-931519778",
      "navn": "North Cape Food As",
      "andel": 4.7e-05,
-     "orgnr": "931519778"
+     "orgnr": "931519778",
+     "konsern": "North Cape Food As"
     },
     {
      "id": "k-914843316",
@@ -1415,14 +2620,53 @@
     {
      "id": "k-920216609",
      "navn": "Bømlo Fersk Fisk As",
+     "andel": 4.5e-05,
+     "orgnr": "920216609",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "0,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "k-948208997",
+     "navn": "Grøntvedt Pelagic As",
      "andel": 4.4e-05,
-     "orgnr": "920216609"
+     "orgnr": "948208997",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "16,7 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
      "id": "k-995721309",
      "navn": "Reinhartsen Engros As",
      "andel": 4.2e-05,
-     "orgnr": "995721309"
+     "orgnr": "995721309",
+     "konsern": "Reinhartsen Engros As"
+    },
+    {
+     "id": "k-922840121",
+     "navn": "Norway Marin Foods As",
+     "andel": 4.1e-05,
+     "orgnr": "922840121",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
+    },
+    {
+     "id": "ovrige-agder",
+     "navn": "Øvrige kjøpere, Agder",
+     "andel": 4.1e-05
     },
     {
      "id": "k-913200586",
@@ -1431,392 +2675,32 @@
      "orgnr": "913200586"
     },
     {
-     "id": "k-965260781",
-     "navn": "Aqua Drift As",
-     "andel": 4e-05,
-     "orgnr": "965260781"
+     "id": "ovrige-rogaland",
+     "navn": "Øvrige kjøpere, Rogaland",
+     "andel": 3.4e-05,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "19,5 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     },
     {
-     "id": "k-969381389",
-     "navn": "Jarle Kiil",
-     "andel": 3.8e-05,
-     "orgnr": "969381389"
-    },
-    {
-     "id": "k-948208997",
-     "navn": "Grøntvedt Pelagic As",
-     "andel": 3.7e-05,
-     "orgnr": "948208997"
-    },
-    {
-     "id": "k-925211745",
-     "navn": "Brimo Fiskeforedling As",
-     "andel": 3.5e-05,
-     "orgnr": "925211745"
-    },
-    {
-     "id": "k-984366779",
-     "navn": "Brandasund Fiskemottak As",
-     "andel": 3.3e-05,
-     "orgnr": "984366779"
-    },
-    {
-     "id": "k-983581528",
-     "navn": "Arendal Fiskemottak As",
-     "andel": 3.1e-05,
-     "orgnr": "983581528"
-    },
-    {
-     "id": "k-953532476",
-     "navn": "Vågen Aqua As",
-     "andel": 3e-05,
-     "orgnr": "953532476"
-    },
-    {
-     "id": "k-818709412",
-     "navn": "Frovågbrygga As",
-     "andel": 3e-05,
-     "orgnr": "818709412"
-    },
-    {
-     "id": "k-925795089",
-     "navn": "Gamst Shilova As",
-     "andel": 2.9e-05,
-     "orgnr": "925795089"
-    },
-    {
-     "id": "k-998989248",
-     "navn": "Silver Seafood As",
-     "andel": 2.8e-05,
-     "orgnr": "998989248"
-    },
-    {
-     "id": "k-999652921",
-     "navn": "Fosnavaag Pelagic As",
-     "andel": 2.6e-05,
-     "orgnr": "999652921"
-    },
-    {
-     "id": "k-967323489",
-     "navn": "Eide Handel As",
-     "andel": 2.4e-05,
-     "orgnr": "967323489"
-    },
-    {
-     "id": "k-914743540",
-     "navn": "Langesundfisk As",
-     "andel": 2.3e-05,
-     "orgnr": "914743540"
-    },
-    {
-     "id": "k-985699267",
-     "navn": "Reinøy Sjømat As",
-     "andel": 2.1e-05,
-     "orgnr": "985699267"
-    },
-    {
-     "id": "k-934090918",
-     "navn": "Kongshaug Krabbe As",
-     "andel": 2e-05,
-     "orgnr": "934090918"
-    },
-    {
-     "id": "k-991949283",
-     "navn": "Utsikten Restaurantdrift As",
-     "andel": 1.8e-05,
-     "orgnr": "991949283"
-    },
-    {
-     "id": "k-974793725",
-     "navn": "Nordland Fylkeskommune Utdanning Og Kompetanse",
-     "andel": 1.8e-05,
-     "orgnr": "974793725"
-    },
-    {
-     "id": "k-915523919",
-     "navn": "Norway King Crab Trollbukt As",
-     "andel": 1.7e-05,
-     "orgnr": "915523919"
-    },
-    {
-     "id": "k-929889371",
-     "navn": "Hovden Fiskeindustri As",
-     "andel": 1.5e-05,
-     "orgnr": "929889371"
-    },
-    {
-     "id": "k-994985108",
-     "navn": "Abs As",
-     "andel": 1.4e-05,
-     "orgnr": "994985108"
-    },
-    {
-     "id": "k-851276432",
-     "navn": "Kragerø Sjømat As",
-     "andel": 1.4e-05,
-     "orgnr": "851276432"
-    },
-    {
-     "id": "k-981679032",
-     "navn": "Jim Lorentzen",
-     "andel": 1.1e-05,
-     "orgnr": "981679032"
-    },
-    {
-     "id": "k-915102956",
-     "navn": "Brødr Berggren As",
+     "id": "ovrige-viken",
+     "navn": "Øvrige kjøpere, Viken",
      "andel": 1e-05,
-     "orgnr": "915102956"
-    },
-    {
-     "id": "k-911724197",
-     "navn": "Global Florø As",
-     "andel": 1e-05,
-     "orgnr": "911724197"
-    },
-    {
-     "id": "k-995773007",
-     "navn": "A.L Graveteknikk As",
-     "andel": 1e-05,
-     "orgnr": "995773007"
-    },
-    {
-     "id": "k-950452110",
-     "navn": "Scan Mar As",
-     "andel": 1e-05,
-     "orgnr": "950452110"
-    },
-    {
-     "id": "k-930325880",
-     "navn": "Ombo Fisk As",
-     "andel": 9e-06,
-     "orgnr": "930325880"
-    },
-    {
-     "id": "k-929418689",
-     "navn": "Storvik Gård As",
-     "andel": 8e-06,
-     "orgnr": "929418689"
-    },
-    {
-     "id": "k-911657937",
-     "navn": "Olav E Fiskerstrand As",
-     "andel": 8e-06,
-     "orgnr": "911657937"
-    },
-    {
-     "id": "k-931124455",
-     "navn": "Vikingkrabben As",
-     "andel": 8e-06,
-     "orgnr": "931124455"
-    },
-    {
-     "id": "k-889159642",
-     "navn": "Nargtind As",
-     "andel": 7e-06,
-     "orgnr": "889159642"
-    },
-    {
-     "id": "k-925820997",
-     "navn": "Sjø Fisk Og Skalldyr As",
-     "andel": 7e-06,
-     "orgnr": "925820997"
-    },
-    {
-     "id": "k-953264560",
-     "navn": "Fjordfisk As",
-     "andel": 7e-06,
-     "orgnr": "953264560"
-    },
-    {
-     "id": "k-950650141",
-     "navn": "Froan Forretningsdrift As",
-     "andel": 5e-06,
-     "orgnr": "950650141"
-    },
-    {
-     "id": "k-969460815",
-     "navn": "Leif Snorre Sarassen P/R Ans",
-     "andel": 5e-06,
-     "orgnr": "969460815"
-    },
-    {
-     "id": "k-924359838",
-     "navn": "Bokn Sjømat As",
-     "andel": 5e-06,
-     "orgnr": "924359838"
-    },
-    {
-     "id": "k-969373114",
-     "navn": "Olsen Kjell Halvdan",
-     "andel": 4e-06,
-     "orgnr": "969373114"
-    },
-    {
-     "id": "k-915331599",
-     "navn": "Spindaj As",
-     "andel": 3e-06,
-     "orgnr": "915331599"
-    },
-    {
-     "id": "k-919219645",
-     "navn": "Fiskebrygga Lillesand As",
-     "andel": 3e-06,
-     "orgnr": "919219645"
-    },
-    {
-     "id": "k-998276381",
-     "navn": "Kiberg Fiskekjøkken As",
-     "andel": 3e-06,
-     "orgnr": "998276381"
-    },
-    {
-     "id": "k-992854456",
-     "navn": "Hopen Fisk As",
-     "andel": 2e-06,
-     "orgnr": "992854456"
-    },
-    {
-     "id": "k-982521505",
-     "navn": "Stappan Sjøprodukter As",
-     "andel": 2e-06,
-     "orgnr": "982521505"
-    },
-    {
-     "id": "k-933118819",
-     "navn": "Færder Fiskemottak As",
-     "andel": 1e-06,
-     "orgnr": "933118819"
-    },
-    {
-     "id": "k-989278835",
-     "navn": "Nofima As",
-     "andel": 1e-06,
-     "orgnr": "989278835"
-    },
-    {
-     "id": "k-916768257",
-     "navn": "Karmsund Protein As",
-     "andel": 1e-06,
-     "orgnr": "916768257"
-    },
-    {
-     "id": "k-983389872",
-     "navn": "Fjordfisk Skånevik Lars Moe",
-     "andel": 1e-06,
-     "orgnr": "983389872"
-    },
-    {
-     "id": "k-979190875",
-     "navn": "Rennesøy Reker As",
-     "andel": 1e-06,
-     "orgnr": "979190875"
-    },
-    {
-     "id": "k-998066328",
-     "navn": "Uthaug Fisk As",
-     "andel": 1e-06,
-     "orgnr": "998066328"
-    },
-    {
-     "id": "k-912810623",
-     "navn": "Horsgaard & Co As",
-     "andel": 1e-06,
-     "orgnr": "912810623"
-    },
-    {
-     "id": "k-971349077",
-     "navn": "Havforskningsinstituttet",
-     "andel": 0.0,
-     "orgnr": "971349077"
-    },
-    {
-     "id": "k-990695660",
-     "navn": "Brødrene Skogen Fiskehandel As",
-     "andel": 0.0,
-     "orgnr": "990695660"
-    },
-    {
-     "id": "k-833676342",
-     "navn": "Karsten Flem As",
-     "andel": 0.0,
-     "orgnr": "833676342"
-    },
-    {
-     "id": "k-918579362",
-     "navn": "Nevlunghavn Brygge As",
-     "andel": 0.0,
-     "orgnr": "918579362"
-    },
-    {
-     "id": "k-998309174",
-     "navn": "Kjerringøy Havfiske As",
-     "andel": 0.0,
-     "orgnr": "998309174"
-    },
-    {
-     "id": "k-984384564",
-     "navn": "Bluebird Henning Tønnesen",
-     "andel": 0.0,
-     "orgnr": "984384564"
-    },
-    {
-     "id": "k-996435695",
-     "navn": "Amarin As",
-     "andel": 0.0,
-     "orgnr": "996435695"
-    },
-    {
-     "id": "k-918765476",
-     "navn": "Prima Protein As",
-     "andel": 0.0,
-     "orgnr": "918765476"
-    },
-    {
-     "id": "k-985200874",
-     "navn": "Karmaceli As",
-     "andel": 0.0,
-     "orgnr": "985200874"
-    },
-    {
-     "id": "k-997980301",
-     "navn": "Anne Marie As",
-     "andel": 0.0,
-     "orgnr": "997980301"
-    },
-    {
-     "id": "k-921986319",
-     "navn": "Prima Seafood As",
-     "andel": 0.0,
-     "orgnr": "921986319"
-    },
-    {
-     "id": "k-990770700",
-     "navn": "Kjetil Andersen",
-     "andel": 0.0,
-     "orgnr": "990770700"
-    },
-    {
-     "id": "k-920958834",
-     "navn": "Dag Ivar Knutsen As",
-     "andel": 0.0,
-     "orgnr": "920958834"
-    },
-    {
-     "id": "k-987042664",
-     "navn": "Karmsund Næringsmiddelbygg As",
-     "andel": 0.0,
-     "orgnr": "987042664"
-    },
-    {
-     "id": "k-999282237",
-     "navn": "Karmsund Maritime Kvitsøy As",
-     "andel": 0.0,
-     "orgnr": "999282237"
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "26,5 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert."
+     }
     }
    ],
    "malegrunnlag": "volum",
-   "dekningsgrad": 0.450617,
+   "dekningsgrad": 0.999998,
    "restantakelse": "som_observert",
    "konkurranseform": "logit",
    "parameter": {
@@ -1830,7 +2714,890 @@
     "tekst": "Fiskeridirektoratet, fangstdata (seddel), mottaksstasjon; Fiskeridirektoratets kjøperregister (åpent API, NLOD); kjøpernavn fra Enhetsregisteret",
     "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
     "dato": "2024",
-    "merknad": "Mottaker ID er tom i det åpne uttrekket fra 2022. Kjøperen er avledet fra mottaksstasjonen (Mattilsynets godkjenningsnummer) via hovedenheten som står som eier av kjøpsstedet i kjøperregisteret (uttrekk desember 2026), ellers via kjøperen stasjonen hadde i 2019–2021. Fryselagre og terminaler har mange kjøpere og er uobservert rest. Avledet andel av volumet: 45.1%. Markedsstørrelse = sum «Beløp for fisker» for alle torskesedler i året."
+    "merknad": "Mottaker ID er tom i det åpne uttrekket fra 2022. Kjøperen er avledet fra mottaksstasjonen (Mattilsynets godkjenningsnummer) via hovedenheten som står som eier av kjøpsstedet i kjøperregisteret (uttrekk desember 2026), ellers via kjøperen stasjonen hadde i 2019–2021. Fryselagre og terminaler har mange kjøpere; volumet der (54,9 %) er fordelt på kjøpere etter kjøperfordelingen 2019–2021 (anslag, aktørene er merket anslått). Avledet andel av volumet: 45,1 %. Markedsstørrelse = sum «Beløp for fisker» for alle torskesedler i året."
+   }
+  },
+  {
+   "id": "eksportor",
+   "navn": "Eksportør",
+   "marked": "Eksport av torsk fra Norge, alle produktformer. Andelene er anslått: andel av landet volum (rundvekt) som antas eksportert av samme foretak, og for rene eksportører andel av eksportverdien (SSB)",
+   "aktorer": [
+    {
+     "id": "k-979557272",
+     "navn": "Nor Seafoods As",
+     "andel": 0.092698,
+     "konsern": "Nor Seafoods As",
+     "anslatt": true,
+     "orgnr": "979557272",
+     "kilde": {
+      "tekst": "Regnskapsregisteret, driftsinntekter 2024: 2629,6 mill. kr; SSB 08801 eksport av torsk 2024: 11347 mill. kr",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/979557272",
+      "dato": "2024",
+      "merknad": "Anslag: andel = driftsinntekter × torskeandel / SSBs torskeeksport, med torskeandel 0,4 (spenn 0,2–0,6 gir 4,6 %–13,9 %). Torskeandelen er ikke oppgitt i regnskapet (laks og hvitfisk). Verdiandel, ikke volumandel."
+     }
+    },
+    {
+     "id": "leroy",
+     "navn": "Lerøy Seafood Group",
+     "andel": 0.09204,
+     "konsern": "Lerøy Seafood Group",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Lerøy Seafood Group, årsrapport 2024, note G2.1 (hvitfisk 4 537 mill. kr i 2024) og eierskap 100 % i Lerøy Norway Seafoods og salgsselskapet Lerøy Seafood AS",
+      "url": "https://www.leroyseafood.com/globalassets/02--documents/english/annual-reports/lsg-annual-report-2024.pdf",
+      "dato": "2024",
+      "merknad": "Anslag: andelen er konsernets andel av førstehåndskjøpet (rundvekt), antatt eksportert selv."
+     }
+    },
+    {
+     "id": "nergard",
+     "navn": "Nergård",
+     "andel": 0.058826,
+     "konsern": "Nergård",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Nergård AS, årsregnskap 2025, note 2: segmentene Hvitfisk og Salg (salgsselskapet Nergård Seafood AS, 100 % eid)",
+      "url": "https://nergard.no/wp-content/uploads/2026/04/Nergard_2025_Arsregnskap.pdf",
+      "dato": "2024",
+      "merknad": "Anslag: andelen er konsernets andel av førstehåndskjøpet (rundvekt), antatt eksportert selv."
+     }
+    },
+    {
+     "id": "k-989118927",
+     "navn": "Myre Fiskemottak As",
+     "andel": 0.045188,
+     "konsern": "Myre Fiskemottak As",
+     "anslatt": true,
+     "orgnr": "989118927",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/989118927",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "e-976578988",
+     "navn": "Nordic Group AS",
+     "andel": 0.042707,
+     "orgnr": "976578988",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Regnskapsregisteret, driftsinntekter 2024: 1211,5 mill. kr; SSB 08801 eksport av torsk 2024: 11347 mill. kr",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/976578988",
+      "dato": "2024",
+      "merknad": "Anslag: andel = driftsinntekter × torskeandel / SSBs torskeeksport, med torskeandel 0,4 (spenn 0,2–0,6 gir 2,1 %–6,4 %). Torskeandelen er ikke oppgitt i regnskapet (villfanget hvitfisk; eid av Insula (som eier AS Båtsfjordbruket) siden 2017). Verdiandel, ikke volumandel."
+     }
+    },
+    {
+     "id": "k-967791377",
+     "navn": "Norwegian Seafood Company As",
+     "andel": 0.041911,
+     "konsern": "Norwegian Seafood Company As",
+     "anslatt": true,
+     "orgnr": "967791377",
+     "kilde": {
+      "tekst": "Regnskapsregisteret, driftsinntekter 2024: 1188,9 mill. kr; SSB 08801 eksport av torsk 2024: 11347 mill. kr",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/967791377",
+      "dato": "2024",
+      "merknad": "Anslag: andel = driftsinntekter × torskeandel / SSBs torskeeksport, med torskeandel 0,4 (spenn 0,2–0,6 gir 2,1 %–6,3 %). Torskeandelen er ikke oppgitt i regnskapet (hvitfisk). Verdiandel, ikke volumandel."
+     }
+    },
+    {
+     "id": "k-882856712",
+     "navn": "Scanfish Norway As",
+     "andel": 0.028327,
+     "konsern": "Scanfish Norway As",
+     "anslatt": true,
+     "orgnr": "882856712",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/882856712",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-990831386",
+     "navn": "Ståle Nilsen Seafood As",
+     "andel": 0.026453,
+     "konsern": "Ståle Nilsen Seafood As",
+     "anslatt": true,
+     "orgnr": "990831386",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990831386",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-914549434",
+     "navn": "Nordic Wildfish Sales As",
+     "andel": 0.018924,
+     "konsern": "Nordic Wildfish Sales As",
+     "anslatt": true,
+     "orgnr": "914549434",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/914549434",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-924010762",
+     "navn": "Øksfjord Fiskeindustri As",
+     "andel": 0.017762,
+     "konsern": "Øksfjord Fiskeindustri As",
+     "anslatt": true,
+     "orgnr": "924010762",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/924010762",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-985774854",
+     "navn": "Phl Seagold As",
+     "andel": 0.017586,
+     "konsern": "Phl Seagold As",
+     "anslatt": true,
+     "orgnr": "985774854",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/985774854",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-852342072",
+     "navn": "Normarine As",
+     "andel": 0.017384,
+     "konsern": "Normarine As",
+     "anslatt": true,
+     "orgnr": "852342072",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/852342072",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "e-920040446",
+     "navn": "Coast Tromsø AS",
+     "andel": 0.016258,
+     "orgnr": "920040446",
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Regnskapsregisteret, driftsinntekter 2024: 461,2 mill. kr; SSB 08801 eksport av torsk 2024: 11347 mill. kr",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/920040446",
+      "dato": "2024",
+      "merknad": "Anslag: andel = driftsinntekter × torskeandel / SSBs torskeeksport, med torskeandel 0,4 (spenn 0,2–0,6 gir 0,8 %–2,4 %). Torskeandelen er ikke oppgitt i regnskapet (hvitfisk). Verdiandel, ikke volumandel."
+     }
+    },
+    {
+     "id": "k-998229391",
+     "navn": "Polar Seafrozen As",
+     "andel": 0.015681,
+     "konsern": "Polar Seafrozen As",
+     "anslatt": true,
+     "orgnr": "998229391",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/998229391",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-980953319",
+     "navn": "Troms Seafood As",
+     "andel": 0.01477,
+     "konsern": "Troms Seafood As",
+     "anslatt": true,
+     "orgnr": "980953319",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/980953319",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-974534630",
+     "navn": "Drevik International As",
+     "andel": 0.008473,
+     "konsern": "Drevik International As",
+     "anslatt": true,
+     "orgnr": "974534630",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/974534630",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-913110277",
+     "navn": "Sjømatkompaniet As",
+     "andel": 0.007057,
+     "konsern": "Sjømatkompaniet As",
+     "anslatt": true,
+     "orgnr": "913110277",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/913110277",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-982266149",
+     "navn": "Ervik Seafood As",
+     "andel": 0.006471,
+     "konsern": "Ervik Seafood As",
+     "anslatt": true,
+     "orgnr": "982266149",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/982266149",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-998044383",
+     "navn": "Maredeus Norway As",
+     "andel": 0.006227,
+     "konsern": "Maredeus Norway As",
+     "anslatt": true,
+     "orgnr": "998044383",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/998044383",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-919356626",
+     "navn": "As Aalesundfisk",
+     "andel": 0.005776,
+     "konsern": "As Aalesundfisk",
+     "anslatt": true,
+     "orgnr": "919356626",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/919356626",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-995498278",
+     "navn": "Andenes Fiskemottak As",
+     "andel": 0.005349,
+     "konsern": "Andenes Fiskemottak As",
+     "anslatt": true,
+     "orgnr": "995498278",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/995498278",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-914499151",
+     "navn": "As Møre Codfish Comp",
+     "andel": 0.003746,
+     "konsern": "As Møre Codfish Comp",
+     "anslatt": true,
+     "orgnr": "914499151",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/914499151",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-912191346",
+     "navn": "Gadus Norway As",
+     "andel": 0.00353,
+     "konsern": "Gadus Norway As",
+     "anslatt": true,
+     "orgnr": "912191346",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/912191346",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-916081308",
+     "navn": "Coast Kjøllefjord As",
+     "andel": 0.003417,
+     "konsern": "Coast Kjøllefjord As",
+     "anslatt": true,
+     "orgnr": "916081308",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/916081308",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-950452110",
+     "navn": "Scan Mar As",
+     "andel": 0.003084,
+     "konsern": "Scan Mar As",
+     "anslatt": true,
+     "orgnr": "950452110",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/950452110",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-918375139",
+     "navn": "Dragøy Grossist As",
+     "andel": 0.002838,
+     "konsern": "Dragøy Grossist As",
+     "anslatt": true,
+     "orgnr": "918375139",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/918375139",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-969073390",
+     "navn": "Nr Seafood As",
+     "andel": 0.002313,
+     "konsern": "Nr Seafood As",
+     "anslatt": true,
+     "orgnr": "969073390",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/969073390",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-912490025",
+     "navn": "Icenor As",
+     "andel": 0.002103,
+     "konsern": "Icenor As",
+     "anslatt": true,
+     "orgnr": "912490025",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/912490025",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-913054733",
+     "navn": "Svolvær Seafood As",
+     "andel": 0.001902,
+     "konsern": "Svolvær Seafood As",
+     "anslatt": true,
+     "orgnr": "913054733",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/913054733",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-980954846",
+     "navn": "Ice Fish As",
+     "andel": 0.001817,
+     "konsern": "Ice Fish As",
+     "anslatt": true,
+     "orgnr": "980954846",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/980954846",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-889695722",
+     "navn": "Feldt'S Fisk & Skalldyr As",
+     "andel": 0.001729,
+     "konsern": "Feldt'S Fisk & Skalldyr As",
+     "anslatt": true,
+     "orgnr": "889695722",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/889695722",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-919871814",
+     "navn": "Aalesundfisk Vardø As",
+     "andel": 0.001443,
+     "konsern": "Aalesundfisk Vardø As",
+     "anslatt": true,
+     "orgnr": "919871814",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/919871814",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-968789139",
+     "navn": "Aalesund Seafood As",
+     "andel": 0.00138,
+     "konsern": "Aalesund Seafood As",
+     "anslatt": true,
+     "orgnr": "968789139",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/968789139",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-943704430",
+     "navn": "Marine Sales As",
+     "andel": 0.001065,
+     "konsern": "Marine Sales As",
+     "anslatt": true,
+     "orgnr": "943704430",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/943704430",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-999276032",
+     "navn": "Domstein Fish As",
+     "andel": 0.000939,
+     "konsern": "Domstein Fish As",
+     "anslatt": true,
+     "orgnr": "999276032",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/999276032",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-994292587",
+     "navn": "Andreas Bjørge Seafood As",
+     "andel": 0.000874,
+     "konsern": "Andreas Bjørge Seafood As",
+     "anslatt": true,
+     "orgnr": "994292587",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/994292587",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-990583943",
+     "navn": "Båly Fisk As",
+     "andel": 0.000808,
+     "konsern": "Båly Fisk As",
+     "anslatt": true,
+     "orgnr": "990583943",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990583943",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-976719492",
+     "navn": "Nordic Seaco As",
+     "andel": 0.000672,
+     "konsern": "Nordic Seaco As",
+     "anslatt": true,
+     "orgnr": "976719492",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/976719492",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-988407992",
+     "navn": "Villa Seafood As",
+     "andel": 0.000605,
+     "konsern": "Villa Seafood As",
+     "anslatt": true,
+     "orgnr": "988407992",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/988407992",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-989557548",
+     "navn": "Dønna Fiskemottak As",
+     "andel": 0.000527,
+     "konsern": "Dønna Fiskemottak As",
+     "anslatt": true,
+     "orgnr": "989557548",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/989557548",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-876982382",
+     "navn": "Finefish As",
+     "andel": 0.000488,
+     "konsern": "Finefish As",
+     "anslatt": true,
+     "orgnr": "876982382",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/876982382",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-915515614",
+     "navn": "Norvaco As",
+     "andel": 0.000337,
+     "konsern": "Norvaco As",
+     "anslatt": true,
+     "orgnr": "915515614",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/915515614",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-918600957",
+     "navn": "Nordic Fish As",
+     "andel": 0.000305,
+     "konsern": "Nordic Fish As",
+     "anslatt": true,
+     "orgnr": "918600957",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/918600957",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-959010536",
+     "navn": "Benjamin Jensen As",
+     "andel": 0.000273,
+     "konsern": "Benjamin Jensen As",
+     "anslatt": true,
+     "orgnr": "959010536",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/959010536",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-944593950",
+     "navn": "Smefa As",
+     "andel": 0.000238,
+     "konsern": "Smefa As",
+     "anslatt": true,
+     "orgnr": "944593950",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/944593950",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-997420470",
+     "navn": "Domstein Sjømat As",
+     "andel": 0.000198,
+     "konsern": "Domstein Sjømat As",
+     "anslatt": true,
+     "orgnr": "997420470",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/997420470",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-979615310",
+     "navn": "Seashell As",
+     "andel": 0.000187,
+     "konsern": "Seashell As",
+     "anslatt": true,
+     "orgnr": "979615310",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/979615310",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-991409246",
+     "navn": "Mikkelsen Eksport As",
+     "andel": 0.000179,
+     "konsern": "Mikkelsen Eksport As",
+     "anslatt": true,
+     "orgnr": "991409246",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/991409246",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-984134886",
+     "navn": "Bofisk As",
+     "andel": 0.000161,
+     "konsern": "Bofisk As",
+     "anslatt": true,
+     "orgnr": "984134886",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/984134886",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-914693349",
+     "navn": "Nowaco Norway Nuf",
+     "andel": 0.000152,
+     "konsern": "Nowaco Norway Nuf",
+     "anslatt": true,
+     "orgnr": "914693349",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/914693349",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-988409065",
+     "navn": "Nordhordland Fisk As",
+     "andel": 0.000129,
+     "konsern": "Nordhordland Fisk As",
+     "anslatt": true,
+     "orgnr": "988409065",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/988409065",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-990406987",
+     "navn": "Seløy Fisk As",
+     "andel": 0.000116,
+     "konsern": "Seløy Fisk As",
+     "anslatt": true,
+     "orgnr": "990406987",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990406987",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-990049513",
+     "navn": "Steigen Sjømat As",
+     "andel": 0.000114,
+     "konsern": "Steigen Sjømat As",
+     "anslatt": true,
+     "orgnr": "990049513",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/990049513",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-934696379",
+     "navn": "Brødrene J T B Olsen As",
+     "andel": 0.000106,
+     "konsern": "Brødrene J T B Olsen As",
+     "anslatt": true,
+     "orgnr": "934696379",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/934696379",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-984657501",
+     "navn": "K-Fisk As",
+     "andel": 0.000102,
+     "konsern": "K-Fisk As",
+     "anslatt": true,
+     "orgnr": "984657501",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/984657501",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-960592611",
+     "navn": "Seafood Partners As",
+     "andel": 9.2e-05,
+     "konsern": "Seafood Partners As",
+     "anslatt": true,
+     "orgnr": "960592611",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/960592611",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-920741436",
+     "navn": "Frøya Gourmet As",
+     "andel": 8.7e-05,
+     "konsern": "Frøya Gourmet As",
+     "anslatt": true,
+     "orgnr": "920741436",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/920741436",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-956866944",
+     "navn": "Fiskesalg As",
+     "andel": 7.6e-05,
+     "konsern": "Fiskesalg As",
+     "anslatt": true,
+     "orgnr": "956866944",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/956866944",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-979439776",
+     "navn": "Ocean Products As",
+     "andel": 5.7e-05,
+     "konsern": "Ocean Products As",
+     "anslatt": true,
+     "orgnr": "979439776",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/979439776",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-953960079",
+     "navn": "Fiskernes Salgslag Grimstad Sa",
+     "andel": 5.4e-05,
+     "konsern": "Fiskernes Salgslag Grimstad Sa",
+     "anslatt": true,
+     "orgnr": "953960079",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/953960079",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-931519778",
+     "navn": "North Cape Food As",
+     "andel": 4.7e-05,
+     "konsern": "North Cape Food As",
+     "anslatt": true,
+     "orgnr": "931519778",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/931519778",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    },
+    {
+     "id": "k-995721309",
+     "navn": "Reinhartsen Engros As",
+     "andel": 4.2e-05,
+     "konsern": "Reinhartsen Engros As",
+     "anslatt": true,
+     "orgnr": "995721309",
+     "kilde": {
+      "tekst": "Enhetsregisteret: næringskode 46.322 Engroshandel med fisk, skalldyr og bløtdyr",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/995721309",
+      "dato": "2026-12",
+      "merknad": "Anslag: handelshus som kjøper i førstehånd, antatt å eksportere det de kjøper. Andelen er andelen av førstehåndskjøpet (rundvekt). Næringskoden er dagens, ikke årets."
+     }
+    }
+   ],
+   "malegrunnlag": "volum",
+   "dekningsgrad": 0.6242,
+   "restantakelse": "som_observert",
+   "antallTak": 504,
+   "konkurranseform": "ukjent",
+   "markedsstorrelseMnok": 11347,
+   "kilde": {
+    "tekst": "Anslag. Markedsstørrelse: SSB 08801, eksport av torsk 2024. Tak på antall aktører: Norges sjømatråd, årsberetning og regnskap 2023, note 1 (504 godkjente eksportører 31.12.2023, PDF s. 12)",
+    "url": "https://seafood.no/globalassets/om-norges-sjomatrad/arsmeldinger-og-generalforsamlinger/norges-sjomatrad-arsberetning-og-regnskap-2023.pdf",
+    "dato": "2024",
+    "merknad": "Uobservert rest: kjøpere som ikke er identifisert som eksportører (foredlere som eksporterer selv eller selger til eksportører, og mindre handelshus)."
    }
   }
  ],
@@ -2128,13 +3895,13 @@
     },
     {
      "fra": "fartoy-2003019925",
-     "til": "k-999652921",
-     "volum": 0.127
+     "til": "nergard",
+     "volum": 52.553
     },
     {
      "fra": "fartoy-2003019925",
-     "til": "nergard",
-     "volum": 52.553
+     "til": "ovrige-more-og-romsdal",
+     "volum": 0.127
     },
     {
      "fra": "fartoy-2003020925",
@@ -2233,11 +4000,6 @@
     },
     {
      "fra": "fartoy-2006036365",
-     "til": "k-911657937",
-     "volum": 0.058
-    },
-    {
-     "fra": "fartoy-2006036365",
      "til": "k-924283114",
      "volum": 104.927
     },
@@ -2285,6 +4047,11 @@
      "fra": "fartoy-2006036365",
      "til": "nergard",
      "volum": 0.301
+    },
+    {
+     "fra": "fartoy-2006036365",
+     "til": "ovrige-more-og-romsdal",
+     "volum": 0.058
     },
     {
      "fra": "fartoy-2006036986",
@@ -2528,7 +4295,7 @@
     },
     {
      "fra": "fartoy-2013062932",
-     "til": "k-999652921",
+     "til": "ovrige-more-og-romsdal",
      "volum": 0.012
     },
     {
@@ -2703,13 +4470,13 @@
     },
     {
      "fra": "fartoy-2017100713",
-     "til": "k-992854456",
-     "volum": 0.441
+     "til": "k-995671603",
+     "volum": 321.597
     },
     {
      "fra": "fartoy-2017100713",
-     "til": "k-995671603",
-     "volum": 321.597
+     "til": "ovrige-nordland",
+     "volum": 0.441
     },
     {
      "fra": "fartoy-2018101213",
@@ -2778,11 +4545,6 @@
     },
     {
      "fra": "fartoy-2019109955",
-     "til": "k-911657937",
-     "volum": 0.742
-    },
-    {
-     "fra": "fartoy-2019109955",
      "til": "k-995671603",
      "volum": 12.9
     },
@@ -2795,6 +4557,11 @@
      "fra": "fartoy-2019109955",
      "til": "nergard",
      "volum": 401.409
+    },
+    {
+     "fra": "fartoy-2019109955",
+     "til": "ovrige-more-og-romsdal",
+     "volum": 0.742
     },
     {
      "fra": "fartoy-2019110477",
@@ -3248,16 +5015,6 @@
     },
     {
      "fra": "hav-ovrige-not",
-     "til": "k-911657937",
-     "volum": 0.784
-    },
-    {
-     "fra": "hav-ovrige-not",
-     "til": "k-911724197",
-     "volum": 1.697
-    },
-    {
-     "fra": "hav-ovrige-not",
      "til": "k-916153120",
      "volum": 1.438
     },
@@ -3293,13 +5050,18 @@
     },
     {
      "fra": "hav-ovrige-not",
-     "til": "k-999652921",
-     "volum": 6.461
+     "til": "nergard",
+     "volum": 0.094
     },
     {
      "fra": "hav-ovrige-not",
-     "til": "nergard",
-     "volum": 0.094
+     "til": "ovrige-more-og-romsdal",
+     "volum": 7.245
+    },
+    {
+     "fra": "hav-ovrige-not",
+     "til": "ovrige-vestland",
+     "volum": 1.697
     },
     {
      "fra": "hav-ovrige-tral",
@@ -3308,28 +5070,8 @@
     },
     {
      "fra": "hav-ovrige-tral",
-     "til": "k-911724197",
-     "volum": 0.937
-    },
-    {
-     "fra": "hav-ovrige-tral",
-     "til": "k-916768257",
-     "volum": 0.256
-    },
-    {
-     "fra": "hav-ovrige-tral",
-     "til": "k-918765476",
-     "volum": 0.028
-    },
-    {
-     "fra": "hav-ovrige-tral",
      "til": "k-920882692",
      "volum": 0.49
-    },
-    {
-     "fra": "hav-ovrige-tral",
-     "til": "k-921986319",
-     "volum": 0.015
     },
     {
      "fra": "hav-ovrige-tral",
@@ -3358,18 +5100,8 @@
     },
     {
      "fra": "hav-ovrige-tral",
-     "til": "k-979190875",
-     "volum": 0.241
-    },
-    {
-     "fra": "hav-ovrige-tral",
      "til": "k-981469291",
      "volum": 4.772
-    },
-    {
-     "fra": "hav-ovrige-tral",
-     "til": "k-987042664",
-     "volum": 0.002
     },
     {
      "fra": "hav-ovrige-tral",
@@ -3393,8 +5125,18 @@
     },
     {
      "fra": "hav-ovrige-tral",
-     "til": "k-999652921",
+     "til": "ovrige-more-og-romsdal",
      "volum": 0.087
+    },
+    {
+     "fra": "hav-ovrige-tral",
+     "til": "ovrige-rogaland",
+     "volum": 0.543
+    },
+    {
+     "fra": "hav-ovrige-tral",
+     "til": "ovrige-vestland",
+     "volum": 0.937
     },
     {
      "fra": "import",
@@ -3428,18 +5170,13 @@
     },
     {
      "fra": "import",
-     "til": "k-999652921",
+     "til": "ovrige-more-og-romsdal",
      "volum": 0.453
     },
     {
      "fra": "kyst-agder-1",
      "til": "k-919212942",
      "volum": 0.218
-    },
-    {
-     "fra": "kyst-agder-1",
-     "til": "k-919219645",
-     "volum": 0.782
     },
     {
      "fra": "kyst-agder-1",
@@ -3450,11 +5187,6 @@
      "fra": "kyst-agder-1",
      "til": "k-921107110",
      "volum": 3.623
-    },
-    {
-     "fra": "kyst-agder-1",
-     "til": "k-925820997",
-     "volum": 0.44
     },
     {
      "fra": "kyst-agder-1",
@@ -3528,16 +5260,6 @@
     },
     {
      "fra": "kyst-agder-1",
-     "til": "k-983581528",
-     "volum": 0.059
-    },
-    {
-     "fra": "kyst-agder-1",
-     "til": "k-984384564",
-     "volum": 0.045
-    },
-    {
-     "fra": "kyst-agder-1",
      "til": "k-987260874",
      "volum": 10.968
     },
@@ -3577,6 +5299,11 @@
      "volum": 44.437
     },
     {
+     "fra": "kyst-agder-1",
+     "til": "ovrige-agder",
+     "volum": 1.326
+    },
+    {
      "fra": "kyst-agder-2",
      "til": "k-876982382",
      "volum": 0.61
@@ -3598,18 +5325,8 @@
     },
     {
      "fra": "kyst-agder-2",
-     "til": "k-921986319",
-     "volum": 0.001
-    },
-    {
-     "fra": "kyst-agder-2",
      "til": "k-923957413",
      "volum": 6.173
-    },
-    {
-     "fra": "kyst-agder-2",
-     "til": "k-925820997",
-     "volum": 1.398
     },
     {
      "fra": "kyst-agder-2",
@@ -3635,11 +5352,6 @@
      "fra": "kyst-agder-2",
      "til": "k-978688292",
      "volum": 3.05
-    },
-    {
-     "fra": "kyst-agder-2",
-     "til": "k-983581528",
-     "volum": 2.142
     },
     {
      "fra": "kyst-agder-2",
@@ -3677,6 +5389,16 @@
      "volum": 48.799
     },
     {
+     "fra": "kyst-agder-2",
+     "til": "ovrige-agder",
+     "volum": 3.54
+    },
+    {
+     "fra": "kyst-agder-2",
+     "til": "ovrige-rogaland",
+     "volum": 0.001
+    },
+    {
      "fra": "kyst-agder-3",
      "til": "k-920882692",
      "volum": 0.317
@@ -3685,11 +5407,6 @@
      "fra": "kyst-agder-3",
      "til": "k-981469291",
      "volum": 1.202
-    },
-    {
-     "fra": "kyst-agder-3",
-     "til": "k-983581528",
-     "volum": 1.776
     },
     {
      "fra": "kyst-agder-3",
@@ -3702,9 +5419,9 @@
      "volum": 1.634
     },
     {
-     "fra": "kyst-agder-4",
-     "til": "k-851276432",
-     "volum": 1.334
+     "fra": "kyst-agder-3",
+     "til": "ovrige-agder",
+     "volum": 1.776
     },
     {
      "fra": "kyst-agder-4",
@@ -3738,11 +5455,6 @@
     },
     {
      "fra": "kyst-agder-4",
-     "til": "k-983581528",
-     "volum": 2.937
-    },
-    {
-     "fra": "kyst-agder-4",
      "til": "k-987260874",
      "volum": 21.023
     },
@@ -3760,6 +5472,16 @@
      "fra": "kyst-agder-4",
      "til": "leroy",
      "volum": 157.877
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "ovrige-agder",
+     "volum": 2.937
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "ovrige-vestfold-og-telemark",
+     "volum": 1.334
     },
     {
      "fra": "kyst-innlandet-1",
@@ -3800,11 +5522,6 @@
      "fra": "kyst-more-og-romsdal-1",
      "til": "k-912191346",
      "volum": 39.726
-    },
-    {
-     "fra": "kyst-more-og-romsdal-1",
-     "til": "k-912810623",
-     "volum": 0.154
     },
     {
      "fra": "kyst-more-og-romsdal-1",
@@ -3885,11 +5602,6 @@
      "fra": "kyst-more-og-romsdal-1",
      "til": "k-933344886",
      "volum": 13.728
-    },
-    {
-     "fra": "kyst-more-og-romsdal-1",
-     "til": "k-934090918",
-     "volum": 2.265
     },
     {
      "fra": "kyst-more-og-romsdal-1",
@@ -4013,16 +5725,6 @@
     },
     {
      "fra": "kyst-more-og-romsdal-1",
-     "til": "k-998989248",
-     "volum": 3.887
-    },
-    {
-     "fra": "kyst-more-og-romsdal-1",
-     "til": "k-999652921",
-     "volum": 0.075
-    },
-    {
-     "fra": "kyst-more-og-romsdal-1",
      "til": "leroy",
      "volum": 59.042
     },
@@ -4030,6 +5732,11 @@
      "fra": "kyst-more-og-romsdal-1",
      "til": "nergard",
      "volum": 74.66
+    },
+    {
+     "fra": "kyst-more-og-romsdal-1",
+     "til": "ovrige-more-og-romsdal",
+     "volum": 6.381
     },
     {
      "fra": "kyst-more-og-romsdal-2",
@@ -4050,11 +5757,6 @@
      "fra": "kyst-more-og-romsdal-2",
      "til": "k-893369252",
      "volum": 322.317
-    },
-    {
-     "fra": "kyst-more-og-romsdal-2",
-     "til": "k-911657937",
-     "volum": 0.429
     },
     {
      "fra": "kyst-more-og-romsdal-2",
@@ -4150,11 +5852,6 @@
      "fra": "kyst-more-og-romsdal-2",
      "til": "k-933344886",
      "volum": 12.042
-    },
-    {
-     "fra": "kyst-more-og-romsdal-2",
-     "til": "k-934090918",
-     "volum": 1.381
     },
     {
      "fra": "kyst-more-og-romsdal-2",
@@ -4258,16 +5955,6 @@
     },
     {
      "fra": "kyst-more-og-romsdal-2",
-     "til": "k-998989248",
-     "volum": 0.951
-    },
-    {
-     "fra": "kyst-more-og-romsdal-2",
-     "til": "k-999652921",
-     "volum": 0.036
-    },
-    {
-     "fra": "kyst-more-og-romsdal-2",
      "til": "leroy",
      "volum": 135.558
     },
@@ -4275,6 +5962,11 @@
      "fra": "kyst-more-og-romsdal-2",
      "til": "nergard",
      "volum": 146.767
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "ovrige-more-og-romsdal",
+     "volum": 2.797
     },
     {
      "fra": "kyst-more-og-romsdal-3",
@@ -4373,7 +6065,7 @@
     },
     {
      "fra": "kyst-more-og-romsdal-4",
-     "til": "k-992854456",
+     "til": "ovrige-nordland",
      "volum": 0.088
     },
     {
@@ -4385,11 +6077,6 @@
      "fra": "kyst-nordland-1",
      "til": "k-816128692",
      "volum": 75.504
-    },
-    {
-     "fra": "kyst-nordland-1",
-     "til": "k-818709412",
-     "volum": 1.419
     },
     {
      "fra": "kyst-nordland-1",
@@ -4488,11 +6175,6 @@
     },
     {
      "fra": "kyst-nordland-1",
-     "til": "k-925211745",
-     "volum": 2.504
-    },
-    {
-     "fra": "kyst-nordland-1",
      "til": "k-925617385",
      "volum": 11.71
     },
@@ -4510,16 +6192,6 @@
      "fra": "kyst-nordland-1",
      "til": "k-929336828",
      "volum": 208.659
-    },
-    {
-     "fra": "kyst-nordland-1",
-     "til": "k-929418689",
-     "volum": 2.314
-    },
-    {
-     "fra": "kyst-nordland-1",
-     "til": "k-929889371",
-     "volum": 4.109
     },
     {
      "fra": "kyst-nordland-1",
@@ -4648,11 +6320,6 @@
     },
     {
      "fra": "kyst-nordland-1",
-     "til": "k-981679032",
-     "volum": 1.79
-    },
-    {
-     "fra": "kyst-nordland-1",
      "til": "k-982097207",
      "volum": 0.695
     },
@@ -4733,23 +6400,8 @@
     },
     {
      "fra": "kyst-nordland-1",
-     "til": "k-995773007",
-     "volum": 2.783
-    },
-    {
-     "fra": "kyst-nordland-1",
      "til": "k-996712702",
      "volum": 509.512
-    },
-    {
-     "fra": "kyst-nordland-1",
-     "til": "k-997980301",
-     "volum": 0.018
-    },
-    {
-     "fra": "kyst-nordland-1",
-     "til": "k-998309174",
-     "volum": 0.052
     },
     {
      "fra": "kyst-nordland-1",
@@ -4762,14 +6414,19 @@
      "volum": 712.795
     },
     {
-     "fra": "kyst-nordland-2",
-     "til": "k-816128692",
-     "volum": 13.947
+     "fra": "kyst-nordland-1",
+     "til": "ovrige-nordland",
+     "volum": 13.57
+    },
+    {
+     "fra": "kyst-nordland-1",
+     "til": "ovrige-troms-og-finnmark",
+     "volum": 1.419
     },
     {
      "fra": "kyst-nordland-2",
-     "til": "k-889159642",
-     "volum": 1.925
+     "til": "k-816128692",
+     "volum": 13.947
     },
     {
      "fra": "kyst-nordland-2",
@@ -4858,11 +6515,6 @@
     },
     {
      "fra": "kyst-nordland-2",
-     "til": "k-925211745",
-     "volum": 6.107
-    },
-    {
-     "fra": "kyst-nordland-2",
      "til": "k-925617385",
      "volum": 28.541
     },
@@ -4943,11 +6595,6 @@
     },
     {
      "fra": "kyst-nordland-2",
-     "til": "k-965260781",
-     "volum": 0.058
-    },
-    {
-     "fra": "kyst-nordland-2",
      "til": "k-965896511",
      "volum": 65.059
     },
@@ -4965,11 +6612,6 @@
      "fra": "kyst-nordland-2",
      "til": "k-968486667",
      "volum": 2.48
-    },
-    {
-     "fra": "kyst-nordland-2",
-     "til": "k-969460815",
-     "volum": 1.414
     },
     {
      "fra": "kyst-nordland-2",
@@ -5085,6 +6727,16 @@
      "fra": "kyst-nordland-2",
      "til": "nergard",
      "volum": 766.068
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "ovrige-nordland",
+     "volum": 9.446
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "ovrige-troms-og-finnmark",
+     "volum": 0.058
     },
     {
      "fra": "kyst-nordland-3",
@@ -5318,11 +6970,6 @@
     },
     {
      "fra": "kyst-nordland-4",
-     "til": "k-920958834",
-     "volum": 0.015
-    },
-    {
-     "fra": "kyst-nordland-4",
      "til": "k-924010762",
      "volum": 17.053
     },
@@ -5413,11 +7060,6 @@
     },
     {
      "fra": "kyst-nordland-4",
-     "til": "k-992854456",
-     "volum": 0.039
-    },
-    {
-     "fra": "kyst-nordland-4",
      "til": "k-994684647",
      "volum": 15.525
     },
@@ -5440,6 +7082,11 @@
      "fra": "kyst-nordland-4",
      "til": "nergard",
      "volum": 591.327
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "ovrige-nordland",
+     "volum": 0.054
     },
     {
      "fra": "kyst-rogaland-1",
@@ -5488,21 +7135,6 @@
     },
     {
      "fra": "kyst-rogaland-1",
-     "til": "k-924359838",
-     "volum": 0.562
-    },
-    {
-     "fra": "kyst-rogaland-1",
-     "til": "k-930325880",
-     "volum": 2.216
-    },
-    {
-     "fra": "kyst-rogaland-1",
-     "til": "k-931124455",
-     "volum": 2.202
-    },
-    {
-     "fra": "kyst-rogaland-1",
      "til": "k-933654931",
      "volum": 7.822
     },
@@ -5530,11 +7162,6 @@
      "fra": "kyst-rogaland-1",
      "til": "k-968486667",
      "volum": 0.406
-    },
-    {
-     "fra": "kyst-rogaland-1",
-     "til": "k-969373114",
-     "volum": 1.011
     },
     {
      "fra": "kyst-rogaland-1",
@@ -5583,11 +7210,6 @@
     },
     {
      "fra": "kyst-rogaland-1",
-     "til": "k-999282237",
-     "volum": 0.002
-    },
-    {
-     "fra": "kyst-rogaland-1",
      "til": "leroy",
      "volum": 6.016
     },
@@ -5595,6 +7217,11 @@
      "fra": "kyst-rogaland-1",
      "til": "nergard",
      "volum": 101.421
+    },
+    {
+     "fra": "kyst-rogaland-1",
+     "til": "ovrige-rogaland",
+     "volum": 5.993
     },
     {
      "fra": "kyst-rogaland-2",
@@ -5648,11 +7275,6 @@
     },
     {
      "fra": "kyst-rogaland-2",
-     "til": "k-930325880",
-     "volum": 0.202
-    },
-    {
-     "fra": "kyst-rogaland-2",
      "til": "k-947823930",
      "volum": 212.257
     },
@@ -5678,11 +7300,6 @@
     },
     {
      "fra": "kyst-rogaland-2",
-     "til": "k-983389872",
-     "volum": 0.25
-    },
-    {
-     "fra": "kyst-rogaland-2",
      "til": "k-984657501",
      "volum": 5.885
     },
@@ -5700,6 +7317,16 @@
      "fra": "kyst-rogaland-2",
      "til": "k-995498278",
      "volum": 50.578
+    },
+    {
+     "fra": "kyst-rogaland-2",
+     "til": "ovrige-rogaland",
+     "volum": 0.202
+    },
+    {
+     "fra": "kyst-rogaland-2",
+     "til": "ovrige-vestland",
+     "volum": 0.25
     },
     {
      "fra": "kyst-rogaland-3",
@@ -5720,11 +7347,6 @@
      "fra": "kyst-rogaland-3",
      "til": "k-982856841",
      "volum": 1.114
-    },
-    {
-     "fra": "kyst-rogaland-3",
-     "til": "k-983581528",
-     "volum": 0.195
     },
     {
      "fra": "kyst-rogaland-3",
@@ -5755,6 +7377,11 @@
      "fra": "kyst-rogaland-3",
      "til": "k-995498278",
      "volum": 0.142
+    },
+    {
+     "fra": "kyst-rogaland-3",
+     "til": "ovrige-agder",
+     "volum": 0.195
     },
     {
      "fra": "kyst-rogaland-4",
@@ -5788,11 +7415,6 @@
     },
     {
      "fra": "kyst-rogaland-4",
-     "til": "k-983581528",
-     "volum": 1.412
-    },
-    {
-     "fra": "kyst-rogaland-4",
      "til": "k-984657501",
      "volum": 0.548
     },
@@ -5812,14 +7434,14 @@
      "volum": 0.295
     },
     {
-     "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-816128692",
-     "volum": 19.524
+     "fra": "kyst-rogaland-4",
+     "til": "ovrige-agder",
+     "volum": 1.412
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-818709412",
-     "volum": 6.524
+     "til": "k-816128692",
+     "volum": 19.524
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
@@ -5850,16 +7472,6 @@
      "fra": "kyst-troms-og-finnmark-1",
      "til": "k-913243536",
      "volum": 107.73
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-915331599",
-     "volum": 0.863
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-915523919",
-     "volum": 4.604
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
@@ -5923,11 +7535,6 @@
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-925795089",
-     "volum": 7.93
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-1",
      "til": "k-928492885",
      "volum": 540.485
     },
@@ -5988,16 +7595,6 @@
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-965260781",
-     "volum": 6.832
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-967323489",
-     "volum": 2.073
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-1",
      "til": "k-967435147",
      "volum": 12.383
     },
@@ -6005,11 +7602,6 @@
      "fra": "kyst-troms-og-finnmark-1",
      "til": "k-968486667",
      "volum": 449.104
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-969381389",
-     "volum": 8.301
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
@@ -6043,28 +7635,13 @@
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-981679032",
-     "volum": 1.204
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-1",
      "til": "k-982097207",
      "volum": 124.297
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-982521505",
-     "volum": 0.558
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-1",
      "til": "k-982856841",
      "volum": 98.17
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-985699267",
-     "volum": 4.08
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
@@ -6075,11 +7652,6 @@
      "fra": "kyst-troms-og-finnmark-1",
      "til": "k-989118927",
      "volum": 681.875
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-989278835",
-     "volum": 0.257
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
@@ -6133,18 +7705,8 @@
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-996435695",
-     "volum": 0.036
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-1",
      "til": "k-996712702",
      "volum": 14.885
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-1",
-     "til": "k-998276381",
-     "volum": 0.795
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
@@ -6155,6 +7717,16 @@
      "fra": "kyst-troms-og-finnmark-1",
      "til": "nergard",
      "volum": 1961.078
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-1",
+     "til": "ovrige-nordland",
+     "volum": 1.204
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-1",
+     "til": "ovrige-troms-og-finnmark",
+     "volum": 42.852
     },
     {
      "fra": "kyst-troms-og-finnmark-2",
@@ -6283,16 +7855,6 @@
     },
     {
      "fra": "kyst-troms-og-finnmark-2",
-     "til": "k-965260781",
-     "volum": 4.116
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-2",
-     "til": "k-967323489",
-     "volum": 0.228
-    },
-    {
-     "fra": "kyst-troms-og-finnmark-2",
      "til": "k-967435147",
      "volum": 1.913
     },
@@ -6400,6 +7962,11 @@
      "fra": "kyst-troms-og-finnmark-2",
      "til": "nergard",
      "volum": 680.563
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-2",
+     "til": "ovrige-troms-og-finnmark",
+     "volum": 4.345
     },
     {
      "fra": "kyst-troms-og-finnmark-3",
@@ -6658,11 +8225,6 @@
     },
     {
      "fra": "kyst-trondelag-1",
-     "til": "k-818709412",
-     "volum": 0.141
-    },
-    {
-     "fra": "kyst-trondelag-1",
      "til": "k-890375472",
      "volum": 133.875
     },
@@ -6763,11 +8325,6 @@
     },
     {
      "fra": "kyst-trondelag-1",
-     "til": "k-950650141",
-     "volum": 1.076
-    },
-    {
-     "fra": "kyst-trondelag-1",
      "til": "k-951787264",
      "volum": 14.746
     },
@@ -6775,11 +8332,6 @@
      "fra": "kyst-trondelag-1",
      "til": "k-952151800",
      "volum": 137.722
-    },
-    {
-     "fra": "kyst-trondelag-1",
-     "til": "k-953532476",
-     "volum": 7.602
     },
     {
      "fra": "kyst-trondelag-1",
@@ -6912,6 +8464,16 @@
      "volum": 205.169
     },
     {
+     "fra": "kyst-trondelag-1",
+     "til": "ovrige-troms-og-finnmark",
+     "volum": 0.141
+    },
+    {
+     "fra": "kyst-trondelag-1",
+     "til": "ovrige-trondelag",
+     "volum": 8.677
+    },
+    {
      "fra": "kyst-trondelag-2",
      "til": "k-812716042",
      "volum": 32.888
@@ -6930,11 +8492,6 @@
      "fra": "kyst-trondelag-2",
      "til": "k-893369252",
      "volum": 24.756
-    },
-    {
-     "fra": "kyst-trondelag-2",
-     "til": "k-911657937",
-     "volum": 0.283
     },
     {
      "fra": "kyst-trondelag-2",
@@ -7030,11 +8587,6 @@
      "fra": "kyst-trondelag-2",
      "til": "k-952151800",
      "volum": 27.411
-    },
-    {
-     "fra": "kyst-trondelag-2",
-     "til": "k-953532476",
-     "volum": 0.165
     },
     {
      "fra": "kyst-trondelag-2",
@@ -7137,6 +8689,16 @@
      "volum": 238.214
     },
     {
+     "fra": "kyst-trondelag-2",
+     "til": "ovrige-more-og-romsdal",
+     "volum": 0.283
+    },
+    {
+     "fra": "kyst-trondelag-2",
+     "til": "ovrige-trondelag",
+     "volum": 0.165
+    },
+    {
      "fra": "kyst-trondelag-3",
      "til": "k-890375472",
      "volum": 23.117
@@ -7223,48 +8785,13 @@
     },
     {
      "fra": "kyst-vestfold-og-telemark-1",
-     "til": "k-851276432",
-     "volum": 2.211
-    },
-    {
-     "fra": "kyst-vestfold-og-telemark-1",
      "til": "k-890375472",
      "volum": 0.958
     },
     {
      "fra": "kyst-vestfold-og-telemark-1",
-     "til": "k-914743540",
-     "volum": 2.148
-    },
-    {
-     "fra": "kyst-vestfold-og-telemark-1",
-     "til": "k-915102956",
-     "volum": 2.815
-    },
-    {
-     "fra": "kyst-vestfold-og-telemark-1",
-     "til": "k-918579362",
-     "volum": 0.088
-    },
-    {
-     "fra": "kyst-vestfold-og-telemark-1",
-     "til": "k-919219645",
-     "volum": 0.032
-    },
-    {
-     "fra": "kyst-vestfold-og-telemark-1",
      "til": "k-924010762",
      "volum": 0.019
-    },
-    {
-     "fra": "kyst-vestfold-og-telemark-1",
-     "til": "k-933118819",
-     "volum": 0.176
-    },
-    {
-     "fra": "kyst-vestfold-og-telemark-1",
-     "til": "k-953264560",
-     "volum": 0.173
     },
     {
      "fra": "kyst-vestfold-og-telemark-1",
@@ -7283,16 +8810,6 @@
     },
     {
      "fra": "kyst-vestfold-og-telemark-1",
-     "til": "k-990695660",
-     "volum": 0.03
-    },
-    {
-     "fra": "kyst-vestfold-og-telemark-1",
-     "til": "k-990770700",
-     "volum": 0.016
-    },
-    {
-     "fra": "kyst-vestfold-og-telemark-1",
      "til": "leroy",
      "volum": 4.667
     },
@@ -7302,29 +8819,34 @@
      "volum": 9.658
     },
     {
-     "fra": "kyst-vestfold-og-telemark-2",
-     "til": "k-914743540",
-     "volum": 4.262
+     "fra": "kyst-vestfold-og-telemark-1",
+     "til": "ovrige-agder",
+     "volum": 0.032
     },
     {
-     "fra": "kyst-vestfold-og-telemark-2",
-     "til": "k-915102956",
-     "volum": 0.041
+     "fra": "kyst-vestfold-og-telemark-1",
+     "til": "ovrige-vestfold-og-telemark",
+     "volum": 7.454
     },
     {
-     "fra": "kyst-vestfold-og-telemark-2",
-     "til": "k-933118819",
-     "volum": 0.228
-    },
-    {
-     "fra": "kyst-vestfold-og-telemark-2",
-     "til": "k-953264560",
-     "volum": 0.327
+     "fra": "kyst-vestfold-og-telemark-1",
+     "til": "ovrige-viken",
+     "volum": 0.203
     },
     {
      "fra": "kyst-vestfold-og-telemark-2",
      "til": "leroy",
      "volum": 0.084
+    },
+    {
+     "fra": "kyst-vestfold-og-telemark-2",
+     "til": "ovrige-vestfold-og-telemark",
+     "volum": 4.531
+    },
+    {
+     "fra": "kyst-vestfold-og-telemark-2",
+     "til": "ovrige-viken",
+     "volum": 0.327
     },
     {
      "fra": "kyst-vestfold-og-telemark-3",
@@ -7413,11 +8935,6 @@
     },
     {
      "fra": "kyst-vestland-1",
-     "til": "k-924359838",
-     "volum": 0.779
-    },
-    {
-     "fra": "kyst-vestland-1",
      "til": "k-928492885",
      "volum": 17.134
     },
@@ -7478,16 +8995,6 @@
     },
     {
      "fra": "kyst-vestland-1",
-     "til": "k-969373114",
-     "volum": 0.008
-    },
-    {
-     "fra": "kyst-vestland-1",
-     "til": "k-971349077",
-     "volum": 0.137
-    },
-    {
-     "fra": "kyst-vestland-1",
      "til": "k-975922081",
      "volum": 132.929
     },
@@ -7518,11 +9025,6 @@
     },
     {
      "fra": "kyst-vestland-1",
-     "til": "k-984366779",
-     "volum": 8.913
-    },
-    {
-     "fra": "kyst-vestland-1",
      "til": "k-984657501",
      "volum": 0.051
     },
@@ -7540,11 +9042,6 @@
      "fra": "kyst-vestland-1",
      "til": "k-989094823",
      "volum": 0.11
-    },
-    {
-     "fra": "kyst-vestland-1",
-     "til": "k-991949283",
-     "volum": 3.348
     },
     {
      "fra": "kyst-vestland-1",
@@ -7567,6 +9064,16 @@
      "volum": 141.706
     },
     {
+     "fra": "kyst-vestland-1",
+     "til": "ovrige-rogaland",
+     "volum": 0.787
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "ovrige-vestland",
+     "volum": 12.397
+    },
+    {
      "fra": "kyst-vestland-2",
      "til": "k-812716042",
      "volum": 50.317
@@ -7575,11 +9082,6 @@
      "fra": "kyst-vestland-2",
      "til": "k-816128692",
      "volum": 0.26
-    },
-    {
-     "fra": "kyst-vestland-2",
-     "til": "k-851276432",
-     "volum": 0.162
     },
     {
      "fra": "kyst-vestland-2",
@@ -7600,11 +9102,6 @@
      "fra": "kyst-vestland-2",
      "til": "k-893369252",
      "volum": 73.347
-    },
-    {
-     "fra": "kyst-vestland-2",
-     "til": "k-911724197",
-     "volum": 0.162
     },
     {
      "fra": "kyst-vestland-2",
@@ -7728,16 +9225,6 @@
     },
     {
      "fra": "kyst-vestland-2",
-     "til": "k-984366779",
-     "volum": 0.246
-    },
-    {
-     "fra": "kyst-vestland-2",
-     "til": "k-985200874",
-     "volum": 0.02
-    },
-    {
-     "fra": "kyst-vestland-2",
      "til": "k-988409065",
      "volum": 14.293
     },
@@ -7758,11 +9245,6 @@
     },
     {
      "fra": "kyst-vestland-2",
-     "til": "k-991949283",
-     "volum": 0.807
-    },
-    {
-     "fra": "kyst-vestland-2",
      "til": "k-995498278",
      "volum": 73.263
     },
@@ -7780,6 +9262,21 @@
      "fra": "kyst-vestland-2",
      "til": "nergard",
      "volum": 36.761
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "ovrige-trondelag",
+     "volum": 0.02
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "ovrige-vestfold-og-telemark",
+     "volum": 0.162
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "ovrige-vestland",
+     "volum": 1.215
     },
     {
      "fra": "kyst-vestland-3",
@@ -7903,11 +9400,6 @@
     },
     {
      "fra": "kyst-viken-1",
-     "til": "k-953264560",
-     "volum": 0.132
-    },
-    {
-     "fra": "kyst-viken-1",
      "til": "k-966227419",
      "volum": 24.712
     },
@@ -7928,13 +9420,8 @@
     },
     {
      "fra": "kyst-viken-1",
-     "til": "k-990695660",
-     "volum": 0.094
-    },
-    {
-     "fra": "kyst-viken-2",
-     "til": "k-953264560",
-     "volum": 0.872
+     "til": "ovrige-viken",
+     "volum": 0.227
     },
     {
      "fra": "kyst-viken-2",
@@ -7942,8 +9429,13 @@
      "volum": 0.09
     },
     {
+     "fra": "kyst-viken-2",
+     "til": "ovrige-viken",
+     "volum": 0.872
+    },
+    {
      "fra": "kyst-viken-3",
-     "til": "k-953264560",
+     "til": "ovrige-viken",
      "volum": 0.378
     },
     {
@@ -7965,11 +9457,6 @@
      "fra": "norske-uten-fartoydata",
      "til": "k-816128692",
      "volum": 4.715
-    },
-    {
-     "fra": "norske-uten-fartoydata",
-     "til": "k-818709412",
-     "volum": 0.184
     },
     {
      "fra": "norske-uten-fartoydata",
@@ -8015,11 +9502,6 @@
      "fra": "norske-uten-fartoydata",
      "til": "k-912191346",
      "volum": 8.536
-    },
-    {
-     "fra": "norske-uten-fartoydata",
-     "til": "k-912810623",
-     "volum": 0.046
     },
     {
      "fra": "norske-uten-fartoydata",
@@ -8123,18 +9605,8 @@
     },
     {
      "fra": "norske-uten-fartoydata",
-     "til": "k-925211745",
-     "volum": 1.118
-    },
-    {
-     "fra": "norske-uten-fartoydata",
      "til": "k-925617385",
      "volum": 2.42
-    },
-    {
-     "fra": "norske-uten-fartoydata",
-     "til": "k-925820997",
-     "volum": 0.051
     },
     {
      "fra": "norske-uten-fartoydata",
@@ -8183,11 +9655,6 @@
     },
     {
      "fra": "norske-uten-fartoydata",
-     "til": "k-934090918",
-     "volum": 1.763
-    },
-    {
-     "fra": "norske-uten-fartoydata",
      "til": "k-934696379",
      "volum": 4.542
     },
@@ -8228,11 +9695,6 @@
     },
     {
      "fra": "norske-uten-fartoydata",
-     "til": "k-950650141",
-     "volum": 0.409
-    },
-    {
-     "fra": "norske-uten-fartoydata",
      "til": "k-951787264",
      "volum": 11.877
     },
@@ -8240,11 +9702,6 @@
      "fra": "norske-uten-fartoydata",
      "til": "k-952151800",
      "volum": 8.043
-    },
-    {
-     "fra": "norske-uten-fartoydata",
-     "til": "k-953532476",
-     "volum": 0.516
     },
     {
      "fra": "norske-uten-fartoydata",
@@ -8283,11 +9740,6 @@
     },
     {
      "fra": "norske-uten-fartoydata",
-     "til": "k-967323489",
-     "volum": 4.227
-    },
-    {
-     "fra": "norske-uten-fartoydata",
      "til": "k-967435147",
      "volum": 9.29
     },
@@ -8295,21 +9747,6 @@
      "fra": "norske-uten-fartoydata",
      "til": "k-968486667",
      "volum": 3.037
-    },
-    {
-     "fra": "norske-uten-fartoydata",
-     "til": "k-969373114",
-     "volum": 0.041
-    },
-    {
-     "fra": "norske-uten-fartoydata",
-     "til": "k-969381389",
-     "volum": 2.015
-    },
-    {
-     "fra": "norske-uten-fartoydata",
-     "til": "k-974793725",
-     "volum": 4.876
     },
     {
      "fra": "norske-uten-fartoydata",
@@ -8358,11 +9795,6 @@
     },
     {
      "fra": "norske-uten-fartoydata",
-     "til": "k-981679032",
-     "volum": 0.013
-    },
-    {
-     "fra": "norske-uten-fartoydata",
      "til": "k-982856841",
      "volum": 7.09
     },
@@ -8380,11 +9812,6 @@
      "fra": "norske-uten-fartoydata",
      "til": "k-984657501",
      "volum": 0.067
-    },
-    {
-     "fra": "norske-uten-fartoydata",
-     "til": "k-985699267",
-     "volum": 1.599
     },
     {
      "fra": "norske-uten-fartoydata",
@@ -8448,11 +9875,6 @@
     },
     {
      "fra": "norske-uten-fartoydata",
-     "til": "k-991949283",
-     "volum": 0.808
-    },
-    {
-     "fra": "norske-uten-fartoydata",
      "til": "k-993270040",
      "volum": 13.936
     },
@@ -8493,16 +9915,6 @@
     },
     {
      "fra": "norske-uten-fartoydata",
-     "til": "k-998066328",
-     "volum": 0.235
-    },
-    {
-     "fra": "norske-uten-fartoydata",
-     "til": "k-998989248",
-     "volum": 2.969
-    },
-    {
-     "fra": "norske-uten-fartoydata",
      "til": "leroy",
      "volum": 23.497
     },
@@ -8510,9 +9922,709 @@
      "fra": "norske-uten-fartoydata",
      "til": "nergard",
      "volum": 79.72
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "ovrige-agder",
+     "volum": 0.051
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "ovrige-more-og-romsdal",
+     "volum": 4.778
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "ovrige-nordland",
+     "volum": 6.006
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "ovrige-rogaland",
+     "volum": 0.041
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "ovrige-troms-og-finnmark",
+     "volum": 8.026
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "ovrige-trondelag",
+     "volum": 1.16
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "ovrige-vestland",
+     "volum": 0.808
     }
    ],
    "strommerDekning": 0.4506
+  },
+  {
+   "t": 1,
+   "tilgang": [
+    {
+     "fra": "leroy",
+     "til": "leroy",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "nergard",
+     "til": "nergard",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-989118927",
+     "til": "k-989118927",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-882856712",
+     "til": "k-882856712",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-990831386",
+     "til": "k-990831386",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-967791377",
+     "til": "k-967791377",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-914549434",
+     "til": "k-914549434",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-979557272",
+     "til": "k-979557272",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-924010762",
+     "til": "k-924010762",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-985774854",
+     "til": "k-985774854",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-852342072",
+     "til": "k-852342072",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-998229391",
+     "til": "k-998229391",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-980953319",
+     "til": "k-980953319",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-974534630",
+     "til": "k-974534630",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-913110277",
+     "til": "k-913110277",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-982266149",
+     "til": "k-982266149",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-998044383",
+     "til": "k-998044383",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-919356626",
+     "til": "k-919356626",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-995498278",
+     "til": "k-995498278",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-914499151",
+     "til": "k-914499151",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-912191346",
+     "til": "k-912191346",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-916081308",
+     "til": "k-916081308",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-950452110",
+     "til": "k-950452110",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-918375139",
+     "til": "k-918375139",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-969073390",
+     "til": "k-969073390",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-912490025",
+     "til": "k-912490025",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-913054733",
+     "til": "k-913054733",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-980954846",
+     "til": "k-980954846",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-889695722",
+     "til": "k-889695722",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-919871814",
+     "til": "k-919871814",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-968789139",
+     "til": "k-968789139",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-943704430",
+     "til": "k-943704430",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-999276032",
+     "til": "k-999276032",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-994292587",
+     "til": "k-994292587",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-990583943",
+     "til": "k-990583943",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-976719492",
+     "til": "k-976719492",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-988407992",
+     "til": "k-988407992",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-989557548",
+     "til": "k-989557548",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-876982382",
+     "til": "k-876982382",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-915515614",
+     "til": "k-915515614",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-918600957",
+     "til": "k-918600957",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-959010536",
+     "til": "k-959010536",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-944593950",
+     "til": "k-944593950",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-997420470",
+     "til": "k-997420470",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-979615310",
+     "til": "k-979615310",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-991409246",
+     "til": "k-991409246",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-984134886",
+     "til": "k-984134886",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-914693349",
+     "til": "k-914693349",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-988409065",
+     "til": "k-988409065",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-990406987",
+     "til": "k-990406987",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-990049513",
+     "til": "k-990049513",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-934696379",
+     "til": "k-934696379",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-984657501",
+     "til": "k-984657501",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-960592611",
+     "til": "k-960592611",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-920741436",
+     "til": "k-920741436",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-956866944",
+     "til": "k-956866944",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-979439776",
+     "til": "k-979439776",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-953960079",
+     "til": "k-953960079",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-931519778",
+     "til": "k-931519778",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    },
+    {
+     "fra": "k-995721309",
+     "til": "k-995721309",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Samme foretak eller konsern på begge ledd",
+      "dato": "2024",
+      "merknad": "Eierbinding uten lukking: markert, ikke stengt."
+     }
+    }
+   ]
   }
  ],
  "kilder": [
@@ -8539,6 +10651,12 @@
    "tekst": "Melding Lerøy/Havfisk/Norway Seafoods 2016 (offentlig versjon)",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf",
    "dato": "2016"
+  },
+  {
+   "tekst": "SSB, tabell 08801 Utenrikshandel med varer: eksport av torsk (47 varenumre for Gadus morhua), alle land, verdi",
+   "url": "https://www.ssb.no/statbank/table/08801",
+   "dato": "2024",
+   "merknad": "Lisens NLOD/CC BY 4.0. Hentet via PxWebApi v2 10.12.2026."
   }
  ],
  "antakelser": [
@@ -8549,11 +10667,17 @@
   "Utenlandske fartøys landinger i Norge er importaktøren på fartøyleddet.",
   "Kjøperleddet: de 180 største kjøperne (konsern der det er slått sammen) er egne aktører; resten er slått sammen til «Øvrige kjøpere» per region der kjøperen kjøpte mest torsk.",
   "Kjøpere er juridiske enheter (orgnr). Konsernsammenslåing er bare gjort for Lerøy-systemet (navn med Lerøy, Norway Seafoods eller Aker Seafoods; fra 2016 samlet i Lerøy Seafood Group, før 2016 er Norway Seafoods/Aker Seafoods egen aktør) og Nergård. Andre konsern er ikke konsolidert.",
-  "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 0.451); antatt fordelt som de observerte (restantakelse som_observert). Strømmer finnes bare for sedler med kjøper-ID.",
+  "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 1.000); antatt fordelt som de observerte (restantakelse som_observert). Strømmer finnes bare for sedler med kjøper-ID.",
   "Havfisk er bare representert ved de tre GADUS-trålerne (navneidentifisert som i sjømatnotatet); resten av Havfisk-flåten er ikke koblet. Eierbindingen GADUS → Lerøy (fra 2016) og GADUS → Norway Seafoods (2014–2015, Aker-sfæren) er markert med verdi 1 (ikke stengt), fordi strømmene viser leveranser også til andre kjøpere. Eierforhold før 2014 er ikke kontrollert og ikke markert.",
   "Konkurranseform: fartøyleddet er satt til ukjent, fordi kvantum er bestemt av kvoter og prisgulvet av salgslagenes minstepris. Kjøperleddet er logit med α = 0,047–0,127 per kr/kg (sentralt 0,087), ±1 SE rundt OLS-estimatet for fersk torsk sløyd uten hode i Råfisklagets distrikt 2014–2018 (sjømatnotatet kap. 6.1). Estimatet gjelder kystflåtens kjøpervalg og overføres her til hele leddet og alle år.",
-  "Eksportleddet er ikke bygget. SSBs åpne utenrikshandel (tabell 08801 og bulkfila) gir eksport per varenummer og land, men ikke per eksportør. Eksport per foretak finnes bare i tolldeklarasjonene (Tolletaten/SSB), som er søknadspliktige mikrodata. Sjømatrådets åpne rapporter gir marked og produktform, ikke eksportør. Meldingen Lerøy/Havfisk 2016 har ingen eksportørandeler. Det finnes altså ingen åpne eksportørandeler å bygge leddet på.",
-  "Kjøper-ID mangler i det åpne uttrekket fra 2022. Kjøperen er avledet fra mottaksstasjonen for 45.1% av volumet: stasjonens godkjenningsnummer slås opp i Fiskeridirektoratets kjøperregister (eier = hovedenhetens orgnr, slik registeret står i desember 2026), ellers brukes kjøperen stasjonen hadde i 2019–2021 når én kjøper hadde minst 90 % av volumet der. Fryselagre og terminaler (stasjoner nr. 9000–9999 og kjøpsstedtype fryselager) tar imot frosne landinger for mange kjøpere og blir uobservert rest; de hadde om lag 42 % av volumet i 2021. Kontroll mot 2021, der kjøper-ID finnes: med historikk fra 2018–2020 gir avledningen riktig kjøper for 96,5 % av det avledede volumet og dekker 44 % av alt volum. Eierskifter etter 2021 som ikke står i registeret, er ikke fanget.",
-  "Fordi resten er de frosne landingene til fryselager (i hovedsak havfiskeflåten og handelshus), er restantakelsen som_observert svakere fra 2022 enn før: resten er ikke et tilfeldig utvalg. Kjøperleddet 2022–2025 er derfor ikke direkte sammenlignbart med 2002–2021."
+  "Kjøper-ID mangler i det åpne uttrekket fra 2022. Kjøperen er avledet fra mottaksstasjonen for 45.1% av volumet: stasjonens godkjenningsnummer slås opp i Fiskeridirektoratets kjøperregister (eier = hovedenhetens orgnr, slik registeret står i desember 2026), ellers brukes kjøperen stasjonen hadde i 2019–2021 når én kjøper hadde minst 90 % av volumet der. Kontroll mot 2021, der kjøper-ID finnes: med historikk fra 2018–2020 gir avledningen riktig kjøper for 96,5 % av det avledede volumet. Eierskifter etter 2021 som ikke står i registeret, er ikke fanget.",
+  "ANSLAG: fryselagre, terminaler og flerkjøperstasjoner (54,9 % av volumet) har ingen observert kjøper. Volumet er fordelt på kjøpere etter kjøperfordelingen i 2019–2021, ført videre uendret: først etter hvem som kjøpte fra samme fartøy på samme stasjon, ellers fra samme fartøy på slike stasjoner, ellers på samme stasjon, ellers fra samme nasjonalitet × lengdegruppe × redskap. Kjøpere som har fått fordelt volum, er merket anslått, med fordelt andel i kilden. Det fordelte volumet gir ingen strømmer. Kontroll utenfor utvalget (2021 bygget med historikk 2018–2020 og sammenlignet med observert kjøper): riktig kjøper for 32 % av det fordelte volumet på radnivå, men kjøperfordelingen treffer 74 % (Σ min av andelene); kjøperleddets entropi H blir 3,977 mot observert 4,013 (HHI 0,035 mot 0,042), og K for fartøy → kjøper 7,956 mot 7,992 (med fryselagrene som uobservert rest: 8,175). Fordelingen er altså brukbar for nivået, ikke for enkeltkjøpere. Jo lenger fra 2021, jo svakere er antakelsen.",
+  "Intervall uten anslaget: regnes det fordelte volumet (r = 0,549) som uobservert rest, ligger H på kjøperleddet i [2,328, 6,068] etter sats 15 (tak N = 904 hovedenheter i kjøperregisteret), og i [2,168, 6,068] hvis resten kan gå til kjøpere som allerede er observert (verst: alt til den største). Anslaget gir H = 4,006. HHI ligger i [0,0090, 0,3604]; anslaget gir 0,0336.",
+  "Brudd i serien: 2002–2021 har observert kjøper; fra 2022 er om lag halvparten avledet og resten anslått. Kjøperleddet 2022–2025 er derfor ikke direkte sammenlignbart med 2002–2021 (se kontrollen).",
+  "ANSLAG: eksportleddet er ikke observert. Eksport per foretak finnes bare i tolldeklarasjonene, som ikke er åpne. Leddet er bygget slik: (1) Integrerte kjøpere eksporterer eget volum, og andelen deres på eksportleddet er lik andelen på kjøperleddet (rundvekt). Integrert er konsernene Lerøy (og Norway Seafoods før 2016) og Nergård, dokumentert med årsrapportene, og kjøpere som har næringskode 46.322 (hoved- eller bikode) Engroshandel med fisk i Enhetsregisteret (handelshus og mottak som selger videre selv). I år: 2 konsern og 58 handelshus. (2) Rene eksportører uten eget mottak får for 2023–2025 en andel fra regnskapet: driftsinntekter × torskeandel / SSBs eksportverdi for torsk, med torskeandel 0,4 (spenn 0,2–0,6), fordi omsetningen ikke er delt på art. For andre år er de i resten. (3) Resten er uobservert: foredlere som eksporterer selv eller selger videre, og mindre eksportører. Dekningsgrad 0,624; restantakelse som_observert med tak N = 504 (Norges sjømatråd, årsberetning og regnskap 2023, note 1 (504 godkjente eksportører 31.12.2023, PDF s. 12)).",
+  "Antakelser bak tallene: all landet torsk eksporteres (hjemmemarkedet er lite og ikke trukket fra), og verdien per kg er lik for alle eksportører, slik at volumandeler og verdiandeler kan blandes. Næringskoden er dagens (SN2025), også for tidligere år. Vesterålen Shipping AS (stor kjøper av frosne landinger, næringskode 52.100 Lagring) er ikke regnet som eksportør, fordi rollen ikke er dokumentert. Konsern ut over Lerøy og Nergård er ikke konsolidert (f.eks. Nergårds 52,3 % i Lofoten Viking, Insula med Båtsfjordbruket og Nordic Group, Coast/Br. Karlsen/Gunnar Klo i North Coast).",
+  "Tilgang kjøper → eksportør: integrerte kjøpere har eierbinding (markert, ikke stengt) til seg selv på eksportleddet; øvrige lenker er åpne. Ingen strømmer: volumet mellom kjøper og eksportør er ikke observert.",
+  "Følsomhet (se docs/05_datakilder.md): smal integrasjon (bare konsernene), bred (alle navngitte kjøpere), torskeandel 0,2 og 0,6, lukking av integrerte kjøpere mot andre eksportører, tak N halvert og doblet, og restantakelse atomistisk. Restantakelsen er valgt som_observert fordi atomistisk rest med tak N legger punktet på øvre grense (N like store eksportører); intervallet fra taket N vises uansett.",
+  "Rene eksportører med andel fra regnskapet i år: Nor Seafoods AS (+7,4 %); Norwegian Seafood Company AS (+2,2 %); Nordic Group AS (+4,3 %); Coast Tromsø AS (+1,6 %). Tallet i parentes er tillegget ut over eget førstehåndskjøp, tatt fra resten."
  ]
 }

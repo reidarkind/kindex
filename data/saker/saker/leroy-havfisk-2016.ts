@@ -19,7 +19,8 @@ const kjede: Kjede = {
   navn: 'Torsk 2015: fartøy → kjøper (katalogkjeden)',
   beskrivelse: kat.beskrivelse ?? 'Førstehåndsomsetning av torsk 2015.',
   aar: 2015,
-  ledd: kat.ledd.map((l) => {
+  // Saken gjelder fartøy → kjøper; katalogens anslåtte eksportledd (fra #7) er ikke med.
+  ledd: kat.ledd.slice(0, 2).map((l) => {
     const { parameter: _p, utenforandel: _u, ...resten } = l;
     void _p;
     void _u;
@@ -32,7 +33,7 @@ const kjede: Kjede = {
       aktorer: l.aktorer.map(({ kilde: _k, ...a }) => (void _k, a)),
     };
   }),
-  leddpar: kat.leddpar.map((p) => ({ ...p, tilgang: p.tilgang.map((t) => ({ ...t, kilde: ref(K.K1, 'Eierbinding uten lukking: fartøyene leverer også til andre kjøpere (se strømmene).') })) })),
+  leddpar: kat.leddpar.filter((p) => p.t === 0).map((p) => ({ ...p, tilgang: p.tilgang.map((t) => ({ ...t, kilde: ref(K.K1, 'Eierbinding uten lukking: fartøyene leverer også til andre kjøpere (se strømmene).') })) })),
   antakelser: kat.antakelser ?? [],
 };
 

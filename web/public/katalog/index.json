@@ -1,11 +1,11 @@
 {
  "versjon": 1,
- "generert": "2026-12-10T13:12:59+00:00",
+ "generert": "2026-12-10T14:12:21+00:00",
  "kjeder": [
   {
    "id": "torsk",
-   "navn": "Torsk: fartøy → kjøper",
-   "beskrivelse": "Førstehåndsomsetning av torsk 2002–2025 fra Fiskeridirektoratets seddeldata. Eneste kjede med observerte strømmer per lenke. Fra 2022 mangler kjøper-ID i det åpne uttrekket; kjøperen er da avledet fra mottaksstasjonen for om lag halvparten av volumet.",
+   "navn": "Torsk: fartøy → kjøper → eksportør",
+   "beskrivelse": "Førstehåndsomsetning av torsk 2002–2025 fra Fiskeridirektoratets seddeldata, med et anslått eksportledd. Eneste kjede med observerte strømmer per lenke (fartøy → kjøper). Fra 2022 mangler kjøper-ID i det åpne uttrekket; kjøperen er da avledet fra mottaksstasjonen for om lag halvparten av volumet og anslått for resten (fryselagre). Eksportleddet er anslått fra integrerte kjøpere, næringskoder og regnskap.",
    "hendelser": [
     {
      "aar": 2016,
@@ -115,13 +115,13 @@
      "fil": "torsk/2025.json"
     }
    ],
-   "navnEn": "Cod: vessel → buyer",
-   "beskrivelseEn": "Norwegian first-hand cod sales 2002–2025 from the Directorate of Fisheries' sales notes, with observed flows per link. From 2022 the open extract lacks the buyer ID; the buyer is then derived from the receiving station for about half the volume. Test case: Lerøy's acquisition of Havfisk (2016)."
+   "navnEn": "Cod: vessel → buyer → exporter",
+   "beskrivelseEn": "Norwegian first-hand cod sales 2002–2025 from the Directorate of Fisheries' sales notes, with observed flows per link, and an estimated export stage. From 2022 the open extract lacks the buyer ID; the buyer is then derived from the receiving station for about half the volume and estimated for the rest (cold stores). The export stage is estimated from integrated buyers, industry codes and company accounts. Test case: Lerøy's acquisition of Havfisk (2016)."
   },
   {
    "id": "dagligvare",
-   "navn": "Dagligvare: grossist → kjede",
-   "beskrivelse": "Norsk dagligvare 2004–2025 på kjedegruppenivå, med siloer der hver kjede eier sin grossist. Tester strukturnivået mot ICA/NorgesGruppen 2013 og Coop/ICA 2015.",
+   "navn": "Dagligvare: leverandør → grossist → kjede",
+   "beskrivelse": "Norsk dagligvare 2004–2025 på kjedegruppenivå, med siloer der hver kjede eier sin grossist, og et anslått leverandørledd fra leverandørenes regnskap. Tester strukturnivået mot ICA/NorgesGruppen 2013 og Coop/ICA 2015.",
    "hendelser": [
     {
      "aar": 2013,
@@ -232,8 +232,8 @@
      "fil": "dagligvare/2025.json"
     }
    ],
-   "navnEn": "Groceries: wholesaler → retail chain",
-   "beskrivelseEn": "Norwegian grocery retail 2004–2025 at chain-group level, with silos where each chain owns its wholesaler. Test cases: ICA/NorgesGruppen (2013) and Coop/ICA (2015)."
+   "navnEn": "Groceries: supplier → wholesaler → retail chain",
+   "beskrivelseEn": "Norwegian grocery retail 2004–2025 at chain-group level, with silos where each chain owns its wholesaler, and an estimated supplier stage from the suppliers' accounts. The wholesaler stage is derived from the chain shares (an assumption). Test cases: ICA/NorgesGruppen (2013) and Coop/ICA (2015)."
   },
   {
    "id": "kjott",

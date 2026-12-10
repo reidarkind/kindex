@@ -12,7 +12,9 @@ Fra 2022 er «Mottaker ID» tom i det åpne uttrekket. Kjøperen avledes da fra 
 (Mattilsynets godkjenningsnummer for anlegget) via Fiskeridirektoratets kjøperregister (åpent API,
 NLOD), som gir organisasjonsnummeret til hovedenheten som eier kjøpsstedet. Fryselagre og
 terminaler (kjøpsstedtype FROZEN_STORAGE_FACILITY_T, eller stasjoner som hadde flere kjøpere i
-2019–2021) har mange kjøpere per stasjon; der blir kjøperen stående ukjent. Se avled_kjoper().
+2019–2021) har mange kjøpere per stasjon; der finnes ingen observert kjøper. Volumet der fordeles
+(anslag, issue #7) etter kjøperfordelingen i 2019–2021: fartøy × stasjon, ellers fartøy, ellers
+stasjon, ellers fartøygruppe. Fordelte rader har fordelt = 1. Se stasjonskart() og fordel().
 """
 
 from __future__ import annotations
@@ -113,18 +115,98 @@ def aggreger_stasjon(aar: int) -> pd.DataFrame:
 
 
 def aggreger(aar: int) -> pd.DataFrame:
-    """Fartøy × kjøper for året. Fra 2022 er kjøperen avledet fra mottaksstasjonen (kolonnen «avledet»)."""
+    """Fartøy × kjøper for året. Fra 2022 er kjøperen avledet fra mottaksstasjonen (kolonnen «avledet»),
+    og volumet uten avledet kjøper er fordelt etter historikken (kolonnen «fordelt», anslag)."""
     if aar < FORSTE_AVLEDET:
         d = _les(aar, NOKLER, CACHE / f"torsk_agg_{aar}.csv")
         d["avledet"] = 0
+        d["fordelt"] = 0
         return d
+    return avled(aggreger_stasjon(aar), HISTORIKK)
+
+
+def aggreger_som_avledet(aar: int, historikk: tuple[int, ...]) -> pd.DataFrame:
+    """Kontroll utenfor utvalget: bygger et år med kjøper-ID som om ID-en manglet, med gitt historikk.
+    Kolonnen «sann» har den observerte kjøperen."""
     d = aggreger_stasjon(aar).copy()
-    kart = stasjonskart()
+    d["sann"] = d["Mottaker ID"]
+    d["Mottaker ID"] = ""
+    return avled(d, historikk, ekstra=["sann"])
+
+
+def avled(d: pd.DataFrame, historikk: tuple[int, ...], ekstra: list[str] | None = None) -> pd.DataFrame:
+    d = d.copy()
+    kart = stasjonskart(historikk)
     tom = d["Mottaker ID"] == ""
     d["avledet"] = 0
+    d["fordelt"] = 0
     d.loc[tom, "Mottaker ID"] = d.loc[tom, STASJON].map(lambda s: kart.get(normaliser(s), ""))
     d.loc[tom & (d["Mottaker ID"] != ""), "avledet"] = 1
-    return d.groupby(NOKLER + ["avledet"], observed=True).sum(numeric_only=True).reset_index()
+    d = fordel(d, historikk, kart).drop(columns="fordelt_niva")
+    return d.groupby(NOKLER + ["avledet", "fordelt"] + (ekstra or []), observed=True).sum(
+        numeric_only=True).reset_index()
+
+
+# ---------------------------------------------------------------- fordeling av fryselagervolumet (anslag)
+
+def _gruppe(d: pd.DataFrame) -> pd.Series:
+    return d["Fartøynasjonalitet gruppe"] + "|" + d["Lengdegruppe (kode)"] + "|" + d["Redskap - hovedgruppe"]
+
+
+def _mikser(h: pd.DataFrame, nokkel: str) -> dict[str, dict[str, float]]:
+    g = h.groupby([nokkel, "Mottaker ID"]).vekt.sum()
+    tot = h.groupby(nokkel).vekt.sum()
+    ut: dict[str, dict[str, float]] = {}
+    for (k, kjoper), v in g.items():
+        ut.setdefault(k, {})[kjoper] = v / tot[k]
+    return ut
+
+
+def fordel(d: pd.DataFrame, historikk: tuple[int, ...], kart: dict[str, str]) -> pd.DataFrame:
+    """Fordeler rader uten kjøper på kjøpere etter kjøperfordelingen i historikkårene (anslag).
+
+    Bare historikk fra stasjoner uten avledet kjøper (fryselagre, terminaler, flerkjøperstasjoner) brukes.
+    Nøkkel i fallende presisjon: 1 fartøy × stasjon, 2 fartøy, 3 stasjon, 4 nasjonalitet × lengdegruppe ×
+    redskap. Rader uten treff blir stående uten kjøper (uobservert rest). Kolonnen fordelt_niva gir nivået.
+    """
+    tom = d["Mottaker ID"] == ""
+    if not tom.any():
+        d["fordelt_niva"] = 0
+        return d
+    h = pd.concat([aggreger_stasjon(a) for a in historikk])
+    h = h[h["Mottaker ID"] != ""].copy()
+    h["st"] = h[STASJON].map(normaliser)
+    h = h[h["st"].map(lambda s: kart.get(s, "") == "")]
+    h["fst"] = h["Fartøy ID"] + "@" + h["st"]
+    h["grp"] = _gruppe(h)
+    nivaer = [(1, _mikser(h[h["Fartøy ID"] != ""], "fst")), (2, _mikser(h[h["Fartøy ID"] != ""], "Fartøy ID")),
+              (3, _mikser(h, "st")), (4, _mikser(h, "grp"))]
+    u = d[tom].copy()
+    st = u[STASJON].map(normaliser)
+    nokler = {1: u["Fartøy ID"] + "@" + st, 2: u["Fartøy ID"], 3: st, 4: _gruppe(u)}
+    deler = []
+    for i, r in u.iterrows():
+        for niva, mix in nivaer:
+            k = nokler[niva][i]
+            if niva <= 2 and not r["Fartøy ID"]:
+                continue
+            if k in mix:
+                for kjoper, a in mix[k].items():
+                    x = r.copy()
+                    x["Mottaker ID"] = kjoper
+                    for c in ("vekt", "belop", "n"):
+                        x[c] = r[c] * a
+                    x["fordelt"] = 1
+                    x["fordelt_niva"] = niva
+                    deler.append(x)
+                break
+        else:
+            x = r.copy()
+            x["fordelt_niva"] = 0
+            deler.append(x)
+    rest = d[~tom].copy()
+    rest["fordelt_niva"] = 0
+    return pd.concat([rest, pd.DataFrame(deler)], ignore_index=True)
 
 
 # ---------------------------------------------------------------- kjøper fra mottaksstasjon
@@ -157,9 +239,9 @@ def kjoperregister() -> list[dict]:
     return alle
 
 
-def _historikk() -> tuple[dict[str, str], set[str]]:
+def _historikk(historikk: tuple[int, ...]) -> tuple[dict[str, str], set[str]]:
     """Enkeltkjøperstasjoner (stasjon → kjøper) og flerkjøperstasjoner fra årene med kjøper-ID."""
-    deler = [aggreger_stasjon(a) for a in HISTORIKK]
+    deler = [aggreger_stasjon(a) for a in historikk]
     d = pd.concat(deler)
     d = d[d["Mottaker ID"] != ""].assign(st=lambda x: x[STASJON].map(normaliser))
     sk = d.groupby(["st", "Mottaker ID"]).vekt.sum().reset_index()
@@ -171,7 +253,7 @@ def _historikk() -> tuple[dict[str, str], set[str]]:
     return en, flere
 
 
-_KART: dict[str, str] | None = None
+_KART: dict[tuple[int, ...], dict[str, str]] = {}
 
 
 def er_lager(stasjon: str, typer: set[str]) -> bool:
@@ -179,16 +261,15 @@ def er_lager(stasjon: str, typer: set[str]) -> bool:
     return "FROZEN_STORAGE_FACILITY_T" in typer or bool(re.fullmatch(r"[A-Z]+9\d{3}", stasjon))
 
 
-def stasjonskart() -> dict[str, str]:
+def stasjonskart(historikk: tuple[int, ...] = HISTORIKK) -> dict[str, str]:
     """Mottaksstasjon (normalisert godkjenningsnummer) → kjøperens orgnr, eller tom når ukjent.
 
     1. Fryselager/terminal, eller flerkjøperstasjon i 2019–2021: ukjent.
     2. Godkjenningsnummeret står på kjøpssteder med én og samme hovedenhet i kjøperregisteret: den.
     3. Ellers enkeltkjøperstasjon i 2019–2021: kjøperen derfra.
     """
-    global _KART
-    if _KART is not None:
-        return _KART
+    if historikk in _KART:
+        return _KART[historikk]
     reg_eier: dict[str, set[str]] = {}
     reg_type: dict[str, set[str]] = {}
     for x in kjoperregister():
@@ -197,7 +278,7 @@ def stasjonskart() -> dict[str, str]:
             if g:
                 reg_eier.setdefault(g, set()).add(x.get("mainLegalEntityId") or "")
                 reg_type.setdefault(g, set()).add(x.get("locationType") or "")
-    en, flere = _historikk()
+    en, flere = _historikk(historikk)
     kart: dict[str, str] = {}
     for s in set(reg_eier) | set(en) | flere:
         if er_lager(s, reg_type.get(s, set())) or s in flere:
@@ -206,7 +287,7 @@ def stasjonskart() -> dict[str, str]:
             kart[s] = next(iter(reg_eier[s] - {""}))
         else:
             kart[s] = en.get(s, "")
-    _KART = kart
+    _KART[historikk] = kart
     return kart
 
 

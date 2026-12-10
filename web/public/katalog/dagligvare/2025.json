@@ -1,9 +1,320 @@
 {
  "id": "dagligvare",
- "navn": "Dagligvare: grossist → kjede",
- "beskrivelse": "Norsk dagligvarehandel på kjedegruppenivå med grossistleddet bundet i siloer.",
+ "navn": "Dagligvare: leverandør → grossist → kjede",
+ "beskrivelse": "Norsk dagligvarehandel på kjedegruppenivå med grossistleddet bundet i siloer. Leverandørleddet er anslått fra regnskapene; grossistleddet er avledet.",
  "aar": 2025,
  "ledd": [
+  {
+   "id": "leverandor",
+   "navn": "Leverandør",
+   "marked": "Salg fra leverandører (produsenter og importører) til dagligvarekjedene i Norge, i innkjøpspris. Andelene er anslått fra regnskapene",
+   "aktorer": [
+    {
+     "id": "nortura",
+     "navn": "Nortura",
+     "andel": 0.111851,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Nortura SA",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/938752648",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 33834,9 mill. kr. × Norgesandel 0,690 (Nortura 2019–2022: linjen «dagligvare, storhusholdning, KBS og industrisalg» / driftsinntekter konsern, snitt 0,69 (0,68–0,70)). × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Inkluderer eksport, industrisalg, salg til datterselskaper, se rader fra årsmelding note 2/3."
+     }
+    },
+    {
+     "id": "tine",
+     "navn": "Tine",
+     "andel": 0.10857,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "TINE årsrapport 2025: Tine (konsern), salgsinntekt ferdigvarer Norge",
+      "url": "https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2026/02/12/665577_TINE%20%C3%A5rsrapport%202025.pdf",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 22661,2 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+     }
+    },
+    {
+     "id": "bama",
+     "navn": "Bama (Bama Dagligvare)",
+     "andel": 0.056314,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Bama Dagligvare AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/995518015",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 9403,3 mill. kr. × dagligvareandel 1,00 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Bamas dagligvareselskap, Bama eid ca. 46 % NorgesGruppen, 20 % Reitan | Nivåhopp 2020 (omorganisering i Bama, ikke undersøkt)."
+     }
+    },
+    {
+     "id": "orkla",
+     "navn": "Orkla (Orkla Foods Norge og Orkla Snacks Norge)",
+     "andel": 0.042675,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Regnskap for Orkla Foods Norge AS, Orkla Snacks Norge AS (tidl. Orkla Confectionery & Snacks Norge AS)",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/916170858",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 8907,4 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Stabburet AS t.o.m. 2012, Orkla Foods Norge AS fra 2013 (nivåhopp 2013 ved sammenslåing); Tidl. Orkla Confectionery & Snacks Norge AS, nå Orkla Snacks Norge AS, nivåhopp 2013 (omorganisering, ikke verifisert)."
+     }
+    },
+    {
+     "id": "ringnes",
+     "navn": "Ringnes (Carlsberg)",
+     "andel": 0.032994,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Ringnes AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/914670705",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 6886,6 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Ingen særavgiftslinje i resultatregnskapet – trolig brutto inkl. avgifter (ikke verifisert), ikke direkte sammenlignbar med Hansa Borg."
+     }
+    },
+    {
+     "id": "fatland",
+     "navn": "Fatland",
+     "andel": 0.031525,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Fatland Gruppen AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/912849880",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 6580,1 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Konsern, Fatland-gruppen (kjøtt). Selskapstall er holdingselskap."
+     }
+    },
+    {
+     "id": "leroy",
+     "navn": "Lerøy Seafood Group (salg i Norge)",
+     "andel": 0.026956,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Lerøy annual report 2024: Lerøy Seafood Group, salg til kunder i Norge",
+      "url": "https://www.leroyseafood.com/globalassets/02--documents/english/annual-reports/lsg-annual-report-2024.pdf",
+      "dato": "2024",
+      "merknad": "ANSLAG. Andel = omsetning 5351,3 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 158814 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). HOLDT KONSTANT: andelen er fra 2024, fordi regnskap for 2025 mangler. Merknad til kildetallet: Samme forbehold. LSG org.nr ikke slått opp."
+     }
+    },
+    {
+     "id": "ccep",
+     "navn": "Coca-Cola Europacific Partners Norge",
+     "andel": 0.020628,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Coca-Cola Europacific Partners Norge AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/976388097",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 4305,6 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+     }
+    },
+    {
+     "id": "kavli",
+     "navn": "Kavli (O. Kavli og Q-Meieriene)",
+     "andel": 0.014337,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Regnskap for O. Kavli AS, Q-Meieriene AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/971142138",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 2992,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+     }
+    },
+    {
+     "id": "mondelez",
+     "navn": "Mondelez Norge (Freia)",
+     "andel": 0.014243,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Mondelez Norge AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/957720323",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 2972,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Het Kraft Foods Norge AS t.o.m. 2011/12 (Freia)."
+     }
+    },
+    {
+     "id": "nordfjord",
+     "navn": "Nordfjord Kjøtt",
+     "andel": 0.01412,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Nordfjord Kjøtt AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/981682912",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 2947,2 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+     }
+    },
+    {
+     "id": "mills",
+     "navn": "Mills",
+     "andel": 0.011375,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Mills AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/916987110",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 2374,2 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Mills AS uten drift i 2016, virksomheten (tidl. Mills DA) i Mills AS fra 2017."
+     }
+    },
+    {
+     "id": "norsk-kylling",
+     "navn": "Norsk Kylling",
+     "andel": 0.011072,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Norsk Kylling AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/980411133",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 2310,9 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Eid av Rema/Reitan."
+     },
+     "konsern": "Reitan"
+    },
+    {
+     "id": "bakehuset",
+     "navn": "Bakehuset",
+     "andel": 0.010441,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Bakehuset AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/914183332",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 2179,3 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Eid av NorgesGruppen."
+     },
+     "konsern": "NorgesGruppen"
+    },
+    {
+     "id": "grilstad",
+     "navn": "Grilstad",
+     "andel": 0.010202,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Grilstad AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/937070632",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 2129,4 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+     }
+    },
+    {
+     "id": "synnove",
+     "navn": "Synnøve Finden",
+     "andel": 0.009691,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Synnøve Finden AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/875778722",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 2022,7 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+     }
+    },
+    {
+     "id": "coop-industri",
+     "navn": "Coop industri (Goman, Røra, Coop Norge Industri)",
+     "andel": 0.009228,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Regnskap for A/S Røra Fabrikker, Coop Norge Industri AS, Goman AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/863948592",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 1926,2 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Eid av Coop."
+     },
+     "konsern": "Coop"
+    },
+    {
+     "id": "hansa-borg",
+     "navn": "Hansa Borg",
+     "andel": 0.008952,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Hansa Borg AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/876862522",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 1868,4 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: 2025-hopp kan skyldes fusjon/omorganisering – ikke undersøkt | Driftsinntekter er NETTO etter særavgifter til staten (brutto salgsinntekt ca. 2.3–3.1 mrd)."
+     }
+    },
+    {
+     "id": "nestle",
+     "navn": "Nestlé Norge",
+     "andel": 0.007967,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: AS Nestlé Norge",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/814576612",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 1663,0 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+     }
+    },
+    {
+     "id": "joh-johannson",
+     "navn": "Joh. Johannson Kaffe",
+     "andel": 0.00767,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Joh. Johannson Kaffe AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/913283805",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 1600,9 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Eid av NorgesGruppen."
+     },
+     "konsern": "NorgesGruppen"
+    },
+    {
+     "id": "findus",
+     "navn": "Findus Norge",
+     "andel": 0.00683,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Findus Norge AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/981279980",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 1425,5 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+     }
+    },
+    {
+     "id": "diplom-is",
+     "navn": "Diplom-Is",
+     "andel": 0.0067,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Diplom-Is AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/984460198",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 1398,4 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30)). Merknad til kildetallet: Datterselskap av Tine (inngår i Tine konsern)."
+     }
+    },
+    {
+     "id": "hennig-olsen",
+     "navn": "Hennig-Olsen Is",
+     "andel": 0.006369,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Hennig-Olsen Is AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/987094753",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 1329,3 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+     }
+    },
+    {
+     "id": "norgesmollene",
+     "navn": "Norgesmøllene",
+     "andel": 0.005858,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Brønnøysund Regnskapsregisteret, åpent API: Norgesmøllene AS",
+      "url": "https://data.brreg.no/regnskapsregisteret/regnskap/885719422",
+      "dato": "2025",
+      "merknad": "ANSLAG. Andel = omsetning 1222,8 mill. kr. × dagligvareandel 0,80 / marked i innkjøpspris 166979 mill. kr (Dagligvarefasiten 2026, 'Tradisjonell dagligvare - Nettoomsetning' (s. 1) (mill. kr ekskl. mva.) × (1 − bruttomargin 0,30))."
+     }
+    }
+   ],
+   "malegrunnlag": "omsetning",
+   "dekningsgrad": 0.586568,
+   "restantakelse": "som_observert",
+   "antallTak": 2191,
+   "konkurranseform": "ukjent",
+   "kilde": {
+    "tekst": "ANSLAG fra leverandørenes regnskap (data/dagligvare_leverandorer.csv); nevner: markedet eks. mva. × (1 − kjedenes bruttomargin)",
+    "url": "https://konkurransetilsynet.no/wp-content/uploads/2024/01/Konkurransetilsynets-dagligvarerapport-2023.pdf",
+    "dato": "2025",
+    "merknad": "Bruttomargin 0,30 som i Konkurransetilsynets dagligvarerapport 2023, fotnote 31. Tak på antall aktører: 2 191 bedrifter i matindustrien i 2016 (NIBIO, Mat og industri 2018, sitert i Menon Economics, rapport 67/2022 «EMV og aktørene i dagligvareverdikjeden», s. 5–6)."
+   },
+   "markedsstorrelseMnok": 166979.0
+  },
   {
    "id": "grossist",
    "navn": "Grossist",
@@ -14,6 +325,7 @@
      "navn": "ASKO",
      "andel": 0.469,
      "konsern": "NorgesGruppen",
+     "anslatt": true,
      "kilde": {
       "tekst": "Avledet fra kjedeandelene og silostrukturen",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
@@ -26,6 +338,7 @@
      "navn": "Coop Norge Handel",
      "andel": 0.292,
      "konsern": "Coop",
+     "anslatt": true,
      "kilde": {
       "tekst": "Avledet fra kjedeandelene og silostrukturen",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
@@ -38,6 +351,7 @@
      "navn": "Rema Distribusjon",
      "andel": 0.24,
      "konsern": "Reitan",
+     "anslatt": true,
      "kilde": {
       "tekst": "Avledet fra kjedeandelene og silostrukturen",
       "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
@@ -51,9 +365,10 @@
    "restantakelse": "atomistisk",
    "konkurranseform": "ukjent",
    "kilde": {
-    "tekst": "Avledet fra kjedeandelene (silostrukturen)",
+    "tekst": "ANTAKELSE: avledet fra kjedeandelene (silostrukturen), ikke målt",
     "url": "https://www.regjeringen.no/contentassets/4c26f095eaaa4f9c9d001762f78bcc72/virke-dagligvare---vedlegg.pdf",
-    "dato": "2025"
+    "dato": "2025",
+    "merknad": "Grossistens andel = egen kjedegruppes andel (+ Bunnpris for ASKO)."
    }
   },
   {
@@ -136,6 +451,99 @@
  "leddpar": [
   {
    "t": 0,
+   "tilgang": [
+    {
+     "fra": "norsk-kylling",
+     "til": "rema-distribusjon",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Rema 1000 kjøpte 84 % av Norsk Kylling i 2011 (senere heleid av Rema Industrier; SØA R15-2023); produktene «hovedsakelig selges hos REMA 1000 gjennom merkevarene Solvinge og Stange» (forenklet melding Stanges Gårdsprodukter/Spekeloftet til Konkurransetilsynet 14.6.2026, avsn. 21–33)",
+      "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
+      "dato": "2025"
+     }
+    },
+    {
+     "fra": "norsk-kylling",
+     "til": "asko",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Rema 1000 kjøpte 84 % av Norsk Kylling i 2011 (senere heleid av Rema Industrier; SØA R15-2023); produktene «hovedsakelig selges hos REMA 1000 gjennom merkevarene Solvinge og Stange» (forenklet melding Stanges Gårdsprodukter/Spekeloftet til Konkurransetilsynet 14.6.2026, avsn. 21–33)",
+      "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
+      "dato": "2025"
+     }
+    },
+    {
+     "fra": "norsk-kylling",
+     "til": "coop-grossist",
+     "verdi": 0,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Rema 1000 kjøpte 84 % av Norsk Kylling i 2011 (senere heleid av Rema Industrier; SØA R15-2023); produktene «hovedsakelig selges hos REMA 1000 gjennom merkevarene Solvinge og Stange» (forenklet melding Stanges Gårdsprodukter/Spekeloftet til Konkurransetilsynet 14.6.2026, avsn. 21–33)",
+      "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
+      "dato": "2025"
+     }
+    },
+    {
+     "fra": "bakehuset",
+     "til": "asko",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "NorgesGruppen eier Bakehuset (Bakers kjøpt fra Orkla 2011); SØA R15-2023, kap. 7",
+      "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
+      "dato": "2025"
+     }
+    },
+    {
+     "fra": "joh-johannson",
+     "til": "asko",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Joh. Johannson Kaffe er heleid av NorgesGruppen (SØA R15-2023, kap. 7); eid hele perioden (antakelse for årene før 2022)",
+      "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
+      "dato": "2025"
+     }
+    },
+    {
+     "fra": "coop-industri",
+     "til": "coop-grossist",
+     "verdi": 1,
+     "type": "eierbinding",
+     "kilde": {
+      "tekst": "Coop eier Coop Norge Industri, Goman og Røra Fabrikker (SØA R15-2023, figur 8.2; NOU 2011:4 særskilt vedlegg 11, s. 67 for Goman i 2010); eid hele perioden (antakelse)",
+      "url": "https://www.regjeringen.no/contentassets/41847427caa14feb8b8578af3d6d45bc/r15-2023-kartlegging-av-egne-merkevarer-og-vertikal-integrasjon-i-dagligvaremarkedet.pdf",
+      "dato": "2025"
+     }
+    },
+    {
+     "fra": "nordfjord",
+     "til": "asko",
+     "verdi": 0,
+     "type": "annet",
+     "kilde": {
+      "tekst": "Menon Economics, rapport 67/2022 «EMV og aktørene i dagligvareverdikjeden»: Nordfjord Kjøtt leverer bare til Rema 1000 (eksklusiv avtale; Rema har en eierandel, NOU 2011:4 særskilt vedlegg 11, s. 67)",
+      "dato": "2025",
+      "merknad": "Eksklusiv avtale, ikke kontroll."
+     }
+    },
+    {
+     "fra": "nordfjord",
+     "til": "coop-grossist",
+     "verdi": 0,
+     "type": "annet",
+     "kilde": {
+      "tekst": "Menon Economics, rapport 67/2022 «EMV og aktørene i dagligvareverdikjeden»: Nordfjord Kjøtt leverer bare til Rema 1000 (eksklusiv avtale; Rema har en eierandel, NOU 2011:4 særskilt vedlegg 11, s. 67)",
+      "dato": "2025",
+      "merknad": "Eksklusiv avtale, ikke kontroll."
+     }
+    }
+   ]
+  },
+  {
+   "t": 1,
    "tilgang": [
     {
      "fra": "asko",
@@ -291,9 +699,13 @@
   "Andelene er omsetningsandeler på kjedegruppenivå, ikke volum.",
   "Serievalg: 2004 og 2009–2013 fra Nielsen-tabellen i Coop/ICA-meldingen; 2005–2008 fra Nielsens pressenotat om Dagligvarerapporten 2009 (samme kilde, Nielsen Dagligvareregister; kontrollert mot figur 3.6 i NOU 2011:4, avvik høyst 0,2 prosentpoeng); 2014–2021 fra NIQ/Nielsen Dagligvarefasiten (tradisjonell dagligvare); 2022–2025 fra Konkurransetilsynets egne tall (fysisk butikksalg i de fire kjedene). For 2022–2023 avviker NIQ og tilsynet med høyst 0,2 prosentpoeng. Seriene har ulik definisjon, så små sprang ved 2014 og 2022 kan være definisjonsbrudd.",
   "«Øvrige» er ikke tatt inn som aktør; resten er dekningsgrad under 1 med atomistisk rest. Fra 2020 dekker kildene bare de fire kjedegruppene.",
-  "Grossistleddet er avledet, ikke målt: hver kjedegruppe eier sin grossist (ASKO, Coop Norge Handel, Rema Distribusjon, ICA Norge), og grossistens andel settes lik egen kjedes andel. Bunnpris har innkjøpsavtale med ASKO (Dagligvarerapport 2025, s. 15) og legges til ASKO alle år, som i Coop/ICA-casen.",
+  "ANTAKELSE: grossistleddet er avledet, ikke målt: hver kjedegruppe eier sin grossist (ASKO, Coop Norge Handel, Rema Distribusjon, ICA Norge), og grossistens andel settes lik egen kjedes andel. Bunnpris har innkjøpsavtale med ASKO (Dagligvarerapport 2025, s. 15) og legges til ASKO alle år, som i Coop/ICA-casen.",
   "Tilgang: grossist → annen kjedegruppe er stengt (eierbinding). Bunnpris kan kjøpe fra ASKO og Rema Distribusjon (åpne lenker, fordi Bunnpris har vekslet mellom dem), ikke fra Coop (leverer bare til egne butikker) eller ICA (antakelse).",
-  "Leverandørleddet er ikke med: det finnes ingen åpne andeler for leverandørene samlet. NOU 2011:4, særskilt vedlegg 12, gir omtrentlige andeler og CR3/HHI per varegruppe for 2008–2010 (f.eks. melk: Tine ca. 85 %; pølser: Nortura over 70 %; sjokolade: Freia drøyt 50 %), og SØA for Virke (2026) viser leverandørandeler per kategori uten navn og tall. Det holder ikke til et samlet leverandørledd.",
-  "Konkurranseform: kjedeleddet logit med kjedevalgselastisitet ε 2–4 (sentralt 2,5) og utenforandel S₀ 2–30 % (sentralt 10 %) som i Coop/ICA-casen (docs/caser/Coop-ICA_K-analyse.md, tabell kap. 3 og kap. 11). Feltet parameter inneholder ε, ikke α. Grossistleddet ukjent."
+  "Konkurranseform: kjedeleddet logit med kjedevalgselastisitet ε 2–4 (sentralt 2,5) og utenforandel S₀ 2–30 % (sentralt 10 %) som i Coop/ICA-casen (docs/caser/Coop-ICA_K-analyse.md, tabell kap. 3 og kap. 11). Feltet parameter inneholder ε, ikke α. Grossistleddet ukjent.",
+  "ANSLAG: leverandørleddet er ikke observert (NielsenIQs leverandørandeler er ikke åpne). Andelen til hver av de største leverandørene er omsetningen fra regnskapet (Regnskapsregisteret, årsrapporter) × en dagligvareandel 0,80 (spenn 0,65–0,95; resten antas å gå til storhusholdning, industri og eksport; Bama Dagligvare 1,0), delt på markedet i innkjøpspris: dagligvaremarkedet eks. mva. × (1 − bruttomargin 0,30). Bruttomarginen 30 % er Konkurransetilsynets egen antakelse (dagligvarerapport 2023, fotnote 31); SSB 12938 gir 23–27 % for butikk og grossist samlet (spenn 0,23–0,30). Konsernomsetning for Tine (2013–2015) og Nortura (2018, 2023–2025) er skalert til Norge med andelen i år der begge tall finnes. Omsetningen 2010–2022 er i hovedsak lest med OCR fra skannede årsregnskap (Regnskapsregisteret); kontrollstatus per tall står i data/dagligvare_leverandorer.csv.",
+  "Resten (dekningsgrad 0,587) er uobservert: mindre leverandører, importører og kjedenes egne importer. Restantakelse som_observert med tak N = 2191 (2 191 bedrifter i matindustrien i 2016 (NIBIO, Mat og industri 2018, sitert i Menon Economics, rapport 67/2022 «EMV og aktørene i dagligvareverdikjeden», s. 5–6)). Som_observert fordeler resten som de største og gir trolig for lav entropi; atomistisk med tak N gir øvre grense (N like store leverandører). Den sanne verdien ligger trolig mellom; intervallet vises.",
+  "Tilgang leverandør → grossist: åpen, unntatt eierbindinger og eksklusive avtaler. Norsk Kylling (Reitan fra 2011) er stengt mot andre enn Rema Distribusjon. Bakehuset (NorgesGruppen fra 2011), Joh. Johannson Kaffe (NorgesGruppen) og Coops industri (Goman, Røra, Coop Norge Industri) har markert eierbinding til egen grossist, men lenkene til andre er åpne. Nordfjord Kjøtt (2023–2025) leverer bare til Rema (eksklusiv avtale). Egne merkevarer (EMV, 24,5 % av omsetningen i 2023–2025 etter Konkurransetilsynet) lages i hovedsak av uavhengige leverandører og er ikke regnet som integrasjon; Unil (NorgesGruppens EMV-selskap) er utelatt for ikke å telle samme vare to ganger. Bama (NorgesGruppen 46 %, Reitan 20 %) er ikke kontrollert av noen kjede og har ingen binding.",
+  "Kontroll av nivået: Konkurransetilsynet anslår at varene fra 16 store merkevareleverandører utgjør om lag 30 % av kjedenes innkjøp i 2022 (dagligvarerapport 2023, s. 19–20). NOU 2011:4, særskilt vedlegg 12, viser at konsentrasjonen innen varegruppene er mye høyere (CR3 over 80 % i de fleste, HHI 1 800–7 700 i 2008–2010); leverandørleddet her er alle varegrupper samlet og ikke et relevant marked i konkurranserettslig forstand. Følsomheten står i docs/05_datakilder.md.",
+  "HOLDT KONSTANT i år (regnskap mangler; andelen er fra nærmeste år med regnskap): Lerøy Seafood Group (salg i Norge) (2024)."
  ]
 }

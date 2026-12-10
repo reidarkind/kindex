@@ -197,3 +197,51 @@ def skriv_json(sti: Path, obj) -> None:
 def dekning(aktorer: list[dict]) -> float:
     """Dekningsgraden: summen av andelene, avrundet og begrenset til [0, 1]."""
     return min(1.0, rund(sum(a["andel"] for a in aktorer)))
+
+
+def nb(x: float, des: int = 3) -> str:
+    """Tall med desimalkomma (norsk), f.eks. nb(3.9753) = '3,975'."""
+    return f"{x:.{des}f}".replace(".", ",")
+
+
+def nb_pst(x: float, des: int = 1) -> str:
+    """Andel som prosent med desimalkomma og mellomrom, f.eks. nb_pst(0.525) = '52,5 %'."""
+    return f"{x * 100:.{des}f} %".replace(".", ",")
+
+
+BRREG_NACE = RAW / "brreg_nace.json"
+
+
+def brreg_nace(orgnr: list[str]) -> dict[str, list[str]]:
+    """Næringskodene (SN2025, slik de står i dag) for hovedenheter i Enhetsregisteret.
+
+    Mellomlagres i data/raw/brreg_nace.json. Slettede enheter (410) gir koden de hadde ved sletting, hvis den
+    er med i svaret; ellers tom liste.
+    """
+    cache: dict[str, list[str]] = {}
+    if BRREG_NACE.exists():
+        cache = json.loads(BRREG_NACE.read_text(encoding="utf-8"))
+    mangler = [o for o in set(orgnr) if o and re.fullmatch(r"\d{9}", o) and o not in cache]
+
+    def hent(o: str) -> tuple[str, list[str]]:
+        url = f"https://data.brreg.no/enhetsregisteret/api/enheter/{o}"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"Accept": "application/json"}),
+                                        timeout=30) as r:
+                j = json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 410:
+                return o, []
+            j = json.load(e)
+        except Exception:
+            return o, []
+        return o, [j[k]["kode"] for k in ("naeringskode1", "naeringskode2", "naeringskode3") if j.get(k)]
+
+    if mangler:
+        print(f"  Brreg-oppslag (næringskode) for {len(mangler)} organisasjonsnumre", flush=True)
+        with ThreadPoolExecutor(8) as ex:
+            for o, v in ex.map(hent, mangler):
+                cache[o] = v
+        BRREG_NACE.parent.mkdir(parents=True, exist_ok=True)
+        BRREG_NACE.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")
+    return cache
