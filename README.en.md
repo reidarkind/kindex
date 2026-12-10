@@ -106,6 +106,10 @@ The foundation paper describes the whole method. Every claim has a status: machi
 | `skript/` | Python references for the paper's examples and the merger simulation |
 | `docs/` | Specifications, data sources, cases and architecture decisions (Norwegian). Start with [`docs/README.md`](docs/README.md) |
 
+## Licence and citation
+
+The code is licensed under [MIT](LICENSE), and text and data under [CC BY 4.0](LICENSE-docs.md). You may use, adapt and share everything freely, including commercially, as long as you give credit. Use is at your own risk. If you use Kindex in work or publications, please cite it. The «Cite this repository» button on GitHub gives a ready-made citation ([`CITATION.cff`](CITATION.cff)).
+
 ## About
 
 Kindex is a private initiative by Reidar Kind. The idea first came up when he wrote his master's thesis in 2003. Questions, bugs and suggestions are welcome as [issues](https://github.com/reidarkind/kindex/issues).

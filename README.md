@@ -112,6 +112,10 @@ Tre regler for den som bygger videre:
 2. Markup-tall er nedre grenser og skal alltid merkes slik.
 3. Ingen tall vises før Sinkhorn-resultatet har bestått gjenkjenningskontrollen (sats A2/A9).
 
+## Lisens og sitering
+
+Koden er lisensiert under [MIT](LICENSE), og tekst og data under [CC BY 4.0](LICENSE-docs.md). Du kan bruke, endre og dele alt fritt, også kommersielt, så lenge du krediterer. Bruk skjer på eget ansvar. Bruker du Kindex i arbeid eller publikasjoner, siter det gjerne. Knappen «Cite this repository» på GitHub gir et ferdig sitat ([`CITATION.cff`](CITATION.cff)).
+
 ## Om
 
 Kindex er et privat initiativ fra Reidar Kind. Ideen dukket først opp da han skrev masteroppgaven sin i 2003. Spørsmål, feil og forslag tas gjerne imot som [issues](https://github.com/reidarkind/kindex/issues).
