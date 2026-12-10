@@ -1323,62 +1323,62 @@ Referansene er kontrollert mot forlag, tidsskrift eller RePEc i desember 2026. F
 **Konsentrasjonsmål og entropi**
 
 - Theil, H. (1967): *Economics and Information Theory*. North-Holland.
-- Hart, P. E. (1971): «Entropy and Other Measures of Concentration», *Journal of the Royal Statistical Society, Series A* 134, 73–85.
-- Hannah, L. og J. A. Kay (1977): *Concentration in Modern Industry: Theory, Measurement and the U.K. Experience*. Macmillan.
-- Adelman, M. A. (1969): «Comment on the "H" Concentration Measure as a Numbers-Equivalent», *Review of Economics and Statistics* 51(1), 99–101.
-- Rényi, A. (1961): «On Measures of Entropy and Information», *Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability*, bind 1, 547–561. University of California Press.
-- Faddeev, D. K. (1956): «On the Concept of Entropy of a Finite Probabilistic Scheme», *Uspekhi Matematicheskikh Nauk* 11(1), 227–231. På russisk.
-- Riso, L. og M. G. Zoia (2026): «Structural Concentration in Weighted Networks: A Class of Topology-Aware Indices», arXiv:2603.21918.
+- Hart, P. E. (1971): «Entropy and Other Measures of Concentration», *Journal of the Royal Statistical Society, Series A* 134, 73–85. [doi:10.2307/2343975](https://doi.org/10.2307/2343975)
+- Hannah, L. og J. A. Kay (1977): *Concentration in Modern Industry: Theory, Measurement and the U.K. Experience*. Macmillan. ISBN 9780333190821.
+- Adelman, M. A. (1969): «Comment on the "H" Concentration Measure as a Numbers-Equivalent», *Review of Economics and Statistics* 51(1), 99–101. [doi:10.2307/1926955](https://doi.org/10.2307/1926955)
+- Rényi, A. (1961): «On Measures of Entropy and Information», *Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability*, bind 1, 547–561. University of California Press. [projecteuclid.org](https://projecteuclid.org/euclid.bsmsp/1200512181)
+- Faddeev, D. K. (1956): «On the Concept of Entropy of a Finite Probabilistic Scheme», *Uspekhi Matematicheskikh Nauk* 11(1), 227–231. På russisk. [mathnet.ru](https://www.mathnet.ru/eng/rm7756)
+- Riso, L. og M. G. Zoia (2026): «Structural Concentration in Weighted Networks: A Class of Topology-Aware Indices», [arXiv:2603.21918](https://arxiv.org/abs/2603.21918).
 
 **Markup og markedsstruktur**
 
-- Cowling, K. og M. Waterson (1976): «Price-Cost Margins and Market Structure», *Economica* 43(171), 267–274.
-- Bresnahan, T. F. (1989): «Empirical Studies of Industries with Market Power», i R. Schmalensee og R. D. Willig (red.), *Handbook of Industrial Organization*, bind 2, 1011–1057. North-Holland.
-- Anderson, S. P., A. de Palma og J.-F. Thisse (1992): *Discrete Choice Theory of Product Differentiation*. MIT Press.
-- Caplin, A. og B. Nalebuff (1991): «Aggregation and Imperfect Competition: On the Existence of Equilibrium», *Econometrica* 59(1), 25–59.
-- Nocke, V. og N. Schutz (2018): «Multiproduct-Firm Oligopoly: An Aggregative Games Approach», *Econometrica* 86(2), 523–557.
-- Nocke, V. og N. Schutz (2025): [«An Aggregative Games Approach to Merger Analysis in Multiproduct-Firm Oligopoly»](https://www.nber.org/papers/w24578), *RAND Journal of Economics* 56(3), 233–250.
-- Anderson, S. P., N. Erkal og D. Piccinin (2020): «Aggregative Games and Oligopoly Theory: Short-Run and Long-Run Analysis», *RAND Journal of Economics* 51(2), 470–495.
-- Demsetz, H. (1973): «Industry Structure, Market Rivalry, and Public Policy», *Journal of Law and Economics* 16(1), 1–9.
-- Azar, J., M. C. Schmalz og I. Tecu (2018): «Anticompetitive Effects of Common Ownership», *Journal of Finance* 73(4), 1513–1565.
+- Cowling, K. og M. Waterson (1976): «Price-Cost Margins and Market Structure», *Economica* 43(171), 267–274. [doi:10.2307/2553125](https://doi.org/10.2307/2553125)
+- Bresnahan, T. F. (1989): «Empirical Studies of Industries with Market Power», i R. Schmalensee og R. D. Willig (red.), *Handbook of Industrial Organization*, bind 2, 1011–1057. North-Holland. [doi:10.1016/S1573-448X(89)02005-4](https://doi.org/10.1016/S1573-448X%2889%2902005-4)
+- Anderson, S. P., A. de Palma og J.-F. Thisse (1992): *Discrete Choice Theory of Product Differentiation*. MIT Press. ISBN 9780262011280.
+- Caplin, A. og B. Nalebuff (1991): «Aggregation and Imperfect Competition: On the Existence of Equilibrium», *Econometrica* 59(1), 25–59. [doi:10.2307/2938239](https://doi.org/10.2307/2938239)
+- Nocke, V. og N. Schutz (2018): «Multiproduct-Firm Oligopoly: An Aggregative Games Approach», *Econometrica* 86(2), 523–557. [doi:10.3982/ECTA14720](https://doi.org/10.3982/ECTA14720)
+- Nocke, V. og N. Schutz (2025): «An Aggregative Games Approach to Merger Analysis in Multiproduct-Firm Oligopoly», *RAND Journal of Economics* 56(3), 233–250. [doi:10.1111/1756-2171.12500](https://doi.org/10.1111/1756-2171.12500)
+- Anderson, S. P., N. Erkal og D. Piccinin (2020): «Aggregative Games and Oligopoly Theory: Short-Run and Long-Run Analysis», *RAND Journal of Economics* 51(2), 470–495. [doi:10.1111/1756-2171.12322](https://doi.org/10.1111/1756-2171.12322)
+- Demsetz, H. (1973): «Industry Structure, Market Rivalry, and Public Policy», *Journal of Law and Economics* 16(1), 1–9. [doi:10.1086/466752](https://doi.org/10.1086/466752)
+- Azar, J., M. C. Schmalz og I. Tecu (2018): «Anticompetitive Effects of Common Ownership», *Journal of Finance* 73(4), 1513–1565. [doi:10.1111/jofi.12698](https://doi.org/10.1111/jofi.12698)
 
 **Fusjonssimulering**
 
-- Salant, S. W., S. Switzer og R. J. Reynolds (1983): «Losses from Horizontal Merger: The Effects of an Exogenous Change in Industry Structure on Cournot-Nash Equilibrium», *Quarterly Journal of Economics* 98(2), 185–199.
-- Farrell, J. og C. Shapiro (1990): «Horizontal Mergers: An Equilibrium Analysis», *American Economic Review* 80(1), 107–126.
-- Werden, G. J. og L. M. Froeb (1994): «The Effects of Mergers in Differentiated Products Industries: Logit Demand and Merger Policy», *Journal of Law, Economics, and Organization* 10(2), 407–426.
-- Werden, G. J. (1996): «A Robust Test for Consumer Welfare Enhancing Mergers among Sellers of Differentiated Products», *Journal of Industrial Economics* 44(4), 409–413.
+- Salant, S. W., S. Switzer og R. J. Reynolds (1983): «Losses from Horizontal Merger: The Effects of an Exogenous Change in Industry Structure on Cournot-Nash Equilibrium», *Quarterly Journal of Economics* 98(2), 185–199. [doi:10.2307/1885620](https://doi.org/10.2307/1885620)
+- Farrell, J. og C. Shapiro (1990): «Horizontal Mergers: An Equilibrium Analysis», *American Economic Review* 80(1), 107–126. [RePEc](https://ideas.repec.org/a/aea/aecrev/v80y1990i1p107-26.html)
+- Werden, G. J. og L. M. Froeb (1994): «The Effects of Mergers in Differentiated Products Industries: Logit Demand and Merger Policy», *Journal of Law, Economics, and Organization* 10(2), 407–426. [doi:10.1093/oxfordjournals.jleo.a036857](https://doi.org/10.1093/oxfordjournals.jleo.a036857)
+- Werden, G. J. (1996): «A Robust Test for Consumer Welfare Enhancing Mergers among Sellers of Differentiated Products», *Journal of Industrial Economics* 44(4), 409–413. [doi:10.2307/2950522](https://doi.org/10.2307/2950522)
 
 **Vertikale forhold**
 
-- Spengler, J. J. (1950): «Vertical Integration and Antitrust Policy», *Journal of Political Economy* 58(4), 347–352.
-- Greenhut, M. L. og H. Ohta (1979): «Vertical Integration of Successive Oligopolists», *American Economic Review* 69(1), 137–141.
-- Salinger, M. A. (1988): «Vertical Mergers and Market Foreclosure», *Quarterly Journal of Economics* 103(2), 345–356.
-- Ordover, J. A., G. Saloner og S. C. Salop (1990): «Equilibrium Vertical Foreclosure», *American Economic Review* 80(1), 127–142.
-- Hart, O. og J. Tirole (1990): «Vertical Integration and Market Foreclosure», *Brookings Papers on Economic Activity: Microeconomics* 1990, 205–286.
-- Rey, P. og J. Tirole (2007): «A Primer on Foreclosure», i M. Armstrong og R. Porter (red.), *Handbook of Industrial Organization*, bind 3, 2145–2220. North-Holland.
-- Moresi, S. og S. C. Salop (2013): «vGUPPI: Scoring Unilateral Pricing Incentives in Vertical Mergers», *Antitrust Law Journal* 79(1), 185–214.
-- Sheu, G. og C. Taragin (2021): «Simulating Mergers in a Vertical Supply Chain with Bargaining», *RAND Journal of Economics* 52(3), 596–632.
+- Spengler, J. J. (1950): «Vertical Integration and Antitrust Policy», *Journal of Political Economy* 58(4), 347–352. [doi:10.1086/256964](https://doi.org/10.1086/256964)
+- Greenhut, M. L. og H. Ohta (1979): «Vertical Integration of Successive Oligopolists», *American Economic Review* 69(1), 137–141. [RePEc](https://ideas.repec.org/a/aea/aecrev/v69y1979i1p137-41.html)
+- Salinger, M. A. (1988): «Vertical Mergers and Market Foreclosure», *Quarterly Journal of Economics* 103(2), 345–356. [doi:10.2307/1885117](https://doi.org/10.2307/1885117)
+- Ordover, J. A., G. Saloner og S. C. Salop (1990): «Equilibrium Vertical Foreclosure», *American Economic Review* 80(1), 127–142. [RePEc](https://ideas.repec.org/a/aea/aecrev/v80y1990i1p127-42.html)
+- Hart, O. og J. Tirole (1990): «Vertical Integration and Market Foreclosure», *Brookings Papers on Economic Activity: Microeconomics* 1990, 205–286. [doi:10.2307/2534783](https://doi.org/10.2307/2534783)
+- Rey, P. og J. Tirole (2007): «A Primer on Foreclosure», i M. Armstrong og R. Porter (red.), *Handbook of Industrial Organization*, bind 3, 2145–2220. North-Holland. [doi:10.1016/S1573-448X(06)03033-0](https://doi.org/10.1016/S1573-448X%2806%2903033-0)
+- Moresi, S. og S. C. Salop (2013): «vGUPPI: Scoring Unilateral Pricing Incentives in Vertical Mergers», *Antitrust Law Journal* 79(1), 185–214. Arbeidsnotatversjon: [doi:10.2139/ssrn.2085999](https://doi.org/10.2139/ssrn.2085999).
+- Sheu, G. og C. Taragin (2021): «Simulating Mergers in a Vertical Supply Chain with Bargaining», *RAND Journal of Economics* 52(3), 596–632. [doi:10.1111/1756-2171.12385](https://doi.org/10.1111/1756-2171.12385)
 
 * Galbraith, J. K. (1952): *American Capitalism: The Concept of Countervailing Power*. Houghton Mifflin.
-* Horn, H. og A. Wolinsky (1988): «Bilateral Monopolies and Incentives for Merger», *RAND Journal of Economics* 19(3), 408–419.
-* Dobson, P. W. og M. Waterson (1997): «Countervailing Power and Consumer Prices», *Economic Journal* 107(441), 418–430.
+* Horn, H. og A. Wolinsky (1988): «Bilateral Monopolies and Incentives for Merger», *RAND Journal of Economics* 19(3), 408–419. [doi:10.2307/2555664](https://doi.org/10.2307/2555664)
+* Dobson, P. W. og M. Waterson (1997): «Countervailing Power and Consumer Prices», *Economic Journal* 107(441), 418–430. [doi:10.1111/j.0013-0133.1997.167.x](https://doi.org/10.1111/j.0013-0133.1997.167.x)
 
-- Rasmusen, E. B., J. M. Ramseyer og J. S. Wiley Jr. (1991): «Naked Exclusion», *American Economic Review* 81(5), 1137–1145.
-- Segal, I. R. og M. D. Whinston (2000): «Naked Exclusion: Comment», *American Economic Review* 90(1), 296–309.
+- Rasmusen, E. B., J. M. Ramseyer og J. S. Wiley Jr. (1991): «Naked Exclusion», *American Economic Review* 81(5), 1137–1145. [RePEc](https://ideas.repec.org/a/aea/aecrev/v81y1991i5p1137-45.html)
+- Segal, I. R. og M. D. Whinston (2000): «Naked Exclusion: Comment», *American Economic Review* 90(1), 296–309. [doi:10.1257/aer.90.1.296](https://doi.org/10.1257/aer.90.1.296)
 
 **Velferd, ruting og maks-entropi**
 
-- Small, K. A. og H. S. Rosen (1981): «Applied Welfare Economics with Discrete Choice Models», *Econometrica* 49(1), 105–130.
-- Eaton, J. og S. Kortum (2002): «Technology, Geography, and Trade», *Econometrica* 70(5), 1741–1779.
-- Antràs, P. og A. de Gortari (2020): [«On the Geography of Global Value Chains»](https://www.nber.org/papers/w23456), *Econometrica* 88(4), 1553–1598.
-- Wilson, A. G. (1970): *Entropy in Urban and Regional Modelling*. Pion.
-- Sinkhorn, R. (1964): «A Relationship Between Arbitrary Positive Matrices and Doubly Stochastic Matrices», *Annals of Mathematical Statistics* 35(2), 876–879.
-- Csiszár, I. (1975): «I-Divergence Geometry of Probability Distributions and Minimization Problems», *Annals of Probability* 3(1), 146–158.
-- Galichon, A. (2016): *Optimal Transport Methods in Economics*. Princeton University Press.
+- Small, K. A. og H. S. Rosen (1981): «Applied Welfare Economics with Discrete Choice Models», *Econometrica* 49(1), 105–130. [doi:10.2307/1911129](https://doi.org/10.2307/1911129)
+- Eaton, J. og S. Kortum (2002): «Technology, Geography, and Trade», *Econometrica* 70(5), 1741–1779. [doi:10.1111/1468-0262.00352](https://doi.org/10.1111/1468-0262.00352)
+- Antràs, P. og A. de Gortari (2020): «On the Geography of Global Value Chains», *Econometrica* 88(4), 1553–1598. [doi:10.3982/ECTA15362](https://doi.org/10.3982/ECTA15362)
+- Wilson, A. G. (1970): *Entropy in Urban and Regional Modelling*. Pion. ISBN 9780850860214.
+- Sinkhorn, R. (1964): «A Relationship Between Arbitrary Positive Matrices and Doubly Stochastic Matrices», *Annals of Mathematical Statistics* 35(2), 876–879. [doi:10.1214/aoms/1177703591](https://doi.org/10.1214/aoms/1177703591)
+- Csiszár, I. (1975): «I-Divergence Geometry of Probability Distributions and Minimization Problems», *Annals of Probability* 3(1), 146–158. [doi:10.1214/aop/1176996454](https://doi.org/10.1214/aop/1176996454)
+- Galichon, A. (2016): *Optimal Transport Methods in Economics*. Princeton University Press. ISBN 9780691172767.
 
-* Ford, L. R. Jr. og D. R. Fulkerson (1956): «Maximal Flow Through a Network», *Canadian Journal of Mathematics* 8, 399–404.
+* Ford, L. R. Jr. og D. R. Fulkerson (1956): «Maximal Flow Through a Network», *Canadian Journal of Mathematics* 8, 399–404. [doi:10.4153/CJM-1956-045-5](https://doi.org/10.4153/CJM-1956-045-5)
 
 **Regelverk**
 
-- Europakommisjonen (2026): [*Guidelines on the assessment of mergers under Council Regulation (EC) No 139/2004*](https://competition-policy.ec.europa.eu/mergers/review-merger-guidelines_en), C(2026) 8802 final, 7. desember 2026. Pkt. 67–69, 131–133 og 223.
+- Europakommisjonen (2026): [*Guidelines on the assessment of mergers under Council Regulation (EC) No 139/2004*](https://competition-policy.ec.europa.eu/mergers/new-merger-guidelines_en), C(2026) 8802 final, 7. desember 2026. Pkt. 67–69, 131–133 og 223.
