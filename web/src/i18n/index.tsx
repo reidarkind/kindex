@@ -13,6 +13,15 @@ const NOKKEL = 'kindex:sprak';
 
 function lesSprak(): Sprak {
   try {
+    // ?lang=en (fra de statiske sidene) velger språket og lagres; parameteren fjernes fra adressen.
+    const url = new URL(window.location.href);
+    const lang = url.searchParams.get('lang');
+    if (lang === 'en' || lang === 'nb') {
+      localStorage.setItem(NOKKEL, lang);
+      url.searchParams.delete('lang');
+      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+      return lang;
+    }
     const s = localStorage.getItem(NOKKEL);
     return s === 'en' ? 'en' : 'nb';
   } catch {

@@ -391,6 +391,9 @@ export function SakSide() {
           {o.saker.tilSaker}
         </Link>
       </p>
+      <p className="dempet liten">
+        <a href={`${import.meta.env.BASE_URL}${sprak === 'en' ? `en/case/${sak.id}/` : `sak/${sak.id}/`}`}>{o.saker.statiskLenke}</a>
+      </p>
     </article>
   );
 }

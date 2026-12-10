@@ -117,7 +117,7 @@ Grunnlagsartikkelen beskriver hele metoden. Hver påstand har status: maskinbevi
 | Mappe | Innhold |
 | --- | --- |
 | `motor/` | Regnemotoren i TypeScript: Sinkhorn med kontroll, døde lenker, mål, markup-grenser, scenarier, fusjonssimulering og terskler. `npm test -w motor` |
-| `web/` | Appen (React og Vite). `npm run dev -w web` |
+| `web/` | Appen (React og Vite). `npm run dev -w web`. `npm run build -w web` lager også statiske sider for søkemotorer (saker, katalogkjeder, metode, begreper, grenseverdier) med `sitemap.xml`, se `web/scripts/statiske-sider.ts` |
 | `data/` | Kildedata og byggeskript for katalogen. `uv run --with pandas --with numpy python data/bygg/bygg.py` |
 | `lean/` | Lean 4-formaliseringen. `lake build` |
 | `skript/` | Python-referanser for artikkelens eksempler og fusjonssimuleringen |

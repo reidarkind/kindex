@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Kilde for public/og-kindex.png (1200 × 630, Open Graph). Lag PNG-en på nytt med en
+       hodeløs Chromium (chrome-headless-shell med flaggene screenshot og window-size=1200,630). -->
+  <rect width="1200" height="630" fill="#f7f6f2"/>
+  <rect x="0" y="582" width="1200" height="48" fill="#1f4e5f"/>
+  <g transform="translate(110 175) scale(1.75)">
+    <rect width="120" height="120" rx="22" fill="#1f4e5f"/>
+    <rect x="36" y="24" width="12" height="72" fill="#ffffff"/>
+    <rect x="48" y="44" width="16" height="16" fill="#e8a33d"/>
+    <rect x="64" y="34" width="10" height="10" fill="#ffffff"/>
+    <rect x="74" y="28" width="6" height="6" fill="#ffffff" opacity="0.8"/>
+    <rect x="80" y="24" width="4" height="4" fill="#ffffff" opacity="0.6"/>
+    <rect x="48" y="60" width="16" height="16" fill="#ffffff"/>
+    <rect x="64" y="76" width="10" height="10" fill="#ffffff"/>
+    <rect x="74" y="86" width="6" height="6" fill="#ffffff" opacity="0.8"/>
+    <rect x="80" y="92" width="4" height="4" fill="#ffffff" opacity="0.6"/>
+  </g>
+  <text x="358" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="150" fill="#1d2428"><tspan fill="#1f4e5f" font-weight="700">K</tspan>ind<tspan fill="#5d686e">ex</tspan></text>
+  <text x="364" y="392" font-family="system-ui, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="30" letter-spacing="2" fill="#5d686e">KONSENTRASJON I VERDIKJEDER</text>
+  <text x="110" y="500" font-family="system-ui, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="32" fill="#1d2428">K-index · HHI · fusjonskontroll · markedsmakt · verdikjeder</text>
+  <text x="110" y="545" font-family="system-ui, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="26" fill="#5d686e">Concentration and market power along the value chain</text>
+  <text x="1090" y="614" text-anchor="end" font-family="system-ui, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="22" fill="#ffffff">reidarkind.github.io/kindex</text>
+</svg>

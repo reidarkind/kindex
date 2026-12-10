@@ -331,6 +331,7 @@ export const en: Ordbok = {
     tilKjeden: 'See the chain in the catalogue',
     kilder: 'Sources',
     kildeNr: (id) => `Source ${id}`,
+    statiskLenke: 'Permanent link (static version)',
     bareNorsk: 'This text is available in Norwegian only.',
     kopier: 'Copy to My markets',
     kopiNavn: (t) => `${t}: the market before the case`,

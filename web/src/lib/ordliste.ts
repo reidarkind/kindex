@@ -374,7 +374,13 @@ export const ORDLISTE: Begrep[] = [
     id: 'tiltak',
     gruppe: 'tall',
     nb: { ord: 'Tiltak', tekst: 'Salg av en del av virksomheten, for eksempel butikker, som vilkår for å godkjenne en fusjon. Kindex regner fusjonen og salget sammen, og viser resultatet ved siden av fusjonen alene. Tallene er modellanslag.' },
-    en: { ord: 'Remedy', tekst: 'The sale of part of a business, for example shops, as a condition for clearing a merger. Kindex computes the merger and the sale together, and shows the result next to the merger alone. The numbers are model estimates.' },
+    en: { ord: 'Remedy', tekst: 'The sale of part of a business (a divestiture), for example shops, as a condition for clearing a merger. Kindex computes the merger and the sale together, and shows the result next to the merger alone. The numbers are model estimates.' },
+  },
+  {
+    id: 'oppsplitting',
+    gruppe: 'tall',
+    nb: { ord: 'Oppsplitting', tekst: 'Fisjon: en aktør deles i flere selvstendige aktører, som da AT&T ble skilt fra de regionale Bell-selskapene. Andelen fordeles på de nye aktørene, og Kindex viser endringen i HHI og K-index per ledd.', former: ['oppsplittingen', 'fisjon', 'fisjonen'] },
+    en: { ord: 'Breakup', tekst: 'A demerger: one firm is split into several independent firms, as when AT&T was separated from the regional Bell companies. The share is divided among the new firms, and Kindex shows the change in HHI and the K-index per stage.', former: ['demerger'] },
   },
   {
     id: 'parameterspenn',

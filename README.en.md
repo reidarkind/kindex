@@ -117,7 +117,7 @@ The foundation paper describes the whole method. Every claim has a status: machi
 | Folder | Contents |
 | --- | --- |
 | `motor/` | The calculation engine in TypeScript: Sinkhorn with checks, dead links, measures, markup bounds, scenarios, merger simulation and thresholds. `npm test -w motor` |
-| `web/` | The app (React and Vite). `npm run dev -w web` |
+| `web/` | The app (React and Vite). `npm run dev -w web`. `npm run build -w web` also writes static pages for search engines (cases, catalogue chains, method, glossary, thresholds) with `sitemap.xml`, see `web/scripts/statiske-sider.ts` |
 | `data/` | Source data and build scripts for the catalogue. `uv run --with pandas --with numpy python data/bygg/bygg.py` |
 | `lean/` | The Lean 4 formalisation. `lake build` |
 | `skript/` | Python references for the paper's examples and the merger simulation |

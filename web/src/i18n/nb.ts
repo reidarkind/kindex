@@ -332,6 +332,7 @@ export const nb = {
     tilKjeden: 'Se kjeden i katalogen',
     kilder: 'Kilder',
     kildeNr: (id: string) => `Kilde ${id}`,
+    statiskLenke: 'Permanent lenke (statisk versjon)',
     bareNorsk: 'Teksten finnes bare på norsk.',
     kopier: 'Kopier til Mine markeder',
     kopiNavn: (t: string) => `${t}: markedet før saken`,
