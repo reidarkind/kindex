@@ -240,8 +240,8 @@
  ],
  "etterpa": {
   "tekst": {
-   "nb": "I april 2025 fant en føderal domstol at Google hadde monopolisert markedene for annonseservere for utgivere og for annonsebørser på det åpne nettet, og ulovlig koblet DFP og AdX [K3]. DFP hadde 91 % av utgivernes annonseservere i verden i 2022, og AdX tok en stabil provisjon på 20 % i over ti år [K3]. Domstolen fant samtidig at saksøkerne ikke hadde vist at oppkjøpet av DoubleClick var konkurransebegrensende: oppkjøpet hjalp Google å få monopolmakt, men var alene ikke nok til å vise ekskluderende atferd, saksøkerne hevdet ikke at Google hadde monopolmakt da, og FTC hadde godkjent oppkjøpet med fire mot én stemme [K3]. I september 2026 avviste domstolen salg av AdX og påla i stedet atferdstiltak med en varighet på seks år [K4].",
-   "en": "In April 2025 a federal court found that Google had monopolised the markets for publisher ad servers and for open-web ad exchanges, and unlawfully tied DFP and AdX [K3]. DFP had 91% of publisher ad serving worldwide in 2022, and AdX charged a stable 20% fee for more than a decade [K3]. The court also found that the plaintiffs had not shown that the DoubleClick acquisition was anticompetitive: the acquisition helped Google gain monopoly power, but was not enough on its own to show exclusionary conduct, the plaintiffs did not claim that Google had monopoly power at the time, and the FTC had cleared the deal by four votes to one [K3]. In September 2026 the court rejected a divestiture of AdX and imposed behavioural remedies with a six-year term instead [K4]."
+   "nb": "I april 2025 fant en føderal domstol at Google hadde monopolisert markedene for annonseservere for utgivere og for annonsebørser på det åpne nettet, og ulovlig koblet DFP og AdX [K3]. DFP hadde 91 % av utgivernes annonseservere i verden i 2022, og AdX tok en stabil provisjon på 20 % i over ti år [K3]. Domstolen fant samtidig at saksøkerne ikke hadde vist at oppkjøpet av DoubleClick var konkurransebegrensende: oppkjøpet hjalp Google å få monopolmakt, men var alene ikke nok til å vise ekskluderende atferd, saksøkerne hevdet ikke at Google hadde monopolmakt da, og FTC hadde godkjent oppkjøpet med fire mot én stemme [K3]. I september 2026 avviste domstolen salg av AdX og påla i stedet atferdstiltak med en varighet på seks år [K4]. Google har sagt at selskapet vil anke monopolavgjørelsen [K5].",
+   "en": "In April 2025 a federal court found that Google had monopolised the markets for publisher ad servers and for open-web ad exchanges, and unlawfully tied DFP and AdX [K3]. DFP had 91% of publisher ad serving worldwide in 2022, and AdX charged a stable 20% fee for more than a decade [K3]. The court also found that the plaintiffs had not shown that the DoubleClick acquisition was anticompetitive: the acquisition helped Google gain monopoly power, but was not enough on its own to show exclusionary conduct, the plaintiffs did not claim that Google had monopoly power at the time, and the FTC had cleared the deal by four votes to one [K3]. In September 2026 the court rejected a divestiture of AdX and imposed behavioural remedies with a six-year term instead [K4]. Google has said it will appeal the monopolisation ruling [K5]."
   },
   "kilder": [
    {
@@ -255,12 +255,18 @@
     "tekst": "United States District Court for the Eastern District of Virginia, United States et al. v. Google LLC, No. 1:23-cv-108, Memorandum Opinion om tiltak (ECF 1858)",
     "url": "https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1858.0_1.pdf",
     "dato": "2026-09-02"
+   },
+   {
+    "id": "K5",
+    "tekst": "Tech Policy Law, «Judge Unseals Full Google Ad Tech Remedies, Orders Worldwide Rival Access to AdX and DFP»",
+    "url": "https://www.techpolicylaw.org/updates/judge-unseals-full-google-ad-tech-remedies-orders-worldwide-rival-access-to-adx-",
+    "dato": "2026-09-17"
    }
   ],
   "utvikling": "konkurransen_svekket",
   "begrunnelse": {
-   "nb": "DoubleClicks annonseserver gikk fra [40–50] % av utgiversiden i EØS i 2006 til 91 % i verden i 2022, og en domstol fant monopolisering og ulovlig kobling [K2, K3]. Forbehold: domstolen fant ikke at oppkjøpet var konkurransebegrensende, bare at det hjalp Google å få monopolmakt, og dommen kan ankes [K3, K4].",
-   "en": "DoubleClick’s ad server went from [40–50]% of the publisher side in the EEA in 2006 to 91% worldwide in 2022, and a court found monopolisation and unlawful tying [K2, K3]. Caveats: the court did not find the acquisition anticompetitive, only that it helped Google gain monopoly power, and the judgment can be appealed [K3, K4]."
+   "nb": "DoubleClicks annonseserver gikk fra [40–50] % av utgiversiden i EØS i 2006 til 91 % i verden i 2022, og en domstol fant monopolisering og ulovlig kobling [K2, K3]. Forbehold: domstolen fant ikke at oppkjøpet var konkurransebegrensende, bare at det hjalp Google å få monopolmakt, og dommen er ikke endelig: salg av AdX ble avvist 2. september 2026, og Google har varslet anke [K4, K5].",
+   "en": "DoubleClick’s ad server went from [40–50]% of the publisher side in the EEA in 2006 to 91% worldwide in 2022, and a court found monopolisation and unlawful tying [K2, K3]. Caveats: the court did not find the acquisition anticompetitive, only that it helped Google gain monopoly power, and the judgment is not final: a divestiture of AdX was rejected on 2 September 2026, and Google has announced an appeal [K4, K5]."
   }
  },
  "kindex": {
@@ -298,6 +304,12 @@
    "tekst": "United States District Court for the Eastern District of Virginia, United States et al. v. Google LLC, No. 1:23-cv-108, Memorandum Opinion om tiltak (ECF 1858)",
    "url": "https://storage.courtlistener.com/recap/gov.uscourts.vaed.533508/gov.uscourts.vaed.533508.1858.0_1.pdf",
    "dato": "2026-09-02"
+  },
+  {
+   "id": "K5",
+   "tekst": "Tech Policy Law, «Judge Unseals Full Google Ad Tech Remedies, Orders Worldwide Rival Access to AdX and DFP»",
+   "url": "https://www.techpolicylaw.org/updates/judge-unseals-full-google-ad-tech-remedies-orders-worldwide-rival-access-to-adx-",
+   "dato": "2026-09-17"
   }
  ],
  "antakelser": [
