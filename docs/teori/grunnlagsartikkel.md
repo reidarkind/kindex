@@ -18,7 +18,7 @@ Indeksen er et screeningverktøy. Den gir nedre grenser og intervaller, ikke ans
 
 ## 1. Innledning
 
-Konkurransetilsyn måler konsentrasjon ledd for ledd med HHI. Det målet ser ikke det som skjer *mellom* leddene: eksklusivavtaler, leveringsnekt og vertikal integrasjon kan fjerne de fleste veiene fra råvare til forbruker uten at en eneste markedsandel endres.
+Konkurransetilsyn måler konsentrasjon ledd for ledd med HHI. Det målet ser ikke det som skjer *mellom* leddene: eksklusivavtaler, leveringsnekt og vertikal integrasjon kan fjerne de fleste veiene fra råvare til forbruker uten at en eneste markedsandel endres. Riso og Zoia (2026) foreslår konsentrasjonsmål som tar hensyn til nettverkets topologi; K-index går en annen vei og måler entropien over veiene.
 
 K-index er Shannon-entropien over veiene et tilfeldig forbrukt produkt kan ha tatt gjennom verdikjeden. Artikkelen viser fire ting:
 
@@ -76,7 +76,7 @@ p(i,j) = u_i \, A_{ij} \, v_j
 
 der u og v bestemmes av andelene og regnes ut med Sinkhorn-iterasjon. Tillegg A beviser dette og behandler unntaket. Er alle lenker åpne, blir koblingen produktet av andelene: leddene er uavhengige. Kjeden settes sammen ledd for ledd, slik at veifordelingen er en Markov-kjede.
 
-**Hvorfor maks-entropi.** Det er den minst forutinntatte fordelingen gitt det vi vet, og den er samtidig det en logit-modell for leverandørvalg gir (del 7). Den måler hva strukturen *tillater*, ikke tilfeldige trekk ved dagens strømmer. Faktiske strømmer er et eget nivå som kan sammenlignes med det strukturelle.
+**Hvorfor maks-entropi.** Det er den minst forutinntatte fordelingen gitt det vi vet, og den er samtidig det en logit-modell for leverandørvalg gir (del 7). Den måler hva strukturen *tillater*, ikke tilfeldige trekk ved dagens strømmer. Faktiske strømmer er et eget nivå som kan sammenlignes med det strukturelle. Maks-entropi-koblinger på produktform er også grunnlaget for transportmodellene i Wilson (1970).
 
 ## 3. Indeksen
 
@@ -106,15 +106,15 @@ h_t = H(i_t \mid i_{t+1}) = H_t - I_t , \qquad K = \sum_{t=1}^{T} h_t
 
 ### 3.2 Forholdet til HHI
 
-HHI og Shannon-entropi er to medlemmer av samme familie. HHI er e^(−H₂), der H₂ er Rényi-entropien av orden 2. Shannon er orden 1.
+Entropi er brukt som konsentrasjonsmål siden Theil (1967) og Hart (1971). HHI og Shannon-entropi er to medlemmer av samme familie. HHI er e^(−H₂), der H₂ er Rényi-entropien av orden 2. Shannon er orden 1 (Rényi 1961; Hannah og Kay 1977).
 
 **Sats 3 (ordning).** For alle andelsvektorer er HHI ≥ e^(−H), med likhet når andelene er like. *Status: Lean (`hhi_ge_exp_neg_entropy`).*
 
-Følgen er at e^H aldri er mindre enn 1/HHI. Entropien ser altså *flere* effektive bedrifter enn HHI, fordi den gir randsonen mer vekt. Et duopol (50/50) har 2,00 effektive bedrifter i begge mål. En aktør med 72 % og ti à 2,8 % har 3,45 med entropi, men 1,90 med HHI.
+Følgen er at e^H aldri er mindre enn 1/HHI, HHI-ens tallekvivalent (Adelman 1969). Entropien ser altså *flere* effektive bedrifter enn HHI, fordi den gir randsonen mer vekt. Et duopol (50/50) har 2,00 effektive bedrifter i begge mål. En aktør med 72 % og ti à 2,8 % har 3,45 med entropi, men 1,90 med HHI.
 
 **Sats 4 (åpen tilgang).** Er alle lenker åpne, er K summen av leddenes entropier, og sannsynligheten for at to tilfeldige enheter gikk samme vei er produktet av leddenes HHI. *Status: Lean (`entropy_prod`, `path_hhi_mul`).*
 
-**Hvorfor Shannon og ikke orden 2 over veier.** Summen av p(ω)² over veier («sti-HHI») ser ut som den naturlige generaliseringen, men den har to mangler. Den har ingen dekomponering som i sats 1 og 2. Og den er ikke monoton under lukking: stenges lenken mellom to små aktører (andeler 21 % på hvert ledd), tvinges begge til å handle med den store, og sti-HHI *faller* fra 0,442 til 0,420 mens K faller fra 1,036 til 0,977. K er monoton under lukking uten unntak (del 7). Derfor er Shannon bærebjelken, og HHI kommer inn gjennom sats 3 og markup-grensene.
+**Hvorfor Shannon og ikke orden 2 over veier.** Summen av p(ω)² over veier («sti-HHI») ser ut som den naturlige generaliseringen, men den har to mangler. Den har ingen dekomponering som i sats 1 og 2. Grupperingsegenskapen bak kjederegelen bestemmer, sammen med symmetri og kontinuitet, Shannon-entropien opp til en konstant (Faddeev 1956). Og den er ikke monoton under lukking: stenges lenken mellom to små aktører (andeler 21 % på hvert ledd), tvinges begge til å handle med den store, og sti-HHI *faller* fra 0,442 til 0,420 mens K faller fra 1,036 til 0,977. K er monoton under lukking uten unntak (del 7). Derfor er Shannon bærebjelken, og HHI kommer inn gjennom sats 3 og markup-grensene.
 
 Sti-HHI er likevel begrenset oppad av hvert ledds HHI. *Status: Lean (`path_sq_le_marginal_sq`).*
 
@@ -132,7 +132,7 @@ I hver modell er en bedrifts markup en funksjon m av dens egen markedsandel s.
 | Bertrand med logit-etterspørsel, prisfølsomhet α | p − c = 1/(α(1 − s)) | minst 1/(α(1 − HHI)) |
 | Bertrand med CES, substitusjonselastisitet σ | Lerner = 1/(σ − (σ − 1)s) | minst 1/(σ − (σ − 1)·HHI) |
 
-*Status: Cournot-raden er Lean (`cournot_lerner`, `cournot_hhi`). Logit- og CES-formlene er standard (Anderson, de Palma og Thisse 1992).* Alle tre funksjonene er stigende og konvekse i s.
+*Status: Cournot-raden er Lean (`cournot_lerner`, `cournot_hhi`). Cournot-resultatet er Cowling og Waterson (1976). Logit- og CES-formlene er standard (Anderson, de Palma og Thisse 1992).* Alle tre funksjonene er stigende og konvekse i s.
 
 ### 4.2 Den konkurranseform-robuste satsen
 
@@ -149,14 +149,14 @@ M = \sum_i s_i\, m(s_i) \;\ge\; m(\mathrm{HHI}) \;\ge\; m\!\left(e^{-H}\right)
 ### 4.3 Hva satsene ikke sier
 
 - **De er grenser, ikke likheter.** For den dominerende aktøren med randsone er logit-snittet 2,86/α, HHI-grensen 2,11/α og entropigrensen 1,41/α. Jo skjevere andeler, jo løsere entropigrense.
-- **Atferden bestemmer nivået.** Homogen Bertrand (m = 0) og fullt samarbeid (m = 1/ε uansett andel) er grensetilfeller der satsene holder, men der konsentrasjon ikke betyr noe. Appen må derfor oppgi hvilken atferd tallene forutsetter.
-- **Andelene er endogene.** Etter en fusjon hever partene prisene og taper andeler. Sats 6 gjelder ved gitte andeler. For likevektseffekten viser Nocke og Schutz (2025) at endringen i konsumentoverskudd i logit og CES tilnærmes av den naive HHI-endringen. Simulering med denne artikkelens modell bekrefter det: forholdet er 0,99 for to bedrifter à 1 % og 0,85 for to à 10 %. For større fusjoner skal likevekten simuleres (tillegg B).
+- **Atferden bestemmer nivået.** Homogen Bertrand (m = 0) og fullt samarbeid (m = 1/ε uansett andel) er grensetilfeller der satsene holder, men der konsentrasjon ikke betyr noe. Appen må derfor oppgi hvilken atferd tallene forutsetter. Atferden kan sjelden leses ut av andeler alene (Bresnahan 1989).
+- **Andelene er endogene.** Etter en fusjon hever partene prisene og taper andeler. Sats 6 gjelder ved gitte andeler. For likevektseffekten viser Nocke og Schutz (2025) at markedsmakteffekten av en fusjon i logit og CES, altså velferdseffekten uten fusjonsspesifikke synergier, tilnærmes av den naive HHI-endringen. Simulering med denne artikkelens modell bekrefter det: forholdet er 0,99 for to bedrifter à 1 % og 0,85 for to à 10 %. For større fusjoner skal likevekten simuleres (tillegg B).
 
 ## 5. Markup gjennom kjeden
 
 ### 5.1 Dobbel marginalisering
 
-Når hvert ledd tar sin margin, hoper marginene seg opp (Spengler 1950). Med lineær etterspørsel P = a − bQ, n\_t like bedrifter på ledd t og Cournot på hvert ledd er kvantumet
+Når hvert ledd tar sin margin, hoper marginene seg opp (Spengler 1950). Med lineær etterspørsel P = a − bQ, n\_t like bedrifter på ledd t og Cournot på hvert ledd (Greenhut og Ohta 1979) er kvantumet
 
 ```latex
 Q = \frac{a-c}{b}\;\prod_{t=1}^{T}\frac{n_t}{n_t+1}
@@ -238,7 +238,7 @@ Bindinger setter nuller i tilgangsmatrisen. Andelene står stille, så leddvis H
 | A: distributør 1 kjøper bare fra råvareaktør 1 | 0,423 | 0,607 | 0,545 | 0,633 | 2,967 | 19,4 |
 | B: råvareaktør 1 nekter å levere til distributør 3 og 4 | 0,274 | 0,755 | 0,470 | 0,543 | 3,116 | 22,5 |
 
-I A mister kjeden en tredel av de effektive veiene, og kundemøtt konsentrasjon på råvareleddet går fra 0,38 til 0,63. I B møter distributør 3 og 4 bare to leverandører (HHI 0,52 mot 0,38 før): deres innkjøpskostnad presses opp. Det er «raising rivals' costs» (Ordover, Saloner og Salop 1990) uttrykt i indeksen.
+I A mister kjeden en tredel av de effektive veiene, og kundemøtt konsentrasjon på råvareleddet går fra 0,38 til 0,63. I B møter distributør 3 og 4 bare to leverandører (HHI 0,52 mot 0,38 før): deres innkjøpskostnad presses opp. Det er «raising rivals' costs» (Ordover, Saloner og Salop 1990) uttrykt i indeksen. Lukkingsteorien er oppsummert i Hart og Tirole (1990) og Rey og Tirole (2007).
 
 ### 6.4 Vertikalt oppkjøp med lukking
 
@@ -272,7 +272,7 @@ Et eksempel: hundre bakerier à 1 % leverer til fire dagligvarekjeder (43,5/29,2
 
 **Motmakt.** Hver lenke har to sider (del 7.3). Før sammenslåingen ligger makten hos kjedene: 0,333 mot 0,010. Etterpå er lenken nær balansert. Appen viser begge tallene, slik at man ser om en sammenslåing skaper ny makt eller utjevner en skjevhet (Galbraith 1952).
 
-Om utjevningen kommer forbrukerne til gode, avgjør ikke indeksen. Med lineære priser og Cournot på hvert ledd, som i del 5, kommer det én margin til og butikkprisen stiger. I forhandlingsmodeller med effektive kontrakter flytter sammenslåingen overskudd fra kjedene til bakeriene uten at butikkprisen endres (Horn og Wolinsky 1988; Dobson og Waterson 1997). *Status: resultat fra litteraturen.*
+Om utjevningen kommer forbrukerne til gode, avgjør ikke indeksen. Med lineære priser og Cournot på hvert ledd, som i del 5, kommer det én margin til og butikkprisen stiger. I forhandlingsmodeller avhenger svaret av kontraktsformen. Med forhandlede lineære innkjøpspriser påvirker strukturen på begge sider innkjøpsprisene og dermed butikkprisen (Horn og Wolinsky 1988), og økt konsentrasjon blant kjedene senker butikkprisen bare når kjedene er svært nære substitutter (Dobson og Waterson 1997). Med effektive kontrakter, for eksempel todelte tariffer, flytter sammenslåingen overskudd fra kjedene til bakeriene uten at butikkprisen endres. *Status: de to første resultatene er fra litteraturen. Det siste er en standardegenskap ved effektive kontrakter i enkle modeller, ikke et resultat i de to artiklene.*
 
 **Trusselen om lukking.** Konsentrasjon øker også evnen til å stenge andre ute. To enkle mål følger av modellen:
 
@@ -294,7 +294,7 @@ Om utjevningen kommer forbrukerne til gode, avgjør ikke indeksen. Med lineære 
 
 Ingen andel er endret, og halvparten av veiene er borte. Skaden ligger ikke der en selgermaktsanalyse leter: de andre kjedene har fortsatt 56 bakerier å velge mellom. Den ligger på *kjøpersiden*. De bundne bakeriene har én kunde, og kjøpermakten bakeriene møter er doblet.
 
-Avhengigheten er skjev i utgangspunktet. For et bakeri med 1 % er største kjede 43,5 % av markedet. For kjeden er bakeriet 1 % av tilførselen. Det er denne skjevheten som gjør kravet troverdig, og som gjør at mange små leverandører kan godta eksklusivitet enkeltvis selv om de samlet taper på det (Rasmusen, Ramseyer og Wiley 1991; Segal og Whinston 2000). *Status: resultat fra litteraturen.*
+Avhengigheten er skjev i utgangspunktet. For et bakeri med 1 % er største kjede 43,5 % av markedet. For kjeden er bakeriet 1 % av tilførselen. Det er denne skjevheten som gjør kravet troverdig. Mange små leverandører kan dessuten godta eksklusivitet enkeltvis selv om de samlet taper på det. *Status: analogi til litteraturen. Rasmusen, Ramseyer og Wiley (1991) og Segal og Whinston (2000) viser mekanismen for mange små kjøpere som binder seg til én selger; her er rollene speilvendt. Skjevheten som grunn til troverdighet er ikke et resultat i de to artiklene.*
 
 Appen bør derfor vise avhengigheten på hver lenke i begge retninger, s\_i og c\_j, sammen med selger- og kjøper-HHI. Sammenslåingen av bakerier lenger opp endrer nettopp dette forholdet, fra 1 : 43,5 til 50 : 43,5.
 
@@ -343,7 +343,7 @@ La nettonytten av vei ω være δ\_ω pluss et Gumbel-sjokk med skala 1/α. Kons
 CS = \frac{1}{\alpha}\ln\sum_{\omega} e^{\alpha\delta_\omega} \;=\; \mathbb{E}_p[\delta] + \frac{K}{\alpha}
 ```
 
-*Status: Lean (`logsum_decomposition`).* Entropien er her en komponent av velferden, ikke en indikator for den. Samme struktur gjelder i CES med α erstattet av σ − 1.
+*Status: Lean (`logsum_decomposition`). Log-sum-formelen for konsumentoverskudd er Small og Rosen (1981).* Entropien er her en komponent av velferden, ikke en indikator for den. Samme struktur gjelder i CES med α erstattet av σ − 1.
 
 **Sats 10 (lukking).** Stenges veier som bærer sannsynlighetsmasse q, er endringen til faste priser
 
@@ -406,7 +406,7 @@ Med samme andeler er strukturelt K alltid størst, fordi det er maksimum over al
 \mathrm{KL}(P\,\|\,A) = \sum_{ij} P_{ij}\ln\frac{P_{ij}}{A_{ij}}
 ```
 
-blant koblinger med andelene som rad- og kolonnesummer og null der A er null. Er A binær, er det den strukturelle koblingen.
+blant koblinger med andelene som rad- og kolonnesummer og null der A er null. Er A binær, er det den strukturelle koblingen. Med A\_ij = e^(−α·c\_ij) er dette et entropiregularisert transportproblem (Galichon 2016).
 
 **Sats 19 (friksjonskobling).** (a) Har en tillatt kobling formen P\_ij = u\_i · A\_ij · v\_j med positive u og v, minimerer den KL(· ‖ A) blant alle tillatte koblinger, og ingen annen gjør det. (b) La nettonytten av en vei være additiv over ledd, med lenkekostnad c\_ij i kroner, og la valget av vei være logit med prisfølsomhet α. Da har koblingen mellom to naboledd formen i (a) med A\_ij = e^(−α·c\_ij).
 
@@ -511,7 +511,7 @@ med streng ulikhet når minst én aktør står igjen og q > 0. G\_ny er strengt 
 
 HHI oppgis her på skalaen 0–10 000. En nivågrense på HHI tilsvarer 10 000/HHI effektive bedrifter og entropigrensen ln(10 000/HHI). Tersklene anvendes på h\_t, altså på leddet slik kundene møter det.
 
-Regelverkene er av to typer. USA bruker *presumpsjoner*: over grensen antas fusjonen å skade. EU bruker *trygge havner*: under grensen er problemer lite sannsynlige, men over grensen følger ingen presumpsjon. EUs nye retningslinjer kaller dem markedsstrukturer som er «indicative» for at fusjonen ikke gir konkurranseskadelige virkninger.
+Regelverkene er av to typer. USA bruker *presumpsjoner*: over grensen antas fusjonen å skade. EU bruker *trygge havner*: under grensen er problemer lite sannsynlige, men over grensen følger ingen presumpsjon. EUs nye retningslinjer kaller dem markedsstrukturer som er «indicative» for at fusjonen ikke gir konkurranseskadelige virkninger (Europakommisjonen 2026, pkt. 133).
 
 | Regelverk | Type | Grenser (HHI etter, økning) | Status |
 | --- | --- | --- | --- |
@@ -709,7 +709,7 @@ Dette er det som gjør utregningen etterprøvbar. Appen kjører Sinkhorn-iterasj
 
 ### A.1 Når produktformen finnes
 
-**Sats A6 (Sinkhorns eksistenssats).** Finnes det en tillatt kobling som er positiv på alle åpne lenker, finnes det positive skaleringer u og v slik at u\_i · A\_ij · v\_j er tillatt. *Status: Lean (`exists_scaling`).*
+**Sats A6 (Sinkhorns eksistenssats).** Finnes det en tillatt kobling som er positiv på alle åpne lenker, finnes det positive skaleringer u og v slik at u\_i · A\_ij · v\_j er tillatt. *Status: Lean (`exists_scaling`). Sinkhorn (1964) beviste tilfellet med strengt positiv kvadratisk matrise og like rad- og kolonnesummer.*
 
 Beviset går gjennom det duale problemet: man minimerer summen av A\_ij·(e^(a\_i + b\_j) − Q\_ij·(a\_i + b\_j)) over a og b, der Q er den positive koblingen. Minimum finnes fordi hvert ledd vokser uten grense i begge retninger (`exists_dual_minimizer`). I minimum stemmer rad- og kolonnesummene (`row_stationary`), vist med ulikheten ln x ≤ x − 1 i stedet for derivasjon.
 
@@ -901,7 +901,7 @@ Referansene er kontrollert mot forlag, tidsskrift eller RePEc i desember 2026. F
 
 **Markup og markedsstruktur**
 
-- Cowling, K. og M. Waterson (1976): «Price-Cost Margins and Market Structure», *Economica* 43(171), 267–274. Sluttside ikke bekreftet.
+- Cowling, K. og M. Waterson (1976): «Price-Cost Margins and Market Structure», *Economica* 43(171), 267–274.
 - Bresnahan, T. F. (1989): «Empirical Studies of Industries with Market Power», i R. Schmalensee og R. D. Willig (red.), *Handbook of Industrial Organization*, bind 2, 1011–1057. North-Holland.
 - Anderson, S. P., A. de Palma og J.-F. Thisse (1992): *Discrete Choice Theory of Product Differentiation*. MIT Press.
 - Caplin, A. og B. Nalebuff (1991): «Aggregation and Imperfect Competition: On the Existence of Equilibrium», *Econometrica* 59(1), 25–59.
@@ -926,7 +926,7 @@ Referansene er kontrollert mot forlag, tidsskrift eller RePEc i desember 2026. F
 - Ordover, J. A., G. Saloner og S. C. Salop (1990): «Equilibrium Vertical Foreclosure», *American Economic Review* 80(1), 127–142.
 - Hart, O. og J. Tirole (1990): «Vertical Integration and Market Foreclosure», *Brookings Papers on Economic Activity: Microeconomics* 1990, 205–286.
 - Rey, P. og J. Tirole (2007): «A Primer on Foreclosure», i M. Armstrong og R. Porter (red.), *Handbook of Industrial Organization*, bind 3, 2145–2220. North-Holland.
-- Moresi, S. og S. C. Salop (2013): «vGUPPI: Scoring Unilateral Pricing Incentives in Vertical Mergers», *Antitrust Law Journal* 79, 185–214. Hefte og sluttside ikke bekreftet.
+- Moresi, S. og S. C. Salop (2013): «vGUPPI: Scoring Unilateral Pricing Incentives in Vertical Mergers», *Antitrust Law Journal* 79(1), 185–214.
 - Sheu, G. og C. Taragin (2021): «Simulating Mergers in a Vertical Supply Chain with Bargaining», *RAND Journal of Economics* 52(3), 596–632.
 
 * Galbraith, J. K. (1952): *American Capitalism: The Concept of Countervailing Power*. Houghton Mifflin.

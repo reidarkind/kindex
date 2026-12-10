@@ -20,7 +20,7 @@ The index is a screening tool. It gives lower bounds and intervals, not estimate
 
 ## 1. Introduction
 
-Competition authorities measure concentration stage by stage with HHI. That measure does not see what happens *between* the stages: exclusive dealing, refusal to supply and vertical integration can remove most of the paths from raw material to consumer without a single market share changing.
+Competition authorities measure concentration stage by stage with HHI. That measure does not see what happens *between* the stages: exclusive dealing, refusal to supply and vertical integration can remove most of the paths from raw material to consumer without a single market share changing. Riso and Zoia (2026) propose concentration measures that take the topology of the network into account; K-index takes a different route and measures the entropy over the paths.
 
 The K-index is the Shannon entropy over the paths a randomly consumed product may have taken through the value chain. The paper shows four things:
 
@@ -78,7 +78,7 @@ p(i,j) = u_i \, A_{ij} \, v_j
 
 where u and v are determined by the shares and computed by Sinkhorn iteration. Appendix A proves this and treats the exception. If all links are open, the coupling is the product of the shares: the stages are independent. The chain is assembled stage by stage, so the path distribution is a Markov chain.
 
-**Why maximum entropy.** It is the least biased distribution given what we know, and it is also what a logit model of supplier choice yields (Section 7). It measures what the structure *permits*, not incidental features of today's flows. Actual flows are a separate level that can be compared with the structural one.
+**Why maximum entropy.** It is the least biased distribution given what we know, and it is also what a logit model of supplier choice yields (Section 7). It measures what the structure *permits*, not incidental features of today's flows. Actual flows are a separate level that can be compared with the structural one. Maximum-entropy couplings in product form are also the basis of the transport models in Wilson (1970).
 
 ## 3. The index
 
@@ -108,15 +108,15 @@ h_t = H(i_t \mid i_{t+1}) = H_t - I_t , \qquad K = \sum_{t=1}^{T} h_t
 
 ### 3.2 Relation to HHI
 
-HHI and Shannon entropy are two members of the same family. HHI is e^(−H₂), where H₂ is the Rényi entropy of order 2. Shannon is order 1.
+Entropy has been used as a concentration measure since Theil (1967) and Hart (1971). HHI and Shannon entropy are two members of the same family. HHI is e^(−H₂), where H₂ is the Rényi entropy of order 2. Shannon is order 1 (Rényi 1961; Hannah and Kay 1977).
 
 **Theorem 3 (ordering).** For all share vectors, HHI ≥ e^(−H), with equality when the shares are equal. *Status: Lean (`hhi_ge_exp_neg_entropy`).*
 
-It follows that e^H is never smaller than 1/HHI. Entropy thus sees *more* effective firms than HHI, because it gives the fringe more weight. A duopoly (50/50) has 2.00 effective firms in both measures. An actor with 72 % and ten at 2.8 % each has 3.45 with entropy, but 1.90 with HHI.
+It follows that e^H is never smaller than 1/HHI, the numbers-equivalent of HHI (Adelman 1969). Entropy thus sees *more* effective firms than HHI, because it gives the fringe more weight. A duopoly (50/50) has 2.00 effective firms in both measures. An actor with 72 % and ten at 2.8 % each has 3.45 with entropy, but 1.90 with HHI.
 
 **Theorem 4 (open access).** If all links are open, K is the sum of the stages' entropies, and the probability that two random units took the same path is the product of the stages' HHIs. *Status: Lean (`entropy_prod`, `path_hhi_mul`).*
 
-**Why Shannon and not order 2 over paths.** The sum of p(ω)² over paths ("path HHI") looks like the natural generalisation, but it has two shortcomings. It has no decomposition as in Theorems 1 and 2. And it is not monotone under closure: if the link between two small actors (shares of 21 % on each stage) is closed, both are forced to trade with the large one, and path HHI *falls* from 0.442 to 0.420 while K falls from 1.036 to 0.977. K is monotone under closure without exception (Section 7). Shannon is therefore the backbone, and HHI enters through Theorem 3 and the markup bounds.
+**Why Shannon and not order 2 over paths.** The sum of p(ω)² over paths ("path HHI") looks like the natural generalisation, but it has two shortcomings. It has no decomposition as in Theorems 1 and 2. The grouping property behind the chain rule, together with symmetry and continuity, determines Shannon entropy up to a constant (Faddeev 1956). And it is not monotone under closure: if the link between two small actors (shares of 21 % on each stage) is closed, both are forced to trade with the large one, and path HHI *falls* from 0.442 to 0.420 while K falls from 1.036 to 0.977. K is monotone under closure without exception (Section 7). Shannon is therefore the backbone, and HHI enters through Theorem 3 and the markup bounds.
 
 Path HHI is nevertheless bounded above by each stage's HHI. *Status: Lean (`path_sq_le_marginal_sq`).*
 
@@ -134,7 +134,7 @@ In each model, a firm's markup is a function m of its own market share s.
 | Bertrand with logit demand, price sensitivity α | p − c = 1/(α(1 − s)) | at least 1/(α(1 − HHI)) |
 | Bertrand with CES, elasticity of substitution σ | Lerner = 1/(σ − (σ − 1)s) | at least 1/(σ − (σ − 1)·HHI) |
 
-*Status: the Cournot row is Lean (`cournot_lerner`, `cournot_hhi`). The logit and CES formulas are standard (Anderson, de Palma and Thisse 1992).* All three functions are increasing and convex in s.
+*Status: the Cournot row is Lean (`cournot_lerner`, `cournot_hhi`). The Cournot result is Cowling and Waterson (1976). The logit and CES formulas are standard (Anderson, de Palma and Thisse 1992).* All three functions are increasing and convex in s.
 
 ### 4.2 The theorem robust to the mode of competition
 
@@ -151,14 +151,14 @@ M = \sum_i s_i\, m(s_i) \;\ge\; m(\mathrm{HHI}) \;\ge\; m\!\left(e^{-H}\right)
 ### 4.3 What the theorems do not say
 
 - **They are bounds, not equalities.** For the dominant actor with a fringe, the logit average is 2.86/α, the HHI bound 2.11/α and the entropy bound 1.41/α. The more skewed the shares, the looser the entropy bound.
-- **Conduct determines the level.** Homogeneous Bertrand (m = 0) and full collusion (m = 1/ε regardless of share) are limiting cases where the theorems hold, but where concentration does not matter. The app must therefore state which conduct the numbers assume.
-- **Shares are endogenous.** After a merger, the parties raise prices and lose share. Theorem 6 applies at given shares. For the equilibrium effect, Nocke and Schutz (2025) show that the change in consumer surplus in logit and CES is approximated by the naive HHI change. Simulation with this paper's model confirms it: the ratio is 0.99 for two firms at 1 % each and 0.85 for two at 10 % each. For larger mergers, the equilibrium should be simulated (Appendix B).
+- **Conduct determines the level.** Homogeneous Bertrand (m = 0) and full collusion (m = 1/ε regardless of share) are limiting cases where the theorems hold, but where concentration does not matter. The app must therefore state which conduct the numbers assume. Conduct can rarely be read off shares alone (Bresnahan 1989).
+- **Shares are endogenous.** After a merger, the parties raise prices and lose share. Theorem 6 applies at given shares. For the equilibrium effect, Nocke and Schutz (2025) show that the market-power effect of a merger in logit and CES, that is, the welfare effect without merger-specific synergies, is approximated by the naive HHI change. Simulation with this paper's model confirms it: the ratio is 0.99 for two firms at 1 % each and 0.85 for two at 10 % each. For larger mergers, the equilibrium should be simulated (Appendix B).
 
 ## 5. Markup through the chain
 
 ### 5.1 Double marginalisation
 
-When each stage takes its margin, the margins pile up (Spengler 1950). With linear demand P = a − bQ, n\_t identical firms on stage t and Cournot on each stage, the quantity is
+When each stage takes its margin, the margins pile up (Spengler 1950). With linear demand P = a − bQ, n\_t identical firms on stage t and Cournot on each stage (Greenhut and Ohta 1979), the quantity is
 
 ```latex
 Q = \frac{a-c}{b}\;\prod_{t=1}^{T}\frac{n_t}{n_t+1}
@@ -240,7 +240,7 @@ Bindings put zeros in the access matrix. The shares stay put, so stage-wise HHI 
 | A: distributor 1 buys only from raw-material actor 1 | 0.423 | 0.607 | 0.545 | 0.633 | 2.967 | 19.4 |
 | B: raw-material actor 1 refuses to supply distributors 3 and 4 | 0.274 | 0.755 | 0.470 | 0.543 | 3.116 | 22.5 |
 
-In A, the chain loses a third of its effective paths, and customer-facing concentration on the raw-material stage goes from 0.38 to 0.63. In B, distributors 3 and 4 face only two suppliers (HHI 0.52 against 0.38 before): their input cost is pushed up. That is "raising rivals' costs" (Ordover, Saloner and Salop 1990) expressed in the index.
+In A, the chain loses a third of its effective paths, and customer-facing concentration on the raw-material stage goes from 0.38 to 0.63. In B, distributors 3 and 4 face only two suppliers (HHI 0.52 against 0.38 before): their input cost is pushed up. That is "raising rivals' costs" (Ordover, Saloner and Salop 1990) expressed in the index. Foreclosure theory is surveyed in Hart and Tirole (1990) and Rey and Tirole (2007).
 
 ### 6.4 Vertical acquisition with closure
 
@@ -274,7 +274,7 @@ An example: a hundred bakeries at 1 % each supply four grocery chains (43.5/29.2
 
 **Countervailing power.** Every link has two sides (Section 7.3). Before the merger, power lies with the chains: 0.333 against 0.010. Afterwards, the link is close to balanced. The app shows both numbers, so that one can see whether a merger creates new power or evens out an imbalance (Galbraith 1952).
 
-Whether the evening out benefits consumers is not decided by the index. With linear prices and Cournot on each stage, as in Section 5, one more margin is added and the retail price rises. In bargaining models with efficient contracts, the merger shifts surplus from the chains to the bakeries without the retail price changing (Horn and Wolinsky 1988; Dobson and Waterson 1997). *Status: result from the literature.*
+Whether the evening out benefits consumers is not decided by the index. With linear prices and Cournot on each stage, as in Section 5, one more margin is added and the retail price rises. In bargaining models the answer depends on the form of contract. With bargained linear input prices, the structure on both sides affects input prices and hence the retail price (Horn and Wolinsky 1988), and greater concentration among the chains lowers the retail price only when the chains are very close substitutes (Dobson and Waterson 1997). With efficient contracts, for example two-part tariffs, the merger shifts surplus from the chains to the bakeries without the retail price changing. *Status: the first two results are from the literature. The last is a standard property of efficient contracts in simple models, not a result in the two papers.*
 
 **The threat of closure.** Concentration also increases the ability to shut others out. Two simple measures follow from the model:
 
@@ -296,7 +296,7 @@ Whether the evening out benefits consumers is not decided by the index. With lin
 
 No share has changed, and half of the paths are gone. The harm is not where a seller-power analysis looks: the other chains still have 56 bakeries to choose from. It lies on the *buyer side*. The bound bakeries have one customer, and the buyer power the bakeries face has doubled.
 
-The dependence is asymmetric from the outset. For a bakery with 1 %, the largest chain is 43.5 % of the market. For the chain, the bakery is 1 % of supply. It is this asymmetry that makes the demand credible, and that means many small suppliers may accept exclusivity individually even though they lose from it collectively (Rasmusen, Ramseyer and Wiley 1991; Segal and Whinston 2000). *Status: result from the literature.*
+The dependence is asymmetric from the outset. For a bakery with 1 %, the largest chain is 43.5 % of the market. For the chain, the bakery is 1 % of supply. It is this asymmetry that makes the demand credible. Many small suppliers may also accept exclusivity individually even though they lose from it collectively. *Status: analogy to the literature. Rasmusen, Ramseyer and Wiley (1991) and Segal and Whinston (2000) show the mechanism for many small buyers that bind themselves to one seller; here the roles are reversed. The asymmetry as a source of credibility is not a result in the two papers.*
 
 The app should therefore show the dependence on each link in both directions, s\_i and c\_j, together with seller and buyer HHI. The merger of bakeries further up changes exactly this ratio, from 1 : 43.5 to 50 : 43.5.
 
@@ -345,7 +345,7 @@ Let the net utility of path ω be δ\_ω plus a Gumbel shock with scale 1/α. Co
 CS = \frac{1}{\alpha}\ln\sum_{\omega} e^{\alpha\delta_\omega} \;=\; \mathbb{E}_p[\delta] + \frac{K}{\alpha}
 ```
 
-*Status: Lean (`logsum_decomposition`).* Entropy is here a component of welfare, not an indicator of it. The same structure holds in CES with α replaced by σ − 1.
+*Status: Lean (`logsum_decomposition`). The log-sum formula for consumer surplus is Small and Rosen (1981).* Entropy is here a component of welfare, not an indicator of it. The same structure holds in CES with α replaced by σ − 1.
 
 **Theorem 10 (closure).** If paths carrying probability mass q are closed, the change at fixed prices is
 
@@ -408,7 +408,7 @@ With the same shares, structural K is always the largest, because it is the maxi
 \mathrm{KL}(P\,\|\,A) = \sum_{ij} P_{ij}\ln\frac{P_{ij}}{A_{ij}}
 ```
 
-among couplings with the shares as row and column sums and zero where A is zero. If A is binary, it is the structural coupling.
+among couplings with the shares as row and column sums and zero where A is zero. If A is binary, it is the structural coupling. With A\_ij = e^(−α·c\_ij), this is an entropy-regularised transport problem (Galichon 2016).
 
 **Theorem 19 (friction coupling).** (a) If a permitted coupling has the form P\_ij = u\_i · A\_ij · v\_j with positive u and v, it minimises KL(· ‖ A) among all permitted couplings, and no other coupling does. (b) Let the net utility of a path be additive over stages, with link cost c\_ij in NOK, and let the choice of path be logit with price sensitivity α. Then the coupling between two adjacent stages has the form in (a) with A\_ij = e^(−α·c\_ij).
 
@@ -513,7 +513,7 @@ with strict inequality when at least one actor remains and q > 0. G\_ny is stric
 
 HHI is stated here on the 0–10,000 scale. A level threshold on HHI corresponds to 10,000/HHI effective firms and the entropy threshold ln(10,000/HHI). The thresholds are applied to h\_t, that is, to the stage as its customers face it.
 
-The regimes are of two types. The US uses *presumptions*: above the threshold, the merger is presumed to be harmful. The EU uses *safe harbours*: below the threshold, problems are unlikely, but above it no presumption follows. The new EU guidelines call them market structures that are "indicative" of the merger not producing anticompetitive effects.
+The regimes are of two types. The US uses *presumptions*: above the threshold, the merger is presumed to be harmful. The EU uses *safe harbours*: below the threshold, problems are unlikely, but above it no presumption follows. The new EU guidelines call them market structures that are "indicative" of the merger not producing anticompetitive effects (European Commission 2026, para. 133).
 
 | Regime | Type | Thresholds (post-merger HHI, increase) | Status |
 | --- | --- | --- | --- |
@@ -711,7 +711,7 @@ This is what makes the computation verifiable. The app runs Sinkhorn iteration a
 
 ### A.1 When the product form exists
 
-**Theorem A6 (Sinkhorn's existence theorem).** If there is a permitted coupling that is positive on all open links, there are positive scalings u and v such that u\_i · A\_ij · v\_j is permitted. *Status: Lean (`exists_scaling`).*
+**Theorem A6 (Sinkhorn's existence theorem).** If there is a permitted coupling that is positive on all open links, there are positive scalings u and v such that u\_i · A\_ij · v\_j is permitted. *Status: Lean (`exists_scaling`). Sinkhorn (1964) proved the case of a strictly positive square matrix with equal row and column sums.*
 
 The proof goes through the dual problem: one minimises the sum of A\_ij·(e^(a\_i + b\_j) − Q\_ij·(a\_i + b\_j)) over a and b, where Q is the positive coupling. A minimum exists because each term grows without bound in both directions (`exists_dual_minimizer`). At the minimum, the row and column sums match (`row_stationary`), shown with the inequality ln x ≤ x − 1 instead of differentiation.
 
@@ -903,7 +903,7 @@ The references were checked against publisher, journal or RePEc in December 2026
 
 **Markup and market structure**
 
-- Cowling, K. and M. Waterson (1976): "Price-Cost Margins and Market Structure", *Economica* 43(171), 267–274. End page not confirmed.
+- Cowling, K. and M. Waterson (1976): "Price-Cost Margins and Market Structure", *Economica* 43(171), 267–274.
 - Bresnahan, T. F. (1989): "Empirical Studies of Industries with Market Power", in R. Schmalensee and R. D. Willig (eds.), *Handbook of Industrial Organization*, vol. 2, 1011–1057. North-Holland.
 - Anderson, S. P., A. de Palma and J.-F. Thisse (1992): *Discrete Choice Theory of Product Differentiation*. MIT Press.
 - Caplin, A. and B. Nalebuff (1991): "Aggregation and Imperfect Competition: On the Existence of Equilibrium", *Econometrica* 59(1), 25–59.
@@ -928,7 +928,7 @@ The references were checked against publisher, journal or RePEc in December 2026
 - Ordover, J. A., G. Saloner and S. C. Salop (1990): "Equilibrium Vertical Foreclosure", *American Economic Review* 80(1), 127–142.
 - Hart, O. and J. Tirole (1990): "Vertical Integration and Market Foreclosure", *Brookings Papers on Economic Activity: Microeconomics* 1990, 205–286.
 - Rey, P. and J. Tirole (2007): "A Primer on Foreclosure", in M. Armstrong and R. Porter (eds.), *Handbook of Industrial Organization*, vol. 3, 2145–2220. North-Holland.
-- Moresi, S. and S. C. Salop (2013): "vGUPPI: Scoring Unilateral Pricing Incentives in Vertical Mergers", *Antitrust Law Journal* 79, 185–214. Issue and end page not confirmed.
+- Moresi, S. and S. C. Salop (2013): "vGUPPI: Scoring Unilateral Pricing Incentives in Vertical Mergers", *Antitrust Law Journal* 79(1), 185–214.
 - Sheu, G. and C. Taragin (2021): "Simulating Mergers in a Vertical Supply Chain with Bargaining", *RAND Journal of Economics* 52(3), 596–632.
 
 * Galbraith, J. K. (1952): *American Capitalism: The Concept of Countervailing Power*. Houghton Mifflin.

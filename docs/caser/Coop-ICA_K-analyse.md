@@ -70,7 +70,7 @@ Notatet anvender K-index på et kjent norsk vedtak for å teste tre ting: (i) om
 | Marked (omsetning 2014) | ca. 160 mrd. kr | DN 4.3.2015 [K3] |
 | NG innkjøpsandel med ICA-samarbeid | 50,4 % | BAHR-utredning med referanse til V2013-6 [K9] |
 | Innkjøpsprisforskjeller | > 15 % i enkelttilfeller (tidlig periode); betydelig redusert, «ikke uvesentlige» (2025) | [K12]–[K14] |
-| Elastisitet ε (kjedevalg) | 2–4 (sentralverdi 2,5) | Nedre grense forankret i publiserte norske varegruppe-elastisiteter ≈ 1,0–2,3 (Gustavsen & Rickertsen 2018, gjengitt i [K17]); kjedevalg-elastisitet overstiger varegruppe-elastisitet siden kjedesubstitusjon kommer i tillegg. Øvre ende konvensjonell. Se kap. 11 |
+| Elastisitet ε (kjedevalg) | 2–4 (sentralverdi 2,5) | Antatt. Publiserte norske varegruppe-elastisiteter ligger i snitt mellom −0,3 og −0,9; enkeltanslag går ned mot −1,9 (korn) og −2,3 (frukt og bær) (oversikt i [K17]). Kjedevalg-elastisiteten bør overstige varegruppe-elastisiteten, siden kjedesubstitusjon kommer i tillegg, men kildene fastlegger ingen nedre grense på 2. Begge ender er valg. Se kap. 11 |
 | Utenforandel S₀ | 2–30 % (sentralt 10 %) | Andelen kjøp som går utenom de fire kjedene (grensehandel, netthandel, servering m.m.). Kalibreringsantakelse; se kap. 9 |
 
 ## 5. Nivå 1: K_struktur før og etter
@@ -173,7 +173,7 @@ Reduksjonen gjelder hele Coop etter fusjonen, om lag 32 % av markedet. Coops anf
 
 **Parameterfritt:** strukturtallene i kap. 5–7, ΔHHI på 448 punkter, remediebidraget på 5–7 % og at Alt-B ville reparert om lag fire ganger så mye som vedtaket. Disse avhenger ikke av ε eller S₀.
 
-**Skalerer, men flipper ikke i rimelig intervall:** tapets størrelsesorden. Tapet ved vedtaket er over 1 mrd. kr/år for ε under 8,7 (S₀ = 2 %), 7,5 (S₀ = 10 %) eller 5,2 (S₀ = 30 %). Med dokumentert nedre grense for ε rundt 2 [K17] er «tap i milliardklassen» godt begrunnet, men ikke ved høy elastisitet kombinert med høy utenforandel.
+**Skalerer, men flipper ikke i rimelig intervall:** tapets størrelsesorden. Tapet ved vedtaket er over 1 mrd. kr/år for ε under 8,7 (S₀ = 2 %), 7,5 (S₀ = 10 %) eller 5,2 (S₀ = 30 %). Innenfor det antatte intervallet 2–4 er «tap i milliardklassen» godt begrunnet, men ikke ved høy elastisitet kombinert med høy utenforandel. Nedre grense på 2 er en antakelse, ikke dokumentert i [K17] (se kap. 11, punkt 1).
 
 **Kan flippe:** vurderingen av kompenserende synergi. Vedtaket «stryker» når dokumenterbare synergier er lavere enn kravet i tabellen over. Grensen for ε der dommen snur:
 
@@ -189,7 +189,7 @@ Augustutgaven konkluderte med at dommen bare snudde «i et hjørne». Det holder
 
 ## 11. Begrensninger og forbehold
 
-1. **Elastisiteten er delvis forankret, ikke identifisert.** Publiserte norske varegruppe-elastisiteter (≈ 1,0–2,3 [K17]) gir en dokumentert nedre grense for kjedevalg-elastisiteten, siden substitusjon mellom kjeder kommer i tillegg til substitusjon mellom varegrupper; intervallet 2–4 er dermed konservativt begrunnet i nedre ende og konvensjonelt i øvre. Full identifikasjon ville kreve diversjonsrate- eller etterspørselsestimering på kjedenivå (metodisk presedens for norsk dagligvare: [K18]). Alle kronetall og synergikrav skalerer om lag i 1/ε og avhenger av utenforandelen S₀; strukturtallene i kap. 5–7 er parameterfrie.
+1. **Elastisiteten er antatt, ikke identifisert.** Publiserte norske varegruppe-elastisiteter ligger i snitt under 1 i absoluttverdi, med enkeltanslag opp mot 2,3 ([K17]). Kjedevalg-elastisiteten bør være høyere, siden substitusjon mellom kjeder kommer i tillegg til substitusjon mellom varegrupper, men kildene gir ingen dokumentert nedre grense på 2. Intervallet 2–4 er et valg i begge ender. Full identifikasjon ville kreve diversjonsrate- eller etterspørselsestimering på kjedenivå (metodisk presedens for norsk dagligvare: [K18]). Alle kronetall og synergikrav skalerer om lag i 1/ε og avhenger av utenforandelen S₀; strukturtallene i kap. 5–7 er parameterfrie.
 2. **Mekanisk andelsoverføring.** Butikk-proporsjonal omfordeling ignorerer formats- og beliggenhetsforskjeller; sensitivitetstesten viser lav følsomhet, men en fullversjon bør bruke butikkomsetning fra vedtakets vedlegg (delvis konfidensielt). Grunnlagsartikkelen tillegg B (sats B2) gir i tillegg modellkonsistent *likevektsoppdatering* av andeler fra samme datagrunnlag (typer identifiseres fra andelene, likevekten løses på nytt) — en naturlig raffinering av de mekaniske scenariene i kap. 5.
 3. **Statisk analyse.** Entry (Oda, ev. utenlandske aktører), formatendringer og organisk dynamikk fanges ikke; 2016/2024-tallene viser dog at ingen slik dynamikk har reversert K-fallet på ti år.
 4. **Failing firm.** Alt-C (ICA består) kan ha vært urealistisk gitt ICAs økonomi [K5], [K10]; kap. 5 og 7 behandler dette eksplisitt, og konklusjonen om 2013 som det reelle veiskillet er formulert nettopp for å være robust for denne innvendingen.
@@ -220,7 +220,7 @@ Caset gir tre poenger: (i) K og tilhørende tall kan beregnes for en reell sak f
 - [K14] Konkurransetilsynet, «Daglegvare: Forskjellar i innkjøpsprisar nær uendra frå fjoråret» (kartlegging 2025). https://konkurransetilsynet.no/daglegvare-forskjellar-i-innkjopsprisar-naer-uendra-fra-fjoraret/
 - [K15] Menon Economics for Nærings- og fiskeridepartementet, «Årsaker til forskjeller i innkjøpspriser» (om bevissikringen november 2019 og forskjeller over 15 %). https://www.regjeringen.no/globalassets/departementene/nfd/dokumenter/vedlegg/rapport-arsaker-innkjopspriser.pdf ; https://menon.no/nyheter/menon-kartlagt-mulige-arsaker-forskjeller-innkjopspris-norsk-dagligvare/
 - [K16] Nettavisen, om NielsenIQ-andelene og innrapportering, mars 2026. https://www.nettavisen.no/okonomi/na-kiwi-drar-fra-rema/s/5-95-2936335
-- [K17] Miljødirektoratet (2019), «Effekter av prisregulerende virkemidler rettet mot mat» (M-1492), med gjennomgang av norske priselastisiteter, bl.a. Gustavsen & Rickertsen (2018): fisk −1,29, korn −1,35, frukt −2,34; sjokolade −1,04 til −2,26. https://www.miljodirektoratet.no/globalassets/publikasjoner/m1492/m1492.pdf
+- [K17] Miljødirektoratet (2019), «Effekter av prisregulerende virkemidler rettet mot mat» (M-1492), med gjennomgang av norske priselastisiteter for matvaregrupper: snitt mellom −0,3 (melk) og −0,9 (storfe/lam, frukt og bær), største anslag −2,34 (frukt og bær); for enslige uten barn fisk −1,29, korn −1,35 og frukt −2,34 (studier segmentert på husholdningstype). https://www.miljodirektoratet.no/globalassets/publikasjoner/m1492/m1492.pdf
 - [K18] SNF Arbeidsnotat 24/2010, empirisk undersøkelse med diversjonsrater og kritisk tap-analyse for et lokalt norsk dagligvaremarked (metodisk presedens for kjedenivå-substitusjon). https://snf.no/media/svynowee/a24_10_-1.pdf
 
 ---

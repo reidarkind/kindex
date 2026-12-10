@@ -43,7 +43,7 @@ Det som sto seg fra utkastene, er tatt inn i grunnlagsartikkelen: dekomponeringe
 
 ## Kontrollert 9. desember 2026
 
-- **Litteraturlisten** er kontrollert mot forlag, tidsskrift eller RePEc. Alle referansene finnes. Rettet: undertittel hos Hannah og Kay, anførselstegn i Adelmans tittel, full tittel hos Riso og Zoia (arXiv:2603.21918). Bind og sider er lagt til. Ikke bekreftet: sluttside hos Cowling og Waterson, hefte og sluttside hos Moresi og Salop.
+- **Litteraturlisten** er kontrollert mot forlag, tidsskrift eller RePEc. Alle referansene finnes. Rettet: undertittel hos Hannah og Kay, anførselstegn i Adelmans tittel, full tittel hos Riso og Zoia (arXiv:2603.21918). Bind og sider er lagt til. Etterkontroll 10. desember 2026: sluttside hos Cowling og Waterson (267–274, bekreftet i Watersons egen litteraturliste) og hefte og sider hos Moresi og Salop (79(1), 185–214; neste artikkel i heftet starter på s. 215) er bekreftet. Påstanden om forhandlingsmodeller i del 6.5 er omskrevet: Horn og Wolinsky (1988) og Dobson og Waterson (1997) bruker forhandlede lineære priser, ikke effektive kontrakter. «Naked exclusion» (del 6.5) er merket som analogi. Referanser som sto i listen uten å være sitert, er nå sitert der de støtter teksten.
 - **EUs retningslinjer** ble ikke vedtatt 1. november, men 7. desember 2026 (C(2026) 8802 final), og gjelder saker meldt fra 1. januar 2027. Horisontale terskler som i utkastet; ikke-horisontal trygg havn (30 %, HHI 2 000) er tatt inn igjen. Se `04_terskler.md` og grunnlagsartikkelen del 8.
 
 ## Må avklares

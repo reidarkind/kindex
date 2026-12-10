@@ -68,7 +68,7 @@ Tolv dokumenter er lest for de fire pilotkjedene. Tallene ligger i `../data/ande
 
 - **Brekke (NHH, mars 2026):** Lidl-exit 2008 og ICA-salget 2015 som de to strukturelle veivalgene; tre vertikalt integrerte kjeder har om lag 95 % av markedet ([NHH](https://www.nhh.no/nhh-bulletin/artikkelarkiv/2026/mars/konkurransen-i-dagligvare-ble-avgjort-for-ti-ar-siden/)).
 - **Sørgård (NHH/DN, november 2025):** om Telenors oppkjøpsplaner; empiriske studier finner at fusjon av to landsdekkende operatører øker inntekt per kunde med 7–9 % i snitt ([NHH](https://www.nhh.no/nhh-bulletin/artikkelarkiv/2025/november/telenor-oppkjop-er-darlig-nytt-for-kundene/)).
-- **Drivstoff:** Konkurransetilsynet om at kjedene tjener på kraftige prishopp (NTB via TU, 2026; [kilde](https://www.tu.no/nyhetsstudio/konkurransetilsynet-drivstoffkjedene-tjener-paa-kraftige-prishopp/132002)). Ikke lest i sin helhet.
+- **Drivstoff:** Konkurransetilsynet, «Prismønsteret på drivstoff gir høyere marginer» (17. september 2026): de store kjedene hever prisene nasjonalt én eller flere ganger i uken og konkurrerer dem gradvis ned, noe som gir høyere gjennomsnittlige marginer; analysen dekker 2024 til april 2026 ([kilde](https://konkurransetilsynet.no/prismonsteret-pa-drivstoff-gir-hoyere-marginer/)). NTB-saken på TU som tidligere sto her, er fjernet (404).
 
 ## Nyhetsarkiver
 
