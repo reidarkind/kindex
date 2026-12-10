@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { utforScenario, type Analyse, type Katalogkjede, type Kjede, type Sak, type Scenariosteg, type Saksvurdering, type Scenarionokkeltall } from '@kindex/motor';
 import type { Lasting } from '../lib/bruk';
 import { hentSak, hentSakskatalog } from '../lib/saker';
@@ -16,7 +16,7 @@ import { Merkelapp } from '../komponenter/Merkelapp';
 import { Kjedediagram } from '../komponenter/Kjedediagram';
 import { Linjegraf, type Serie } from '../komponenter/Linjegraf';
 import { useForklar } from '../komponenter/Forklaring';
-import { KildeLenke, SakTekst, useTospraklig, kildeAnker } from '../komponenter/Kildetekst';
+import { KildeLenke, SakTekst, useTospraklig, useKildeTilbake, kildeAnker } from '../komponenter/Kildetekst';
 import { BeslutningMerke, EttertidMerke, UtfallMerke, UtviklingMerke } from '../komponenter/Saksmerker';
 
 const HHI = { skala: 10000, desimaler: 0 } as const;
@@ -77,6 +77,10 @@ export function SakSide() {
   const tittel = oppf ? (sprak === 'en' ? (oppf.tittel.en ?? oppf.tittel.nb) : oppf.tittel.nb) : '';
   useTittel(oppf ? tittel : katalog.status === 'ok' ? o.saker.fantIkke : o.saker.tittel);
   const kilder = useMemo(() => new Set((sak?.kilder ?? []).map((k) => k.id).filter((x): x is string => !!x)), [sak]);
+  const kildeTilbake = useKildeTilbake();
+  // Filteret leseren kom fra i sakslisten, så veien tilbake ikke nullstiller det.
+  const filter = (useLocation().state as { filter?: string } | null)?.filter;
+  const tilSaker = filter ? `/saker?${filter}` : '/saker';
 
   if (katalog.status === 'laster' || (oppf && sakL.status === 'laster'))
     return (
@@ -95,7 +99,7 @@ export function SakSide() {
       <section>
         <h1>{o.saker.fantIkke}</h1>
         <p>
-          {o.saker.fantIkkeTekst(id)} <Link to="/saker">{o.saker.tilSaker}</Link>
+          {o.saker.fantIkkeTekst(id)} <Link to={tilSaker}>{o.saker.tilSaker}</Link>
         </p>
       </section>
     );
@@ -117,7 +121,7 @@ export function SakSide() {
   return (
     <article className="sakside">
       <nav className="brødsmuler" aria-label={o.kjede.brodsmuler}>
-        <Link to="/saker">{o.saker.tittel}</Link> › {tittel}
+        <Link to={tilSaker}>{o.saker.tittel}</Link> › {tittel}
       </nav>
       <h1>{tittel}</h1>
       <p className="sakmeta">
@@ -137,9 +141,38 @@ export function SakSide() {
         {sak.etterpa?.katalogkjede && <Link to={`/katalog/${sak.etterpa.katalogkjede}`}>{o.saker.tilKjeden}</Link>}
       </div>
 
+      <ul className="saksammendrag" aria-label={o.saker.kortFortalt}>
+        <li>
+          <span className="lagnr">{o.saker.lagNr(1)}</span>
+          <p className="sporsmal">{o.saker.sporsmal[0]}</p>
+          <p>
+            <UtfallMerke u={sak.utfall} />
+          </p>
+          <HoppLenke til="lag1-t" navn={lag[0]!} />
+        </li>
+        <li>
+          <span className="lagnr">{o.saker.lagNr(2)}</span>
+          <p className="sporsmal">{o.saker.sporsmal[1]}</p>
+          <p>{(v?.beslutning ?? oppf.beslutning) ? <BeslutningMerke b={(v?.beslutning ?? oppf.beslutning)!} /> : <span className="dempet">–</span>}</p>
+          <HoppLenke til="lag2-t" navn={lag[1]!} />
+        </li>
+        <li>
+          <span className="lagnr">{o.saker.lagNr(3)}</span>
+          <p className="sporsmal">{o.saker.sporsmal[2]}</p>
+          <p>
+            <UtviklingMerke u={sak.etterpa?.utvikling} />
+          </p>
+          <p className="liten">
+            {o.saker.felt.myndighetenIEttertid}: <EttertidMerke d={v?.myndighetenIEttertid?.dom ?? oppf.myndighetenIEttertid} /> · {o.saker.felt.kindexIEttertid}:{' '}
+            <EttertidMerke d={v?.kindexIEttertid?.dom ?? oppf.kindexIEttertid} />
+          </p>
+          <HoppLenke til="lag3-t" navn={lag[2]!} />
+        </li>
+      </ul>
+
       {/* ---- Lag 1 ---- */}
       <section className="saklag" aria-labelledby="lag1-t">
-        <h2 id="lag1-t">
+        <h2 id="lag1-t" tabIndex={-1}>
           <span className="lagnr">{o.saker.lagNr(1)}</span> {lag[0]}
         </h2>
         <h3>{o.saker.sammendrag}</h3>
@@ -183,7 +216,7 @@ export function SakSide() {
 
       {/* ---- Lag 2 ---- */}
       <section className="saklag" aria-labelledby="lag2-t">
-        <h2 id="lag2-t">
+        <h2 id="lag2-t" tabIndex={-1}>
           <span className="lagnr">{o.saker.lagNr(2)}</span> {lag[1]}
         </h2>
         <Beslutningsboks sak={sak} tilstand={vurdering} />
@@ -225,7 +258,7 @@ export function SakSide() {
 
       {/* ---- Lag 3 ---- */}
       <section className="saklag" aria-labelledby="lag3-t">
-        <h2 id="lag3-t">
+        <h2 id="lag3-t" tabIndex={-1}>
           <span className="lagnr">{o.saker.lagNr(3)}</span> {lag[2]}
         </h2>
         <h3>{o.saker.etterpa}</h3>
@@ -277,12 +310,43 @@ export function SakSide() {
               )}
               {k.dato && <span className="dempet"> ({k.dato})</span>}
               {k.merknad && <span className="dempet"> {k.merknad}</span>}
+              {k.id && kildeTilbake.id === k.id && (
+                <button type="button" className="lenkeknapp kilde-tilbake" onClick={kildeTilbake.tilbake}>
+                  <span aria-hidden="true">↩ </span>
+                  {o.saker.tilbakeTilTeksten}
+                </button>
+              )}
             </li>
           ))}
         </ol>
       </section>
       {velg(sak.tittel)?.bareNorsk && <p className="dempet liten">{o.saker.bareNorsk}</p>}
+      <p className="til-toppen-lenke">
+        <Link to={tilSaker}>
+          <span aria-hidden="true">← </span>
+          {o.saker.tilSaker}
+        </Link>
+      </p>
     </article>
+  );
+}
+
+/** Lenke som hopper til et lag på siden og flytter fokus dit. HashRouter eier URL-ens #, så vi navigerer ikke. */
+function HoppLenke({ til, navn }: { til: string; navn: string }) {
+  const o = useT();
+  return (
+    <button
+      type="button"
+      className="lenkeknapp liten"
+      aria-label={o.saker.gaaTil(navn)}
+      onClick={() => {
+        const mål = document.getElementById(til);
+        mål?.scrollIntoView?.({ block: 'start' });
+        mål?.focus({ preventScroll: true });
+      }}
+    >
+      {o.saker.lesMer} <span aria-hidden="true">↓</span>
+    </button>
   );
 }
 

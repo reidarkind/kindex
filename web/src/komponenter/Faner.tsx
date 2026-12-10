@@ -8,9 +8,9 @@ export interface Fane {
 /** Faner etter ARIA-mønsteret: piltaster flytter mellom fanene. */
 export function Faner({ faner, aktiv, onVelg, etikett }: { faner: Fane[]; aktiv: string; onVelg: (id: string) => void; etikett: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const flytt = (retning: number) => {
+  const flytt = (retning: number, til?: number) => {
     const i = faner.findIndex((f) => f.id === aktiv);
-    const ny = faner[(i + retning + faner.length) % faner.length]!;
+    const ny = faner[til ?? (i + retning + faner.length) % faner.length]!;
     onVelg(ny.id);
     requestAnimationFrame(() => ref.current?.querySelector<HTMLButtonElement>(`#fane-${ny.id}`)?.focus());
   };
@@ -30,6 +30,8 @@ export function Faner({ faner, aktiv, onVelg, etikett }: { faner: Fane[]; aktiv:
           onKeyDown={(e) => {
             if (e.key === 'ArrowRight') flytt(1);
             if (e.key === 'ArrowLeft') flytt(-1);
+            if (e.key === 'Home') (e.preventDefault(), flytt(0, 0));
+            if (e.key === 'End') (e.preventDefault(), flytt(0, faner.length - 1));
           }}
         >
           {f.navn}

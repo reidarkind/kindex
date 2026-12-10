@@ -39,6 +39,10 @@ export const nb = {
     til: 'til',
     nats: 'nats',
     kildenotatNorsk: '',
+    ugyldigTall: 'Skriv et tall.',
+    tallMellom: (min: string, max: string) => `Må være mellom ${min} og ${max}.`,
+    tallMinst: (min: string) => `Må være minst ${min}.`,
+    tallHoyst: (max: string) => `Kan ikke være over ${max}.`,
   },
   feilgrense: {
     tittel: 'Noe gikk galt',
@@ -98,6 +102,11 @@ export const nb = {
   },
   forside: {
     ordmerkeAlt: 'Kindex – konsentrasjon i verdikjeder',
+    hvaEr:
+      'Kindex er et åpent screeningverktøy. Det måler konsentrasjon og markedsmakt gjennom hele verdikjeden med K-index: hvor mange reelle veier en vare har fra produsent til forbruker, og hvor kjeden er trangest.',
+    startEksempel: 'Se et eksempel: dagligvare',
+    startBygg: 'Bygg ditt eget marked',
+    startTittel: 'Hva vil du gjøre?',
     tittel: 'Hvem har makten i verdikjeden?',
     ingress:
       'Tre kjedegrupper står for 97 prosent av dagligvaresalget i Norge, og hver av dem eier sin egen grossist. At markedene er konsentrerte, vet vi. Hva det betyr for konkurransen gjennom hele kjeden, fra bonde og fisker til butikkhylla, ser vi ikke.',
@@ -324,6 +333,13 @@ export const nb = {
     },
     lukking: { ingen: 'ingen', innkjop: 'innkjøp', salg: 'salg', begge: 'begge' } as Record<string, string>,
     kjedeSaker: 'Saker om denne kjeden',
+    kortFortalt: 'Saken kort fortalt',
+    sporsmal: ['Hva gjorde myndigheten?', 'Hva sier Kindex?', 'Hva viste ettertiden?'],
+    lesMer: 'Les mer',
+    gaaTil: (lag: string) => `Gå til «${lag}»`,
+    tilbakeTilTeksten: 'Tilbake til teksten',
+    tilMatrisen: 'Alle sakene i én tabell: myndigheten mot Kindex',
+    listeTittel: 'Sakene som liste',
   },
   ikkeFunnet: {
     tittel: 'Siden finnes ikke',
@@ -385,6 +401,12 @@ export const nb = {
   },
   analyse: {
     stoppet: 'Analysen stoppet. Ingen tall vises, fordi de ikke kunne kontrolleres.',
+    kortFortalt: 'Kort fortalt',
+    kortVeier: (n: string, omLag: boolean) =>
+      `Kjeden tilsvarer ${omLag ? 'om lag ' : ''}${n} like store veier fra første ledd til kunden (effektive veier, e^K). Færre veier betyr mer konsentrasjon.`,
+    kortFlaskehals: (ledd: string, n: string, omLag: boolean) =>
+      `Trangest er leddet «${ledd}»: der møter kunden det som tilsvarer ${omLag ? 'om lag ' : ''}${n} like store leverandører.`,
+    kortKlikk: 'Klikk på et tall med prikket understrekning for å se formelen, forutsetningene og hva slags tall det er.',
     varsler: (n: number) => `${n} ${n === 1 ? 'varsel' : 'varsler'} fra regnemotoren`,
     nokkeltall: 'Nøkkeltall',
     K: 'K (nats)',
@@ -606,6 +628,9 @@ export const nb = {
     eksporter: 'Eksporter',
     forhandsvisning: 'Forhåndsvisning',
     seHele: 'Se hele analysen',
+    angre: 'Angre',
+    angreHjelp: 'Angre siste endring i dette markedet',
+    eksporterHjelp: 'Last ned markedet som en fil du kan ta vare på, dele eller importere senere',
   },
   rediger: {
     aar: 'År',
@@ -627,6 +652,8 @@ export const nb = {
     storste: 'De største aktørene er observert',
     ikkeVolum: 'Teorien forutsetter andeler i volum som når sluttforbruk. Andre målegrunnlag gir tilnærmede tall.',
     dekningsgrad: 'Dekningsgrad',
+    sumAndeler: 'Sum av andelene',
+    skaler: 'Skaler andelene ned til 100 %',
     restGir: (r: string) => ` · uobservert rest ${r} gir intervaller`,
     over100: ' · andelene summerer til over 100 %',
     andelPst: 'Andel (%)',

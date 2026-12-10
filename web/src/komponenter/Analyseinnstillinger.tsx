@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import type { Analyse, Restantakelse } from '@kindex/motor';
+import type { Restantakelse } from '@kindex/motor';
 import { egneSomSett, useInnstillinger } from '../lib/innstillinger';
 import type { Lasting } from '../lib/bruk';
 import { useSprak, useT } from '../i18n';
@@ -41,7 +41,7 @@ export function Analyseinnstillinger({
   );
 }
 
-export function Analysestatus({ tilstand }: { tilstand: Lasting<Analyse> & { forrige?: Analyse } }) {
+export function Analysestatus({ tilstand }: { tilstand: Lasting<unknown> }) {
   const o = useT();
   if (tilstand.status === 'laster')
     return (

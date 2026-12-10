@@ -30,6 +30,9 @@ function useForsinket<T>(verdi: T, ms: number): T {
 
 type Lagring = 'lagret' | 'endret' | 'lagrer' | 'feil';
 
+/** Endringer som kommer tettere enn dette, slås sammen til ett angresteg. */
+export const ANGRE_PAUSE_MS = 1000;
+
 export function MarkedSide() {
   const { id = '' } = useParams();
   const o = useT();
@@ -73,8 +76,47 @@ export function MarkedSide() {
     return () => clearTimeout(t);
   }, [marked]);
 
-  const endre = useCallback((m: LagretMarked) => settMarked(m), []);
-  const endreKjede = useCallback((k: Kjede) => settMarked((m) => (m ? oppdaterScenarier({ ...m, kjede: k }, o) : m)), [o]);
+  // Angre: tidligere utgaver av markedet. Endringer tett i tid (skriving i et felt) regnes som én.
+  const gjeldende = useRef<LagretMarked | null>(null);
+  gjeldende.current = marked ?? null;
+  const historie = useRef<LagretMarked[]>([]);
+  const sistEndret = useRef(0);
+  const [kanAngre, settKanAngre] = useState(false);
+  useEffect(() => {
+    historie.current = [];
+    settKanAngre(false);
+  }, [id]);
+  const husk = useCallback(() => {
+    const nå = Date.now();
+    if (gjeldende.current && nå - sistEndret.current > ANGRE_PAUSE_MS) {
+      historie.current.push(gjeldende.current);
+      if (historie.current.length > 50) historie.current.shift();
+      settKanAngre(true);
+    }
+    sistEndret.current = nå;
+  }, []);
+  const angre = useCallback(() => {
+    const forrige = historie.current.pop();
+    if (!forrige) return;
+    sistEndret.current = 0;
+    settKanAngre(historie.current.length > 0);
+    settMarked(forrige);
+  }, []);
+
+  const endre = useCallback(
+    (m: LagretMarked) => {
+      husk();
+      settMarked(m);
+    },
+    [husk],
+  );
+  const endreKjede = useCallback(
+    (k: Kjede) => {
+      husk();
+      settMarked((m) => (m ? oppdaterScenarier({ ...m, kjede: k }, o) : m));
+    },
+    [o, husk],
+  );
 
   const [rest, settRest] = useState<Restantakelse | ''>('');
   const inn = useInnstillinger();
@@ -84,6 +126,9 @@ export function MarkedSide() {
   const trengerAnalyse = fane === 'analyse' || fane === 'rediger';
   const nokkel = kjede && trengerAnalyse ? hash(JSON.stringify([kjede, valg, sprak])) : null;
   const analyse = useMotor(nokkel, () => analyser(kjede!, medSprak(valg, sprak)));
+
+  // Mens en ny analyse regnes, står den forrige igjen (dempet), så siden ikke hopper.
+  const vist = analyse.status === 'ok' ? analyse.data : analyse.status === 'laster' ? analyse.forrige : undefined;
 
   useTittel(marked ? marked.navn : marked === null ? o.marked.fantIkke : o.mine.tittel);
 
@@ -128,7 +173,11 @@ export function MarkedSide() {
         <span className={`lagrestatus ${lagring}`} role="status" aria-live="polite">
           {o.marked.lagring[lagring]}
         </span>
-        <button type="button" className="sekundær" onClick={() => eksporter(marked)}>
+        <button type="button" className="sekundær" onClick={angre} disabled={!kanAngre} title={o.marked.angreHjelp}>
+          <span aria-hidden="true">↶ </span>
+          {o.marked.angre}
+        </button>
+        <button type="button" className="sekundær" onClick={() => eksporter(marked)} title={o.marked.eksporterHjelp}>
           {o.marked.eksporter}
         </button>
       </div>
@@ -168,7 +217,11 @@ export function MarkedSide() {
             <Kjedediagram kjede={kjede} analyse={analyse.status === 'ok' ? analyse.data : analyse.forrige} />
             <Analyseinnstillinger restantakelse={rest} onRestantakelse={settRest} harRest={harRest} />
             <Analysestatus tilstand={analyse} />
-            {analyse.status === 'ok' && <AnalyseVisning kjede={kjede} analyse={analyse.data} />}
+            {vist && (
+              <div className={analyse.status === 'laster' ? 'utdatert' : undefined} aria-busy={analyse.status === 'laster'}>
+                <AnalyseVisning kjede={kjede} analyse={vist} />
+              </div>
+            )}
           </>
         )}
         {fane === 'scenarier' && <Scenarier marked={marked} valg={valg} onEndre={endre} />}

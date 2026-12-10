@@ -42,7 +42,11 @@ export function KjedeSide() {
   const valg: Analysevalg = medSprak({ ...terskelvalg(inn, o), ...(rest ? { restantakelse: rest } : {}) }, sprak);
   const k = kjede.status === 'ok' ? kjede.data : null;
   const nokkel = k ? `katalog:${kjedeId}:${valgtAar}:${hash(JSON.stringify(valg))}` : null;
-  const analyse = useMotor(nokkel, () => analyser(k!, valg, { nokkel: `katalog:${kjedeId}:${valgtAar}` }));
+  // Analysen følger kjeden den ble regnet for, så forrige år kan stå igjen (dempet) mens neste lastes.
+  const analyse = useMotor(nokkel, () => analyser(k!, valg, { nokkel: `katalog:${kjedeId}:${valgtAar}` }).then((a) => ({ kjedeId, kjede: k!, analyse: a })));
+  const par = analyse.status === 'ok' ? analyse.data : analyse.status === 'laster' ? analyse.forrige : undefined;
+  const vist = par?.kjedeId === kjedeId ? par : undefined;
+  const utdatert = !!vist && (analyse.status !== 'ok' || vist.kjede !== k);
   const [kopierer, settKopierer] = useState(false);
   const sakskatalog = useLast(hentSakskatalog, []);
   const saker = sakskatalog.status === 'ok' ? sakskatalog.data.saker.filter((s) => s.katalogkjede === kjedeId) : [];
@@ -88,6 +92,8 @@ export function KjedeSide() {
     );
 
   const velgAar = (a: number) => nav(`/katalog/${kjedeId}/${a}`);
+  // Kjeden som vises: den valgte, eller forrige år mens den valgte lastes.
+  const d = k ?? vist?.kjede ?? null;
   const i = år.findIndex((a) => a.aar === valgtAar);
 
   async function kopier() {
@@ -148,16 +154,27 @@ export function KjedeSide() {
           {o.kjede.filFeil(kjede.feil)}
         </p>
       )}
-      {k && (
+      {kjede.status === 'laster' && !vist && (
+        <p className="laster" role="status">
+          {o.katalog.laster}
+        </p>
+      )}
+      {d && (
         <>
-          <Kjedediagram kjede={k} analyse={analyse.status === 'ok' ? analyse.data : analyse.forrige} />
+          <div className={utdatert ? 'utdatert' : undefined} aria-busy={utdatert}>
+            <Kjedediagram kjede={d} analyse={vist?.analyse} />
+          </div>
           <Analyseinnstillinger
             restantakelse={rest}
             onRestantakelse={settRest}
-            harRest={k.ledd.some((l) => (l.dekningsgrad ?? l.aktorer.reduce((s, a) => s + a.andel, 0)) < 1 - 1e-9)}
+            harRest={d.ledd.some((l) => (l.dekningsgrad ?? l.aktorer.reduce((s, a) => s + a.andel, 0)) < 1 - 1e-9)}
           />
           <Analysestatus tilstand={analyse} />
-          {analyse.status === 'ok' && <AnalyseVisning kjede={k} analyse={analyse.data} />}
+          {vist && (
+            <div className={utdatert ? 'utdatert' : undefined} aria-busy={utdatert}>
+              <AnalyseVisning kjede={vist.kjede} analyse={vist.analyse} />
+            </div>
+          )}
           <section aria-labelledby="historikk-t">
             <h2 id="historikk-t">{o.kjede.historikk}</h2>
             <Historikk oppforing={oppforing} valgtAar={valgtAar ?? 0} onVelgAar={velgAar} />
@@ -166,10 +183,10 @@ export function KjedeSide() {
             <summary>
               <h2>{o.kjede.folsomhet}</h2>
             </summary>
-            <Folsomhet kjede={k} />
+            <Folsomhet kjede={d} />
           </details>
           <p className="dempet liten">
-            {o.kjede.restIKatalogen}: {k.ledd.map((l) => `${l.navn}: ${o.restantakelse[l.restantakelse ?? 'som_observert']?.toLowerCase()}`).join(' · ')}
+            {o.kjede.restIKatalogen}: {d.ledd.map((l) => `${l.navn}: ${o.restantakelse[l.restantakelse ?? 'som_observert']?.toLowerCase()}`).join(' · ')}
           </p>
         </>
       )}

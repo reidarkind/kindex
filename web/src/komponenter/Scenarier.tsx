@@ -12,6 +12,7 @@ import { Tall } from './Tall';
 import { TallFelt } from './TallFelt';
 import { Fusjonssimulering } from './Fusjonssimulering';
 import { NedreGrense } from './Merkelapp';
+import { notasjon } from './Notasjon';
 
 const HHI = { skala: 10000, desimaler: 0 } as const;
 
@@ -243,7 +244,7 @@ function Sammenligningstabell({ kjede, rader }: { kjede: Kjede; rader: { s: Lagr
   const for_ = rader[0]!.r.for;
   return (
     <div className="rull">
-      <table className="tabell side-ved-side">
+      <table className="tabell sammenligningstabell">
         <caption>{sc.sideVedSide}</caption>
         <thead>
           <tr>
@@ -291,7 +292,7 @@ function Sammenligningstabell({ kjede, rader }: { kjede: Kjede; rader: { s: Lagr
           ))}
           {kjede.ledd.map((l, t) => (
             <tr key={`h-${l.id}`}>
-              <th scope="row">{sc.hRad(l.navn)}</th>
+              <th scope="row">{notasjon(sc.hRad(l.navn))}</th>
               <td className="tall">
                 <Tall tall={for_.ledd[t]?.h} desimaler={3} kontekst={l.navn} />
               </td>
@@ -307,7 +308,7 @@ function Sammenligningstabell({ kjede, rader }: { kjede: Kjede; rader: { s: Lagr
           ))}
           {kjede.ledd.slice(0, -1).map((l, t) => (
             <tr key={`i-${l.id}`}>
-              <th scope="row">{sc.iRad(l.navn, kjede.ledd[t + 1]!.navn)}</th>
+              <th scope="row">{notasjon(sc.iRad(l.navn, kjede.ledd[t + 1]!.navn))}</th>
               <td className="tall">
                 <Tall tall={for_.ledd[t]?.I} desimaler={3} />
               </td>

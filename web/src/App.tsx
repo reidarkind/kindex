@@ -28,11 +28,19 @@ export function Ordmerke() {
   );
 }
 
+/** Siden uten årstallet i katalogen: å bytte år på en kjede er ikke en ny side. */
+export const sidenokkel = (sti: string): string => sti.replace(/^(\/katalog\/[^/]+)\/\d+$/, '$1');
+
 function TilToppen() {
-  const { pathname, hash } = useLocation();
+  const { pathname: sti, hash } = useLocation();
+  const pathname = sidenokkel(sti);
   const forrige = useRef(pathname);
   useEffect(() => {
-    if (forrige.current !== pathname && !hash) window.scrollTo?.(0, 0);
+    if (forrige.current !== pathname && !hash) {
+      window.scrollTo?.(0, 0);
+      // Flytt fokus til innholdet, så tastatur- og skjermleserbrukere starter øverst på den nye siden.
+      document.getElementById('innhold')?.focus({ preventScroll: true });
+    }
     forrige.current = pathname;
   }, [pathname, hash]);
   return null;

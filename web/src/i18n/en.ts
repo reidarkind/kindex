@@ -41,6 +41,10 @@ export const en: Ordbok = {
     til: 'to',
     nats: 'nats',
     kildenotatNorsk: 'Source notes and assumptions are in Norwegian.',
+    ugyldigTall: 'Enter a number.',
+    tallMellom: (min, max) => `Must be between ${min} and ${max}.`,
+    tallMinst: (min) => `Must be at least ${min}.`,
+    tallHoyst: (max) => `Cannot be more than ${max}.`,
   },
   feilgrense: {
     tittel: 'Something went wrong',
@@ -100,6 +104,11 @@ export const en: Ordbok = {
   },
   forside: {
     ordmerkeAlt: 'Kindex – concentration in value chains',
+    hvaEr:
+      'Kindex is an open screening tool. It measures concentration and market power along the whole value chain with the K-index: how many real paths a product has from producer to consumer, and where the chain is tightest.',
+    startEksempel: 'See an example: groceries',
+    startBygg: 'Build your own market',
+    startTittel: 'What would you like to do?',
     tittel: 'Who holds the power in the value chain?',
     ingress:
       'Three chain groups account for 97 percent of grocery sales in Norway, and each owns its own wholesaler. We know these markets are concentrated. What we cannot see is what that means for competition along the whole chain, from farmer and fisher to the shop shelf.',
@@ -324,6 +333,13 @@ export const en: Ordbok = {
     },
     lukking: { ingen: 'none', innkjop: 'customer', salg: 'input', begge: 'both' },
     kjedeSaker: 'Cases about this chain',
+    kortFortalt: 'The case in brief',
+    sporsmal: ['What did the authority do?', 'What does Kindex say?', 'What did hindsight show?'],
+    lesMer: 'Read more',
+    gaaTil: (lag) => `Go to “${lag}”`,
+    tilbakeTilTeksten: 'Back to the text',
+    tilMatrisen: 'All cases in one table: the authority against Kindex',
+    listeTittel: 'The cases as a list',
   },
   ikkeFunnet: {
     tittel: 'Page not found',
@@ -385,6 +401,12 @@ export const en: Ordbok = {
   },
   analyse: {
     stoppet: 'The analysis stopped. No numbers are shown, because they could not be checked.',
+    kortFortalt: 'In brief',
+    kortVeier: (n, omLag) =>
+      `The chain is equivalent to ${omLag ? 'about ' : ''}${n} equally sized paths from the first stage to the customer (effective paths, e^K). Fewer paths mean more concentration.`,
+    kortFlaskehals: (ledd, n, omLag) =>
+      `The tightest stage is “${ledd}”: there the customer faces the equivalent of ${omLag ? 'about ' : ''}${n} equally sized suppliers.`,
+    kortKlikk: 'Click a number with a dotted underline to see its formula, its assumptions and what kind of number it is.',
     varsler: (n) => `${n} ${n === 1 ? 'warning' : 'warnings'} from the calculation engine`,
     nokkeltall: 'Key figures',
     K: 'K (nats)',
@@ -605,6 +627,9 @@ export const en: Ordbok = {
     eksporter: 'Export',
     forhandsvisning: 'Preview',
     seHele: 'See the full analysis',
+    angre: 'Undo',
+    angreHjelp: 'Undo the last change to this market',
+    eksporterHjelp: 'Download the market as a file you can keep, share or import later',
   },
   rediger: {
     aar: 'Year',
@@ -626,6 +651,8 @@ export const en: Ordbok = {
     storste: 'The largest firms are observed',
     ikkeVolum: 'The theory assumes shares in volume reaching final consumption. Other bases give approximate numbers.',
     dekningsgrad: 'Coverage',
+    sumAndeler: 'Sum of the shares',
+    skaler: 'Scale the shares down to 100%',
     restGir: (r) => ` · unobserved residual ${r} gives intervals`,
     over100: ' · the shares sum to more than 100%',
     andelPst: 'Share (%)',

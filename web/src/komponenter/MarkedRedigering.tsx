@@ -181,10 +181,21 @@ function LeddKort({ kjede, t, onEndre }: { kjede: Kjede; t: number; onEndre: (k:
         </label>
       </div>
       {ledd.malegrunnlag !== 'volum' && <p className="dempet liten">{r.ikkeVolum}</p>}
-      <p>
-        {r.dekningsgrad}: <strong>{prosent(Math.min(1, sum))}</strong>
+      <p role="status">
+        {sum > 1.01 ? r.sumAndeler : r.dekningsgrad}: <strong>{prosent(sum > 1.01 ? sum : Math.min(1, sum))}</strong>
         {sum < 1 - 1e-9 && <span className="dempet">{r.restGir(prosent(1 - sum))}</span>}
-        {sum > 1.01 && <span className="feil-tekst">{r.over100}</span>}
+        {sum > 1.01 && (
+          <>
+            <span className="feil-tekst">{r.over100}</span>{' '}
+            <button
+              type="button"
+              className="lenkeknapp"
+              onClick={() => sett((l) => ({ ...l, aktorer: l.aktorer.map((a) => ({ ...a, andel: Math.round((a.andel / sum) * 1e6) / 1e6 })) }))}
+            >
+              {r.skaler}
+            </button>
+          </>
+        )}
       </p>
       <div className="rull">
         <table className="tabell aktorer-redigering">

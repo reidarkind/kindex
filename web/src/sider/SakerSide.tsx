@@ -87,6 +87,17 @@ export function SakerSide() {
       <nav className="snarveier" aria-label={o.saker.snarveier}>
         {snarvei('myndighetenIEttertid', 'bommet', o.saker.snarvei.myndighetBommet)}
         {snarvei('kindexIEttertid', 'bommet', o.saker.snarvei.kindexBommet)}
+        <button
+          type="button"
+          className="lenkeknapp"
+          onClick={() => {
+            const mål = document.getElementById('matrise-t');
+            mål?.scrollIntoView?.({ block: 'start' });
+            mål?.focus({ preventScroll: true });
+          }}
+        >
+          {o.saker.tilMatrisen} <span aria-hidden="true">↓</span>
+        </button>
       </nav>
 
       <fieldset className="filter">
@@ -118,18 +129,20 @@ export function SakerSide() {
         {o.saker.antall(synlige.length, alle.length)}
       </p>
 
-      <Matrise saker={synlige} tittel={tittel} />
-
       {synlige.length === 0 ? (
-        <p className="dempet">{o.saker.ingenTreff}</p>
+        <p className="dempet">
+          {o.saker.ingenTreff}{' '}
+          <button type="button" className="lenkeknapp" onClick={() => (settSok(''), settSp(new URLSearchParams(), { replace: true }))}>
+            {o.saker.nullstill}
+          </button>
+        </p>
       ) : (
         <div className="rull">
           <table className="tabell saksliste">
-            <caption className="skjult">{o.saker.tittel}</caption>
+            <caption className="skjult">{o.saker.listeTittel}</caption>
             <thead>
               <tr>
                 <th scope="col">{o.saker.felt.sak}</th>
-                <th scope="col">{o.saker.felt.myndighet}</th>
                 <th scope="col" className="tall">
                   {o.saker.felt.aar}
                 </th>
@@ -144,24 +157,27 @@ export function SakerSide() {
               {synlige.map((s) => (
                 <tr key={s.id}>
                   <th scope="row">
-                    <Link to={`/saker/${s.id}`}>{tittel(s)}</Link>
+                    <Link to={`/saker/${s.id}`} state={{ filter: sp.toString() }}>
+                      {tittel(s)}
+                    </Link>
                     <div className="dempet liten">
-                      {o.saker.sakstype[s.sakstype]} · {o.saker.land[s.land] ?? s.land}
+                      {o.saker.myndighet[s.myndighet] ?? s.myndighet} · {o.saker.land[s.land] ?? s.land} · {o.saker.sakstype[s.sakstype]}
                     </div>
                   </th>
-                  <td>{o.saker.myndighet[s.myndighet]}</td>
-                  <td className="tall">{s.aar}</td>
-                  <td>
+                  <td className="tall" data-etikett={o.saker.felt.aar}>
+                    {s.aar}
+                  </td>
+                  <td data-etikett={o.saker.felt.utfall}>
                     <UtfallMerke u={s.utfall} />
                   </td>
-                  <td>{s.beslutning ? <BeslutningMerke b={s.beslutning} /> : '–'}</td>
-                  <td>
+                  <td data-etikett={o.saker.felt.kindex}>{s.beslutning ? <BeslutningMerke b={s.beslutning} /> : '–'}</td>
+                  <td data-etikett={o.saker.felt.utvikling}>
                     <UtviklingMerke u={s.utvikling} />
                   </td>
-                  <td>
+                  <td data-etikett={o.saker.felt.myndighetenIEttertid}>
                     <EttertidMerke d={s.myndighetenIEttertid} />
                   </td>
-                  <td>
+                  <td data-etikett={o.saker.felt.kindexIEttertid}>
                     <EttertidMerke d={s.kindexIEttertid} />
                   </td>
                 </tr>
@@ -170,18 +186,22 @@ export function SakerSide() {
           </table>
         </div>
       )}
+
+      <Matrise saker={synlige} tittel={tittel} filter={sp.toString()} />
     </section>
   );
 }
 
 /** Myndighetens valg × Kindex-beslutningen, med hva som skjedde og myndigheten i ettertid som merker på hver sak. */
-function Matrise({ saker, tittel }: { saker: Oppforing[]; tittel: (s: Oppforing) => string }) {
+function Matrise({ saker, tittel, filter }: { saker: Oppforing[]; tittel: (s: Oppforing) => string; filter: string }) {
   const o = useT();
   const m = o.saker.matrise;
   const i = (b: Beslutning) => BESLUTNINGER.indexOf(b);
   return (
     <section className="panel matrise" aria-labelledby="matrise-t">
-      <h2 id="matrise-t">{m.tittel}</h2>
+      <h2 id="matrise-t" tabIndex={-1}>
+        {m.tittel}
+      </h2>
       <p className="dempet liten">{m.forklaring}</p>
       <div className="rull">
         <table className="tabell matrisetabell">
@@ -211,7 +231,10 @@ function Matrise({ saker, tittel }: { saker: Oppforing[]; tittel: (s: Oppforing)
                         {her.map((s) => (
                           <li key={s.id}>
                             <UtviklingMerke u={s.utvikling} kort /> <EttertidMerke d={s.myndighetenIEttertid} hvem="myndigheten" kort />{' '}
-                            <Link to={`/saker/${s.id}`}>{tittel(s)}</Link> <span className="dempet liten">{s.aar}</span>
+                            <Link to={`/saker/${s.id}`} state={{ filter }}>
+                              {tittel(s)}
+                            </Link>{' '}
+                            <span className="dempet liten">{s.aar}</span>
                           </li>
                         ))}
                       </ul>

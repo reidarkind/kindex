@@ -33,13 +33,16 @@ export function standardOppsett(ledd: Ledd): Simuleringsoppsett {
 function Spenn({ navn, verdi, onEndre, skala = 1 }: { navn: string; verdi: Parameterspenn; onEndre: (p: Parameterspenn) => void; skala?: number }) {
   const m = useT().simulering;
   return (
-    <span className="spenn">
-      {navn}:{' '}
-      <TallFelt verdi={verdi.min} skala={skala} aria-label={m.minste(navn)} onEndre={(x) => x !== null && onEndre({ ...verdi, min: x })} /> –{' '}
-      <TallFelt verdi={verdi.max} skala={skala} aria-label={m.storste(navn)} onEndre={(x) => x !== null && onEndre({ ...verdi, max: x })} />
-      <span className="dempet">{m.sentralt}</span>
-      <TallFelt verdi={verdi.sentral ?? null} skala={skala} aria-label={m.sentral(navn)} placeholder="–" onEndre={(x) => onEndre({ ...verdi, sentral: x ?? undefined })} />
-    </span>
+    <fieldset className="spenn-gruppe">
+      <legend>{navn}</legend>
+      <span className="spenn">
+        <TallFelt verdi={verdi.min} skala={skala} aria-label={m.minste(navn)} onEndre={(x) => x !== null && onEndre({ ...verdi, min: x })} />
+        <span aria-hidden="true">–</span>
+        <TallFelt verdi={verdi.max} skala={skala} aria-label={m.storste(navn)} onEndre={(x) => x !== null && onEndre({ ...verdi, max: x })} />
+        <span className="dempet">{m.sentralt.trim()}</span>
+        <TallFelt verdi={verdi.sentral ?? null} skala={skala} aria-label={m.sentral(navn)} placeholder="–" onEndre={(x) => onEndre({ ...verdi, sentral: x ?? undefined })} />
+      </span>
+    </fieldset>
   );
 }
 

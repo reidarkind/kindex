@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTittel } from '../lib/tittel';
 import { useT } from '../i18n';
+import { notasjon } from '../komponenter/Notasjon';
 
 export function Forside() {
   const o = useT();
@@ -16,6 +17,15 @@ export function Forside() {
       <section className="helt" aria-labelledby="forside-t">
         <img className="forside-ordmerke" src={`${import.meta.env.BASE_URL}kindex-ordmerke.svg`} alt={f.ordmerkeAlt} width={312} height={72} />
         <h1 id="forside-t">{f.tittel}</h1>
+        <p className="hva-er">{f.hvaEr}</p>
+        <div className="start-rad">
+          <Link to="/katalog/dagligvare" className="knapp">
+            {f.startEksempel}
+          </Link>
+          <Link to="/mine" className="knapp sekundær">
+            {f.startBygg}
+          </Link>
+        </div>
         <p className="ingress">{f.ingress}</p>
         <div className="problem">
           {f.problem.map(([tittel, tekst]) => (
@@ -26,13 +36,16 @@ export function Forside() {
         </div>
       </section>
 
-      <nav className="kort-rad" aria-label={o.app.hovedmeny}>
-        {f.kort.map((k) => (
-          <Link key={k.til} to={k.til} className="kort">
-            <h2>{k.tittel}</h2>
-            <p>{k.tekst}</p>
-          </Link>
-        ))}
+      <nav aria-labelledby="start-t" className="innganger">
+        <h2 id="start-t">{f.startTittel}</h2>
+        <div className="kort-rad">
+          {f.kort.map((k) => (
+            <Link key={k.til} to={k.til} className="kort">
+              <h3>{k.tittel}</h3>
+              <p>{k.tekst}</p>
+            </Link>
+          ))}
+        </div>
       </nav>
 
       <section aria-labelledby="hva-t">
@@ -44,13 +57,14 @@ export function Forside() {
             </li>
           ))}
         </ul>
+        <h3>{f.treSlags}</h3>
         <dl className="tallklasser">
           {(['identitet', 'grense', 'modellanslag'] as const).map((k) => (
             <div key={k} className="tallklasse-rad">
               <dt>
                 <span className={`merkelapp ${k}`}>{o.tallklasse[k]}</span>
               </dt>
-              <dd>{f.klasser[k]}</dd>
+              <dd>{notasjon(f.klasser[k])}</dd>
             </div>
           ))}
         </dl>

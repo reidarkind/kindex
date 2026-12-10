@@ -1,4 +1,4 @@
-import { Fragment, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import type { Tospraklig } from '@kindex/motor/modell';
 import { useSprak, useT } from '../i18n';
 
@@ -12,8 +12,34 @@ function hopp(e: MouseEvent<HTMLAnchorElement>, id: string): void {
   const mål = document.getElementById(kildeAnker(id));
   if (!mål) return;
   e.preventDefault();
+  sistFra = e.currentTarget;
   mål.scrollIntoView?.({ block: 'center' });
   mål.focus();
+  window.dispatchEvent(new CustomEvent(HOPPET, { detail: id }));
+}
+
+const HOPPET = 'kindex:kildehopp';
+/** Fotnotelenken leseren sist hoppet fra, så kildelisten kan tilby veien tilbake. */
+let sistFra: HTMLElement | null = null;
+
+/**
+ * Veien tilbake fra kildelisten: id-en til kilden leseren sist hoppet til, og en funksjon som
+ * flytter fokus og visning tilbake til fotnoten i teksten.
+ */
+export function useKildeTilbake(): { id: string | null; tilbake: () => void } {
+  const [id, settId] = useState<string | null>(null);
+  useEffect(() => {
+    const lytt = (e: Event) => settId((e as CustomEvent<string>).detail);
+    window.addEventListener(HOPPET, lytt);
+    return () => window.removeEventListener(HOPPET, lytt);
+  }, []);
+  const tilbake = useCallback(() => {
+    settId(null);
+    if (!sistFra?.isConnected) return;
+    sistFra.scrollIntoView?.({ block: 'center' });
+    sistFra.focus();
+  }, []);
+  return { id, tilbake };
 }
 
 /** Lenke til én kilde i kildelisten, f.eks. «K3». */

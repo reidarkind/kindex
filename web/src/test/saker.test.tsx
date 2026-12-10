@@ -13,7 +13,7 @@ describe('saksbiblioteket', () => {
       vis(<App />, { sti: '/saker', sprak });
       expect(await screen.findByRole('heading', { level: 1, name: sprak === 'nb' ? 'Saker' : 'Cases' }, T)).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: sprak === 'nb' ? 'Myndigheten, Kindex og ettertiden' : 'The authority, Kindex and hindsight' })).toBeInTheDocument();
-      const tabell = screen.getAllByRole('table').at(-1)!;
+      const tabell = screen.getByRole('table', { name: sprak === 'nb' ? 'Sakene som liste' : 'The cases as a list' });
       expect(within(tabell).getAllByRole('row')).toHaveLength(sakskatalog.saker.length + 1);
       expect(screen.queryByText(/Noe gikk galt|Something went wrong/)).toBeNull();
       expect(document.title).toMatch(/Kindex$/);
@@ -56,7 +56,7 @@ describe('saksbiblioteket', () => {
     expect(n).toBeGreaterThan(0);
     await userEvent.click(await screen.findByRole('link', { name: `Saker der myndigheten bommet (${n})` }, T));
     expect(await screen.findByText(`${n} av ${sakskatalog.saker.length} saker`)).toBeInTheDocument();
-    const tabell = screen.getAllByRole('table').at(-1)!;
+    const tabell = screen.getByRole('table', { name: 'Sakene som liste' });
     expect(within(tabell).getAllByRole('row')).toHaveLength(n + 1);
     expect(within(tabell).getAllByText('Bommet').length).toBeGreaterThanOrEqual(n);
   });
@@ -64,7 +64,7 @@ describe('saksbiblioteket', () => {
   it('listen har kolonnene for hva som skjedde og de to dommene', async () => {
     vis(<App />, { sti: '/saker', sprak: 'en' });
     await screen.findByRole('heading', { level: 1, name: 'Cases' }, T);
-    const tabell = screen.getAllByRole('table').at(-1)!;
+    const tabell = screen.getByRole('table', { name: 'The cases as a list' });
     for (const k of ['What happened', 'The authority in hindsight', 'Kindex in hindsight']) expect(within(tabell).getByRole('columnheader', { name: k })).toBeInTheDocument();
   });
 

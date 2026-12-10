@@ -6,6 +6,7 @@ import { Tall } from './Tall';
 import { Merkelapp, NedreGrense } from './Merkelapp';
 import { fmt, heltall, midt, prosent } from '../lib/format';
 import { useT, type Ordbok } from '../i18n';
+import { notasjon } from './Notasjon';
 
 const HHI = { skala: 10000, desimaler: 0 } as const;
 const NATS = { desimaler: 3 } as const;
@@ -34,7 +35,7 @@ function Nokkeltall({ navn, tall, visning, under, kontekst }: { navn: ReactNode;
       <div className="verdi">
         <Tall tall={tall} kontekst={kontekst} {...visning} />
       </div>
-      {under && <div className="under">{under}</div>}
+      {under && <div className="nokkel-under">{under}</div>}
     </div>
   );
 }
@@ -82,7 +83,7 @@ export function Nokkeltallrad({ analyse }: { analyse: Analyse }) {
     <>
       <div className="nokkeltall">
         <Nokkeltall navn={o.analyse.K} tall={analyse.kjedemal.K} visning={NATS} under={analyse.niva === 'friksjon' ? o.analyse.friksjonsniva : o.analyse.strukturelt} />
-        <Nokkeltall navn={o.analyse.eK} tall={analyse.kjedemal.eK} visning={{ desimaler: 2 }} />
+        <Nokkeltall navn={notasjon(o.analyse.eK)} tall={analyse.kjedemal.eK} visning={{ desimaler: 2 }} />
         {analyse.ledd.map((l, t) => (
           <Nokkeltall
             key={l.id}
@@ -96,15 +97,44 @@ export function Nokkeltallrad({ analyse }: { analyse: Analyse }) {
             kontekst={l.navn}
             under={
               <>
-                {o.analyse.effektiveLeverandorer(fmt(ht[t] === null ? null : Math.exp(ht[t]!), 2))}
-                {minst !== null && ht[t] === minst && <span className="flaskehals">{o.analyse.flaskehals}</span>}
+                {notasjon(o.analyse.effektiveLeverandorer(fmt(ht[t] === null ? null : Math.exp(ht[t]!), 2)))}
+                {minst !== null && ht[t] === minst && (
+                  <>
+                    {' '}
+                    <span className="flaskehals">{notasjon(o.analyse.flaskehals.replace(/^[\s·]+/, ''))}</span>
+                  </>
+                )}
               </>
             }
           />
         ))}
       </div>
-      <p className="dempet">{o.analyse.ht}</p>
+      <p className="dempet">{notasjon(o.analyse.ht)}</p>
     </>
+  );
+}
+
+/**
+ * Nøkkeltallene i vanlige ord: antall effektive veier (e^K) og det trangeste leddet (laveste h_t).
+ * Bare en omskriving av tallene under; ingen nye størrelser.
+ */
+export function KortFortalt({ analyse }: { analyse: Analyse }) {
+  const o = useT();
+  const eK = analyse.kjedemal.eK;
+  const veier = midt(eK);
+  if (veier === null) return null;
+  const ht = analyse.ledd.map((l) => midt(l.h));
+  const gyldige = ht.filter((x): x is number => x !== null);
+  const minst = gyldige.length > 1 ? Math.min(...gyldige) : null;
+  const trangest = minst === null ? -1 : ht.indexOf(minst);
+  const omLag = (t: TallT | null | undefined) => !!t && t.verdi.lav !== t.verdi.hoy;
+  return (
+    <section className="panel kort-fortalt" aria-labelledby="kort-fortalt-t">
+      <h2 id="kort-fortalt-t">{o.analyse.kortFortalt}</h2>
+      <p>{notasjon(o.analyse.kortVeier(fmt(veier, 1), omLag(eK)))}</p>
+      {trangest >= 0 && <p>{o.analyse.kortFlaskehals(analyse.ledd[trangest]!.navn, fmt(Math.exp(minst!), 1), omLag(analyse.ledd[trangest]!.h))}</p>}
+      <p className="dempet liten">{o.analyse.kortKlikk}</p>
+    </section>
   );
 }
 
@@ -154,7 +184,7 @@ function Maltabell({ l, siste }: { l: LeddAnalyse; siste: boolean }) {
         {rader
           .map(([n, t, v], i) => (
             <tr key={i}>
-              <th scope="row">{n}</th>
+              <th scope="row">{typeof n === 'string' ? notasjon(n) : n}</th>
               <td className="tall">
                 <Tall tall={t} kontekst={l.navn} {...v} />
               </td>
@@ -195,7 +225,7 @@ export function Markuptabell({ l }: { l: LeddAnalyse }) {
                 {o.analyse.fraHHI}
               </th>
               <th scope="col" className="tall">
-                {o.analyse.fraEntropi}
+                {notasjon(o.analyse.fraEntropi)}
               </th>
             </tr>
           </thead>
@@ -246,7 +276,7 @@ function Terskeltabell({ l }: { l: LeddAnalyse }) {
   if (!l.terskler.length) return null;
   return (
     <>
-      <h4>{o.analyse.terskelTittel}</h4>
+      <h4>{notasjon(o.analyse.terskelTittel)}</h4>
       <div className="rull">
         <table className="tabell">
           <caption className="skjult">{o.analyse.terskelFor(l.navn)}</caption>
@@ -254,7 +284,7 @@ function Terskeltabell({ l }: { l: LeddAnalyse }) {
             <tr>
               <th scope="col">{o.analyse.terskelsett}</th>
               <th scope="col">{o.analyse.niva}</th>
-              <th scope="col">{o.analyse.hMot}</th>
+              <th scope="col">{notasjon(o.analyse.hMot)}</th>
             </tr>
           </thead>
           <tbody>
@@ -269,11 +299,11 @@ function Terskeltabell({ l }: { l: LeddAnalyse }) {
                   {!v.sikker && <div className="dempet liten">{o.analyse.usikkert}</div>}
                 </td>
                 <td>
-                  <ul className="flagg">
+                  <ul className="flaggliste">
                     {v.entropiflagg.map((f) => (
                       <li key={f.hhi}>
                         HHI {heltall(f.hhi)} (h* = {fmt(f.hStjerne, 3)}):{' '}
-                        {f.hUnder === 'ja' ? <strong>{o.analyse.hUnder}</strong> : f.hUnder === 'nei' ? o.analyse.hOver : o.analyse.usikker}
+                        {f.hUnder === 'ja' ? <strong>{notasjon(o.analyse.hUnder)}</strong> : f.hUnder === 'nei' ? notasjon(o.analyse.hOver) : o.analyse.usikker}
                       </li>
                     ))}
                   </ul>
@@ -284,7 +314,7 @@ function Terskeltabell({ l }: { l: LeddAnalyse }) {
         </table>
       </div>
       <p className="dempet liten">
-        {o.analyse.terskelMerknad} <Link to="/grenseverdier">{o.analyse.velgTerskelsett}</Link>
+        {notasjon(o.analyse.terskelMerknad)} <Link to="/grenseverdier">{o.analyse.velgTerskelsett}</Link>
       </p>
     </>
   );
@@ -382,7 +412,7 @@ export function LeddDetaljer({ kjede, analyse }: { kjede: Kjede; analyse: Analys
               . {o.analyse.leddInfo.malegrunnlag}: {ledd ? (o.malegrunnlag[ledd.malegrunnlag] ?? ledd.malegrunnlag).toLowerCase() : '–'}
               {ledd && ledd.malegrunnlag !== 'volum' && o.analyse.leddInfo.volumForutsetning}.
             </p>
-            <div className="to-kolonner">
+            <div className="to-kolonner to-like">
               <Maltabell l={l} siste={siste} />
               <div>
                 <Terskeltabell l={l} />
@@ -483,13 +513,13 @@ export function LeddparDetaljer({ kjede, analyse }: { kjede: Kjede; analyse: Ana
                   <caption className="skjult">{o.analyse.malFor(tittel)}</caption>
                   <tbody>
                     <tr>
-                      <th scope="row">{o.analyse.par.I}</th>
+                      <th scope="row">{notasjon(o.analyse.par.I)}</th>
                       <td className="tall">
                         <Tall tall={p.I} kontekst={tittel} {...NATS} />
                       </td>
                     </tr>
                     <tr>
-                      <th scope="row">{o.analyse.par.g}</th>
+                      <th scope="row">{notasjon(o.analyse.par.g)}</th>
                       <td className="tall">
                         <Tall tall={p.g} kontekst={tittel} {...NATS} />
                       </td>
@@ -517,7 +547,7 @@ export function LeddparDetaljer({ kjede, analyse }: { kjede: Kjede; analyse: Ana
               </>
             )}
             <h4>{o.analyse.tilgang}</h4>
-            {kjede.leddpar[t]?.tilgangUkjent && <p className="dempet">{o.analyse.tilgangUkjent}</p>}
+            {kjede.leddpar[t]?.tilgangUkjent && <p className="dempet">{notasjon(o.analyse.tilgangUkjent)}</p>}
             {ikkeÅpne.length === 0 ? (
               <p className="dempet">{o.analyse.alleApne}</p>
             ) : (
@@ -558,12 +588,12 @@ export function LeddparDetaljer({ kjede, analyse }: { kjede: Kjede; analyse: Ana
                     <table className="tabell">
                       <thead>
                         <tr>
-                          <th scope="col">{o.analyse.lasKol}</th>
+                          <th scope="col">{notasjon(o.analyse.lasKol)}</th>
                           <th scope="col" className="tall">
-                            s_i
+                            {notasjon('s_i')}
                           </th>
                           <th scope="col" className="tall">
-                            c_j
+                            {notasjon('c_j')}
                           </th>
                           <th scope="col" className="tall">
                             {o.analyse.sum}
@@ -585,7 +615,7 @@ export function LeddparDetaljer({ kjede, analyse }: { kjede: Kjede; analyse: Ana
                     </table>
                   </div>
                 ) : (
-                  <p className="dempet">{o.analyse.ingenLas}</p>
+                  <p className="dempet">{notasjon(o.analyse.ingenLas)}</p>
                 )}
                 <div className="to-kolonner">
                   <Portefolje tittel={o.analyse.perKunde} liste={p.perKunde} navn={kjoper} />
@@ -776,6 +806,7 @@ export function AnalyseVisning({ kjede, analyse }: { kjede: Kjede; analyse: Anal
       <Meldinger analyse={analyse} />
       {analyse.status === 'ok' && (
         <>
+          <KortFortalt analyse={analyse} />
           <section aria-labelledby="nokkel-t">
             <h2 id="nokkel-t">{o.analyse.nokkeltall}</h2>
             <Nokkeltallrad analyse={analyse} />

@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import { fmt } from '../lib/format';
 import { useT } from '../i18n';
+import { notasjon } from './Notasjon';
 
 /** Kategoriske farger i fast rekkefølge (validert palett, dataviz-referansen). */
 export const SERIEFARGER = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
@@ -43,7 +44,7 @@ interface Props {
 }
 
 const B = 640;
-const M = { v: 48, h: 120, o: 14, u: 34 };
+const M = { v: 48, h: 120, o: 24, u: 38 };
 
 function pene(min: number, max: number, n = 5): number[] {
   if (!(max > min)) return [min];
@@ -126,7 +127,7 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
 
   return (
     <figure className="graf">
-      <figcaption id={`${id}-t`}>{tittel}</figcaption>
+      <figcaption id={`${id}-t`}>{notasjon(tittel)}</figcaption>
       {farget.length > 1 && (
         <ul className="tegnforklaring" aria-hidden="true">
           {farget.map((s) => (
@@ -134,7 +135,7 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
               <svg width="18" height="8">
                 <line x1="0" y1="4" x2="18" y2="4" stroke={s.farge} strokeWidth="2" strokeDasharray={s.stiplet ? '4 3' : undefined} />
               </svg>
-              {s.navn}
+              {notasjon(s.navn)}
             </li>
           ))}
           {markeringer.length > 0 && (
@@ -180,7 +181,7 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
           <text x={M.v} y={H - 4} className="akse">
             {xNavn}
           </text>
-          <text x={6} y={M.o - 2} className="akse">
+          <text x={6} y={M.o - 10} className="akse">
             {yNavn}
           </text>
           {merketX !== undefined && <line x1={px(merketX)} x2={px(merketX)} y1={M.o} y2={H - M.u} className="merkelinje" />}
