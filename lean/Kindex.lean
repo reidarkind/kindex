@@ -11,3 +11,4 @@ import Kindex.Multistage
 import Kindex.DeadLinks
 import Kindex.SinkhornConvergence
 import Kindex.Calibration
+import Kindex.Aggregative
