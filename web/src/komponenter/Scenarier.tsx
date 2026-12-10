@@ -1,14 +1,15 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import type { Analysevalg, Kjede, Sammenligning, Scenariosteg, Tall as TallT, Terskelsett } from '@kindex/motor';
 import { REST_ID } from '@kindex/motor/typer';
 import type { LagretMarked, LagretScenario } from '../lib/lagring';
 import { nyId } from '../lib/lagring';
-import { LUKKINGER, OPERASJONER, beskriv, byggScenario, type Lukkingsvalg, type Operasjon } from '../lib/scenario';
+import { ANDELSTOLERANSE, LUKKINGER, OPERASJONER, PER_LEDD, beskriv, byggScenario, oppsplittingsfeil, salgsfeil, type Lukkingsvalg, type Operasjon } from '../lib/scenario';
 import { useSprak, useT, type Ordbok } from '../i18n';
+import { BegrepTekst } from './Begrep';
 import { medSprak } from '../lib/sprakMotor';
 import { sammenlign, useMotor, vurderScenarioEtterTerskelsett } from '../lib/motorKlient';
 import { Terskelsetttabell } from './Terskelsetttabell';
-import { fmt, hash, prosent } from '../lib/format';
+import { fmt, hash, prosent, tallsprak } from '../lib/format';
 import { Tall } from './Tall';
 import { TallFelt } from './TallFelt';
 import { Fusjonssimulering } from './Fusjonssimulering';
@@ -16,6 +17,11 @@ import { NedreGrense } from './Merkelapp';
 import { notasjon } from './Notasjon';
 
 const HHI = { skala: 10000, desimaler: 0 } as const;
+/** Andel (0–1) som prosent med inntil to desimaler, på valgt språk. */
+const pst = (x: number) => {
+  const t = (x * 100).toLocaleString(tallsprak(), { maximumFractionDigits: 2 });
+  return tallsprak().startsWith('en') ? `${t}%` : `${t} %`;
+};
 
 function Flervalg({ legend, valg, verdi, onEndre }: { legend: string; valg: { id: string; navn: string }[]; verdi: string[]; onEndre: (v: string[]) => void }) {
   return (
@@ -61,11 +67,23 @@ function StegSkjema({ kjede, onLegg, knapp }: { kjede: Kjede; onLegg: (op: Opera
   const [lukking, settLukking] = useState<Lukkingsvalg>('ingen');
   const [krav, settKrav] = useState<'selgerkrav' | 'kjoperkrav'>('selgerkrav');
   const [feil, settFeil] = useState<string | null>(null);
+  // Oppsplitting: enhetene (null = forslaget for valgt aktør), leddparet der eierbindingen oppheves, og lenkene.
+  const [enheter, settEnheter] = useState<{ navn: string; andel: number | null }[] | null>(null);
+  const [vertikalT, settVertikalT] = useState('');
+  const [tilgang, settTilgang] = useState<'arv' | 'apen'>('arv');
+  const hjelpId = useId();
+  const feilId = useId();
 
   const L = kjede.ledd.find((l) => l.id === ledd);
+  const ti = kjede.ledd.findIndex((l) => l.id === ledd);
+  const valgt = L?.aktorer.find((a) => a.id === en) ?? L?.aktorer[0];
+  const rader = enheter ?? (valgt ? [1, 2].map((i) => ({ navn: `${valgt.navn} ${i}`, andel: valgt.andel / 2 })) : []);
+  const sumEnheter = rader.reduce((x, e) => x + (e.andel ?? 0), 0);
+  const settRad = (i: number, e: Partial<{ navn: string; andel: number | null }>) => settEnheter(rader.map((x, j) => (j === i ? { ...x, ...e } : x)));
+  const naboer = ti < 0 ? [] : [ti - 1, ti].filter((p) => p >= 0 && p < kjede.leddpar.length).map((p) => ({ id: String(p), navn: sc.splitt.mot(kjede.ledd[p === ti ? ti + 1 : ti - 1]!.navn) }));
   const akt = (i: number) => kjede.ledd[i]?.aktorer.map((a) => ({ id: a.id, navn: a.navn })) ?? [];
   const leddpar = kjede.leddpar.map((p) => ({ id: String(p.t), navn: `${kjede.ledd[p.t]!.navn} → ${kjede.ledd[p.t + 1]!.navn}` }));
-  const perLedd = type === 'horisontal_fusjon' || type === 'nyetablering' || type === 'exit';
+  const perLedd = PER_LEDD.includes(type);
   const harPar = kjede.leddpar.length > 0;
   const nullstill = () => {
     settAktorer([]);
@@ -73,6 +91,8 @@ function StegSkjema({ kjede, onLegg, knapp }: { kjede: Kjede; onLegg: (op: Opera
     settEn('');
     settTo('');
     settFeil(null);
+    settEnheter(null);
+    settVertikalT('');
   };
 
   function lag(): Operasjon | string {
@@ -91,6 +111,26 @@ function StegSkjema({ kjede, onLegg, knapp }: { kjede: Kjede; onLegg: (op: Opera
         return !navn.trim() ? sc.feil.navn : !(andel !== null && andel > 0 && andel < 1) ? sc.feil.andel : { type, ledd, navn: navn.trim(), andel };
       case 'exit':
         return !(en || L?.aktorer[0]) ? sc.feil.aktor : { type, ledd, aktor: en || L!.aktorer[0]!.id, ...(to ? { til: to } : {}) };
+      case 'salg': {
+        if (!valgt || !L || L.aktorer.length < 2) return sc.feil.toPaLeddet;
+        const op = { type, ledd, selger: valgt.id, kjoper: to || L.aktorer.find((a) => a.id !== valgt.id)!.id, andel: andel ?? 0 };
+        const f = salgsfeil(kjede, op);
+        return f === 'andel' ? sc.feil.salgAndel(valgt.navn, pst(valgt.andel)) : f ? sc.feil.salgKjoper : op;
+      }
+      case 'oppsplitting': {
+        if (!valgt) return sc.feil.aktor;
+        const op = {
+          type,
+          ledd,
+          aktor: valgt.id,
+          nye: rader.map((e) => ({ navn: e.navn.trim(), andel: e.andel ?? 0 })),
+          ...(vertikalT !== '' ? { t: Number(vertikalT) } : {}),
+          ...(tilgang === 'apen' ? { tilgang } : {}),
+        };
+        const f = oppsplittingsfeil(kjede, op);
+        if (f === 'sum') return sc.feil.splittSum(pst(sumEnheter), valgt.navn, pst(valgt.andel));
+        return f === 'navn' ? sc.feil.splittNavn : f === 'positiv' ? sc.feil.splittPositiv : f === 'antall' ? sc.feil.splittAntall : f ? sc.feil.aktor : op;
+      }
     }
   }
 
@@ -113,12 +153,13 @@ function StegSkjema({ kjede, onLegg, knapp }: { kjede: Kjede; onLegg: (op: Opera
           {sc.type}{' '}
           <select
             value={type}
+            aria-describedby={hjelpId}
             onChange={(e) => {
               settType(e.target.value as Operasjon['type']);
               nullstill();
             }}
           >
-            {OPERASJONER.filter((k) => harPar || ['horisontal_fusjon', 'nyetablering', 'exit'].includes(k)).map((k) => (
+            {OPERASJONER.filter((k) => harPar || PER_LEDD.includes(k)).map((k) => (
                 <option key={k} value={k}>
                   {sc.operasjon[k]}
                 </option>
@@ -147,6 +188,9 @@ function StegSkjema({ kjede, onLegg, knapp }: { kjede: Kjede; onLegg: (op: Opera
           />
         )}
       </div>
+      <p id={hjelpId} className="steg-hjelp liten">
+        {sc.hjelp[type]}
+      </p>
       {type === 'horisontal_fusjon' && L && (
         <>
           <Flervalg legend={sc.fusjonerer} valg={L.aktorer} verdi={aktorer} onEndre={settAktorer} />
@@ -207,12 +251,107 @@ function StegSkjema({ kjede, onLegg, knapp }: { kjede: Kjede; onLegg: (op: Opera
           <Velg etikett={sc.gaarTil} verdi={to} valg={[{ id: '', navn: sc.proporsjonalt }, ...L.aktorer.filter((a) => a.id !== (en || L.aktorer[0]?.id))]} onEndre={settTo} />
         </div>
       )}
+      {type === 'salg' && L && valgt && (
+        <>
+          <div className="skjema-rutenett">
+            <Velg
+              etikett={sc.salg.selger}
+              verdi={valgt.id}
+              valg={L.aktorer}
+              onEndre={(v) => {
+                settEn(v);
+                if (v === to) settTo('');
+                settFeil(null);
+              }}
+            />
+            <Velg etikett={sc.salg.kjoper} verdi={to || L.aktorer.find((a) => a.id !== valgt.id)?.id || ''} valg={L.aktorer.filter((a) => a.id !== valgt.id)} onEndre={settTo} />
+            <label>
+              {sc.salg.andel} <TallFelt verdi={andel} skala={100} min={0} max={100} onEndre={settAndel} />
+            </label>
+          </div>
+          <p className="dempet liten">
+            {sc.salg.hjelp(valgt.navn, pst(valgt.andel))}
+          </p>
+        </>
+      )}
+      {type === 'oppsplitting' && L && valgt && (
+        <>
+          <Velg
+            etikett={sc.splitt.aktor}
+            verdi={valgt.id}
+            valg={L.aktorer}
+            onEndre={(v) => {
+              settEn(v);
+              settEnheter(null);
+              settFeil(null);
+            }}
+          />
+          <fieldset className="enheter">
+            <legend>{sc.splitt.enheter}</legend>
+            <p className="dempet liten">{sc.splitt.enheterHjelp(valgt.navn, pst(valgt.andel))}</p>
+            <ol>
+              {rader.map((e, i) => (
+                <li key={`${valgt.id}-${i}-${rader.length}`}>
+                  <label>
+                    {sc.splitt.navn(i + 1)} <input type="text" value={e.navn} onChange={(x) => settRad(i, { navn: x.target.value })} />
+                  </label>
+                  <label>
+                    {sc.splitt.andel(i + 1)} <TallFelt verdi={e.andel} skala={100} min={0} max={100} onEndre={(x) => settRad(i, { andel: x })} />
+                  </label>
+                  {rader.length > 2 && (
+                    <button type="button" className="lenkeknapp fare" aria-label={sc.splitt.fjernNr(i + 1)} onClick={() => settEnheter(rader.filter((_, j) => j !== i))}>
+                      {o.felles.fjern}
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ol>
+            <p className={Math.abs(sumEnheter - valgt.andel) > ANDELSTOLERANSE ? 'enhetssum avvik' : 'enhetssum'} role="status">
+              {sc.splitt.sum(pst(sumEnheter), pst(valgt.andel))}
+            </p>
+            <div className="knapperad">
+              <button type="button" className="sekundær" onClick={() => settEnheter([...rader, { navn: `${valgt.navn} ${rader.length + 1}`, andel: null }])}>
+                {sc.splitt.leggTil}
+              </button>
+              {rader.length > 0 && Math.abs(sumEnheter - valgt.andel) > ANDELSTOLERANSE && (
+                <button
+                  type="button"
+                  className="lenkeknapp"
+                  onClick={() => {
+                    const andre = rader.slice(0, -1).reduce((x, e) => x + (e.andel ?? 0), 0);
+                    settEnheter(rader.map((e, j) => (j === rader.length - 1 ? { ...e, andel: Math.max(0, valgt.andel - andre) } : e)));
+                  }}
+                >
+                  {sc.splitt.resten}
+                </button>
+              )}
+            </div>
+          </fieldset>
+          <div className="skjema-rutenett">
+            {naboer.length > 0 && <Velg etikett={sc.splitt.eierbinding} verdi={vertikalT} valg={[{ id: '', navn: sc.splitt.ingenEierbinding }, ...naboer]} onEndre={settVertikalT} />}
+            {kjede.leddpar.length > 0 && (
+              <Velg
+                etikett={sc.splitt.lenker}
+                verdi={tilgang}
+                valg={[
+                  { id: 'arv', navn: sc.splitt.arv },
+                  { id: 'apen', navn: sc.splitt.apen },
+                ]}
+                onEndre={(v) => settTilgang(v as 'arv' | 'apen')}
+              />
+            )}
+          </div>
+          {naboer.length > 0 && <p className="dempet liten">{sc.splitt.eierbindingHjelp}</p>}
+        </>
+      )}
       {feil && (
-        <p className="feil" role="alert">
+        <p className="feil" role="alert" id={feilId}>
           {feil}
         </p>
       )}
-      <button type="submit">{knapp}</button>
+      <button type="submit" aria-describedby={feil ? feilId : undefined}>
+        {knapp}
+      </button>
     </form>
   );
 }
@@ -409,7 +548,7 @@ function Detaljer({
           {sc.stoppet}
           <ul>
             {r.feil.map((f, i) => (
-              <li key={i}>{f.tekst}</li>
+              <li key={i}>{notasjon(f.tekst)}</li>
             ))}
           </ul>
         </div>
@@ -417,7 +556,7 @@ function Detaljer({
       <h4>{sc.hva}</h4>
       <ul>
         {r.oppsummering.map((o, i) => (
-          <li key={i}>{o}</li>
+          <li key={i}>{notasjon(o)}</li>
         ))}
       </ul>
       {r.ledd.some((l) => l.andeler.length > 0) && (
@@ -487,9 +626,9 @@ function Detaljer({
                   <strong>
                     {l.navn}, {v.navn}:
                   </strong>{' '}
-                  {v.tekst} {sc.nivaEtter(v.nivaEtter)}
+                  {notasjon(v.tekst)} {sc.nivaEtter(v.nivaEtter)}
                   {!v.sikker && sc.usikkert}
-                  {v.merknad && <div className="dempet liten">{v.merknad}</div>}
+                  {v.merknad && <div className="dempet liten">{notasjon(v.merknad)}</div>}
                 </li>
               )),
             )}
@@ -536,7 +675,9 @@ function Detaljer({
       )}
       {r.lukking && (
         <section className="panel lukking">
-          <h5>{sc.lukkingTittel}</h5>
+          <h5>
+            <BegrepTekst>{sc.lukkingTittel}</BegrepTekst>
+          </h5>
           <p>
             {sc.lukketMasse} <Tall tall={r.lukking.q} {...{ skala: 100, desimaler: 2, suffiks: ' %' }} />. α·ΔCS = <Tall tall={r.lukking.alfaDeltaCS} desimaler={4} /> nats
             {r.lukking.deltaCS && (
@@ -551,7 +692,7 @@ function Detaljer({
             )}
             .
           </p>
-          <p className="dempet liten">{r.lukking.merknad}</p>
+          <p className="dempet liten">{notasjon(r.lukking.merknad)}</p>
         </section>
       )}
       {fusjoner.map(({ op, i }) => {
@@ -590,7 +731,9 @@ function Sammenligninger({ marked, bygget, valg: valg0, onEndre }: { marked: Lag
   return (
     <>
       <Sammenligningstabell kjede={marked.kjede} rader={rader.filter((x) => x.r.status === 'ok')} />
-      <p className="dempet liten">{sc.ikkeKronetall}</p>
+      <p className="dempet liten">
+        <BegrepTekst>{sc.ikkeKronetall}</BegrepTekst>
+      </p>
       <div className="scenario-detaljer">
         {rader.map(({ s, r }) => (
           <article key={s.id} className="panel">
@@ -636,7 +779,9 @@ export function Scenarier({ marked, valg, onEndre }: { marked: LagretMarked; val
                   <button
                     type="button"
                     className="lenkeknapp fare"
-                    onClick={() => confirm(sc.bekreftSlett(s.navn)) && onEndre({ ...marked, scenarier: marked.scenarier.filter((x) => x.id !== s.id) })}
+                    aria-label={sc.slettNavn(s.navn)}
+                    // Ingen bekreftelse: Angre på markedssiden henter scenariet tilbake.
+                    onClick={() => onEndre({ ...marked, scenarier: marked.scenarier.filter((x) => x.id !== s.id) })}
                   >
                     {o.felles.slett}
                   </button>

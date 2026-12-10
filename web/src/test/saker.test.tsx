@@ -46,7 +46,8 @@ describe('saksbiblioteket', () => {
     vis(<App />, { sti: '/saker?myndighet=konkurransetilsynet' });
     const n = sakskatalog.saker.filter((s) => s.myndighet === 'konkurransetilsynet').length;
     expect(await screen.findByText(`${n} av ${sakskatalog.saker.length} saker`, {}, T)).toBeInTheDocument();
-    await userEvent.type(screen.getByRole('searchbox'), 'Coop');
+    // Søket dekker også markedet, så «Coop» treffer flere dagligvaresaker; «Coop ICA 2015» treffer én.
+    await userEvent.type(screen.getByRole('searchbox'), 'Coop ICA 2015');
     expect(await screen.findByText(`1 av ${sakskatalog.saker.length} saker`)).toBeInTheDocument();
   });
 
@@ -129,6 +130,25 @@ describe('saksbiblioteket', () => {
       const ren = [...p.childNodes].map((n) => (n.nodeType === 3 ? n.textContent : '')).join('');
       expect(ren).not.toMatch(/\[K\d/);
     });
+  });
+
+  it('fotnotelenken er en gyldig rute, så den virker i ny fane og når den kopieres', async () => {
+    vis(<App />, { sti: '/saker/coop-ica-2015' });
+    await screen.findByRole('heading', { level: 1, name: 'Coop / ICA Norge' }, T);
+    const lenke = screen.getAllByRole('link', { name: 'Kilde K1' })[0]!;
+    expect(lenke).toHaveAttribute('href', '/saker/coop-ica-2015?kilde=K1');
+    // Ctrl-klikk overlates til nettleseren (ny fane); siden hopper ikke.
+    const bruker = userEvent.setup();
+    await bruker.keyboard('{Control>}');
+    await bruker.click(lenke);
+    await bruker.keyboard('{/Control}');
+    expect(document.activeElement).not.toBe(document.getElementById('kilde-K1'));
+  });
+
+  it('en adresse med ?kilde= hopper til kilden når saken er lastet', async () => {
+    vis(<App />, { sti: '/saker/coop-ica-2015?kilde=K2' });
+    await screen.findByRole('heading', { level: 1, name: 'Coop / ICA Norge' }, T);
+    expect(document.activeElement).toBe(document.getElementById('kilde-K2'));
   });
 
   it('saksiden viser Kindex-beslutningen fra motoren med begrunnelse', async () => {

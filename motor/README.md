@@ -19,6 +19,7 @@ Motoren lager tekst på bokmål (standard) eller engelsk: `type Sprak = 'nb' | '
 | --- | --- |
 | `analyser(kjede, valg)`, `sammenlign(for, etter, valg)` | `valg.sprak` (i `Analysevalg`/`Sammenligningsvalg`, arvet fra `Koblingsvalg`) |
 | `simulerFusjon(ledd, aktorer, valg, ny?)` | `valg.sprak` (i `Fusjonsvalg`) |
+| `simulerTiltak(ledd, steg, valg)` | `valg.sprak` (i `Fusjonsvalg`) |
 | `kalibrerLedd(ledd, form, obs, utenforandel?, sprak?)` | siste argument |
 | Scenariofunksjonene (`horisontalFusjon` … `oppsplitting`, `utforSteg`) | siste argument; styrer bare `Scenariofeil`-meldingen |
 | `vurderSak(sak, valg)` | `valg.sprak` (begrunnelser, regel, terskeltekster) |
@@ -200,11 +201,11 @@ utforScenario(kjede, steg: Scenariosteg[], sprak?)
 
 ## Saker: `vurderSak(sak, valg?) → Saksvurdering`
 
-Kindex-regelen for saksbiblioteket (`web/public/saker`, `data/saker/README.md`). `valg`: `{ sprak?, terskelsett? }`. Terskelsettet er som standard det som gjaldt da vedtaket ble fattet (`sakensTerskelsett(sak)`: USA → `usa2010` før 2023, ellers `usa2023`; andre → `eu2004` før 2027, ellers `eu2026`), og kan overstyres.
+Kindex-regelen for saksbiblioteket (`web/public/saker`, `data/saker/README.md`). `valg`: `{ sprak?, terskelsett? }`. Terskelsettet er som standard det som gjaldt da vedtaket ble fattet (`sakensTerskelsett(sak)`: USA → `usa1982` før 1992, `usa1992` 1992–2009, `usa2010` 2010–2022, ellers `usa2023`; andre → `eu2004` før 2027, ellers `eu2026`), og kan overstyres. `vurderEtterTerskelsett` viser som standard settene i `terskelsettForSak(sak)`: de fire nyere, og for USA-saker før 2010 også de eldre USA-settene fra settet som gjaldt.
 
 - `beslutning`: `'ingen_grunn_til_inngrep' | 'bor_undersokes' | 'grunnlag_for_inngrep'`, for det første scenariet (den meldte transaksjonen), eller for kjeden før når sakstypen er `oppsplitting` eller `atferd` (`grunnlag: 'status_quo'`).
 - `begrunnelser`: kriteriene som slo til i retning av beslutningen, med tallene i teksten (`kriterier` har alle).
-- `scenarier[]`: nøkkeltall per scenario: per fusjonssteg ΔHHI, HHI etter, trygg havn, simulert snittprisendring og partenes prisendring med spenn, tap og kompenserende kostnadsreduksjon; per leddpar nye døde lenker og rivalenes kundemøtte HHI; HHI per ledd før og etter, ΔK, internvolum og oppsummeringen fra `sammenlign`.
+- `scenarier[]`: nøkkeltall per scenario: per fusjonssteg ΔHHI, HHI etter, trygg havn, simulert snittprisendring og partenes prisendring med spenn, tap og kompenserende kostnadsreduksjon; per ledd med fusjon og salg (`tiltak[]`) de samme tallene simulert samlet med salgene (`simulerTiltak`), med fusjonen alene i `utenTiltak`; per leddpar nye døde lenker og rivalenes kundemøtte HHI; HHI per ledd før og etter, ΔK, internvolum og oppsummeringen fra `sammenlign`.
 - `klasse: 'modellanslag'`, `forklaring: 'saksvurdering'`; `regel` er regelen i ord. Grensene står i `SAKSREGEL` (snittpris 5 %, rival-HHI 2 500, ikke-horisontal trygg havn 30 % og HHI 2 000).
 
 Regelen: grunnlag for inngrep når et fusjonssteg er utenfor trygg havn (USA: presumpsjon eller «warrant scrutiny») og simulert snittpris ved sentrale parametre er over 5 %, når scenariet gir nye døde lenker, når rivalenes kundemøtte HHI blir over 2 500 og høyere enn før, eller når lukkingen ikke kan oppfylles. Ingen grunn til inngrep når alle fusjonsstegene er i trygg havn, ingen lenker stenges og vertikal integrasjon er innenfor den ikke-horisontale trygge havnen. Ellers bør saken undersøkes. Regelen ser bare på tallene; myndighetene vurderer mer.
@@ -298,6 +299,16 @@ r.punkter[i];                        // ett per punkt i rutenettet
 | `kompenserendeKostnadsreduksjon`, `grunnlag` | Sats B1/B3. Grunnlaget er `'pris'` (Cournot, andel av P₀), `'snittpris'` (logit) eller `'marginalkostnad'` (CES). |
 | `andelerEtter[]` | Andeler av leddet etter (uten utenforalternativet, summerer til 1). |
 
+### Fusjon med salg: `simulerTiltak(ledd, steg, valg) → Tiltakssimulering`
+
+Alle fusjons- og salgsstegene på ett ledd simulert samlet, for tiltak som salg av butikker (issue #3). `steg`: `{ type: 'fusjon', aktorer, ny }` og `{ type: 'salg', selger, kjoper, andel }` i rekkefølge, med `andel` som andel av leddet slik scenariosteget `salg` har den; `valg` som for `simulerFusjon`. Andelene kalibreres på leddet før det første steget.
+
+- Logit og CES: typen er summen over produktene, og produktene til én aktør har samme markup, så den solgte delen av selgerens type flyttes til kjøperen i forhold til andelen: T_kjøper += (δ/s_selger)·T_selger. Salget fra en fusjonert aktør tas forholdsmessig fra partene.
+- Cournot: hver eier produserer med den laveste kostnaden blant delene den eier. Salg til en eksisterende aktør med lavere kostnad endrer ingenting; salg til en ny aktør gir en konkurrent til.
+- `prisendring[]` i punktene gjelder eierne etter (`eiere`); `snittprisendring` er andelsvektet over aktørene før, og prisendringen per del regnes mot eieren delen har etter. Kompenserende kostnadsreduksjon gjelder den siste fusjonen (`fokus`).
+- `snittprisendring` har forklaring `tiltak_pris`; tap og kompenserende har formens forklaringer. Merknaden gir form, parametre og antall salg. Med bare én fusjon gir den de samme tallene som `simulerFusjon`.
+- Et salg til markedslederen kan gi høyere snittpris enn fusjonen alene.
+
 Parametrene:
 
 - **Cournot** krever ε. Logit krever **ε** (`type: 'epsilon'`): da er 1/α = p̄·(1 − s̄)/ε med s̄ = Σ S_f²/Σ S_f over andelene av total etterspørsel, S_f = s_f·(1 − S₀) (tillegg B.2), regnet per S₀. Med α alene er prisnivået ukjent, så logit med α (eller uten `type`) gir `status: 'feil'`. NB: katalogens logit-ledd (dagligvare, kjøtt, mobil) har ε i `parameter` uten `type`, så webflaten må sette `type: 'epsilon'` selv inntil katalogen er rettet.
@@ -345,9 +356,9 @@ Fremgangsmåten følger grunnlagsartikkelen del 7.4 (steg 1–7):
 ## Terskler
 
 ```ts
-TERSKELSETT.eu2004 | eu2026 | usa2010 | usa2023   // STANDARD_TERSKELSETT = eu2004 (norsk tekst)
+TERSKELSETT.eu2004 | eu2026 | usa1982 | usa1992 | usa2010 | usa2023   // STANDARD_TERSKELSETT = eu2026 (norsk tekst)
 terskelsett('usa2023', 'en'), alleTerskelsett('en') // samme sett med engelsk tekst (TERSKELSETT_EN)
-vurderEndring(sett, { hhiEtter, delta, samletAndel?, storsteAndel?, storstePartFor? }, sprak?) // punkter
+vurderEndring(sett, { hhiEtter, delta, samletAndel?, storsteAndel?, storstePartFor?, ledende? }, sprak?) // punkter; ledende: «leading firm proviso» (USA 1982)
 vurderNiva(sett, { lav, hoy } /* HHI-punkter */, { lav, hoy } /* h_t */)
 entropiEkvivalent(hhiPunkter)  // ln(10 000/HHI)
 entropiTabell(sett)

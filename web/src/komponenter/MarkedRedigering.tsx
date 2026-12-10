@@ -3,6 +3,7 @@ import type { Kjede, Konkurranseform, Ledd, Malegrunnlag, Parameterspenn, Restan
 import { STANDARDSPENN } from '@kindex/motor/markup';
 import { prosent } from '../lib/format';
 import { useT } from '../i18n';
+import { BegrepTekst } from './Begrep';
 import { endreAktor, endreLedd, fjernAktor, fjernLedd, leggTilAktor, leggTilLedd, sjekk } from '../lib/redigering';
 import { TallFelt } from './TallFelt';
 import { BrregOppslag } from './Brreg';
@@ -65,7 +66,9 @@ function Konkurranseformfelt({ ledd, onEndre }: { ledd: Ledd; onEndre: (l: Ledd)
           ))}
         </select>
       </label>
-      {form === 'ukjent' && <p className="dempet liten">{r.ukjentForm}</p>}
+      {form === 'ukjent' && <p className="dempet liten">
+          <BegrepTekst>{r.ukjentForm}</BegrepTekst>
+        </p>}
       {std && (
         <>
           <p className="dempet liten">
@@ -138,9 +141,9 @@ function LeddKort({ kjede, t, onEndre }: { kjede: Kjede; t: number; onEndre: (k:
         <button
           type="button"
           className="lenkeknapp fare"
-          onClick={() => {
-            if (confirm(r.bekreftFjernLedd(ledd.navn))) onEndre(fjernLedd(kjede, t));
-          }}
+          aria-label={r.fjernLeddNavn(ledd.navn || r.utenNavn)}
+          // Ingen bekreftelse: Angre på markedssiden henter leddet tilbake.
+          onClick={() => onEndre(fjernLedd(kjede, t))}
         >
           {r.fjernLedd}
         </button>
@@ -286,7 +289,9 @@ export function MarkedRedigering({ kjede, onEndre }: { kjede: Kjede; onEndre: (k
         </ul>
       )}
       <h2>{r.ledd}</h2>
-      <p className="dempet">{r.leddIntro}</p>
+      <p className="dempet">
+        <BegrepTekst>{r.leddIntro}</BegrepTekst>
+      </p>
       {kjede.ledd.map((l, t) => (
         <div key={l.id}>
           <LeddKort kjede={kjede} t={t} onEndre={onEndre} />

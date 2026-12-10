@@ -96,8 +96,8 @@ export const sak: Sak = {
   kindex: {
     beslutning: 'bor_undersokes',
     prediksjon: to(
-      'ΔHHI 382 til 2 333 med forskernes andeler [K2], utenfor de trygge havnene i USAs retningslinjer fra 2010. Simulering: snittpris +1,6 % (0,7–2,2), partene +4,7 % (2,3–6,5), tap 1,5 % av omsetningen (0,7–2,2); kompenserende kostnadsreduksjon 6,1 %. Under grensen på 5 % for snittprisen: bør undersøkes.',
-      'ΔHHI 382 to 2,333 with the researchers’ shares [K2], outside the safe harbours of the 2010 US guidelines. Simulation: average price +1.6% (0.7–2.2), parties +4.7% (2.3–6.5), loss 1.5% of revenue (0.7–2.2); compensating cost reduction 6.1%. Below the 5% threshold for the average price: should be investigated.',
+      'ΔHHI 382 til 2 333 med forskernes andeler [K2], over presumpsjonsgrensen i USAs retningslinjer fra 1992 (HHI over 1 800 og økning over 100). Simulering: snittpris +1,6 % (0,7–2,2), partene +4,7 % (2,3–6,5), tap 1,5 % av omsetningen (0,7–2,2); kompenserende kostnadsreduksjon 6,1 %. Under grensen på 5 % for snittprisen: bør undersøkes.',
+      'ΔHHI 382 to 2,333 with the researchers’ shares [K2], above the presumption threshold of the 1992 US guidelines (HHI above 1,800 and increase above 100). Simulation: average price +1.6% (0.7–2.2), parties +4.7% (2.3–6.5), loss 1.5% of revenue (0.7–2.2); compensating cost reduction 6.1%. Below the 5% threshold for the average price: should be investigated.',
     ),
     motMyndigheten: to(
       'Strengere enn myndigheten: DOJ avsluttet uten tiltak [K1], mens Kindex ville bedt om undersøkelse. Kindex sier ingenting om besparelsene, som DOJ la vekt på [K1], og simuleringen fanger ikke samordning, som var det ettertiden fant [K4].',

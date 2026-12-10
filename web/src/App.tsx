@@ -13,6 +13,7 @@ const MarkedSide = lazy(() => import('./sider/MarkedSide').then((m) => ({ defaul
 const Metode = lazy(() => import('./sider/Metode').then((m) => ({ default: m.Metode })));
 const SakerSide = lazy(() => import('./sider/SakerSide').then((m) => ({ default: m.SakerSide })));
 const SakSide = lazy(() => import('./sider/SakSide').then((m) => ({ default: m.SakSide })));
+const Begreper = lazy(() => import('./sider/Begreper').then((m) => ({ default: m.Begreper })));
 const Grenseverdier = lazy(() => import('./sider/Grenseverdier').then((m) => ({ default: m.Grenseverdier })));
 
 /** Ordmerket «Kindex»: K i aksentfarge, «ind» i tekstfarge, «ex» dempet. */
@@ -81,6 +82,7 @@ export function App() {
             <NavLink to="/mine">{o.app.nav.mine}</NavLink>
             <NavLink to="/grenseverdier">{o.app.nav.grenseverdier}</NavLink>
             <NavLink to="/metode">{o.app.nav.metode}</NavLink>
+            <NavLink to="/begreper">{o.app.nav.begreper}</NavLink>
           </nav>
           <Sprakvelger />
         </header>
@@ -104,6 +106,7 @@ export function App() {
                 <Route path="/mine/:id" element={<MarkedSide />} />
                 <Route path="/grenseverdier" element={<Grenseverdier />} />
                 <Route path="/metode" element={<Metode />} />
+                <Route path="/begreper" element={<Begreper />} />
                 <Route path="*" element={<IkkeFunnet />} />
               </Routes>
             </Suspense>

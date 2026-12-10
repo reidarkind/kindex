@@ -529,3 +529,383 @@ export function simulerFusjon(
   if (M !== undefined) res.tap = tall(spenn((q) => q.tapMnok), 'modellanslag', fk.tap, merknad);
   return res;
 }
+
+// ---------------------------------------------------------------------------------------------
+// simulerTiltak: fusjon kombinert med salg (tiltak) på samme ledd
+// ---------------------------------------------------------------------------------------------
+
+/** Ett steg på leddet i simulerTiltak: en fusjon eller et salg av en del av virksomheten. */
+export type Tiltakssteg =
+  | { type: 'fusjon'; aktorer: string[]; ny: string }
+  /** `andel` er andel av leddet (0–1), målt som andelene på leddet (før skalering), som scenariosteget `salg`. */
+  | { type: 'salg'; selger: string; kjoper: string; andel: number };
+
+/**
+ * Eierskapet etter stegene: for hver aktør før (indeks i) hvor stor del av den som eies av hver
+ * eier etter (w[i][g], radene summerer til 1). Salg tas forholdsmessig fra alle delene selgeren
+ * eier (for en fusjonert aktør: fra partene i forhold til andelene). Kaster Simuleringsfeil.
+ */
+export function eierskapEtter(
+  ids: readonly string[],
+  s: readonly number[],
+  steg: readonly Tiltakssteg[],
+  sprak?: Sprak,
+): { eiere: string[]; w: number[][] } {
+  const v = tx(sprak);
+  const n = ids.length;
+  // Eier → (andel av leddet, del av hver aktør før).
+  const eiere = new Map<string, { andel: number; del: number[] }>();
+  ids.forEach((id, i) => eiere.set(id, { andel: s[i]!, del: Array.from({ length: n }, (_, j) => (j === i ? 1 : 0)) }));
+  for (const st of steg) {
+    if (st.type === 'fusjon') {
+      const deler = st.aktorer.filter((id) => eiere.has(id));
+      if (deler.length === 0) throw new Simuleringsfeil(v(`Ingen av partene i fusjonen finnes på leddet: ${st.aktorer.join(', ')}.`, `None of the merging parties is at the stage: ${st.aktorer.join(', ')}.`));
+      if (!deler.includes(st.ny) && eiere.has(st.ny)) throw new Simuleringsfeil(v(`Id-en ${st.ny} er allerede i bruk.`, `The id ${st.ny} is already in use.`));
+      const ny = { andel: 0, del: new Array<number>(n).fill(0) };
+      for (const id of deler) {
+        const e = eiere.get(id)!;
+        ny.andel += e.andel;
+        e.del.forEach((x, i) => (ny.del[i]! += x));
+        eiere.delete(id);
+      }
+      eiere.set(st.ny, ny);
+    } else {
+      const sel = eiere.get(st.selger);
+      if (!sel) throw new Simuleringsfeil(v(`Fant ikke selgeren ${st.selger} på leddet.`, `Seller ${st.selger} not found at the stage.`));
+      if (st.kjoper === st.selger) throw new Simuleringsfeil(v('Selger og kjøper må være ulike aktører.', 'Seller and buyer must be different actors.'));
+      if (!(st.andel > 0) || st.andel > sel.andel + 1e-12)
+        throw new Simuleringsfeil(v(`Andelen som selges, må være over 0 og høyst selgerens andel (${sel.andel}).`, `The share sold must be above 0 and at most the seller’s share (${sel.andel}).`));
+      const f = Math.min(1, st.andel / sel.andel);
+      const kj = eiere.get(st.kjoper) ?? { andel: 0, del: new Array<number>(n).fill(0) };
+      kj.andel += st.andel;
+      sel.del.forEach((x, i) => (kj.del[i]! += f * x));
+      eiere.set(st.kjoper, kj);
+      sel.andel = Math.max(0, sel.andel - st.andel);
+      sel.del = sel.del.map((x) => x * (1 - f));
+      if (sel.andel <= 1e-12) eiere.delete(st.selger);
+    }
+  }
+  const navn = [...eiere.keys()];
+  const w = ids.map((_, i) => navn.map((g) => eiere.get(g)!.del[i]!));
+  return { eiere: navn, w };
+}
+
+/** Resultatet av én simulering med tiltak for én parameterverdi. Rekkefølgen følger `eiere`. */
+export interface Tiltaksresultat {
+  /** Prisendring per eier etter (brøk), andelsvektet over delene eieren har. */
+  prisendringEier: number[];
+  /** Andelsvektet over aktørene før (andelene før), brøk. */
+  snittprisendring: number;
+  /** Andeler av leddet etter per eier (summerer til 1). */
+  andelerEtter: number[];
+  velferdPerKjop?: number;
+  tap?: number;
+  /** Kompenserende kostnadsreduksjon for fokuseieren (brøk av grunnlaget); null uten fokus. */
+  kompenserende: number | null;
+  grunnlag: 'pris' | 'snittpris' | 'marginalkostnad';
+}
+
+/** Prisendringene per del (i, g) til snitt og per eier. */
+function samle(s: readonly number[], w: readonly number[][], dp: (i: number, g: number) => number, G: number): { eier: number[]; snitt: number } {
+  const sum = new Array<number>(G).fill(0);
+  const vekt = new Array<number>(G).fill(0);
+  let snitt = 0;
+  s.forEach((si, i) =>
+    w[i]!.forEach((wig, g) => {
+      if (wig <= 0) return;
+      const d = dp(i, g);
+      sum[g]! += si * wig * d;
+      vekt[g]! += si * wig;
+      snitt += si * wig * d;
+    }),
+  );
+  return { eier: sum.map((x, g) => (vekt[g]! > 0 ? x / vekt[g]! : 0)), snitt };
+}
+
+const typerEtter = (T: readonly number[], w: readonly number[][], G: number): number[] =>
+  Array.from({ length: G }, (_, g) => T.reduce((a, t, i) => a + t * w[i]![g]!, 0));
+
+/** Logit med tiltak: typene etter er Σ_i w_ig·T_i. Med bare én fusjon er det simulerLogit. */
+export function simulerLogitTiltak(s: readonly number[], S0: number, eps: number, w: readonly number[][], fokus: number | null, M?: number): Tiltaksresultat {
+  const S = s.map((x) => x * (1 - S0));
+  const k = (1 - sbarAv(s, S0)) / eps;
+  const { T, A0 } = logitTyper(S, S0);
+  const mu0 = S.map((x) => 1 / (1 - x));
+  const G = w[0]?.length ?? 0;
+  const Tg = typerEtter(T, w, G);
+  const A1 = logitLikevekt(Tg);
+  const mu1 = Tg.map((t) => logitMarkup(t, A1));
+  const S1 = mu1.map((m) => 1 - 1 / m);
+  const { eier, snitt } = samle(s, w, (i, g) => (mu1[g]! - mu0[i]!) * k, G);
+  const aCS = Math.log(A1 / A0);
+  const inne = 1 - 1 / A1;
+  const res: Tiltaksresultat = {
+    prisendringEier: eier,
+    snittprisendring: snitt,
+    andelerEtter: S1.map((x) => x / inne),
+    velferdPerKjop: aCS,
+    kompenserende: fokus === null ? null : Math.log(logitKompenserende(Tg, fokus, A0)) * k,
+    grunnlag: 'snittpris',
+  };
+  if (M !== undefined) res.tap = (M / (1 - S0)) * k * Math.abs(aCS);
+  return res;
+}
+
+/** CES med tiltak: typene etter er Σ_i w_ig·T_i. Med bare én fusjon er det simulerCes. */
+export function simulerCesTiltak(s: readonly number[], S0: number, sigma: number, w: readonly number[][], fokus: number | null, M?: number): Tiltaksresultat {
+  const S = s.map((x) => x * (1 - S0));
+  const { T, H0 } = cesTyper(S, S0, sigma);
+  const L0 = S.map((x) => cesLerner(x, sigma));
+  const G = w[0]?.length ?? 0;
+  const Tg = typerEtter(T, w, G);
+  const H1 = cesLikevekt(Tg, sigma);
+  const S1 = Tg.map((t) => cesAndel(t, H1, sigma));
+  const L1 = S1.map((x) => cesLerner(x, sigma));
+  const { eier, snitt } = samle(s, w, (i, g) => (1 - L0[i]!) / (1 - L1[g]!) - 1, G);
+  let kompenserende: number | null = null;
+  if (fokus !== null) {
+    // Typen som gir fokuseieren andelen som holder H = H0 når de andre har sine typer etter.
+    const Sm = 1 - 1 / H0 - Tg.reduce((a, t, g) => (g === fokus ? a : a + cesAndel(t, H0, sigma)), 0);
+    kompenserende = Sm > 0 ? 1 - ((H0 * Sm) / (1 - cesLerner(Sm, sigma)) ** (sigma - 1) / Tg[fokus]!) ** (-1 / (sigma - 1)) : Infinity;
+  }
+  const inne = 1 - 1 / H1;
+  const res: Tiltaksresultat = {
+    prisendringEier: eier,
+    snittprisendring: snitt,
+    andelerEtter: S1.map((x) => x / inne),
+    velferdPerKjop: Math.log(H1 / H0),
+    kompenserende,
+    grunnlag: 'marginalkostnad',
+  };
+  if (M !== undefined) res.tap = (M / (1 - S0)) * ((H0 / H1) ** (1 / (sigma - 1)) - 1);
+  return res;
+}
+
+/**
+ * Cournot med tiltak: hver eier produserer med den laveste kostnaden blant delene den eier
+ * (c_i = 1 − s_i/ε). Et salg til en eksisterende aktør med lavere kostnad endrer da ingenting; et
+ * salg til en ny aktør gir en konkurrent til. Med bare én fusjon er det simulerCournot.
+ */
+export function simulerCournotTiltak(s: readonly number[], eps: number, w: readonly number[][], fokus: number | null, M?: number, sprak?: Sprak): Tiltaksresultat {
+  const v = tx(sprak);
+  if (s.some((si) => si >= eps))
+    throw new Simuleringsfeil(v(`Cournot krever s_i < ε for alle aktører (ε = ${eps}).`, `Cournot requires s_i < ε for all actors (ε = ${eps}).`));
+  const c = s.map((si) => 1 - si / eps);
+  const G = w[0]?.length ?? 0;
+  const cg = Array.from({ length: G }, (_, g) => Math.min(...c.filter((_, i) => w[i]![g]! > 1e-15)));
+  const sortert = [...cg].sort((a, b) => a - b);
+  let P1 = NaN;
+  for (;;) {
+    const k = sortert.length;
+    if (k - 1 / eps <= 0)
+      throw new Simuleringsfeil(v(`Ingen Cournot-likevekt: k ≤ 1/ε (k = ${k}, ε = ${eps}).`, `No Cournot equilibrium: k ≤ 1/ε (k = ${k}, ε = ${eps}).`));
+    P1 = sortert.reduce((a, b) => a + b, 0) / (k - 1 / eps);
+    if (sortert[k - 1]! < P1) break;
+    sortert.pop();
+  }
+  const dP = P1 - 1;
+  const aktive = cg.filter((x) => x < P1);
+  // Kostnaden som holder P = 1 med samme aktive mengde: c_m* = (k − 1/ε) − Σ_{g≠m} c_g.
+  let kompenserende: number | null = null;
+  if (fokus !== null) {
+    const andre = aktive.reduce((a, x) => a + x, 0) - (cg[fokus]! < P1 ? cg[fokus]! : 0);
+    const k = aktive.length + (cg[fokus]! < P1 ? 0 : 1);
+    kompenserende = cg[fokus]! - (k - 1 / eps - andre);
+  }
+  const res: Tiltaksresultat = {
+    prisendringEier: cg.map(() => dP),
+    snittprisendring: dP,
+    andelerEtter: cg.map((ci) => (ci < P1 ? eps * (1 - ci / P1) : 0)),
+    kompenserende,
+    grunnlag: 'pris',
+  };
+  if (M !== undefined) res.tap = Math.abs(eps - 1) < 1e-12 ? M * Math.log(P1) : (M * (P1 ** (1 - eps) - 1)) / (1 - eps);
+  return res;
+}
+
+/** Resultatet av simulerTiltak: som simulerFusjon, med eierne etter i `eiere`. */
+export interface Tiltakssimulering extends Simuleringsresultat {
+  /** Eierne etter stegene, i rekkefølgen punktene bruker. */
+  eiere: string[];
+  /** Eieren kompenserende kostnadsreduksjon gjelder (den siste fusjonen), eller null. */
+  fokus: string | null;
+}
+
+/**
+ * Simulerer alle stegene på ett ledd samlet: fusjoner og salg av deler av virksomheten (typisk
+ * tiltak som salg av butikker), under valgt form og over rutenettet av parameterverdier. Andelene
+ * kalibreres på leddet før det første steget. Med bare én fusjon gir den de samme tallene som
+ * simulerFusjon. Alle tallene er modellanslag (tillegg B, utvidet med salg; forklaring
+ * 'tiltak_pris'). Prisendringen per aktør i punktene gjelder eierne etter.
+ */
+export function simulerTiltak(ledd: Ledd, steg: Tiltakssteg[], valg: Fusjonsvalg): Tiltakssimulering {
+  const form = valg.form;
+  const fk = FORKLARING[form];
+  const sprak = valg.sprak;
+  const v = tx(sprak);
+  const varsler: string[] = [];
+  const fmt = (x: number): string => desimal(Math.round(x * 1e4) / 1e4, sprak);
+  const spennTekst = (p: Parameterspenn): string => (p.min === p.max ? fmt(p.min) : `${fmt(p.min)}–${fmt(p.max)}`);
+  const sisteFusjon = [...steg].reverse().find((x): x is Extract<Tiltakssteg, { type: 'fusjon' }> => x.type === 'fusjon');
+  const fokusId = sisteFusjon?.ny ?? null;
+
+  // ΔHHI på de observerte andelene fra før til etter alle stegene (identitet).
+  const obs = new Map(ledd.aktorer.map((a) => [a.id, a.andel]));
+  const hhi = (m: Map<string, number>): number => [...m.values()].reduce((a, x) => a + x * x, 0);
+  const hhiFor = hhi(obs);
+  let deltaFeil: string | undefined;
+  let dHHI = NaN;
+  try {
+    const ids0 = [...obs.keys()];
+    const e = eierskapEtter(ids0, ids0.map((id) => obs.get(id)!), steg, sprak);
+    const etter = new Map(e.eiere.map((g, j) => [g, ids0.reduce((a, id, i) => a + obs.get(id)! * e.w[i]![j]!, 0)]));
+    dHHI = hhi(etter) - hhiFor;
+  } catch (e) {
+    deltaFeil = e instanceof Error ? e.message : String(e);
+  }
+  const deltaHHI = tall(eksakt(dHHI), 'identitet', 'delta_hhi', v('Endringen i HHI på leddet med alle stegene, til sammenligning.', 'The change in HHI at the stage with all the steps, for comparison.'));
+  const feil = (tekst: string): Tiltakssimulering => ({
+    status: 'feil',
+    feil: tekst,
+    varsler,
+    form,
+    punkter: [],
+    snittprisendring: tall(tom(), 'modellanslag', 'tiltak_pris'),
+    kompenserendeKostnadsreduksjon: tall(tom(), 'modellanslag', fk.komp),
+    deltaHHI,
+    eiere: [],
+    fokus: fokusId,
+  });
+  if (steg.length === 0) return feil(v('Ingen steg å simulere.', 'No steps to simulate.'));
+  if (deltaFeil) return feil(deltaFeil);
+
+  const p = valg.parameter;
+  const type = p.type ?? (form === 'cournot' ? 'epsilon' : form === 'logit' ? 'alpha' : 'sigma');
+  if (!(Number.isFinite(p.min) && Number.isFinite(p.max)) || p.min > p.max || p.min <= 0)
+    return feil(v('Parameterspennet må ha endelige, positive grenser med min ≤ max.', 'The parameter range must have finite, positive bounds with min ≤ max.'));
+  if ((form === 'cournot' || form === 'logit') && type !== 'epsilon')
+    return feil(v(`${form === 'cournot' ? 'Cournot' : 'Logit-simuleringen'} krever ε (type 'epsilon').`, `${form === 'cournot' ? 'Cournot' : 'The logit simulation'} requires ε (type 'epsilon').`));
+  if (form === 'ces' && type === 'alpha') return feil(v('CES krever σ (eller ε).', 'CES requires σ (or ε).'));
+  let S0spenn: Parameterspenn | undefined;
+  if (form !== 'cournot') {
+    S0spenn = valg.utenforandel ?? ledd.utenforandel;
+    if (!S0spenn || !(S0spenn.min > 0 && S0spenn.max < 1 && S0spenn.min <= S0spenn.max))
+      return feil(v('Logit og CES krever utenforandelen S₀ strengt mellom 0 og 1.', 'Logit and CES require the outside-option share S₀ strictly between 0 and 1.'));
+  }
+  const M = valg.markedsstorrelseMnok ?? ledd.markedsstorrelseMnok;
+  if (M === undefined) varsler.push(v('Markedsstørrelse mangler: bare relative tall, ingen kronetall.', 'Market size is missing: relative figures only, no NOK figures.'));
+
+  const med = ledd.aktorer.filter((a) => a.andel > 0);
+  const sum = med.reduce((a, x) => a + x.andel, 0);
+  if (sum <= 0) return feil(v('Leddet har ingen aktører med positiv andel.', 'The stage has no actors with a positive share.'));
+  const dekning = ledd.dekningsgrad ?? sum;
+  if (dekning < 1 - 1e-6)
+    varsler.push(
+      v(
+        `Dekningsgraden er ${fmt(dekning)}; de observerte andelene er skalert opp til summen 1, og salgene i samme forhold.`,
+        `Coverage is ${fmt(dekning)}; the observed shares are scaled up to sum 1, and the divestitures in the same proportion.`,
+      ),
+    );
+  const s = med.map((a) => a.andel / sum);
+  const ids = med.map((a) => a.id);
+  const skalert = steg.map((x): Tiltakssteg => (x.type === 'salg' ? { ...x, andel: x.andel / sum } : x));
+  let eiere: string[];
+  let w: number[][];
+  try {
+    ({ eiere, w } = eierskapEtter(ids, s, skalert, sprak));
+  } catch (e) {
+    return feil(e instanceof Error ? e.message : String(e));
+  }
+  const fokus = fokusId === null ? null : eiere.indexOf(fokusId) >= 0 ? eiere.indexOf(fokusId) : null;
+
+  const kjor = (param: number, S0: number | undefined): Tiltaksresultat => {
+    switch (form) {
+      case 'cournot':
+        return simulerCournotTiltak(s, param, w, fokus, M, sprak);
+      case 'logit':
+        return simulerLogitTiltak(s, S0!, param, w, fokus, M);
+      case 'ces': {
+        let sigma = param;
+        if (type === 'epsilon') {
+          const sb = sbarAv(s, S0!);
+          sigma = (param - sb) / (1 - sb);
+        }
+        if (!(sigma > 1)) throw new Simuleringsfeil(v(`CES krever σ > 1 (σ = ${fmt(sigma)}).`, `CES requires σ > 1 (σ = ${fmt(sigma)}).`));
+        return simulerCesTiltak(s, S0!, sigma, w, fokus, M);
+      }
+    }
+  };
+  const tilPunkt = (param: number, S0: number | undefined, r: Tiltaksresultat): Simuleringspunkt => {
+    const pkt: Simuleringspunkt = {
+      parameter: param,
+      prisendring: eiere.map((g, j) => ({ aktor: g, prosent: 100 * r.prisendringEier[j]! })),
+      snittprisendring: 100 * r.snittprisendring,
+      kompenserendeKostnadsreduksjon: r.kompenserende === null ? NaN : 100 * r.kompenserende,
+      grunnlag: r.grunnlag,
+      andelerEtter: eiere.map((g, j) => ({ aktor: g, andel: r.andelerEtter[j]! })),
+    };
+    if (S0 !== undefined) pkt.utenforandel = S0;
+    if (r.velferdPerKjop !== undefined) pkt.velferdPerKjop = r.velferdPerKjop;
+    if (r.tap !== undefined) pkt.tapMnok = r.tap;
+    return pkt;
+  };
+
+  const n = Math.max(1, Math.floor(valg.rutenett ?? 5));
+  const params = rutenett(p, n);
+  const S0er: (number | undefined)[] = S0spenn ? rutenett(S0spenn, n) : [undefined];
+  const punkter: Simuleringspunkt[] = [];
+  const hoppet: string[] = [];
+  for (const param of params)
+    for (const S0 of S0er) {
+      try {
+        punkter.push(tilPunkt(param, S0, kjor(param, S0)));
+      } catch (e) {
+        if (!(e instanceof Simuleringsfeil)) throw e;
+        hoppet.push(e.message);
+      }
+    }
+  if (punkter.length === 0) return feil(hoppet[0] ?? v('Ingen gyldige punkter i rutenettet.', 'No valid points in the grid.'));
+  if (hoppet.length > 0)
+    varsler.push(
+      v(
+        `${hoppet.length} av ${params.length * S0er.length} punkter i rutenettet er hoppet over: ${[...new Set(hoppet)].join(' ')}`,
+        `${hoppet.length} of ${params.length * S0er.length} grid points were skipped: ${[...new Set(hoppet)].join(' ')}`,
+      ),
+    );
+  let midt: Simuleringspunkt | undefined;
+  try {
+    const pm = sentral(p);
+    const sm = S0spenn ? sentral(S0spenn) : undefined;
+    midt = tilPunkt(pm, sm, kjor(pm, sm));
+  } catch (e) {
+    if (!(e instanceof Simuleringsfeil)) throw e;
+  }
+  const spenn = (f: (q: Simuleringspunkt) => number | undefined): Tall['verdi'] => {
+    const x = punkter.map(f).filter((y): y is number => y !== undefined && Number.isFinite(y));
+    if (!x.length) return tom();
+    const m = midt ? f(midt) : undefined;
+    return intervall(Math.min(...x), Math.max(...x), m !== undefined && Number.isFinite(m) ? m : undefined);
+  };
+  const pnavn = type === 'sigma' ? 'σ' : 'ε';
+  const antallSalg = steg.filter((x) => x.type === 'salg').length;
+  const merknad =
+    `${form === 'cournot' ? 'Cournot' : form === 'logit' ? 'Logit' : 'CES'}, ${pnavn} ${spennTekst(p)}` +
+    (S0spenn ? `, S₀ ${spennTekst(S0spenn)}` : '') +
+    v(
+      `; ${punkter.length} punkter i rutenettet, punktanslag ved de sentrale verdiene. Med ${antallSalg} salg; den solgte delen tas forholdsmessig fra partene.`,
+      `; ${punkter.length} grid points, point estimate at the central values. With ${antallSalg} divestiture${antallSalg === 1 ? '' : 's'}; the divested part is taken proportionally from the parties.`,
+    );
+  const res: Tiltakssimulering = {
+    status: 'ok',
+    varsler,
+    form,
+    punkter,
+    snittprisendring: tall(spenn((q) => q.snittprisendring), 'modellanslag', 'tiltak_pris', merknad),
+    kompenserendeKostnadsreduksjon: tall(spenn((q) => q.kompenserendeKostnadsreduksjon), 'modellanslag', fk.komp, merknad),
+    deltaHHI,
+    eiere,
+    fokus: fokus === null ? null : fokusId,
+  };
+  if (M !== undefined) res.tap = tall(spenn((q) => q.tapMnok), 'modellanslag', fk.tap, merknad);
+  return res;
+}

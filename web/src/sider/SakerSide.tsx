@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import type { Sakskatalog } from '@kindex/motor/modell';
 import { hentSakskatalog } from '../lib/saker';
+import { FILTRE, SORTERINGER, saktittel, sortering, synligeSaker, type Filter, type Oppforing } from '../lib/sakliste';
 import { useLast } from '../lib/bruk';
 import { useTittel } from '../lib/tittel';
 import { useSprak, useT } from '../i18n';
@@ -20,9 +20,6 @@ import {
   type Beslutning,
 } from '../komponenter/Saksmerker';
 
-type Oppforing = Sakskatalog['saker'][number];
-const FILTRE = ['myndighet', 'land', 'utfall', 'sakstype', 'utvikling', 'myndighetenIEttertid', 'kindexIEttertid'] as const;
-type Filter = (typeof FILTRE)[number];
 
 export function SakerSide() {
   const o = useT();
@@ -38,7 +35,7 @@ export function SakerSide() {
     else ny.delete(k);
     settSp(ny, { replace: true });
   };
-  const tittel = (s: Oppforing) => (sprak === 'en' ? (s.tittel.en ?? s.tittel.nb) : s.tittel.nb);
+  const tittel = (s: Oppforing) => saktittel(s, sprak);
   const navn: Record<Filter, (v: string) => string> = {
     myndighet: (v) => o.saker.myndighet[v] ?? v,
     land: (v) => o.saker.land[v] ?? v,
@@ -72,13 +69,13 @@ export function SakerSide() {
 
   const alle = katalog.data.saker;
   const verdier = (f: Filter) => [...new Set(alle.map((s) => s[f]).filter((x): x is NonNullable<typeof x> => !!x))].sort((a, b) => navn[f](a).localeCompare(navn[f](b)));
-  const q = sok.trim().toLowerCase();
-  const synlige = alle.filter(
-    (s) =>
-      FILTRE.every((f) => !sp.get(f) || s[f] === sp.get(f)) &&
-      (!q || tittel(s).toLowerCase().includes(q)),
-  );
+  // Søket leses fra feltet (ikke adressen), så listen følger det som skrives uten forsinkelse.
+  const medSok = new URLSearchParams(sp);
+  if (sok.trim()) medSok.set('sok', sok);
+  else medSok.delete('sok');
+  const synlige = synligeSaker(alle, medSok, o);
   const aktivtFilter = FILTRE.some((f) => sp.get(f)) || !!sok;
+  const filter = medSok.toString();
 
   return (
     <section className="sakerside">
@@ -103,7 +100,10 @@ export function SakerSide() {
       <fieldset className="filter">
         <legend>{o.saker.filter}</legend>
         <label>
-          {o.saker.sok}{' '}
+          <span>
+            {o.saker.sok}{' '}
+            <span className="dempet liten">({o.saker.sokHjelp})</span>
+          </span>
           <input type="search" value={sok} onChange={(e) => (settSok(e.target.value), sett('sok', e.target.value))} />
         </label>
         {FILTRE.map((f) => (
@@ -119,6 +119,16 @@ export function SakerSide() {
             </select>
           </label>
         ))}
+        <label>
+          {o.saker.sorter}{' '}
+          <select value={sortering(sp)} onChange={(e) => sett('sorter', e.target.value === 'nyest' ? '' : e.target.value)}>
+            {SORTERINGER.map((s) => (
+              <option key={s} value={s}>
+                {o.saker.sortering[s]}
+              </option>
+            ))}
+          </select>
+        </label>
         {aktivtFilter && (
           <button type="button" className="sekundær" onClick={() => (settSok(''), settSp(new URLSearchParams(), { replace: true }))}>
             {o.saker.nullstill}
@@ -157,7 +167,7 @@ export function SakerSide() {
               {synlige.map((s) => (
                 <tr key={s.id}>
                   <th scope="row">
-                    <Link to={`/saker/${s.id}`} state={{ filter: sp.toString() }}>
+                    <Link to={`/saker/${s.id}`} state={{ filter }}>
                       {tittel(s)}
                     </Link>
                     <div className="dempet liten">
@@ -187,7 +197,7 @@ export function SakerSide() {
         </div>
       )}
 
-      <Matrise saker={synlige} tittel={tittel} filter={sp.toString()} />
+      <Matrise saker={synlige} tittel={tittel} filter={filter} />
     </section>
   );
 }

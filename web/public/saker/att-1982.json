@@ -193,16 +193,46 @@
      "t": 0,
      "nye": [
       {
-       "id": "bell",
-       "navn": "Regionale Bell-selskaper (skilt fra AT&T)",
-       "andel": 0.85
+       "id": "ameritech",
+       "navn": "Ameritech",
+       "andel": 0.13607666290868092
+      },
+      {
+       "id": "bellatlantic",
+       "navn": "Bell Atlantic",
+       "andel": 0.1399098083427283
+      },
+      {
+       "id": "bellsouth",
+       "navn": "BellSouth",
+       "andel": 0.1351183765501691
+      },
+      {
+       "id": "nynex",
+       "navn": "NYNEX",
+       "andel": 0.12553551296505072
+      },
+      {
+       "id": "pactel",
+       "navn": "Pacific Telesis",
+       "andel": 0.10828635851183765
+      },
+      {
+       "id": "swb",
+       "navn": "Southwestern Bell",
+       "andel": 0.10062006764374294
+      },
+      {
+       "id": "uswest",
+       "navn": "U S West",
+       "andel": 0.1044532130777903
       }
      ]
     }
    ],
    "beskrivelse": {
-    "nb": "De lokale selskapene skilles fra AT&T og organiseres i sju regionale selskaper [K1]. Oppsplittingssteget fjerner konsernbindingen over leddparet, så internvolumet mellom AT&T og lokalnettene faller fra om lag 77 % av volumet til null. De sju selskapene dekket hver sin region og er derfor én enhet på det nasjonale lokalleddet; å dele dem i sju ville senket HHI uten at det ble mer konkurranse lokalt. Lenkene fra rivalene var formelt åpne fra før, så HHI og K er uendret. Endringen i vilkårene for tilgang (friksjonsnivået) krever strømdata Kindex ikke har.",
-    "en": "The local companies are separated from AT&T and organised into seven regional companies [K1]. The breakup step removes the group binding across the stage pair, so the internal volume between AT&T and the local networks falls from about 77% of volume to zero. The seven companies each covered their own region and are therefore one unit at the national local stage; splitting them into seven would lower the HHI without adding local competition. The rivals’ links were formally open already, so HHI and K are unchanged. The change in the terms of access (the friction level) needs flow data Kindex does not have."
+    "nb": "De lokale selskapene skilles fra AT&T og organiseres i sju regionale holdingselskaper [K1]: Ameritech, Bell Atlantic, BellSouth, NYNEX, Pacific Telesis, Southwestern Bell og U S West, med 10,5–14,6 millioner aksesslinjer hver ved utgangen av 1984 [K4]. Oppsplittingssteget deler Bell-andelen på 85 % mellom de sju etter aksesslinjene og fjerner konsernbindingen over leddparet, så internvolumet mellom AT&T og lokalnettene faller fra om lag 77 % av volumet til null. Hvert selskap ga lokal aksess i sitt eget tidligere område og var der den eneste Bell-leverandøren [K4]. Kindex har ett nasjonalt lokalledd, så de sju regionale markedene står side om side på samme ledd: HHI på lokalleddet faller fra 7 225 til om lag 1 050, og K øker med 1,6 nats. Det er summen av sju regionale monopoler, ikke mer konkurranse lokalt; i sitt område er hvert selskap fortsatt alene. Lenkene fra rivalene var formelt åpne fra før. Endringen i vilkårene for tilgang (friksjonsnivået) krever strømdata Kindex ikke har.",
+    "en": "The local companies are separated from AT&T and organised into seven regional holding companies [K1]: Ameritech, Bell Atlantic, BellSouth, NYNEX, Pacific Telesis, Southwestern Bell and U S West, with 10.5–14.6 million access lines each at the end of 1984 [K4]. The breakup step divides the 85% Bell share among the seven by access lines and removes the group binding across the stage pair, so the internal volume between AT&T and the local networks falls from about 77% of volume to zero. Each company provided local access in its own former service area and was the only Bell supplier there [K4]. Kindex has one national local stage, so the seven regional markets sit side by side on the same stage: the HHI at the local stage falls from 7,225 to about 1,050, and K rises by 1.6 nats. That is the sum of seven regional monopolies, not more local competition; within its own area each company is still alone. The rivals’ links were formally open already. The change in the terms of access (the friction level) needs flow data Kindex does not have."
    }
   }
  ],
@@ -234,8 +264,8 @@
  "kindex": {
   "beslutning": "bor_undersokes",
   "prediksjon": {
-   "nb": "Fjernsambandet har HHI om lag 8 150 og lokalleddet minst 7 225 [K2, K3]. Rivalenes lenker til Bell-selskapene var formelt åpne, så Kindex finner ingen døde lenker. AT&T er integrert langt utenfor den ikke-horisontale trygge havnen: bør undersøkes. Oppsplittingen fjerner internvolumet (om lag 77 % av volumet gikk innen AT&T), men HHI og K er uendret fordi lenkene var åpne. Den ulike tilgangsprisen er friksjon og krever strømdata.",
-   "en": "Long distance has an HHI of about 8,150 and the local stage at least 7,225 [K2, K3]. The rivals’ links to the Bell companies were formally open, so Kindex finds no dead links. AT&T is integrated far outside the non-horizontal safe harbour: should be investigated. The breakup removes the internal volume (about 77% of volume stayed within AT&T), but HHI and K are unchanged because the links were open. The unequal access price is friction and needs flow data."
+   "nb": "Fjernsambandet har HHI om lag 8 150 og lokalleddet minst 7 225 [K2, K3]. Rivalenes lenker til Bell-selskapene var formelt åpne, så Kindex finner ingen døde lenker. AT&T er integrert langt utenfor den ikke-horisontale trygge havnen: bør undersøkes. Oppsplittingen fjerner internvolumet (om lag 77 % av volumet gikk innen AT&T). Den deler også Bell-selskapene i sju regionale monopoler [K4]; at HHI på det nasjonale lokalleddet da faller til om lag 1 050, er en sammenstilling av sju regioner, ikke mer konkurranse lokalt. Fjernsambandet er uendret fordi rivalenes lenker var åpne. Den ulike tilgangsprisen er friksjon og krever strømdata.",
+   "en": "Long distance has an HHI of about 8,150 and the local stage at least 7,225 [K2, K3]. The rivals’ links to the Bell companies were formally open, so Kindex finds no dead links. AT&T is integrated far outside the non-horizontal safe harbour: should be investigated. The breakup removes the internal volume (about 77% of volume stayed within AT&T). It also splits the Bell companies into seven regional monopolies [K4]; that the HHI at the national local stage then falls to about 1,050 reflects seven regions put side by side, not more local competition. Long distance is unchanged because the rivals’ links were open. The unequal access price is friction and needs flow data."
   },
   "motMyndigheten": {
    "nb": "Delvis enig: Kindex flagger den integrerte monopolstrukturen, men gir ikke grunnlag for oppsplitting, fordi skadeteorien gjaldt ulike vilkår for tilgang [K1], som Kindex bare ser på friksjonsnivået.",
@@ -260,15 +290,22 @@
    "tekst": "Watzinger og Schnitzer, «The Breakup of the Bell System and its Impact on US Innovation», arbeidsnotat",
    "url": "https://www.monika-schnitzer.com/uploads/4/9/4/1/49415675/watzinger_schnitzer_breakup_of_bell.pdf",
    "dato": "2022"
+  },
+  {
+   "id": "K4",
+   "tekst": "Gilroy, «The American Telephone and Telegraph Company Divestiture: Background, Provisions, and Restructuring», Congressional Research Service, rapport 84-58 E, vedlegg G (etter AT&Ts prospekt 8. november 1983)",
+   "url": "https://www.everycrsreport.com/files/19840411_84-58E_38bc8504bffcea7c355ba91dc2211e7d398c8aaf.pdf",
+   "dato": "1984-04-11"
   }
  ],
  "antakelser": [
   "To ledd: fjernsamband (inntektsandeler 1984) og lokal aksess (Bell-selskapenes andel rundt 1974). Årene er ulike fordi tallene før 1984 ikke er funnet i primærkilder.",
   "Rivalenes lenker til Bell-selskapene er åpne (verdi 1): de kunne koble seg til, men til høyere pris. Den ulike prisingen er friksjon, ikke stengning.",
-  "Utstyrsleddet (Western Electric) er ikke modellert."
+  "Utstyrsleddet (Western Electric) er ikke modellert.",
+  "Etter oppsplittingen er de sju regionale holdingselskapene egne aktører på det nasjonale lokalleddet, med Bell-andelen på 85 % fordelt etter aksesslinjene ved utgangen av 1984 (anslag i AT&Ts prospekt). Hvert selskap har sin egen region; Kindex har ingen geografisk dimensjon innen et ledd, så lokalleddets HHI og K etter oppsplittingen er en sammenstilling av sju regionale monopoler."
  ],
  "datakvalitet": {
-  "nb": "Fjernsambandsandelene er FCCs egne [K2]. Andelen for de lokale Bell-selskapene er et avrundet tall fra et arbeidsnotat [K3]. Domstolens egne tall er ikke hentet.",
-  "en": "The long-distance shares are the FCC’s own [K2]. The share for the local Bell companies is a rounded figure from a working paper [K3]. The court’s own figures have not been retrieved."
+  "nb": "Fjernsambandsandelene er FCCs egne [K2]. Andelen for de lokale Bell-selskapene er et avrundet tall fra et arbeidsnotat [K3]. Fordelingen på de sju regionale selskapene bygger på aksesslinjene AT&T anslo for utgangen av 1984 [K4]. Domstolens egne tall er ikke hentet.",
+  "en": "The long-distance shares are the FCC’s own [K2]. The share for the local Bell companies is a rounded figure from a working paper [K3]. The split among the seven regional companies rests on the access lines AT&T estimated for the end of 1984 [K4]. The court’s own figures have not been retrieved."
  }
 }

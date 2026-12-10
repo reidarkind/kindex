@@ -141,6 +141,10 @@ _Avoid_: Estimat, prognose
 **Fusjonssimulering**:
 Ny likevekt på ett ledd etter en fusjon, regnet under valgt konkurranseform. Gir modellanslag for prisendring, velferdstap og kompenserende kostnadsreduksjon.
 
+**Tiltak**:
+Salg av en del av virksomheten (for eksempel butikker) som vilkår for en fusjon. Simuleres sammen med fusjonen på leddet: den solgte delen av typen, eller kostnaden i Cournot, flyttes til kjøperen. Gir modellanslag ved siden av fusjonen alene.
+_Avoid_: Avhjelpende tiltak, remedies (i norsk tekst)
+
 **Type**:
 En aktørs samlede attraktivitet til kostpris i logit eller CES, identifisert fra andelen og utenforandelen. En fusjon legger sammen typene; exit fjerner en type.
 

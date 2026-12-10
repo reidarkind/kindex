@@ -903,6 +903,20 @@ const NB = {
     klasse: 'modellanslag',
     enhet: '% av marginalkostnad',
   },
+  tiltak_pris: {
+    navn: 'Prisendring etter fusjon med salg (tiltak)',
+    beskrivelse:
+      'Simulert prisendring når fusjonen kombineres med salg av en del av virksomheten, for eksempel butikker. I logit og CES flyttes den solgte delen av den fusjonerte aktørens type til kjøperen i forhold til andelen som selges (typen er summen over produktene, og produktene til én aktør har samme markup). I Cournot tar kjøperen med seg kostnaden til den solgte delen; den nye aktøren får den laveste kostnaden den eier. Likevekten løses på nytt med alle stegene på leddet. Andelsvektet over aktørene før.',
+    formel: 'T_kjøper,etter = T_kjøper + (δ/s_selger)·T_selger;  T_selger,etter = (1 − δ/s_selger)·T_selger;  Δp som i B.1–B.3',
+    latex: 'T_{k}^{\\text{etter}} = T_k + \\frac{\\delta}{s_s}\\,T_s,\\quad T_{s}^{\\text{etter}} = \\Bigl(1-\\frac{\\delta}{s_s}\\Bigr)T_s',
+    sats: 'Tillegg B.1–B.3, utvidet med salg',
+    lean: [],
+    status: 'tekst',
+    forutsetning:
+      'Som for fusjonssimuleringen. I tillegg: den solgte delen kommer forholdsmessig fra partene, og den har samme attraktivitet og kostnad hos kjøperen som hos selgeren. Hvilke butikker som selges og hvor de ligger (lokale markeder), er ikke med.',
+    klasse: 'modellanslag',
+    enhet: '%',
+  },
 
   // ---- Terskler ------------------------------------------------------------------------------
   terskel_entropi: {
@@ -1035,6 +1049,7 @@ const DEL: Record<ForklaringId, string> = {
   fusjon_ces_pris: 'B.3',
   fusjon_ces_tap: 'B.3',
   fusjon_ces_kompenserende: 'B.3',
+  tiltak_pris: 'B',
   terskel_entropi: '8.1',
   terskel_kjede: '8.1',
   saksvurdering: '8.3',

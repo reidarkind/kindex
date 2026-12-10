@@ -261,8 +261,8 @@
  "kindex": {
   "beslutning": "bor_undersokes",
   "prediksjon": {
-   "nb": "ΔHHI 385 til 2 739 med dommerens andeler [K2], utenfor de trygge havnene i USAs retningslinjer fra 2010. Simulering: snittpris +1,6 % (0,7–2,3), partene +4,0 % (1,9–5,5), tap 1,5 % av omsetningen (0,7–2,2); kompenserende kostnadsreduksjon 5,3 %. Under grensen på 5 % for snittprisen: bør undersøkes.",
-   "en": "ΔHHI 385 to 2,739 with the judge’s shares [K2], outside the safe harbours of the 2010 US guidelines. Simulation: average price +1.6% (0.7–2.3), parties +4.0% (1.9–5.5), loss 1.5% of revenue (0.7–2.2); compensating cost reduction 5.3%. Below the 5% threshold for the average price: should be investigated."
+   "nb": "ΔHHI 385 til 2 739 med dommerens andeler [K2], over presumpsjonsgrensen i USAs retningslinjer fra 1992 (HHI over 1 800 og økning over 100). Simulering: snittpris +1,6 % (0,7–2,3), partene +4,0 % (1,9–5,5), tap 1,5 % av omsetningen (0,7–2,2); kompenserende kostnadsreduksjon 5,3 %. Under grensen på 5 % for snittprisen: bør undersøkes.",
+   "en": "ΔHHI 385 to 2,739 with the judge’s shares [K2], above the presumption threshold of the 1992 US guidelines (HHI above 1,800 and increase above 100). Simulation: average price +1.6% (0.7–2.3), parties +4.0% (1.9–5.5), loss 1.5% of revenue (0.7–2.2); compensating cost reduction 5.3%. Below the 5% threshold for the average price: should be investigated."
   },
   "motMyndigheten": {
    "nb": "Strengere enn myndigheten: FTC grep ikke inn i 2000 [K1], mens Kindex ville bedt om undersøkelse. Simuleringen undervurderte skaden: partenes simulerte prisøkning (2–6 %) er lavere enn de minst 9–10 % Kommisjonen fant i ettertid [K1]. Forhandlinger mellom sykehus og forsikrere er ikke modellert.",

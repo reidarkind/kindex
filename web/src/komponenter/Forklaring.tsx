@@ -8,6 +8,7 @@ import { Merkelapp } from './Merkelapp';
 import { visIntervall, type Visningsvalg } from '../lib/format';
 import { useSprak, useT } from '../i18n';
 import { forklaringPa } from '../lib/sprakMotor';
+import { notasjon } from './Notasjon';
 
 export interface ForklaringVisning {
   tall?: Tall;
@@ -49,8 +50,8 @@ export function ForklaringInnhold({ v }: { v: ForklaringVisning }) {
           )}
         </p>
       )}
-      {v.tall?.merknad && <p className="dempet">{v.tall.merknad}</p>}
-      <p>{f.beskrivelse}</p>
+      {v.tall?.merknad && <p className="dempet">{notasjon(v.tall.merknad)}</p>}
+      <p>{notasjon(f.beskrivelse)}</p>
       <h3>{o.forklaring.formel}</h3>
       <Tex latex={f.latex} tekst={f.formel} blokk />
       <dl className="forklaring-fakta">
@@ -80,7 +81,7 @@ export function ForklaringInnhold({ v }: { v: ForklaringVisning }) {
           </>
         )}
         <dt>{o.forklaring.forutsetning}</dt>
-        <dd>{f.forutsetning}</dd>
+        <dd>{notasjon(f.forutsetning)}</dd>
         {f.enhet && (
           <>
             <dt>{o.forklaring.enhet}</dt>
@@ -102,7 +103,7 @@ export function ForklaringTilbyder({ children }: { children: ReactNode }) {
     <Ctx.Provider value={verdi}>
       {children}
       {vis && (
-        <Dialog tittel={forklaringPa(vis.forklaring, sprak).navn} onLukk={lukk}>
+        <Dialog tittel={notasjon(forklaringPa(vis.forklaring, sprak).navn)} onLukk={lukk}>
           <ForklaringInnhold v={vis} />
         </Dialog>
       )}

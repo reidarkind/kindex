@@ -908,9 +908,21 @@ text.akse {
   stroke: var(--dempet);
   stroke-dasharray: 3 3;
 }
+/* Valgt x-verdi: mørk linje (kontrast 3:1) på et oransje bånd (identiteten). */
 .merkelinje {
-  stroke: var(--oransje);
+  stroke: var(--aksent);
   stroke-width: 2;
+}
+.merkelinje-bak {
+  stroke: var(--oransje);
+  stroke-width: 8;
+  opacity: 0.45;
+}
+.graf-flate[role='slider'] {
+  border-radius: var(--radius);
+}
+.graf-hjelp {
+  margin: 0.2rem 0;
 }
 .hendelseslinje {
   stroke: var(--dempet);
@@ -1891,4 +1903,357 @@ main:focus {
   border: 1px solid var(--aksent);
   border-radius: 999px;
   color: var(--aksent);
+}
+
+/* ---------- Scenariosteg: forklaring, salg og oppsplitting ---------- */
+.steg-skjema > .steg-hjelp,
+.steg-skjema > p,
+.steg-skjema > fieldset,
+.steg-skjema > .skjema-rutenett,
+.steg-skjema > .to-kolonner {
+  flex: 1 1 100%;
+  margin: 0;
+}
+.steg-hjelp {
+  border-left: 3px solid var(--aksent);
+  padding-left: 0.6rem;
+}
+.enheter {
+  border: 1px solid var(--linje);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+}
+.enheter ol {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0;
+}
+.enheter li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: end;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--linje);
+}
+.enheter li:first-child {
+  border-top: 0;
+}
+.enheter li label:first-child {
+  flex: 1 1 12rem;
+}
+.enheter li label:first-child input {
+  width: 100%;
+}
+.enhetssum {
+  margin: 0.4rem 0;
+  font-size: 0.9rem;
+}
+.enhetssum.avvik {
+  color: var(--fare);
+  font-weight: 600;
+}
+.enhetssum.avvik::before {
+  content: '⚠ ';
+}
+
+/* Forklaring under en nøkkeltallrad på sakssiden, synlig for alle (ikke bare ved hover). */
+.sakrad {
+  flex-wrap: wrap;
+}
+.sakrad dd.sakrad-merknad {
+  flex: 1 1 100%;
+  text-align: left;
+}
+
+/* Forrige og neste sak */
+.saknav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  border-top: 1px solid var(--linje);
+  margin-top: 2rem;
+  padding-top: 0.8rem;
+}
+.saknav a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--linje);
+  border-radius: var(--radius);
+  background: var(--flate);
+  text-decoration: none;
+  min-height: 44px;
+}
+.saknav a:hover .saknav-tittel {
+  text-decoration: underline;
+}
+.saknav-retning {
+  font-size: 0.85rem;
+  color: var(--dempet);
+}
+.saknav-neste {
+  text-align: right;
+}
+.saknav-plass {
+  text-align: center;
+}
+@media (max-width: 720px) {
+  .saknav {
+    grid-template-columns: 1fr;
+  }
+  .saknav-plass {
+    order: -1;
+    text-align: left;
+  }
+  .saknav-neste {
+    text-align: left;
+  }
+  .saknav span.saknav-forrige,
+  .saknav span.saknav-neste {
+    display: none;
+  }
+}
+.filter label .liten {
+  font-size: 0.78rem;
+}
+
+/* ---------- Innholdsliste på lange sider (Sideinnhold) ---------- */
+.side-med-innhold {
+  display: block;
+}
+.side-hoveddel {
+  min-width: 0;
+}
+.side-hoveddel [id],
+.sakside [id] {
+  scroll-margin-top: 4.5rem;
+}
+.sideinnhold {
+  font-size: 0.9rem;
+  margin: 0.8rem 0;
+  border: 1px solid var(--linje);
+  border-radius: var(--radius);
+  background: var(--flate);
+  padding: 0.4rem 0.8rem;
+}
+.sideinnhold summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.3rem 0;
+  min-height: 24px;
+}
+.sideinnhold ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.3rem 0;
+}
+.sideinnhold li {
+  margin: 0;
+}
+.sideinnhold button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.3rem 0.5rem;
+  min-height: 28px;
+  border-left: 3px solid transparent;
+  color: var(--tekst);
+  text-decoration: none;
+}
+.sideinnhold button:hover {
+  text-decoration: underline;
+}
+.sideinnhold button.aktiv {
+  border-left-color: var(--aksent);
+  background: var(--aksent-lys);
+  font-weight: 600;
+}
+@media (min-width: 1100px) {
+  .side-med-innhold {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .sideinnhold {
+    position: sticky;
+    top: 4.5rem;
+    max-height: calc(100vh - 6rem);
+    overflow: auto;
+    margin-top: 1rem;
+  }
+}
+@media print {
+  .sideinnhold {
+    display: none;
+  }
+}
+
+/* ---------- Enkle navn med fagordet under, og begreper ---------- */
+.faguttrykk {
+  display: block;
+  font-family: system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: normal;
+  color: var(--dempet);
+}
+.faner button .faguttrykk {
+  text-align: left;
+}
+.faner button {
+  text-align: left;
+}
+.fanetittel {
+  margin-top: 0.2rem;
+}
+summary .faguttrykk {
+  display: inline;
+  font-size: 0.85rem;
+  margin-left: 0.4rem;
+}
+button.begrep {
+  background: none;
+  border: none;
+  border-radius: 2px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted var(--aksent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+button.begrep:hover {
+  color: var(--aksent);
+  text-decoration-style: solid;
+}
+.begrepssok {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-width: 24rem;
+  font-size: 0.9rem;
+}
+.ordliste {
+  margin: 0;
+}
+.ordliste > div {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid var(--linje);
+  scroll-margin-top: 5rem;
+}
+.ordliste > div.valgt,
+.ordliste > div:focus {
+  background: var(--oransje-bg);
+  box-shadow: inset 3px 0 0 var(--aksent);
+}
+.ordliste dt {
+  font-weight: 600;
+}
+.ordliste dd {
+  margin: 0.15rem 0 0;
+  max-width: 46rem;
+}
+
+/* ---------- Veiviser for det første markedet ---------- */
+.veiviser {
+  border-left: 4px solid var(--oransje);
+  background: var(--flate);
+  margin: 0.8rem 0;
+}
+.veiviser-topp {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+.veiviser-topp h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.veiviser-steg {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+  padding: 0;
+  margin: 0.7rem 0;
+}
+.veiviser-steg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: 1px solid var(--linje);
+  border-radius: 999px;
+  color: var(--tekst);
+  padding: 0.25rem 0.7rem 0.25rem 0.3rem;
+  font-size: 0.85rem;
+  min-height: 32px;
+}
+.veiviser-nr {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--aksent-lys);
+  color: var(--aksent);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.veiviser-steg li.aktiv button {
+  border-color: var(--aksent);
+  font-weight: 600;
+}
+.veiviser-steg li.aktiv .veiviser-nr {
+  background: var(--aksent);
+  color: #fff;
+}
+.veiviser-steg li.ferdig .veiviser-nr {
+  background: var(--identitet-bg);
+  color: var(--identitet);
+}
+.veiviser-innhold h3 {
+  margin: 0.3rem 0;
+  font-size: 1rem;
+}
+.veiviser-innhold p {
+  margin: 0.2rem 0 0.7rem;
+  max-width: 48rem;
+}
+
+/* Melding etter sletting, med Angre */
+.angremelding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  background: var(--oransje-bg);
+  border-left: 4px solid var(--aksent);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.8rem;
+  margin: 0.6rem 0;
+}
+
+@media (max-width: 720px) {
+  /* Smal skjerm: bare det aktive steget har navnet synlig; de andre er nummer (navnet leses fortsatt opp). */
+  .veiviser-steg li:not(.aktiv) .veiviser-stegnavn {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .veiviser-steg li:not(.aktiv) button {
+    padding: 0.25rem 0.3rem;
+    min-width: 32px;
+    position: relative;
+  }
 }

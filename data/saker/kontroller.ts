@@ -278,6 +278,17 @@ function kjor(sak: Sak): { feil: string[]; beslutning?: Beslutning; sett?: strin
             `, kompenserende kostnadsreduksjon ${f2(f.kompenserende?.verdi.punkt, 1)} %`,
         );
     }
+    for (const t of sc.tiltak) {
+      const salg = t.salg.map((x) => `${x.selger}→${x.kjoper} ${f2(x.andel * 100, 1)} p.`).join(', ');
+      console.log(`  [${sc.id}] fusjon med salg på ${t.ledd} (${salg}): ΔHHI ${pkt(t.deltaHHI.verdi.punkt)}`);
+      if (!t.snittprisendring) console.log(`    ${t.ingenSimulering}`);
+      else
+        console.log(
+          `    simulering med tiltak: snittpris ${spenn(t.snittprisendring)} % (uten tiltak ${spenn(t.utenTiltak)} %), ${t.fusjonert} ${spenn(t.parterPrisendring)} %, tap ${spenn(t.tapProsent, 2)} % av omsetningen` +
+            (t.tapMnok ? `, ${spenn(t.tapMnok, 0)} mill. kr` : '') +
+            `, kompenserende kostnadsreduksjon ${f2(t.kompenserende?.verdi.punkt, 1)} %`,
+        );
+    }
     if (sc.status === 'umulig_lukking') {
       console.log(`  Scenario ${sc.id}: LUKKINGEN ER UMULIG Å OPPFYLLE: ${sc.feil}`);
       continue;

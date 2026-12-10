@@ -25,6 +25,12 @@ import {
   sone,
   soneNavn,
   TERSKELSETT,
+  LEDENDE_FAKTOR,
+  terskelsettForSak,
+  vurderEndring,
+  nivaband,
+  entropiTabell,
+  type TerskelsettId,
   type Kjede,
   type Terskelsett,
   type Sak,
@@ -149,7 +155,24 @@ describe('vurderSak', () => {
     expect(sakensTerskelsett({ aar: 2027, land: 'EU', myndighet: 'europakommisjonen' })).toBe('eu2026');
     expect(sakensTerskelsett({ aar: 2017, land: 'US', myndighet: 'ftc' })).toBe('usa2010');
     expect(sakensTerskelsett({ aar: 2025, land: 'US', myndighet: 'domstol' })).toBe('usa2023');
-    expect(sakensTerskelsett({ aar: 1982, land: 'US', myndighet: 'doj' })).toBe('usa2010');
+    expect(sakensTerskelsett({ aar: 1982, land: 'US', myndighet: 'doj' })).toBe('usa1982');
+  });
+
+  it('velger USA-settet etter vedtaksåret (1982, 1992, 2010, 2023), og EU 2004 også før 2004', () => {
+    const usa = (aar: number) => sakensTerskelsett({ aar, land: 'US', myndighet: 'doj' });
+    expect([1975, 1982, 1991, 1992, 2009, 2010, 2022, 2023].map(usa)).toEqual([
+      'usa1982',
+      'usa1982',
+      'usa1982',
+      'usa1992',
+      'usa1992',
+      'usa2010',
+      'usa2010',
+      'usa2023',
+    ]);
+    expect(sakensTerskelsett({ aar: 2001, land: 'US', myndighet: 'domstol' })).toBe('usa1992');
+    expect(sakensTerskelsett({ aar: 1991, land: 'SE', myndighet: 'domstol' })).toBe('eu2004');
+    expect(sakensTerskelsett({ aar: 1999, land: 'EU', myndighet: 'europakommisjonen' })).toBe('eu2004');
   });
 
   it('stor fusjon: utenfor trygg havn og snittpris over 5 % gir grunnlag for inngrep', () => {
@@ -237,6 +260,69 @@ describe('vurderSak', () => {
     }
   });
 
+  it('Coop/ICA: vedtaksscenariet simulerer fusjonen med de 93 solgte butikkene ved siden av fusjonen alene', () => {
+    const mappe = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'web', 'public', 'saker');
+    const sak = JSON.parse(readFileSync(join(mappe, 'coop-ica-2015.json'), 'utf8')) as Sak;
+    const v = vurderSak(sak);
+    expect(v.scenarier.find((s) => s.id === 'meldt')!.tiltak).toEqual([]);
+    const tiltak = v.scenarier.find((s) => s.id === 'vedtaket')!.tiltak;
+    expect(tiltak.map((t) => t.ledd)).toEqual(['kjede', 'grossist']);
+    const kjede = tiltak[0]!;
+    expect(kjede.salg.map((x) => x.kjoper)).toEqual(['ng', 'bunnpris']);
+    expect(kjede.fusjonert).toBe('coop');
+    expect(kjede.snittprisendring!.klasse).toBe('modellanslag');
+    expect(kjede.snittprisendring!.forklaring).toBe('tiltak_pris');
+    expect(kjede.snittprisendring!.merknad).toMatch(/Logit, ε 2–4, S₀ 0,02–0,3/);
+    expect(kjede.snittprisendring!.verdi.punkt!).toBeLessThan(kjede.utenTiltak!.verdi.punkt!);
+    expect(kjede.snittprisendring!.verdi.punkt!).toBeCloseTo(1.92, 2);
+    expect(kjede.utenTiltak!.verdi.punkt!).toBeCloseTo(v.scenarier[0]!.fusjoner[0]!.snittprisendring!.verdi.punkt!, 12);
+    expect(kjede.tapMnok!.verdi.punkt!).toBeLessThan(v.scenarier[0]!.fusjoner[0]!.tapMnok!.verdi.punkt!);
+    expect(kjede.deltaHHI.verdi.punkt! * 1e4).toBeCloseTo(443, 0);
+    // Grossistleddet har ukjent konkurranseform: ingen simulering.
+    expect(tiltak[1]!.snittprisendring).toBeNull();
+    expect(tiltak[1]!.ingenSimulering).toMatch(/ukjent/);
+    // Beslutningen gjelder det meldte scenariet og er uendret.
+    expect(v.beslutning).toBe('bor_undersokes');
+  });
+
+  it('salg meldt sammen med fusjonen: kriteriet bruker snittprisen med salget', () => {
+    const uten = vurderSak(fusjonssak([0.4, 0.35, 0.25]));
+    expect(uten.begrunnelser.map((b) => b.kode)).toEqual(['horisontal_pris']);
+    const sak = fusjonssak([0.4, 0.35, 0.25]);
+    sak.scenarier[0]!.steg.push({ type: 'salg', ledd: 'ledd0', selger: 'L0-0', kjoper: 'ny', andel: 0.3, navn: 'Ny' });
+    const v = vurderSak(sak);
+    const t = v.scenarier[0]!.tiltak[0]!;
+    expect(t.snittprisendring!.verdi.punkt!).toBeLessThan(t.utenTiltak!.verdi.punkt!);
+    const k = v.kriterier.find((x) => x.ledd === 'ledd0')!;
+    expect(k.kode).toMatch(/^horisontal_tiltak_/);
+    expect(k.tekst).toMatch(/med 1 salg som tiltak/);
+    expect(k.utslag).toBe((t.snittprisendring!.verdi.punkt ?? 0) > 5 ? 'grunnlag_for_inngrep' : 'bor_undersokes');
+    // Andre steg som endrer andelene på leddet: ingen samlet simulering, og kriteriet bruker fusjonen alene.
+    const sak2 = fusjonssak([0.4, 0.35, 0.25]);
+    sak2.scenarier[0]!.steg.push({ type: 'salg', ledd: 'ledd0', selger: 'L0-0', kjoper: 'ny', andel: 0.3 }, { type: 'nyetablering', ledd: 'ledd0', aktor: 'x', andel: 0.05 });
+    const v2 = vurderSak(sak2);
+    expect(v2.scenarier[0]!.tiltak[0]!.ingenSimulering).toMatch(/simuleres ikke samlet/);
+    expect(v2.kriterier.find((x) => x.ledd === 'ledd0')!.kode).toBe('horisontal_pris');
+  });
+
+  it('AT&T: oppsplittingen gir sju regionale Bell-selskaper etter aksesslinjene, uten AT&T-konsern', () => {
+    const mappe = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'web', 'public', 'saker');
+    const sak = JSON.parse(readFileSync(join(mappe, 'att-1982.json'), 'utf8')) as Sak;
+    const etter = utforScenario(sak.kjede, sak.scenarier.find((s) => s.id === 'etter')!.steg);
+    const lokal = etter.ledd.find((l) => l.id === 'lokal')!;
+    expect(lokal.aktorer.map((a) => a.navn)).toEqual(['Ameritech', 'Bell Atlantic', 'BellSouth', 'NYNEX', 'Pacific Telesis', 'Southwestern Bell', 'U S West']);
+    expect(lokal.aktorer.every((a) => a.konsern === undefined)).toBe(true);
+    expect(lokal.aktorer.reduce((s, a) => s + a.andel, 0)).toBeCloseTo(0.85, 10);
+    // Bell Atlantic 14,6 av 88,7 millioner linjer.
+    expect(lokal.aktorer[1]!.andel).toBeCloseTo((0.85 * 14.6) / 88.7, 10);
+    const v = vurderSak(sak);
+    expect(v.beslutning).toBe('bor_undersokes');
+    expect(v.terskelsett.id).toBe('usa1982');
+    const sc = v.scenarier.find((s) => s.id === 'etter')!;
+    expect(sc.internvolum[0]!.etter?.verdi.punkt ?? 0).toBe(0);
+    expect(sc.ledd[1]!.hhiEtter.verdi.punkt! * 1e4).toBeCloseTo(1049, 0);
+  });
+
   it('forklaringen finnes på begge språk', () => {
     expect(FORKLARINGER.saksvurdering.klasse).toBe('modellanslag');
     expect(FORKLARINGER_EN.saksvurdering.navn).toBe('Kindex decision in a case');
@@ -279,6 +365,54 @@ describe('vurderEtterTerskelsett', () => {
     expect(v.rader[3]!.fusjoner[0]!.regler).toEqual([]);
   });
 
+  it('eldre USA-saker får de eldre USA-settene fra settet som gjaldt; andre saker får de fire nyere', () => {
+    expect(terskelsettForSak({ aar: 1982, land: 'US', myndighet: 'doj' })).toEqual(['eu2004', 'eu2026', 'usa1982', 'usa1992', 'usa2010', 'usa2023']);
+    expect(terskelsettForSak({ aar: 2001, land: 'US', myndighet: 'domstol' })).toEqual(['eu2004', 'eu2026', 'usa1992', 'usa2010', 'usa2023']);
+    expect(terskelsettForSak({ aar: 2017, land: 'US', myndighet: 'ftc' })).toEqual(['eu2004', 'eu2026', 'usa2010', 'usa2023']);
+    expect(terskelsettForSak({ aar: 1996, land: 'NO', myndighet: 'konkurransetilsynet' })).toEqual(['eu2004', 'eu2026', 'usa2010', 'usa2023']);
+    const v = vurderEtterTerskelsett(fusjonssak([0.4, 0.3, 0.2, 0.1], { aar: 2005, land: 'US', myndighet: 'doj' }));
+    expect(v.rader.map((r) => r.sett.id)).toEqual(['eu2004', 'eu2026', 'usa1992', 'usa2010', 'usa2023']);
+    expect(v.rader.filter((r) => r.gjaldt).map((r) => r.sett.id)).toEqual(['usa1992']);
+    expect(v.rader.find((r) => r.gjaldt)!.beslutning).toBe(vurderSak(fusjonssak([0.4, 0.3, 0.2, 0.1], { aar: 2005, land: 'US', myndighet: 'doj' })).beslutning);
+  });
+
+  it('USA 1982 og 1992: grensene på 50 og 100 i høyt konsentrerte markeder', () => {
+    const d = (hhiEtter: number, delta: number) => ({ hhiEtter, delta });
+    const u82 = TERSKELSETT.usa1982;
+    const u92 = TERSKELSETT.usa1992;
+    // 1982: «100 points or more» er presumpsjon, 50–100 granskning, under 50 ingenting.
+    expect(sone(vurderEndring(u82, d(1900, 100)))).toBe('presumpsjon');
+    expect(sone(vurderEndring(u82, d(1900, 99)))).toBe('granskning');
+    expect(sone(vurderEndring(u82, d(1900, 50)))).toBe('granskning');
+    expect(sone(vurderEndring(u82, d(1900, 49)))).toBe('trygg_havn');
+    expect(sone(vurderEndring(u82, d(1500, 150)))).toBe('granskning');
+    expect(sone(vurderEndring(u82, d(900, 500)))).toBe('trygg_havn');
+    // 1992: «more than 100» er presumpsjon, «more than 50» granskning.
+    expect(sone(vurderEndring(u92, d(1900, 100)))).toBe('granskning');
+    expect(sone(vurderEndring(u92, d(1900, 101)))).toBe('presumpsjon');
+    expect(sone(vurderEndring(u92, d(1900, 50)))).toBe('trygg_havn');
+    expect(sone(vurderEndring(u92, d(1500, 101)))).toBe('granskning');
+    expect(sone(vurderEndring(u92, d(1500, 99)))).toBe('trygg_havn');
+    expect(nivaband(u92, 1799).navn).toBe('moderat konsentrert');
+    expect(entropiTabell(u82).map((r) => r.hhi)).toEqual([1000, 1800]);
+  });
+
+  it('USA 1982: «leading firm proviso» når den største aktøren (minst 35 %, om lag dobbelt så stor som nest største) kjøper minst 1 %', () => {
+    // ΔHHI = 2 · 40 · 1,2 = 96: over 1 800 og under 100 gir bare granskning uten provisoet.
+    const sett = { sett: ['usa1982', 'usa1992'] as TerskelsettId[] };
+    const med = vurderEtterTerskelsett(fusjonssak([0.4, 0.012, 0.1, 0.1, 0.1, 0.1, 0.1, 0.088]), sett);
+    expect(med.rader.map((r) => r.sone)).toEqual(['presumpsjon', 'granskning']);
+    expect(med.rader[0]!.fusjoner[0]!.regler.join(' ')).toMatch(/leading firm proviso/);
+    // Kjøpt part under 1 %: ingen proviso.
+    const liten = vurderEtterTerskelsett(fusjonssak([0.4, 0.008, 0.1, 0.1, 0.1, 0.1, 0.1, 0.092]), sett);
+    expect(liten.rader[0]!.sone).toBe('granskning');
+    // Ledende aktør ikke om lag dobbelt så stor som nest største: ingen proviso.
+    const jevn = vurderEndring(TERSKELSETT.usa1982, { hhiEtter: 3000, delta: 60, ledende: { andel: 0.4, nestStorste: 0.3, minsteAndrePart: 0.05 } });
+    expect(jevn.presumpsjon).toBe(false);
+    expect(vurderEndring(TERSKELSETT.usa1982, { hhiEtter: 3000, delta: 60, ledende: { andel: 0.4, nestStorste: 0.2, minsteAndrePart: 0.05 } }).presumpsjon).toBe(true);
+    expect(LEDENDE_FAKTOR).toBe(1.8);
+  });
+
   it('tar med egne terskler som en egen rad', () => {
     const egne: Terskelsett = {
       id: 'egne',
@@ -318,9 +452,15 @@ describe('vurderEtterTerskelsett', () => {
     // Gilde/Prior: EU-settene sier «bør undersøkes», USA-settene «ingen grunn til inngrep».
     const gilde = vurderEtterTerskelsett(lesSak('gilde-prior-2006'));
     expect(gilde.rader.map((r) => r.beslutning)).toEqual(['bor_undersokes', 'bor_undersokes', 'ingen_grunn_til_inngrep', 'ingen_grunn_til_inngrep']);
-    // Miller/Coors: «warrant scrutiny» etter USA 2010, presumpsjon etter USA 2023.
+    // Miller/Coors (2008, USA 1992 gjaldt): presumpsjon etter USA 1992 og 2023, «warrant scrutiny» etter USA 2010.
     const mc = vurderEtterTerskelsett(lesSak('miller-coors-2008'));
-    expect(mc.rader.map((r) => r.sone)).toEqual(['granskning', 'granskning', 'granskning', 'presumpsjon']);
+    expect(mc.rader.map((r) => r.sett.id)).toEqual(['eu2004', 'eu2026', 'usa1992', 'usa2010', 'usa2023']);
+    expect(mc.rader.map((r) => r.sone)).toEqual(['granskning', 'granskning', 'presumpsjon', 'granskning', 'presumpsjon']);
+    // AT&T (1982): alle seks settene, ingen soner (status quo).
+    const att = vurderEtterTerskelsett(lesSak('att-1982'));
+    expect(att.rader.map((r) => r.sett.id)).toEqual(['eu2004', 'eu2026', 'usa1982', 'usa1992', 'usa2010', 'usa2023']);
+    expect(att.rader.find((r) => r.gjaldt)!.sett.id).toBe('usa1982');
+    expect(att.utenSoner).toBe(true);
   });
 
   it('sone og soneNavn bruker settets egne ord', () => {

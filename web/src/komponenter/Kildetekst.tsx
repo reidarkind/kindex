@@ -1,5 +1,6 @@
 import { Fragment, useCallback, useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import type { Tospraklig } from '@kindex/motor/modell';
+import { useHref, useLocation } from 'react-router-dom';
 import { useSprak, useT } from '../i18n';
 
 const HENVISNING = /\[(K\d+(?:\s*,\s*K\d+)*)\]/g;
@@ -7,8 +8,16 @@ const HENVISNING = /\[(K\d+(?:\s*,\s*K\d+)*)\]/g;
 /** Id-en til kilden i kildelisten nederst på siden. */
 export const kildeAnker = (id: string): string => `kilde-${id}`;
 
-/** Hopper til kilden i kildelisten og flytter fokus dit. HashRouter eier URL-ens #, så vi navigerer ikke. */
+/** Søkeparameteren som peker på en kilde, f.eks. «#/saker/coop-ica-2015?kilde=K3». */
+export const KILDE_PARAM = 'kilde';
+
+/**
+ * Hopper til kilden i kildelisten og flytter fokus dit. HashRouter eier URL-ens #, så et vanlig
+ * klikk navigerer ikke. Klikk som åpner ny fane eller nytt vindu (Ctrl, ⌘, Shift, midtknapp) går
+ * til href-en, som er en gyldig rute med ?kilde=.
+ */
 function hopp(e: MouseEvent<HTMLAnchorElement>, id: string): void {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
   const mål = document.getElementById(kildeAnker(id));
   if (!mål) return;
   e.preventDefault();
@@ -45,8 +54,13 @@ export function useKildeTilbake(): { id: string | null; tilbake: () => void } {
 /** Lenke til én kilde i kildelisten, f.eks. «K3». */
 export function KildeLenke({ id }: { id: string }) {
   const o = useT();
+  const { pathname, search } = useLocation();
+  const sp = new URLSearchParams(search);
+  sp.set(KILDE_PARAM, id);
+  // Hele ruten med ?kilde=, så lenken også virker i ny fane og når den kopieres.
+  const href = useHref({ pathname, search: `?${sp.toString()}` });
   return (
-    <a href={`#${kildeAnker(id)}`} onClick={(e) => hopp(e, id)} aria-label={o.saker.kildeNr(id)}>
+    <a href={href} onClick={(e) => hopp(e, id)} aria-label={o.saker.kildeNr(id)}>
       {id}
     </a>
   );

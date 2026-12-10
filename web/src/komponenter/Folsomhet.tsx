@@ -4,6 +4,7 @@ import { entropiIntervall, hhiIntervall } from '@kindex/motor/ufullstendig';
 import { Linjegraf, SERIEFARGER, type Serie } from './Linjegraf';
 import { fmt, prosent } from '../lib/format';
 import { useT } from '../i18n';
+import { BegrepTekst } from './Begrep';
 
 const STEG = Array.from({ length: 20 }, (_, i) => (i + 1) / 20);
 
@@ -57,7 +58,7 @@ export function Folsomhet({ kjede }: { kjede: Kjede }) {
   return (
     <div>
       <p>
-        {f.intro}
+        <BegrepTekst>{f.intro}</BegrepTekst>
       </p>
       <label>
         {o.felles.ledd}{' '}

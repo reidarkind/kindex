@@ -6,8 +6,8 @@ import type { Analysevalg, Terskelsett } from '@kindex/motor';
 import type { Ordbok } from '../i18n/nb';
 import { nb } from '../i18n/nb';
 
-export type SettId = 'eu2004' | 'eu2026' | 'usa2010' | 'usa2023';
-export const SETT_IDER: SettId[] = ['eu2004', 'eu2026', 'usa2010', 'usa2023'];
+export type SettId = 'eu2004' | 'eu2026' | 'usa1982' | 'usa1992' | 'usa2010' | 'usa2023';
+export const SETT_IDER: SettId[] = ['eu2004', 'eu2026', 'usa1982', 'usa1992', 'usa2010', 'usa2023'];
 
 export interface EgneTerskler {
   navn: string;

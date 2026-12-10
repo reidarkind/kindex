@@ -6,10 +6,12 @@ Kontrollert 24. november 2026. EU oppdatert 9. desember 2026. HHI oppgis på ska
 
 | Regelverk | Grenser | Status | Kilde |
 | --- | --- | --- | --- |
+| Merger Guidelines 1982 (DOJ), pkt. III.A.1–2 | Ukonsentrert under 1 000, moderat 1 000–1 800, høyt konsentrert over 1 800. 1 000–1 800: økning under 100 «unlikely to challenge», over 100 «more likely than not to challenge». Over 1 800: økning under 50 «unlikely to challenge», 50–100 etter skjønn, 100 eller mer «likely to challenge». «Leading firm proviso»: ledende aktør med minst 35 %, om lag dobbelt så stor som nest største, som kjøper en aktør med minst 1 %, «likely to challenge». Ingen formell presumpsjon; Kindex regner «likely to challenge» som presumpsjon og resten som granskning, og tolker «om lag dobbelt» som minst 1,8 ganger | Revidert 1984 med samme HHI-grenser (strengere ordlyd, uten kravet om dobbelt så stor); erstattet 1992. Brukes for USA-saker 1982–1991 | [DOJ, 1982 Merger Guidelines (PDF)](https://www.justice.gov/sites/default/files/atr/legacy/2007/07/11/11248.pdf); [1984 (PDF)](https://www.justice.gov/sites/default/files/atr/legacy/2007/07/11/11249.pdf) |
+| Horizontal Merger Guidelines 1992 (DOJ og FTC), revidert 1997, pkt. 1.51 | Samme nivåer. 1 000–1 800: økning over 100 «potentially raise significant competitive concerns». Over 1 800: økning over 50 det samme, over 100 presumpsjon for at fusjonen «create or enhance market power». 1997-revisjonen endret bare avsnittet om effektivitetsgevinster (pkt. 4) | Erstattet 2010. Brukes for USA-saker 1992–2009 | [DOJ, 1992 (PDF)](https://www.justice.gov/sites/default/files/atr/legacy/2007/07/11/11250.pdf); [1997 (PDF)](https://www.justice.gov/sites/default/files/atr/legacy/2007/07/11/11251.pdf) |
 | Horizontal Merger Guidelines 2010 | Moderat konsentrert 1 500–2 500; høyt konsentrert over 2 500. Økning over 100 «warrant scrutiny»; over 200 i høyt konsentrert marked gir presumpsjon for økt markedsmakt | Erstattet 2023 | [Paul, Weiss, 2023](https://www.paulweiss.com/insights/client-memos/doj-and-ftc-issue-final-2023-merger-guidelines) |
 | Merger Guidelines 2023 | Presumpsjon når HHI etter er over 1 800 og økningen over 100; også når økningen er over 100 og en aktør får over 30 % andel | Gjeldende; bekreftet av FTC 18. februar 2025 | [FTC pressemelding](https://www.ftc.gov/news-events/news/press-releases/2025/02/ftc-chairman-andrew-n-ferguson-announces-ftc-dojs-joint-2023-merger-guidelines-are-effect); [Paul, Weiss](https://www.paulweiss.com/insights/client-memos/doj-and-ftc-issue-final-2023-merger-guidelines) |
 
-1 800/100 er de samme tallene som gjaldt 1982–2010.
+1 800/100 er de samme tallene som gjaldt 1982–2010 (kontrollert mot DOJs PDF-er av 1982-, 1984-, 1992- og 1997-tekstene 10. desember 2026).
 
 ## EU
 

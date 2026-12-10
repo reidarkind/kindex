@@ -7,6 +7,7 @@ import { terskelvalg, useInnstillinger } from '../lib/innstillinger';
 import { fmt, hash } from '../lib/format';
 import { useTittel } from '../lib/tittel';
 import { Faner, Fanepanel } from '../komponenter/Faner';
+import { notasjon } from '../komponenter/Notasjon';
 import { MarkedRedigering } from '../komponenter/MarkedRedigering';
 import { Kjedediagram } from '../komponenter/Kjedediagram';
 import { AnalyseVisning } from '../komponenter/AnalyseVisning';
@@ -15,6 +16,9 @@ import { Scenarier, oppdaterScenarier } from '../komponenter/Scenarier';
 import { Kalibrering } from '../komponenter/Kalibrering';
 import { Folsomhet } from '../komponenter/Folsomhet';
 import { useSprak, useT } from '../i18n';
+import { Veiviser, VisVeiviser } from '../komponenter/Veiviser';
+import { gaaTil } from '../komponenter/Sideinnhold';
+import type { Veivisersteg } from '../lib/veiviser';
 import { medSprak } from '../lib/sprakMotor';
 
 const FANER = ['rediger', 'analyse', 'scenarier', 'kalibrering', 'folsomhet'];
@@ -100,19 +104,33 @@ export function MarkedSide() {
     if (!forrige) return;
     sistEndret.current = 0;
     settKanAngre(historie.current.length > 0);
+    settSlettet(null);
     settMarked(forrige);
   }, []);
 
+  // Sletting skjer uten bekreftelse; i stedet sier siden hva som ble slettet, med Angre ved siden av.
+  const [slettet, settSlettet] = useState<string | null>(null);
   const endre = useCallback(
     (m: LagretMarked) => {
+      const før = gjeldende.current;
+      const borte = før?.scenarier.find((s) => !m.scenarier.some((x) => x.id === s.id));
+      // En sletting er alltid et eget angresteg, også rett etter en annen endring.
+      if (borte) sistEndret.current = 0;
       husk();
+      if (borte) sistEndret.current = 0;
+      settSlettet(borte ? o.marked.slettetScenario(borte.navn) : null);
       settMarked(m);
     },
-    [husk],
+    [husk, o],
   );
   const endreKjede = useCallback(
     (k: Kjede) => {
+      const før = gjeldende.current;
+      const borte = før?.kjede.ledd.find((l) => !k.ledd.some((x) => x.id === l.id));
+      if (borte) sistEndret.current = 0;
       husk();
+      if (borte) sistEndret.current = 0;
+      settSlettet(borte ? o.marked.slettetLedd(borte.navn) : null);
       settMarked((m) => (m ? oppdaterScenarier({ ...m, kjede: k }, o) : m));
     },
     [o, husk],
@@ -154,6 +172,14 @@ export function MarkedSide() {
       </section>
     );
 
+  // Veiviseren tar brukeren til fanen og stedet der steget gjøres.
+  const visSteg = (s: Veivisersteg) => {
+    const fane = s === 'analyse' ? 'analyse' : s === 'fusjon' ? 'scenarier' : 'rediger';
+    const mål = s === 'tilgang' ? 'r-par-0' : s === 'fusjon' ? 'nytt-t' : s === 'analyse' ? 'panel-analyse' : `r-ledd-${marked.kjede.ledd[0]?.id}`;
+    settSp({ fane }, { replace: true });
+    setTimeout(() => gaaTil(document.getElementById(mål) ? mål : `panel-${fane}`), 60);
+  };
+
   const harRest = marked.kjede.ledd.some((l) => l.aktorer.reduce((s, a) => s + a.andel, 0) < 1 - 1e-9);
 
   return (
@@ -180,9 +206,35 @@ export function MarkedSide() {
         <button type="button" className="sekundær" onClick={() => eksporter(marked)} title={o.marked.eksporterHjelp}>
           {o.marked.eksporter}
         </button>
+        <VisVeiviser />
       </div>
+      <div role="status" aria-live="polite">
+        {slettet && (
+          <p className="angremelding">
+            {slettet}{' '}
+            <button type="button" className="sekundær" onClick={angre}>
+              <span aria-hidden="true">↶ </span>
+              {o.marked.angre}
+            </button>
+          </p>
+        )}
+      </div>
+      <Veiviser onVis={visSteg} />
       <Faner
-        faner={FANER.map((f) => ({ id: f, navn: f === 'scenarier' && marked.scenarier.length ? o.marked.scenarierN(marked.scenarier.length) : o.marked.faner[f] }))}
+        faner={FANER.map((f) => ({
+          id: f,
+          navn:
+            f === 'scenarier' && marked.scenarier.length ? (
+              o.marked.scenarierN(marked.scenarier.length)
+            ) : o.marked.faguttrykk[f] ? (
+              // Enkelt navn først; fagordet står under, så de som kjenner det, finner fram.
+              <>
+                {o.marked.faner[f]} <span className="faguttrykk">{o.marked.faguttrykk[f]}</span>
+              </>
+            ) : (
+              o.marked.faner[f]
+            ),
+        }))}
         aktiv={fane}
         onVelg={(f) => settSp({ fane: f }, { replace: true })}
         etikett={o.marked.visninger}
@@ -205,7 +257,7 @@ export function MarkedSide() {
               {analyse.status === 'ok' && analyse.data.status === 'feil' && (
                 <ul className="feil">
                   {analyse.data.feil.map((f, i) => (
-                    <li key={i}>{f.tekst}</li>
+                    <li key={i}>{notasjon(f.tekst)}</li>
                   ))}
                 </ul>
               )}
@@ -225,6 +277,16 @@ export function MarkedSide() {
           </>
         )}
         {fane === 'scenarier' && <Scenarier marked={marked} valg={valg} onEndre={endre} />}
+        {fane === 'kalibrering' && (
+          <h2 className="fanetittel">
+            {o.marked.faner.kalibrering} <span className="faguttrykk">{o.marked.faguttrykk.kalibrering}</span>
+          </h2>
+        )}
+        {fane === 'folsomhet' && (
+          <h2 className="fanetittel">
+            {o.marked.faner.folsomhet} <span className="faguttrykk">{o.marked.faguttrykk.folsomhet}</span>
+          </h2>
+        )}
         {fane === 'kalibrering' && (
           <Kalibrering kjede={marked.kjede} data={marked.kalibrering ?? {}} onData={(d) => endre({ ...marked, kalibrering: d })} onKjede={endreKjede} />
         )}

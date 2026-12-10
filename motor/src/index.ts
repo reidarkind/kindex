@@ -32,6 +32,8 @@ export {
   kindexIEttertid,
   ettertidHvis,
   valggruppe,
+  terskelsettForSak,
+  NYERE_TERSKELSETT,
   type Ettertidsvurdering,
   type EttertidHvis,
   type Valggruppe,
@@ -84,6 +86,7 @@ export {
   TERSKELSETT,
   TERSKELSETT_EN,
   STANDARD_TERSKELSETT,
+  LEDENDE_FAKTOR,
   alleTerskelsett,
   terskelsett,
   entropiEkvivalent,
@@ -96,6 +99,7 @@ export {
   type Sone,
   type Terskelsett,
   type Terskelregel,
+  type TerskelsettId,
   type Endringsvurdering,
   type Nivavurdering,
 } from './terskler.js';
@@ -114,6 +118,11 @@ export { estimerFriksjon, realisertPar, kryssforhold } from './friksjon.js';
 export { logsum, logsumDekomponering, lukkingstap, lukkingstapNats, lukketMasse } from './velferd.js';
 export {
   simulerFusjon,
+  simulerTiltak,
+  simulerLogitTiltak,
+  simulerCesTiltak,
+  simulerCournotTiltak,
+  eierskapEtter,
   simulerCournot,
   simulerLogit,
   simulerCes,
@@ -134,4 +143,7 @@ export {
   type Simuleringsresultat,
   type Simuleringsform,
   type Formresultat,
+  type Tiltakssteg,
+  type Tiltaksresultat,
+  type Tiltakssimulering,
 } from './simulering.js';

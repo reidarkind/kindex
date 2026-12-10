@@ -1,10 +1,10 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState, type KeyboardEvent } from 'react';
 import { fmt } from '../lib/format';
 import { useT } from '../i18n';
-import { notasjon } from './Notasjon';
+import { notasjon, notasjonSvg } from './Notasjon';
+import { SERIEFARGER, SERIESTREK } from '../lib/farger';
 
-/** Kategoriske farger i fast rekkefølge (validert palett, dataviz-referansen). */
-export const SERIEFARGER = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+export { SERIEFARGER };
 
 export interface Punkt {
   x: number;
@@ -65,7 +65,8 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
   const id = useId();
   const [hover, settHover] = useState<number | null>(null);
   const [tabell, settTabell] = useState(false);
-  const farget = serier.map((s, i) => ({ ...s, farge: s.farge ?? SERIEFARGER[i % SERIEFARGER.length]! }));
+  // Farge og strek følger plassen i listen. Streken er en ekstra koding ved siden av fargen.
+  const farget = serier.map((s, i) => ({ ...s, farge: s.farge ?? SERIEFARGER[i % SERIEFARGER.length]!, strek: s.stiplet ? '6 4' : SERIESTREK[i % SERIESTREK.length] }));
 
   const { xs, xMin, xMax, yMin, yMax } = useMemo(() => {
     const xs = [...new Set(serier.flatMap((s) => s.punkter.map((p) => p.x)))].sort((a, b) => a - b);
@@ -108,9 +109,9 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
   const etiketter = farget
     .map((s) => {
       const siste = [...s.punkter].reverse().find((p) => p.y !== null && Number.isFinite(p.y));
-      return siste ? { navn: s.navn, farge: s.farge, y: py(siste.y!) } : null;
+      return siste ? { navn: s.navn, farge: s.farge, y: py(siste.y!), y0: py(siste.y!) } : null;
     })
-    .filter((e): e is { navn: string; farge: string; y: number } => e !== null)
+    .filter((e): e is { navn: string; farge: string; y: number; y0: number } => e !== null)
     .sort((a, b) => a.y - b.y);
   for (let i = 1; i < etiketter.length; i++) if (etiketter[i]!.y - etiketter[i - 1]!.y < 13) etiketter[i]!.y = etiketter[i - 1]!.y + 13;
 
@@ -121,6 +122,26 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
     for (const v of xs) if (best === null || Math.abs(px(v) - x) < Math.abs(px(best) - x)) best = v;
     return best;
   };
+
+  // Tastatur: piltastene flytter siktet mellom x-verdiene, Enter eller mellomrom velger.
+  const tast = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!xs.length) return;
+    const i = xs.indexOf(hover ?? merketX ?? xs[0]!);
+    const til = (j: number) => {
+      e.preventDefault();
+      settHover(xs[Math.max(0, Math.min(xs.length - 1, j))]!);
+    };
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') til(hover === null && i >= 0 ? i : i + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') til(hover === null && i >= 0 ? i : i - 1);
+    else if (e.key === 'Home') til(0);
+    else if (e.key === 'End') til(xs.length - 1);
+    else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const x = hover ?? merketX;
+      if (x !== undefined && xs.includes(x)) onVelgX?.(x);
+    }
+  };
+  const peker = hover ?? merketX ?? xs[0];
 
   const hoverVerdier = hover === null ? [] : farget.map((s) => ({ s, p: s.punkter.find((p) => p.x === hover) }));
   const hoverMark = hover === null ? [] : markeringer.filter((m) => m.x === hover);
@@ -133,9 +154,9 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
           {farget.map((s) => (
             <li key={s.navn}>
               <svg width="18" height="8">
-                <line x1="0" y1="4" x2="18" y2="4" stroke={s.farge} strokeWidth="2" strokeDasharray={s.stiplet ? '4 3' : undefined} />
+                <line x1="0" y1="4" x2="18" y2="4" stroke={s.farge} strokeWidth="2" strokeDasharray={s.strek} />
               </svg>
-              {notasjon(s.navn)}
+              <span>{notasjon(s.navn)}</span>
             </li>
           ))}
           {markeringer.length > 0 && (
@@ -148,7 +169,23 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
           )}
         </ul>
       )}
-      <div className="graf-flate">
+      <div
+        className="graf-flate"
+        {...(onVelgX && xs.length
+          ? {
+              tabIndex: 0,
+              role: 'slider',
+              'aria-label': o.graf.velg(xNavn, tittel),
+              'aria-valuemin': xMin,
+              'aria-valuemax': xMax,
+              'aria-valuenow': peker,
+              'aria-valuetext': `${xFormat(peker!)}${peker === merketX ? ` (${o.graf.valgt})` : ''}`,
+              'aria-describedby': `${id}-h`,
+              onKeyDown: tast,
+              onBlur: () => settHover(null),
+            }
+          : {})}
+      >
         <svg
           viewBox={`0 0 ${B} ${H}`}
           role="img"
@@ -184,7 +221,12 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
           <text x={6} y={M.o - 10} className="akse">
             {yNavn}
           </text>
-          {merketX !== undefined && <line x1={px(merketX)} x2={px(merketX)} y1={M.o} y2={H - M.u} className="merkelinje" />}
+          {merketX !== undefined && (
+            <g>
+              <line x1={px(merketX)} x2={px(merketX)} y1={M.o} y2={H - M.u} className="merkelinje-bak" />
+              <line x1={px(merketX)} x2={px(merketX)} y1={M.o} y2={H - M.u} className="merkelinje" />
+            </g>
+          )}
           {markeringer.map((m) => (
             <g key={`${m.x}-${m.tekst}`}>
               <line x1={px(m.x)} x2={px(m.x)} y1={M.o} y2={H - M.u} className="hendelseslinje" />
@@ -198,7 +240,7 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
             return b ? <path key={`b-${s.navn}`} d={b} fill={s.farge} opacity={0.15} /> : null;
           })}
           {farget.map((s) => (
-            <path key={s.navn} d={sti(s.punkter)} fill="none" stroke={s.farge} strokeWidth={2} strokeDasharray={s.stiplet ? '6 4' : undefined} strokeLinejoin="round" />
+            <path key={s.navn} d={sti(s.punkter)} fill="none" stroke={s.farge} strokeWidth={2} strokeDasharray={s.strek} strokeLinejoin="round" />
           ))}
           {farget.map((s) =>
             s.punkter.length <= 30
@@ -208,9 +250,13 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
               : null,
           )}
           {etiketter.map((e) => (
-            <text key={e.navn} x={B - M.h + 6} y={e.y + 4} className="etikett">
-              {e.navn.length > 18 ? `${e.navn.slice(0, 17)}…` : e.navn}
-            </text>
+            <g key={e.navn}>
+              {/* Fargemerket knytter etiketten til linjen; teksten har tekstfarge. */}
+              <line x1={B - M.h + 3} x2={B - M.h + 11} y1={e.y} y2={e.y} stroke={e.farge} strokeWidth={3} />
+              <text x={B - M.h + 15} y={e.y + 4} className="etikett">
+                {notasjonSvg(e.navn.length > 16 ? `${e.navn.slice(0, 15)}…` : e.navn)}
+              </text>
+            </g>
           ))}
           {hover !== null && <line x1={px(hover)} x2={px(hover)} y1={M.o} y2={H - M.u} className="sikte" />}
           {hover !== null &&
@@ -225,7 +271,7 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
             </strong>
             {hoverVerdier.map(({ s, p }) => (
               <div key={s.navn}>
-                <span className="prikk" style={{ background: s.farge }} /> {s.navn}: {p?.y == null ? '–' : fmt(p.y, yDesimaler)}
+                <span className="prikk" style={{ background: s.farge }} /> {notasjon(s.navn)}: {p?.y == null ? '–' : fmt(p.y, yDesimaler)}
                 {p && typeof p.lav === 'number' && typeof p.hoy === 'number' && p.lav !== p.hoy && (
                   <span className="dempet">
                     {' '}
@@ -243,6 +289,11 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
           </div>
         )}
       </div>
+      {onVelgX && xs.length > 0 && (
+        <p id={`${id}-h`} className="dempet liten graf-hjelp">
+          {o.graf.velgHjelp(xNavn)}
+        </p>
+      )}
       <button type="button" className="lenkeknapp" onClick={() => settTabell((t) => !t)} aria-expanded={tabell}>
         {tabell ? o.graf.skjulTabell : o.graf.visTabell}
       </button>
@@ -255,7 +306,7 @@ export function Linjegraf({ tittel, serier, markeringer = [], xNavn, yNavn, xFor
                 <th scope="col">{xNavn}</th>
                 {farget.map((s) => (
                   <th key={s.navn} scope="col" className="tall">
-                    {s.navn}
+                    {notasjon(s.navn)}
                   </th>
                 ))}
                 {markeringer.length > 0 && <th scope="col">{o.graf.hendelse}</th>}

@@ -17,10 +17,18 @@ export interface Terskelregel {
   deltaOver?: number;
   /** ΔHHI, punkter: strengt under. */
   deltaUnder?: number;
+  /** ΔHHI, punkter: minst (≥). For tekster som sier «100 points or more» (USA 1982). */
+  deltaMinst?: number;
   /** Partenes samlede andel etter (0–1): strengt under. */
   samletAndelUnder?: number;
   /** Største andel etter (0–1): strengt over. */
   storsteAndelOver?: number;
+  /**
+   * «Leading firm proviso» (USA 1982): en part er største aktør før med minst denne andelen (0–1),
+   * minst om lag dobbelt så stor som nest største (Kindex: minst 1,8 ganger), og den andre parten
+   * har minst 1 %. Krever `ledende` i endringsdataene.
+   */
+  ledendeMinst?: number;
   tekst: string;
 }
 
@@ -47,7 +55,12 @@ export interface Terskelsett {
   unntakPartMinst?: number;
 }
 
-export const TERSKELSETT: Record<'eu2004' | 'eu2026' | 'usa2010' | 'usa2023', Terskelsett> = {
+export type TerskelsettId = 'eu2004' | 'eu2026' | 'usa1982' | 'usa1992' | 'usa2010' | 'usa2023';
+
+/** Faktoren Kindex bruker for «approximately twice as large» i USA 1982 (leading firm proviso). */
+export const LEDENDE_FAKTOR = 1.8;
+
+export const TERSKELSETT: Record<TerskelsettId, Terskelsett> = {
   eu2004: {
     id: 'eu2004',
     navn: 'EU 2004',
@@ -88,6 +101,47 @@ export const TERSKELSETT: Record<'eu2004' | 'eu2026' | 'usa2010' | 'usa2023', Te
       { utfall: 'trygg_havn', hhiOver: 1000, hhiUnder: 2000, deltaUnder: 250, tekst: 'HHI etter 1 000–2 000 og økning under 250.' },
     ],
   },
+  usa1982: {
+    id: 'usa1982',
+    navn: 'USA 1982',
+    type: 'presumpsjon',
+    status: 'Erstattet 1992. Revidert 1984 med de samme HHI-grensene; Kindex bruker 1982-teksten for saker 1982–1991.',
+    kilde: 'U.S. Department of Justice, Merger Guidelines 1982, pkt. III.A.1–2; docs/04_terskler.md',
+    merknad:
+      '1982-retningslinjene har ingen formell presumpsjon. «Likely to challenge» regnes her som presumpsjon; «more likely than not to challenge» (1 000–1 800) og skjønnssonen 50–100 over 1 800 regnes som granskning.',
+    nivaer: [
+      { fra: 0, til: 1000, navn: 'ukonsentrert' },
+      { fra: 1000, til: 1800, navn: 'moderat konsentrert' },
+      { fra: 1800, til: null, navn: 'høyt konsentrert' },
+    ],
+    regler: [
+      { utfall: 'granskning', hhiOver: 1000, deltaOver: 100, tekst: 'HHI etter over 1 000 og økning over 100: «more likely than not to challenge».' },
+      { utfall: 'granskning', hhiOver: 1800, deltaMinst: 50, tekst: 'HHI etter over 1 800 og økning minst 50: avgjøres etter skjønn.' },
+      { utfall: 'presumpsjon', hhiOver: 1800, deltaMinst: 100, tekst: 'HHI etter over 1 800 og økning minst 100: «likely to challenge».' },
+      {
+        utfall: 'presumpsjon',
+        ledendeMinst: 0.35,
+        tekst: 'Ledende aktør med minst 35 %, om lag dobbelt så stor som nest største, kjøper en aktør med minst 1 %: «likely to challenge» (leading firm proviso).',
+      },
+    ],
+  },
+  usa1992: {
+    id: 'usa1992',
+    navn: 'USA 1992',
+    type: 'presumpsjon',
+    status: 'Erstattet 2010. Avsnittet om effektivitetsgevinster (pkt. 4) revidert i 1997; HHI-grensene er uendret.',
+    kilde: 'U.S. Department of Justice og Federal Trade Commission, Horizontal Merger Guidelines 1992, revidert 1997, pkt. 1.51; docs/04_terskler.md',
+    nivaer: [
+      { fra: 0, til: 1000, navn: 'ukonsentrert' },
+      { fra: 1000, til: 1800, navn: 'moderat konsentrert' },
+      { fra: 1800, til: null, navn: 'høyt konsentrert' },
+    ],
+    regler: [
+      { utfall: 'granskning', hhiOver: 1000, deltaOver: 100, tekst: 'Moderat eller høyt konsentrert og økning over 100: «potentially raise significant competitive concerns».' },
+      { utfall: 'granskning', hhiOver: 1800, deltaOver: 50, tekst: 'Høyt konsentrert og økning over 50: «potentially raise significant competitive concerns».' },
+      { utfall: 'presumpsjon', hhiOver: 1800, deltaOver: 100, tekst: 'Høyt konsentrert og økning over 100: presumpsjon for økt markedsmakt.' },
+    ],
+  },
   usa2010: {
     id: 'usa2010',
     navn: 'USA 2010',
@@ -122,7 +176,7 @@ export const TERSKELSETT: Record<'eu2004' | 'eu2026' | 'usa2010' | 'usa2023', Te
 };
 
 /** Terskelsettene på engelsk. Samme id-er, grenser og regler som TERSKELSETT; bare tekstene er oversatt. */
-export const TERSKELSETT_EN: Record<keyof typeof TERSKELSETT, Terskelsett> = {
+export const TERSKELSETT_EN: Record<TerskelsettId, Terskelsett> = {
   eu2004: {
     ...TERSKELSETT.eu2004,
     navn: 'EU 2004',
@@ -161,6 +215,45 @@ export const TERSKELSETT_EN: Record<keyof typeof TERSKELSETT, Terskelsett> = {
       { utfall: 'trygg_havn', hhiOver: 1000, hhiUnder: 2000, deltaUnder: 250, tekst: 'Post-merger HHI 1,000–2,000 and increase below 250.' },
     ],
   },
+  usa1982: {
+    ...TERSKELSETT.usa1982,
+    navn: 'USA 1982',
+    status: 'Superseded in 1992. Revised in 1984 with the same HHI thresholds; Kindex uses the 1982 text for cases 1982–1991.',
+    kilde: 'U.S. Department of Justice, Merger Guidelines 1982, sections III.A.1–2; docs/04_terskler.md',
+    merknad:
+      'The 1982 guidelines have no formal presumption. “Likely to challenge” counts here as a presumption; “more likely than not to challenge” (1,000–1,800) and the discretionary zone 50–100 above 1,800 count as scrutiny.',
+    nivaer: [
+      { fra: 0, til: 1000, navn: 'unconcentrated' },
+      { fra: 1000, til: 1800, navn: 'moderately concentrated' },
+      { fra: 1800, til: null, navn: 'highly concentrated' },
+    ],
+    regler: [
+      { utfall: 'granskning', hhiOver: 1000, deltaOver: 100, tekst: 'Post-merger HHI above 1,000 and increase above 100: “more likely than not to challenge”.' },
+      { utfall: 'granskning', hhiOver: 1800, deltaMinst: 50, tekst: 'Post-merger HHI above 1,800 and increase of at least 50: decided case by case.' },
+      { utfall: 'presumpsjon', hhiOver: 1800, deltaMinst: 100, tekst: 'Post-merger HHI above 1,800 and increase of at least 100: “likely to challenge”.' },
+      {
+        utfall: 'presumpsjon',
+        ledendeMinst: 0.35,
+        tekst: 'A leading firm with at least 35%, about twice the second largest, acquires a firm with at least 1%: “likely to challenge” (leading firm proviso).',
+      },
+    ],
+  },
+  usa1992: {
+    ...TERSKELSETT.usa1992,
+    navn: 'USA 1992',
+    status: 'Superseded in 2010. The efficiencies section (section 4) was revised in 1997; the HHI thresholds are unchanged.',
+    kilde: 'U.S. Department of Justice and Federal Trade Commission, Horizontal Merger Guidelines 1992, revised 1997, section 1.51; docs/04_terskler.md',
+    nivaer: [
+      { fra: 0, til: 1000, navn: 'unconcentrated' },
+      { fra: 1000, til: 1800, navn: 'moderately concentrated' },
+      { fra: 1800, til: null, navn: 'highly concentrated' },
+    ],
+    regler: [
+      { utfall: 'granskning', hhiOver: 1000, deltaOver: 100, tekst: 'Moderately or highly concentrated and increase above 100: “potentially raise significant competitive concerns”.' },
+      { utfall: 'granskning', hhiOver: 1800, deltaOver: 50, tekst: 'Highly concentrated and increase above 50: “potentially raise significant competitive concerns”.' },
+      { utfall: 'presumpsjon', hhiOver: 1800, deltaOver: 100, tekst: 'Highly concentrated and increase above 100: presumed likely to create or enhance market power.' },
+    ],
+  },
   usa2010: {
     ...TERSKELSETT.usa2010,
     navn: 'USA 2010',
@@ -193,7 +286,7 @@ export const TERSKELSETT_EN: Record<keyof typeof TERSKELSETT, Terskelsett> = {
 };
 
 /** Alle forhåndsvalgte terskelsett på valgt språk. */
-export function alleTerskelsett(sprak?: Sprak): Record<keyof typeof TERSKELSETT, Terskelsett> {
+export function alleTerskelsett(sprak?: Sprak): Record<TerskelsettId, Terskelsett> {
   return sprak === 'en' ? TERSKELSETT_EN : TERSKELSETT;
 }
 
@@ -234,6 +327,11 @@ export interface Endringsdata {
   storsteAndel?: number;
   /** Største andel før blant partene (0–1), for EU-unntaket. */
   storstePartFor?: number;
+  /**
+   * Når en part er største aktør på leddet før: dens andel, nest største andel på leddet og
+   * minste andel blant de andre partene (0–1). For «leading firm proviso» (USA 1982).
+   */
+  ledende?: { andel: number; nestStorste: number; minsteAndrePart: number };
 }
 
 export interface Regelutslag {
@@ -262,6 +360,11 @@ function slarTil(r: Terskelregel, d: Endringsdata): boolean {
   if (r.deltaUnder !== undefined && !(d.delta < r.deltaUnder)) return false;
   if (r.samletAndelUnder !== undefined && !(d.samletAndel !== undefined && d.samletAndel < r.samletAndelUnder)) return false;
   if (r.storsteAndelOver !== undefined && !(d.storsteAndel !== undefined && d.storsteAndel > r.storsteAndelOver)) return false;
+  if (r.deltaMinst !== undefined && !(d.delta >= r.deltaMinst)) return false;
+  if (r.ledendeMinst !== undefined) {
+    const l = d.ledende;
+    if (!l || !(l.andel >= r.ledendeMinst && l.andel >= LEDENDE_FAKTOR * l.nestStorste && l.minsteAndrePart >= 0.01)) return false;
+  }
   return true;
 }
 

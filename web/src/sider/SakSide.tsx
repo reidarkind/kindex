@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { utforScenario, type Analyse, type Katalogkjede, type Kjede, type Sak, type Scenariosteg, type Saksvurdering, type Scenarionokkeltall } from '@kindex/motor';
 import type { Lasting } from '../lib/bruk';
 import { hentSak, hentSakskatalog } from '../lib/saker';
+import { saktittel, synligeSaker, type Oppforing } from '../lib/sakliste';
 import { hentKatalog, hentKjedefil } from '../lib/katalog';
 import { useLast } from '../lib/bruk';
 import { analyser, useMotor, vurderEtterTerskelsett, vurderSak } from '../lib/motorKlient';
@@ -14,11 +15,12 @@ import { useTittel } from '../lib/tittel';
 import { engelsk, medSprak } from '../lib/sprakMotor';
 import { useSprak, useT, type Ordbok } from '../i18n';
 import { Tall } from '../komponenter/Tall';
+import { notasjon } from '../komponenter/Notasjon';
 import { Merkelapp } from '../komponenter/Merkelapp';
 import { Kjedediagram } from '../komponenter/Kjedediagram';
 import { Linjegraf, type Serie } from '../komponenter/Linjegraf';
 import { useForklar } from '../komponenter/Forklaring';
-import { KildeLenke, SakTekst, useTospraklig, useKildeTilbake, kildeAnker } from '../komponenter/Kildetekst';
+import { KildeLenke, SakTekst, useTospraklig, useKildeTilbake, kildeAnker, KILDE_PARAM } from '../komponenter/Kildetekst';
 import { BeslutningMerke, EttertidMerke, UtfallMerke, UtviklingMerke } from '../komponenter/Saksmerker';
 import { Terskelsetttabell } from '../komponenter/Terskelsetttabell';
 
@@ -56,12 +58,51 @@ function beskrivSteg(k: Kjede, s: Scenariosteg, o: Ordbok): string {
   }
 }
 
-function Rad({ navn, children }: { navn: ReactNode; children: ReactNode }) {
+/** Én rad i en nøkkeltalliste. `merknad` er en synlig forklaring under raden (ikke bare ved hover). */
+function Rad({ navn, children, merknad }: { navn: ReactNode; children: ReactNode; merknad?: ReactNode }) {
   return (
     <div className="sakrad">
       <dt>{navn}</dt>
       <dd>{children}</dd>
+      {merknad && <dd className="sakrad-merknad dempet liten">{merknad}</dd>}
     </div>
+  );
+}
+
+/**
+ * Forrige og neste sak i den rekkefølgen leseren så i sakslisten. Filteret, søket og sorteringen
+ * følger med videre, så leseren kan bla gjennom utvalget sitt og komme tilbake til det.
+ */
+function SakNav({ saker, id, filter }: { saker: Oppforing[]; id: string; filter: string | undefined }) {
+  const o = useT();
+  const { sprak } = useSprak();
+  const iUtvalget = synligeSaker(saker, new URLSearchParams(filter ?? ''), o);
+  // En sak utenfor utvalget (åpnet direkte) blar i hele listen.
+  const filtrert = !!filter && iUtvalget.some((s) => s.id === id);
+  const liste = filtrert ? iUtvalget : synligeSaker(saker, new URLSearchParams(), o);
+  const i = liste.findIndex((s) => s.id === id);
+  if (i < 0 || liste.length < 2) return null;
+  const lenke = (s: Oppforing | undefined, retning: 'forrige' | 'neste') =>
+    s ? (
+      <Link to={`/saker/${s.id}`} state={filtrert ? { filter } : undefined} className={`saknav-${retning}`} rel={retning === 'forrige' ? 'prev' : 'next'}>
+        <span className="saknav-retning">
+          {retning === 'forrige' && <span aria-hidden="true">← </span>}
+          {o.saker[retning]}
+          {retning === 'neste' && <span aria-hidden="true"> →</span>}
+        </span>
+        <span className="saknav-tittel">
+          {saktittel(s, sprak)} ({s.aar})
+        </span>
+      </Link>
+    ) : (
+      <span className={`saknav-${retning}`} />
+    );
+  return (
+    <nav className="saknav" aria-label={o.saker.forrigeNeste}>
+      {lenke(liste[i - 1], 'forrige')}
+      <span className="saknav-plass dempet liten">{o.saker.plass(i + 1, liste.length, filtrert)}</span>
+      {lenke(liste[i + 1], 'neste')}
+    </nav>
   );
 }
 
@@ -92,6 +133,14 @@ export function SakSide() {
     mål?.scrollIntoView?.({ block: 'start' });
     mål?.focus({ preventScroll: true });
   }, [hash, sak]);
+  // Lenker som /saker/<id>?kilde=K3 (fotnote åpnet i ny fane eller kopiert) hopper til kilden.
+  const kildeParam = useSearchParams()[0].get(KILDE_PARAM);
+  useEffect(() => {
+    if (!kildeParam || !sak) return;
+    const mål = document.getElementById(kildeAnker(kildeParam));
+    mål?.scrollIntoView?.({ block: 'center' });
+    mål?.focus({ preventScroll: true });
+  }, [kildeParam, sak]);
 
   if (katalog.status === 'laster' || (oppf && sakL.status === 'laster'))
     return (
@@ -335,6 +384,7 @@ export function SakSide() {
         </ol>
       </section>
       {velg(sak.tittel)?.bareNorsk && <p className="dempet liten">{o.saker.bareNorsk}</p>}
+      <SakNav saker={katalog.data.saker} id={id} filter={filter} />
       <p className="til-toppen-lenke">
         <Link to={tilSaker}>
           <span aria-hidden="true">← </span>
@@ -494,12 +544,12 @@ function Beslutningsboks({ sak, tilstand }: { sak: Sak; tilstand: Lasting<Saksvu
       <h4>{o.saker.begrunnelser}</h4>
       <ul className="begrunnelser">
         {v.begrunnelser.map((b, i) => (
-          <li key={i}>{b.tekst}</li>
+          <li key={i}>{notasjon(b.tekst)}</li>
         ))}
       </ul>
       <details className="liten">
         <summary>{o.saker.regel}</summary>
-        <p>{v.regel}</p>
+        <p>{notasjon(v.regel)}</p>
       </details>
       <p className="dempet liten">{o.saker.screening}</p>
     </div>
@@ -580,8 +630,8 @@ function Scenariokort({ sak, id, nokkeltall: n, kilder }: { sak: Sak; id: string
               <Rad navn={o.saker.hhiEtter}>
                 <Tall tall={f.hhiEtter} kontekst={f.leddNavn} {...HHI} />
               </Rad>
-              <Rad navn={o.saker.tryggHavn}>
-                <span title={f.terskeltekst}>{f.tryggHavn ? o.saker.ja : o.saker.nei}</span>
+              <Rad navn={o.saker.tryggHavn} merknad={f.terskeltekst ? notasjon(f.terskeltekst) : undefined}>
+                {f.tryggHavn ? o.saker.ja : o.saker.nei}
               </Rad>
               {f.snittprisendring ? (
                 <>
@@ -608,6 +658,41 @@ function Scenariokort({ sak, id, nokkeltall: n, kilder }: { sak: Sak; id: string
                   <span className="dempet liten">{f.ingenSimulering}</span>
                 </Rad>
               )}
+              </dl>
+            </div>
+          ))}
+          {n.tiltak?.map((t) => (
+            <div key={`tiltak-${t.ledd}`} className="fusjonsblokk">
+              <p className="undertittel">{o.saker.tiltakPa(t.leddNavn)}</p>
+              <dl>
+                <Rad navn={o.saker.deltaHHI}>
+                  <Tall tall={t.deltaHHI} kontekst={t.leddNavn} {...HHI} />
+                </Rad>
+                {t.snittprisendring ? (
+                  <>
+                    <Rad navn={o.saker.snittpris}>
+                      <Tall tall={t.snittprisendring} kontekst={t.leddNavn} {...PST1} />
+                    </Rad>
+                    <Rad navn={o.saker.utenTiltak}>
+                      <Tall tall={t.utenTiltak} kontekst={t.leddNavn} {...PST1} />
+                    </Rad>
+                    <Rad navn={o.saker.fusjonertPris}>
+                      <Tall tall={t.parterPrisendring} kontekst={t.leddNavn} {...PST1} />
+                    </Rad>
+                    <Rad navn={o.saker.tap}>
+                      <Tall tall={t.tapProsent} kontekst={t.leddNavn} {...PST2} />
+                    </Rad>
+                    {t.tapMnok && (
+                      <Rad navn={o.saker.tapMnok}>
+                        <Tall tall={t.tapMnok} kontekst={t.leddNavn} {...MNOK} />
+                      </Rad>
+                    )}
+                  </>
+                ) : (
+                  <Rad navn={o.saker.snittpris}>
+                    <span className="dempet liten">{t.ingenSimulering}</span>
+                  </Rad>
+                )}
               </dl>
             </div>
           ))}
@@ -655,7 +740,7 @@ function Scenariokort({ sak, id, nokkeltall: n, kilder }: { sak: Sak; id: string
           <summary>{o.saker.endringer}</summary>
           <ul>
             {n.oppsummering.map((x, i) => (
-              <li key={i}>{x}</li>
+              <li key={i}>{notasjon(x)}</li>
             ))}
           </ul>
         </details>

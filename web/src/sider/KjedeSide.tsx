@@ -16,6 +16,7 @@ import { AnalyseVisning } from '../komponenter/AnalyseVisning';
 import { Historikk } from '../komponenter/Historikk';
 import { Folsomhet } from '../komponenter/Folsomhet';
 import { Analyseinnstillinger, Analysestatus } from '../komponenter/Analyseinnstillinger';
+import { Sideinnhold } from '../komponenter/Sideinnhold';
 
 function lastNed(kjede: Kjede) {
   const blob = new Blob([JSON.stringify(kjede, null, 2)], { type: 'application/json' });
@@ -160,8 +161,23 @@ export function KjedeSide() {
         </p>
       )}
       {d && (
-        <>
-          <div className={utdatert ? 'utdatert' : undefined} aria-busy={utdatert}>
+        <div className="side-med-innhold">
+          <Sideinnhold
+            punkter={[
+              { id: 'kjeden', navn: o.kjede.innhold.kjeden },
+              { id: 'kort-fortalt-t', navn: o.analyse.kortFortalt },
+              { id: 'nokkel-t', navn: o.analyse.nokkeltall },
+              { id: 'nivaer-t', navn: o.analyse.treNivaer },
+              { id: 'kjedemarkup-t', navn: o.analyse.kjedemarkup },
+              { id: 'per-ledd', navn: o.analyse.perLedd },
+              { id: 'per-leddpar', navn: o.kjede.innhold.leddpar },
+              { id: 'kilder-og-dekning', navn: o.kjede.innhold.kilder },
+              { id: 'historikk-t', navn: o.kjede.historikk },
+              { id: 'folsomhet', navn: o.kjede.folsomhet },
+            ]}
+          />
+          <div className="side-hoveddel">
+          <div id="kjeden" tabIndex={-1} role="group" aria-label={o.kjede.innhold.kjeden} className={utdatert ? 'utdatert' : undefined} aria-busy={utdatert}>
             <Kjedediagram kjede={d} analyse={vist?.analyse} />
           </div>
           <Analyseinnstillinger
@@ -176,19 +192,24 @@ export function KjedeSide() {
             </div>
           )}
           <section aria-labelledby="historikk-t">
-            <h2 id="historikk-t">{o.kjede.historikk}</h2>
+            <h2 id="historikk-t" tabIndex={-1}>
+              {o.kjede.historikk}
+            </h2>
             <Historikk oppforing={oppforing} valgtAar={valgtAar ?? 0} onVelgAar={velgAar} />
           </section>
-          <details className="seksjon">
+          <details className="seksjon" id="folsomhet">
             <summary>
-              <h2>{o.kjede.folsomhet}</h2>
+              <h2>
+                {o.kjede.folsomhet} <span className="faguttrykk">{o.kjede.folsomhetFag}</span>
+              </h2>
             </summary>
             <Folsomhet kjede={d} />
           </details>
           <p className="dempet liten">
             {o.kjede.restIKatalogen}: {d.ledd.map((l) => `${l.navn}: ${o.restantakelse[l.restantakelse ?? 'som_observert']?.toLowerCase()}`).join(' · ')}
           </p>
-        </>
+          </div>
+        </div>
       )}
     </article>
   );

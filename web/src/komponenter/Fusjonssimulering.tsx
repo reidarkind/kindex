@@ -5,10 +5,12 @@ import { kall, useMotor } from '../lib/motorKlient';
 import type { Simuleringsoppsett } from '../lib/lagring';
 import { fmt, hash, prosent } from '../lib/format';
 import { useSprak, useT } from '../i18n';
+import { BegrepTekst } from './Begrep';
 import { medSprak } from '../lib/sprakMotor';
 import { Tall } from './Tall';
 import { Merkelapp } from './Merkelapp';
 import { TallFelt } from './TallFelt';
+import { notasjon } from './Notasjon';
 
 type Mal = 'tap' | 'snittpris' | 'kompenserende' | 'velferd';
 const MALER: Mal[] = ['tap', 'snittpris', 'kompenserende', 'velferd'];
@@ -105,7 +107,7 @@ export function Fusjonssimulering({
         {sm.tittel} <Merkelapp klasse="modellanslag" />
       </h4>
       <p className="dempet liten">
-        {sm.intro(ledd.navn)}
+        <BegrepTekst>{sm.intro(ledd.navn)}</BegrepTekst>
       </p>
       <div className="skjema-rutenett">
         <label>
@@ -143,7 +145,7 @@ export function Fusjonssimulering({
       )}
       {res.status === 'feil' && (
         <p className="feil" role="alert">
-          {res.feil}
+          {notasjon(res.feil)}
         </p>
       )}
       {res.status === 'ok' && res.data.status === 'feil' && (

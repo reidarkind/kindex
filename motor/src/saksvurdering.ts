@@ -31,16 +31,16 @@
 import type { Ettertidsdom, Kjede, Ledd, Parameterspenn, Sak, Scenariosteg, Utfall, Utvikling } from './modell.js';
 import { analyser } from './analyser.js';
 import { sammenlign } from './sammenlign.js';
-import { simulerFusjon } from './simulering.js';
+import { simulerFusjon, simulerTiltak, type Simuleringsresultat, type Tiltakssteg } from './simulering.js';
 import { utforSteg } from './scenarier.js';
 import { eksakt, intervall, tall, type Tall } from './tall.js';
-import { sone, soneNavn, terskelsett as slaOppSett, TERSKELSETT, unntakTekst, type Endringsvurdering, type Sone, type Terskelsett } from './terskler.js';
+import { sone, soneNavn, terskelsett as slaOppSett, unntakTekst, type Endringsvurdering, type Sone, type Terskelsett, type TerskelsettId } from './terskler.js';
 import type { Analyse } from './typer.js';
 import { desimal, heltall, tx, type Sprak } from './sprak.js';
 
 export type Beslutning = 'ingen_grunn_til_inngrep' | 'bor_undersokes' | 'grunnlag_for_inngrep';
 
-export type Terskelsettvalg = keyof typeof TERSKELSETT | Terskelsett;
+export type Terskelsettvalg = TerskelsettId | Terskelsett;
 
 /** Grensene i regelen. Endres de, endres beslutningene i saksbiblioteket. */
 export const SAKSREGEL = {
@@ -95,6 +95,31 @@ export interface Fusjonsnokkeltall {
   ingenSimulering?: string;
 }
 
+/**
+ * Fusjon og salg (tiltak) på samme ledd i ett scenario, simulert samlet (simulerTiltak). Til
+ * sammenligning med fusjonen alene (Fusjonsnokkeltall). Alle tallene er modellanslag.
+ */
+export interface Tiltaksnokkeltall {
+  ledd: string;
+  leddNavn: string;
+  /** Salgene på leddet, med andel av leddet (0–1). */
+  salg: { selger: string; kjoper: string; andel: number }[];
+  /** Den fusjonerte aktøren etter salgene (den siste fusjonen på leddet). */
+  fusjonert: string;
+  /** ΔHHI fra før det første steget til etter alle stegene på leddet. */
+  deltaHHI: Tall;
+  /** Simulert andelsvektet snittprisendring med salgene (prosent). */
+  snittprisendring: Tall | null;
+  /** Snittprisendringen for fusjonen alene, som i Fusjonsnokkeltall (prosent). */
+  utenTiltak: Tall | null;
+  /** Den fusjonerte aktørens egen prisendring med salgene (prosent, andelsvektet over delene den eier). */
+  parterPrisendring: Tall | null;
+  tapProsent: Tall | null;
+  tapMnok: Tall | null;
+  kompenserende: Tall | null;
+  ingenSimulering?: string;
+}
+
 export interface Vertikalnokkeltall {
   /** Leddparet (ledd t → t + 1). */
   t: number;
@@ -113,6 +138,8 @@ export interface Scenarionokkeltall {
   status: 'ok' | 'umulig_lukking' | 'feil';
   feil?: string;
   fusjoner: Fusjonsnokkeltall[];
+  /** Fusjon med salg (tiltak) på samme ledd, simulert samlet. Tom uten salg på et ledd med fusjon. */
+  tiltak: Tiltaksnokkeltall[];
   vertikale: Vertikalnokkeltall[];
   /** Døde lenker i alt etter scenariet. */
   dodeLenker: number;
@@ -133,6 +160,8 @@ export interface Saksbegrunnelse {
   kode:
     | 'horisontal_pris'
     | 'horisontal_under_prisgrense'
+    | 'horisontal_tiltak_pris'
+    | 'horisontal_tiltak_under_prisgrense'
     | 'horisontal_ukjent_form'
     | 'horisontal_trygg'
     | 'dode_lenker'
@@ -197,14 +226,39 @@ export interface Ettertidsvurdering {
 }
 
 /**
- * Terskelsettet som gjaldt da vedtaket ble fattet: USA (land 'US', FTC eller DOJ) → usa2010 før
- * 2023 og usa2023 fra 2023; ellers (EU, EØS, Norge) → eu2004 før 2027 og eu2026 fra 2027.
- * usa2010 brukes også for saker før 2010; eldre retningslinjer er ikke lagt inn.
+ * Terskelsettet som gjaldt da vedtaket ble fattet, etter vedtaksåret. USA (land 'US', FTC eller
+ * DOJ): 1982–1991 → usa1982 (også før 1982), 1992–2009 → usa1992, 2010–2022 → usa2010, fra 2023 →
+ * usa2023. Ellers (EU, EØS, Norge, Sverige) → eu2004 før 2027 og eu2026 fra 2027. EUs første
+ * retningslinjer for horisontale fusjoner kom i 2004 og hadde ingen tallfestede forgjengere, så
+ * eu2004 brukes også for saker før 2004.
  */
-export function sakensTerskelsett(sak: Pick<Sak, 'aar' | 'land' | 'myndighet'>): keyof typeof TERSKELSETT {
-  const usa = sak.land === 'US' || sak.myndighet === 'ftc' || sak.myndighet === 'doj';
-  if (usa) return sak.aar < 2023 ? 'usa2010' : 'usa2023';
+export function sakensTerskelsett(sak: Pick<Sak, 'aar' | 'land' | 'myndighet'>): TerskelsettId {
+  if (erUsa(sak)) return sak.aar < 1992 ? 'usa1982' : sak.aar < 2010 ? 'usa1992' : sak.aar < 2023 ? 'usa2010' : 'usa2023';
   return sak.aar < 2027 ? 'eu2004' : 'eu2026';
+}
+
+const erUsa = (sak: Pick<Sak, 'land' | 'myndighet'>): boolean => sak.land === 'US' || sak.myndighet === 'ftc' || sak.myndighet === 'doj';
+
+/** Settene som alltid er med i vurderEtterTerskelsett: de to siste i EU og i USA. */
+export const NYERE_TERSKELSETT: TerskelsettId[] = ['eu2004', 'eu2026', 'usa2010', 'usa2023'];
+
+/** De eldre settene per jurisdiksjon, i tidsrekkefølge. */
+const ELDRE_USA: TerskelsettId[] = ['usa1982', 'usa1992'];
+
+/**
+ * Settene vurderEtterTerskelsett viser for en sak når ingen er valgt: de fire nyere settene, og for
+ * en sak med et eldre sett (USA før 2010) også de eldre settene i sakens jurisdiksjon fra og med
+ * settet som gjaldt. Tabellen blir da ikke bredere enn nødvendig: en EU-sak og en USA-sak fra 2010
+ * eller senere får fire rader, AT&T (1982) seks og Microsoft (2001) fem.
+ */
+export function terskelsettForSak(sak: Pick<Sak, 'aar' | 'land' | 'myndighet'> | null): TerskelsettId[] {
+  if (!sak) return [...NYERE_TERSKELSETT];
+  const gjaldt = sakensTerskelsett(sak);
+  const i = ELDRE_USA.indexOf(gjaldt);
+  const eldre = i >= 0 ? ELDRE_USA.slice(i) : [];
+  const usa = NYERE_TERSKELSETT.filter((x) => x.startsWith('usa'));
+  const eu = NYERE_TERSKELSETT.filter((x) => x.startsWith('eu'));
+  return [...eu, ...eldre, ...usa];
 }
 
 const STANDARD_EPS: Parameterspenn = { min: 2, max: 4, sentral: 2.5, type: 'epsilon' };
@@ -222,13 +276,20 @@ function medAtomistiskRest(l: Ledd): Ledd {
 
 const sentralAv = (p: Parameterspenn): number => p.sentral ?? Math.sqrt(p.min * p.max);
 
-function simuler(
-  k: Kjede,
-  s: Extract<Scenariosteg, { type: 'horisontal_fusjon' }>,
+type Simtall = Pick<Fusjonsnokkeltall, 'snittprisendring' | 'parterPrisendring' | 'tapProsent' | 'tapMnok' | 'kompenserende' | 'ingenSimulering'>;
+
+/**
+ * Simuleringen på leddet med leddets konkurranseform og parameterspenn (README: «Simuleringen bak
+ * regelen»). `kjor` gir resultatet for et parametervalg; `part` er id-en til den fusjonerte. Felles
+ * for fusjonen alene (simulerFusjon) og fusjon med salg (simulerTiltak).
+ */
+function simulerPaLedd(
+  L: Ledd,
+  part: string,
   sprak: Sprak | undefined,
-): Pick<Fusjonsnokkeltall, 'snittprisendring' | 'parterPrisendring' | 'tapProsent' | 'tapMnok' | 'kompenserende' | 'ingenSimulering'> {
+  kjor: (ledd: Ledd, valg: Parameters<typeof simulerFusjon>[2]) => Simuleringsresultat,
+): Simtall {
   const v = tx(sprak);
-  const L = k.ledd.find((l) => l.id === s.ledd)!;
   const tom = { snittprisendring: null, parterPrisendring: null, tapProsent: null, tapMnok: null, kompenserende: null };
   if (L.konkurranseform === 'ukjent')
     return {
@@ -243,20 +304,19 @@ function simuler(
   const utenforandel = L.utenforandel ?? STANDARD_S0;
   const ledd = medAtomistiskRest(L);
   const basis = { form, ...(form === 'cournot' ? {} : { utenforandel }), markedsstorrelseMnok: 100, ...(sprak ? { sprak } : {}) };
-  const ny = { id: s.ny, navn: s.ny };
-  const r = simulerFusjon(ledd, s.aktorer, { ...basis, parameter }, ny);
+  const r = kjor(ledd, { ...basis, parameter });
   if (r.status === 'feil') return { ...tom, ingenSimulering: v(`Simuleringen feilet på ${L.navn}: ${r.feil}`, `The simulation failed at ${L.navn}: ${r.feil}`) };
   // Partenes egen prisendring: spennet fra rutenettet, punktet ved de sentrale verdiene.
-  const parter = r.punkter.map((p) => p.prisendring.find((x) => x.aktor === s.ny)?.prosent).filter((x): x is number => x !== undefined);
+  const parter = r.punkter.map((p) => p.prisendring.find((x) => x.aktor === part)?.prosent).filter((x): x is number => x !== undefined);
   const pe = sentralAv(parameter);
   const ps = sentralAv(utenforandel);
-  const midt = simulerFusjon(
-    ledd,
-    s.aktorer,
-    { ...basis, parameter: { ...parameter, min: pe, max: pe, sentral: pe }, ...(form === 'cournot' ? {} : { utenforandel: { min: ps, max: ps, sentral: ps } }), rutenett: 1 },
-    ny,
-  );
-  const parterPunkt = midt.status === 'ok' ? midt.punkter[0]?.prisendring.find((x) => x.aktor === s.ny)?.prosent : undefined;
+  const midt = kjor(ledd, {
+    ...basis,
+    parameter: { ...parameter, min: pe, max: pe, sentral: pe },
+    ...(form === 'cournot' ? {} : { utenforandel: { min: ps, max: ps, sentral: ps } }),
+    rutenett: 1,
+  });
+  const parterPunkt = midt.status === 'ok' ? midt.punkter[0]?.prisendring.find((x) => x.aktor === part)?.prosent : undefined;
   const merknad = r.snittprisendring.merknad;
   const parterPrisendring = parter.length
     ? tall(intervall(Math.min(...parter), Math.max(...parter), parterPunkt), 'modellanslag', r.snittprisendring.forklaring, v(`Partenes egen prisendring. ${merknad ?? ''}`, `The parties’ own price change. ${merknad ?? ''}`).trim())
@@ -274,6 +334,48 @@ function simuler(
     );
   }
   return { snittprisendring: r.snittprisendring, parterPrisendring, tapProsent, tapMnok, kompenserende: r.kompenserendeKostnadsreduksjon };
+}
+
+function simuler(k: Kjede, s: Extract<Scenariosteg, { type: 'horisontal_fusjon' }>, sprak: Sprak | undefined): Simtall {
+  const L = k.ledd.find((l) => l.id === s.ledd)!;
+  return simulerPaLedd(L, s.ny, sprak, (ledd, valg) => simulerFusjon(ledd, s.aktorer, valg, { id: s.ny, navn: s.ny }));
+}
+
+/**
+ * Fusjonen og salgene på leddet simulert samlet (simulerTiltak), med samme form, parametre og
+ * uobserverte rest som fusjonen alene. `L` er leddet før det første av stegene; `utenTiltak` er
+ * snittprisen for fusjonen alene, til sammenligning.
+ */
+function simulerMedTiltak(L: Ledd, steg: Tiltakssteg[], utenTiltak: Tall | null, sprak: Sprak | undefined): Tiltaksnokkeltall {
+  const fusjoner = steg.filter((x): x is Extract<Tiltakssteg, { type: 'fusjon' }> => x.type === 'fusjon');
+  const fusjonert = fusjoner.at(-1)?.ny ?? '';
+  const salg = steg.flatMap((x) => (x.type === 'salg' ? [{ selger: x.selger, kjoper: x.kjoper, andel: x.andel }] : []));
+  // ΔHHI på de observerte andelene (identitet), uavhengig av konkurranseformen.
+  const r0 = simulerTiltak(L, steg, { form: 'cournot', parameter: { min: 10, max: 10, type: 'epsilon' }, rutenett: 1, ...(sprak ? { sprak } : {}) });
+  const sim = simulerPaLedd(L, fusjonert, sprak, (ledd, valg) => simulerTiltak(ledd, steg, valg));
+  return { ledd: L.id, leddNavn: L.navn, salg, fusjonert, deltaHHI: r0.deltaHHI, utenTiltak, ...sim };
+}
+
+/** Stegtypene som endrer andelene på et ledd uten å være fusjon eller salg. */
+const ANDRE_ANDELSSTEG = new Set<Scenariosteg['type']>(['nyetablering', 'exit', 'oppsplitting']);
+
+/**
+ * Leddene i scenariet der en fusjon og minst ett salg kan simuleres samlet (tiltak), med stegene i
+ * rekkefølge. Et ledd der andre steg også endrer andelene (nyetablering, exit, oppsplitting), havner
+ * i `hindret` i stedet.
+ */
+function tiltaksledd(steg: Scenariosteg[]): { ledd: Map<string, Tiltakssteg[]>; hindret: Set<string> } {
+  const ledd = new Map<string, Tiltakssteg[]>();
+  const hindret = new Set<string>();
+  const fusjonLedd = new Set(steg.flatMap((x) => (x.type === 'horisontal_fusjon' ? [x.ledd] : [])));
+  for (const st of steg) if (st.type === 'salg' && fusjonLedd.has(st.ledd)) ledd.set(st.ledd, []);
+  for (const st of steg) {
+    if (st.type === 'horisontal_fusjon' && ledd.has(st.ledd)) ledd.get(st.ledd)!.push({ type: 'fusjon', aktorer: [...st.aktorer], ny: st.ny });
+    else if (st.type === 'salg' && ledd.has(st.ledd)) ledd.get(st.ledd)!.push({ type: 'salg', selger: st.selger, kjoper: st.kjoper, andel: st.andel });
+    else if (ANDRE_ANDELSSTEG.has(st.type) && 'ledd' in st && typeof st.ledd === 'string' && ledd.has(st.ledd)) hindret.add(st.ledd);
+  }
+  for (const id of hindret) ledd.delete(id);
+  return { ledd, hindret };
 }
 
 /** Høyeste kundemøtte HHI blant kundene på ledd t + 1 utenfor konsernene i `unntak`. */
@@ -370,7 +472,7 @@ function reglerSomSlarTil(sett: Terskelsett, vurd: Endringsvurdering, s: Sone | 
 /** Det regelen trenger av en sak: kjeden, scenariene og sakstypen (status quo eller meldt). */
 export type Sakskjerne = Pick<Sak, 'id' | 'kjede' | 'scenarier' | 'sakstype'>;
 
-type Simulert = ReturnType<typeof simuler>;
+type Simulert = Simtall | Tiltaksnokkeltall;
 
 interface Regnet {
   sett: Terskelsett;
@@ -404,6 +506,7 @@ function regnBeslutning(sak: Sakskjerne, settValg: Terskelsettvalg, sprak: Sprak
       id: sc.id,
       status: 'ok',
       fusjoner: [],
+      tiltak: [],
       vertikale: [],
       dodeLenker: 0,
       lukker: false,
@@ -420,8 +523,15 @@ function regnBeslutning(sak: Sakskjerne, settValg: Terskelsettvalg, sprak: Sprak
     };
     let k = sak.kjede;
     const konserner = new Set<string>();
+    // Fusjon og salg på samme ledd simuleres også samlet (tiltak). Leddet slik det var før det første
+    // av stegene, og kriteriene for fusjonene der, som venter på simuleringen med tiltak.
+    const tiltakSteg = tiltaksledd(sc.steg);
+    const tiltakFor = new Map<string, Ledd>();
+    const utsatt: (() => void)[] = [];
     try {
       for (const [ji, st] of sc.steg.entries()) {
+        if ((st.type === 'horisontal_fusjon' || st.type === 'salg') && tiltakSteg.ledd.has(st.ledd) && !tiltakFor.has(st.ledd))
+          tiltakFor.set(st.ledd, k.ledd.find((l) => l.id === st.ledd)!);
         if (st.type === 'horisontal_fusjon') {
           const etter = utforSteg(k, st, sprak);
           const s1 = sammenlign(k, etter, terskelvalg);
@@ -431,7 +541,7 @@ function regnBeslutning(sak: Sakskjerne, settValg: Terskelsettvalg, sprak: Sprak
           const soneNa = vurd ? sone(vurd) : null;
           const tryggHavn = soneNa === 'trygg_havn';
           const simNokkel = `${si}:${ji}`;
-          const sim = simCache?.get(simNokkel) ?? simuler(k, st, sprak);
+          const sim = (simCache?.get(simNokkel) as Simtall | undefined) ?? simuler(k, st, sprak);
           simCache?.set(simNokkel, sim);
           const leddNavn = k.ledd[t]!.navn;
           const f: Fusjonsnokkeltall = {
@@ -454,42 +564,49 @@ function regnBeslutning(sak: Sakskjerne, settValg: Terskelsettvalg, sprak: Sprak
           const dPkt = pkt(f.deltaHHI.verdi.punkt ?? f.deltaHHI.verdi.lav);
           const hPkt = pkt(f.hhiEtter.verdi.punkt ?? f.hhiEtter.verdi.lav);
           const tall_ = v(`ΔHHI ${dPkt} til ${hPkt}`, `ΔHHI ${dPkt} to ${hPkt}`);
-          if (tryggHavn)
-            legg({
-              kode: 'horisontal_trygg',
-              utslag: 'ingen_grunn_til_inngrep',
-              ledd: st.ledd,
-              tekst: v(`${leddNavn}: ${tall_}, innenfor ${sett.navn}.`, `${leddNavn}: ${tall_}, within ${sett.navn}.`),
-            });
-          else if (!f.snittprisendring)
-            legg({
-              kode: 'horisontal_ukjent_form',
-              utslag: 'bor_undersokes',
-              ledd: st.ledd,
-              tekst: v(
-                `${leddNavn}: ${tall_}, utenfor ${sett.navn}. ${f.ingenSimulering ?? ''}`,
-                `${leddNavn}: ${tall_}, outside ${sett.navn}. ${f.ingenSimulering ?? ''}`,
-              ).trim(),
-            });
-          else {
-            const sp = f.snittprisendring.verdi;
-            const spenn = `${pst(sp.punkt)} % (${pst(sp.lav)}–${pst(sp.hoy)})`;
-            const over = (sp.punkt ?? -Infinity) > SAKSREGEL.prisgrense;
-            legg({
-              kode: over ? 'horisontal_pris' : 'horisontal_under_prisgrense',
-              utslag: over ? 'grunnlag_for_inngrep' : 'bor_undersokes',
-              ledd: st.ledd,
-              tekst: over
-                ? v(
-                    `${leddNavn}: ${tall_}, utenfor ${sett.navn}, og simulert snittpris +${spenn}, over grensen på 5 %.`,
-                    `${leddNavn}: ${tall_}, outside ${sett.navn}, and simulated average price +${spenn.replace(' %', '%')}, above the 5% threshold.`,
-                  )
-                : v(
-                    `${leddNavn}: ${tall_}, utenfor ${sett.navn}, men simulert snittpris +${spenn}, høyst 5 %.`,
-                    `${leddNavn}: ${tall_}, outside ${sett.navn}, but simulated average price +${spenn.replace(' %', '%')}, at most 5%.`,
-                  ),
-            });
-          }
+          const kriterium = (tiltak: Tiltaksnokkeltall | undefined): void => {
+            if (tryggHavn)
+              legg({
+                kode: 'horisontal_trygg',
+                utslag: 'ingen_grunn_til_inngrep',
+                ledd: st.ledd,
+                tekst: v(`${leddNavn}: ${tall_}, innenfor ${sett.navn}.`, `${leddNavn}: ${tall_}, within ${sett.navn}.`),
+              });
+            else if (!f.snittprisendring)
+              legg({
+                kode: 'horisontal_ukjent_form',
+                utslag: 'bor_undersokes',
+                ledd: st.ledd,
+                tekst: v(
+                  `${leddNavn}: ${tall_}, utenfor ${sett.navn}. ${f.ingenSimulering ?? ''}`,
+                  `${leddNavn}: ${tall_}, outside ${sett.navn}. ${f.ingenSimulering ?? ''}`,
+                ).trim(),
+              });
+            else {
+              // Er salg meldt sammen med fusjonen på leddet, er det prisen med salgene som teller.
+              const medTiltak = tiltak?.snittprisendring ?? null;
+              const sp = (medTiltak ?? f.snittprisendring).verdi;
+              const spenn = `${pst(sp.punkt)} % (${pst(sp.lav)}–${pst(sp.hoy)})`;
+              const over = (sp.punkt ?? -Infinity) > SAKSREGEL.prisgrense;
+              const salg = medTiltak ? v(` med ${tiltak!.salg.length} salg som tiltak`, ` with ${tiltak!.salg.length} divestiture${tiltak!.salg.length === 1 ? '' : 's'} as remedy`) : '';
+              legg({
+                kode: medTiltak ? (over ? 'horisontal_tiltak_pris' : 'horisontal_tiltak_under_prisgrense') : over ? 'horisontal_pris' : 'horisontal_under_prisgrense',
+                utslag: over ? 'grunnlag_for_inngrep' : 'bor_undersokes',
+                ledd: st.ledd,
+                tekst: over
+                  ? v(
+                      `${leddNavn}: ${tall_}, utenfor ${sett.navn}, og simulert snittpris${salg} +${spenn}, over grensen på 5 %.`,
+                      `${leddNavn}: ${tall_}, outside ${sett.navn}, and simulated average price${salg} +${spenn.replace(' %', '%')}, above the 5% threshold.`,
+                    )
+                  : v(
+                      `${leddNavn}: ${tall_}, utenfor ${sett.navn}, men simulert snittpris${salg} +${spenn}, høyst 5 %.`,
+                      `${leddNavn}: ${tall_}, outside ${sett.navn}, but simulated average price${salg} +${spenn.replace(' %', '%')}, at most 5%.`,
+                    ),
+              });
+            }
+          };
+          if (tiltakSteg.ledd.has(st.ledd)) utsatt.push(() => kriterium(ut.tiltak.find((x) => x.ledd === st.ledd)));
+          else kriterium(undefined);
           k = etter;
         } else {
           if (st.type === 'vertikal_integrasjon') {
@@ -522,6 +639,35 @@ function regnBeslutning(sak: Sakskjerne, settValg: Terskelsettvalg, sprak: Sprak
           k = utforSteg(k, st, sprak);
         }
       }
+      for (const [id, steg] of tiltakSteg.ledd) {
+        const L = tiltakFor.get(id);
+        if (!L) continue;
+        const nokkel = `${si}:tiltak:${id}`;
+        const t = (simCache?.get(nokkel) as Tiltaksnokkeltall | undefined) ?? simulerMedTiltak(L, steg, ut.fusjoner.filter((f) => f.ledd === id).at(-1)?.snittprisendring ?? null, sprak);
+        simCache?.set(nokkel, t);
+        ut.tiltak.push(t);
+      }
+      for (const id of tiltakSteg.hindret) {
+        const L = sak.kjede.ledd.find((l) => l.id === id);
+        ut.tiltak.push({
+          ledd: id,
+          leddNavn: L?.navn ?? id,
+          salg: sc.steg.flatMap((x) => (x.type === 'salg' && x.ledd === id ? [{ selger: x.selger, kjoper: x.kjoper, andel: x.andel }] : [])),
+          fusjonert: '',
+          deltaHHI: tall(eksakt(NaN), 'identitet', 'delta_hhi'),
+          snittprisendring: null,
+          utenTiltak: null,
+          parterPrisendring: null,
+          tapProsent: null,
+          tapMnok: null,
+          kompenserende: null,
+          ingenSimulering: v(
+            `Fusjon og salg på ${L?.navn ?? id} simuleres ikke samlet: andre steg (nyetablering, exit eller oppsplitting) endrer også andelene på leddet.`,
+            `The merger and divestitures at ${L?.navn ?? id} are not simulated together: other steps (entry, exit or breakup) also change the shares at the stage.`,
+          ),
+        });
+      }
+      utsatt.forEach((f) => f());
     } catch (e) {
       ut.status = 'feil';
       ut.feil = e instanceof Error ? e.message : String(e);
@@ -740,8 +886,11 @@ export interface Terskelsettvurdering {
 
 export interface Terskelsettvalg2 {
   sprak?: Sprak;
-  /** De forhåndsvalgte settene som skal med, i rekkefølge. Standard: alle fire. */
-  sett?: (keyof typeof TERSKELSETT)[];
+  /**
+   * De forhåndsvalgte settene som skal med, i rekkefølge. Standard: terskelsettForSak (de fire
+   * nyere settene, og for eldre USA-saker de eldre USA-settene fra settet som gjaldt).
+   */
+  sett?: TerskelsettId[];
   /** Brukerens egne terskler, som egne rader etter de forhåndsvalgte. */
   egne?: Terskelsett[];
 }
@@ -760,7 +909,7 @@ export function vurderEtterTerskelsett(sak: Sak | Sakskjerne, valg: Terskelsettv
   const sprak = valg.sprak;
   const gjaldt = harSaksdata(sak) ? sakensTerskelsett(sak) : null;
   const simCache = new Map<string, Simulert>();
-  const settene: Terskelsettvalg[] = [...(valg.sett ?? (Object.keys(TERSKELSETT) as (keyof typeof TERSKELSETT)[])), ...(valg.egne ?? [])];
+  const settene: Terskelsettvalg[] = [...(valg.sett ?? terskelsettForSak(harSaksdata(sak) ? sak : null)), ...(valg.egne ?? [])];
   let grunnlag: Saksvurdering['grunnlag'] = 'meldt';
   let scenario = '';
   const rader = settene.map((sv): Terskelsettrad => {

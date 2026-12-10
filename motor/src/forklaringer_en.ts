@@ -587,6 +587,17 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
     enhet: 'nats',
     formel: 'h* = ln(10,000 / HHI*) = ln(1/HHI*) on the 0–1 scale',
   },
+  tiltak_pris: {
+    navn: 'Price change after a merger with divestiture (remedy)',
+    beskrivelse:
+      'Simulated price change when the merger is combined with the sale of part of the business, for example stores. In logit and CES the divested part of the merged firm’s type moves to the buyer in proportion to the share sold (the type is the sum over products, and one firm’s products share the same markup). In Cournot the buyer takes over the cost of the divested part; each firm gets the lowest cost it owns. The equilibrium is solved again with all the steps at the stage. Share-weighted over the firms before.',
+    sats: 'Appendix B.1–B.3, extended with divestitures',
+    forutsetning:
+      'As for the merger simulation. In addition: the divested part comes proportionally from the parties, and it is as attractive and as costly with the buyer as with the seller. Which stores are sold and where they are (local markets) is left out.',
+    enhet: '%',
+    formel: 'T_buyer,after = T_buyer + (δ/s_seller)·T_seller;  T_seller,after = (1 − δ/s_seller)·T_seller;  Δp as in B.1–B.3',
+    latex: 'T_{k}^{\\text{after}} = T_k + \\frac{\\delta}{s_s}\\,T_s,\\quad T_{s}^{\\text{after}} = \\Bigl(1-\\frac{\\delta}{s_s}\\Bigr)T_s',
+  },
   terskel_kjede: {
     navn: 'Chain threshold',
     beskrivelse: 'If K is below T·ln(1/HHI*), at least one stage has h_t below ln(1/HHI*). A K above the bound does not clear the chain.',

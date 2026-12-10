@@ -6,6 +6,7 @@ import { Tall } from './Tall';
 import { Merkelapp, NedreGrense } from './Merkelapp';
 import { fmt, heltall, midt, prosent } from '../lib/format';
 import { useT, type Ordbok } from '../i18n';
+import { BegrepKnapp, BegrepTekst } from './Begrep';
 import { notasjon } from './Notasjon';
 
 const HHI = { skala: 10000, desimaler: 0 } as const;
@@ -51,7 +52,7 @@ export function Meldinger({ analyse }: { analyse: Analyse }) {
           <ul>
             {analyse.feil.map((f, i) => (
               <li key={i}>
-                {f.tekst} <span className="dempet">({f.kode})</span>
+                {notasjon(f.tekst)} <span className="dempet">({f.kode})</span>
               </li>
             ))}
           </ul>
@@ -64,7 +65,7 @@ export function Meldinger({ analyse }: { analyse: Analyse }) {
           </summary>
           <ul>
             {analyse.varsler.map((v, i) => (
-              <li key={i}>{v.tekst}</li>
+              <li key={i}>{notasjon(v.tekst)}</li>
             ))}
           </ul>
         </details>
@@ -82,7 +83,7 @@ export function Nokkeltallrad({ analyse }: { analyse: Analyse }) {
   return (
     <>
       <div className="nokkeltall">
-        <Nokkeltall navn={o.analyse.K} tall={analyse.kjedemal.K} visning={NATS} under={analyse.niva === 'friksjon' ? o.analyse.friksjonsniva : o.analyse.strukturelt} />
+        <Nokkeltall navn={o.analyse.K} tall={analyse.kjedemal.K} visning={NATS} under={analyse.niva === 'friksjon' ? <BegrepKnapp id="friksjonsniva">{o.analyse.friksjonsniva}</BegrepKnapp> : <BegrepKnapp id="strukturelt-niva">{o.analyse.strukturelt}</BegrepKnapp>} />
         <Nokkeltall navn={notasjon(o.analyse.eK)} tall={analyse.kjedemal.eK} visning={{ desimaler: 2 }} />
         {analyse.ledd.map((l, t) => (
           <Nokkeltall
@@ -131,7 +132,9 @@ export function KortFortalt({ analyse }: { analyse: Analyse }) {
   return (
     <section className="panel kort-fortalt" aria-labelledby="kort-fortalt-t">
       <h2 id="kort-fortalt-t">{o.analyse.kortFortalt}</h2>
-      <p>{notasjon(o.analyse.kortVeier(fmt(veier, 1), omLag(eK)))}</p>
+      <p>
+        <BegrepTekst>{o.analyse.kortVeier(fmt(veier, 1), omLag(eK))}</BegrepTekst>
+      </p>
       {trangest >= 0 && <p>{o.analyse.kortFlaskehals(analyse.ledd[trangest]!.navn, fmt(Math.exp(minst!), 1), omLag(analyse.ledd[trangest]!.h))}</p>}
       <p className="dempet liten">{o.analyse.kortKlikk}</p>
     </section>
@@ -184,7 +187,7 @@ function Maltabell({ l, siste }: { l: LeddAnalyse; siste: boolean }) {
         {rader
           .map(([n, t, v], i) => (
             <tr key={i}>
-              <th scope="row">{typeof n === 'string' ? notasjon(n) : n}</th>
+              <th scope="row">{typeof n === 'string' ? <BegrepTekst>{n}</BegrepTekst> : n}</th>
               <td className="tall">
                 <Tall tall={t} kontekst={l.navn} {...v} />
               </td>
@@ -265,7 +268,7 @@ export function Markuptabell({ l }: { l: LeddAnalyse }) {
         </table>
       </div>
       <p className="dempet liten">
-        {o.analyse.markupMerknad}
+        <BegrepTekst>{o.analyse.markupMerknad}</BegrepTekst>
       </p>
     </>
   );
@@ -292,7 +295,7 @@ function Terskeltabell({ l }: { l: LeddAnalyse }) {
               <tr key={v.sett}>
                 <th scope="row">
                   {v.navn}
-                  {v.merknad && <div className="dempet liten">{v.merknad}</div>}
+                  {v.merknad && <div className="dempet liten">{notasjon(v.merknad)}</div>}
                 </th>
                 <td>
                   {v.sikker ? v.bandLav : `${v.bandLav} ${o.felles.til} ${v.bandHoy}`}
@@ -314,7 +317,7 @@ function Terskeltabell({ l }: { l: LeddAnalyse }) {
         </table>
       </div>
       <p className="dempet liten">
-        {notasjon(o.analyse.terskelMerknad)} <Link to="/grenseverdier">{o.analyse.velgTerskelsett}</Link>
+        <BegrepTekst>{o.analyse.terskelMerknad}</BegrepTekst> <Link to="/grenseverdier">{o.analyse.velgTerskelsett}</Link>
       </p>
     </>
   );
@@ -508,7 +511,11 @@ export function LeddparDetaljer({ kjede, analyse }: { kjede: Kjede; analyse: Ana
               </div>
             ) : (
               <>
-                {p.hemmet && <p className="advarsel">{o.analyse.hemmet}</p>}
+                {p.hemmet && (
+                  <p className="advarsel">
+                    <BegrepTekst>{o.analyse.hemmet}</BegrepTekst>
+                  </p>
+                )}
                 <table className="tabell smal">
                   <caption className="skjult">{o.analyse.malFor(tittel)}</caption>
                   <tbody>
@@ -525,7 +532,9 @@ export function LeddparDetaljer({ kjede, analyse }: { kjede: Kjede; analyse: Ana
                       </td>
                     </tr>
                     <tr>
-                      <th scope="row">{o.analyse.par.hhiKunde}</th>
+                      <th scope="row">
+                        <BegrepTekst>{o.analyse.par.hhiKunde}</BegrepTekst>
+                      </th>
                       <td className="tall">
                         <Tall tall={p.hhiKunde} kontekst={tittel} {...HHI} />
                       </td>
@@ -555,7 +564,9 @@ export function LeddparDetaljer({ kjede, analyse }: { kjede: Kjede; analyse: Ana
             )}
             {p.status === 'ok' && (
               <>
-                <h4>{o.analyse.dodeTittel}</h4>
+                <h4>
+                  <BegrepKnapp id="dod-lenke">{o.analyse.dodeTittel}</BegrepKnapp>
+                </h4>
                 {p.dodeLenker.length === 0 ? (
                   <p className="dempet">{o.analyse.ingenDode}</p>
                 ) : (
@@ -813,17 +824,17 @@ export function AnalyseVisning({ kjede, analyse }: { kjede: Kjede; analyse: Anal
           </section>
           <TreNivaer analyse={analyse} />
           <Kjedemarkup analyse={analyse} />
-          <Seksjon tittel={o.analyse.perLedd}>
+          <Seksjon tittel={o.analyse.perLedd} id="per-ledd">
             <LeddDetaljer kjede={kjede} analyse={analyse} />
           </Seksjon>
           {analyse.leddpar.length > 0 && (
-            <Seksjon tittel={o.analyse.perLeddpar}>
+            <Seksjon tittel={o.analyse.perLeddpar} id="per-leddpar">
               <LeddparDetaljer kjede={kjede} analyse={analyse} />
             </Seksjon>
           )}
         </>
       )}
-      <Seksjon tittel={o.analyse.kilderTittel} åpen={false}>
+      <Seksjon tittel={o.analyse.kilderTittel} åpen={false} id="kilder-og-dekning">
         <Kilder kjede={kjede} />
       </Seksjon>
     </div>

@@ -299,6 +299,15 @@ export function sammenlign(kjedeFor: Kjede, kjedeEtter: Kjede, valg: Sammenligni
       const samletAndel = fusjon ? eMap.get(fusjon.ny)?.andel : undefined;
       const storstePartFor = fusjon ? Math.max(...fusjon.aktorer.map((id) => fMap.get(id)?.andel ?? 0)) : undefined;
       const storsteAndel = le.aktorer.length ? Math.max(...le.aktorer.map((a) => a.andel)) : undefined;
+      // «Leading firm proviso» (USA 1982): en part er største aktør på leddet før.
+      let ledende: { andel: number; nestStorste: number; minsteAndrePart: number } | undefined;
+      if (fusjon && storstePartFor !== undefined) {
+        const forAndeler = [...fMap.values()].map((a) => a.andel).sort((a, b) => b - a);
+        if (forAndeler.length && storstePartFor >= forAndeler[0]! - 1e-12) {
+          const andre = fusjon.aktorer.map((id) => fMap.get(id)?.andel ?? 0).sort((a, b) => b - a).slice(1);
+          ledende = { andel: storstePartFor, nestStorste: forAndeler[1] ?? 0, minsteAndrePart: andre.length ? Math.min(...andre) : 0 };
+        }
+      }
       const hhiE = linIntervall(iE.HHI[t]!, iE.rest);
       const vurder = (hhiEtter: number, d: number) =>
         sett.map((s) =>
@@ -310,6 +319,7 @@ export function sammenlign(kjedeFor: Kjede, kjedeEtter: Kjede, valg: Sammenligni
               ...(samletAndel !== undefined ? { samletAndel } : {}),
               ...(storsteAndel !== undefined ? { storsteAndel } : {}),
               ...(storstePartFor !== undefined ? { storstePartFor } : {}),
+              ...(ledende ? { ledende } : {}),
             },
             sprak,
           ),

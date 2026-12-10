@@ -4,10 +4,12 @@ import { kalibreringsforbehold, kalibrerLedd } from '@kindex/motor/kalibrering';
 import type { LagretKalibrering } from '../lib/lagring';
 import { fmt, prosent } from '../lib/format';
 import { useSprak, useT } from '../i18n';
+import { BegrepTekst } from './Begrep';
 import { endreLedd } from '../lib/redigering';
 import { TallFelt } from './TallFelt';
 import { Tall } from './Tall';
 import { Merkelapp } from './Merkelapp';
+import { notasjon } from './Notasjon';
 
 type Form = LagretKalibrering['form'];
 const FORKLARING = { cournot: 'kalibrering_cournot', logit: 'kalibrering_logit', ces: 'kalibrering_ces' } as const;
@@ -63,7 +65,7 @@ export function Kalibrering({
   return (
     <div className="kalibrering">
       <p>
-        {kb.intro}
+        <BegrepTekst>{kb.intro}</BegrepTekst>
       </p>
       <div className="knapperad">
         <label>
@@ -181,7 +183,7 @@ export function Kalibrering({
             <ul className="advarsel">
               {resultat.varsler.map((v, i) => (
                 <li key={i}>
-                  <strong>{kb.varsel[v.kode]}:</strong> {v.tekst}
+                  <strong>{kb.varsel[v.kode]}:</strong> {notasjon(v.tekst)}
                 </li>
               ))}
             </ul>
