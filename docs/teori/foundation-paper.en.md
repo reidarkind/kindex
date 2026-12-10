@@ -241,7 +241,7 @@ It follows that e^H is never smaller than 1/HHI, the numbers-equivalent of HHI (
 **Why Shannon and not order 2 over paths.** The sum of p(ω)² over paths ("path HHI") looks like the natural generalisation. It nevertheless has two shortcomings:
 
 - *It has no decomposition as in Theorems 1 and 2.* The grouping property behind the chain rule, together with symmetry and continuity, determines Shannon entropy up to a constant (Faddeev 1956). Only Shannon entropy thus splits neatly into stages.
-- *It is not monotone under closure.* If the link between two small actors (shares of 21 % on each stage) is closed, both are forced to trade with the large one. Path HHI then *falls* from 0.442 to 0.420, while K falls from 1.036 to 0.977. Path HHI thus says that concentration went down, even though a path was closed. K is monotone under closure without exception (Section 7).
+- *It is not monotone under closure.* If the link between two small actors (shares of 21 % on each stage) is closed, both are forced to trade with the large one. Path HHI then falls from 0.442 to 0.420, and K falls from 1.036 to 0.977. Both fall, but the two measures point in opposite directions: a higher HHI means *more* concentration, while a higher K means *less*. A fall in path HHI therefore says the chain became less concentrated, while a fall in K says it became more concentrated. Converted to an effective number of paths, 1/HHI goes *up* from 2.26 to 2.38, while e^K goes *down* from 2.82 to 2.66. Path HHI thus says the chain gained effective paths, even though a path was closed. K gives the right direction, and K is monotone under closure without exception (Section 7).
 
 Shannon is therefore the backbone, and HHI enters through Theorem 3 and the markup bounds.
 

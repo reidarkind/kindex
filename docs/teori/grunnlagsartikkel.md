@@ -239,7 +239,7 @@ Følgen er at e^H aldri er mindre enn 1/HHI, HHI-ens tallekvivalent (Adelman 196
 **Hvorfor Shannon og ikke orden 2 over veier.** Summen av p(ω)² over veier («sti-HHI») ser ut som den naturlige generaliseringen. Den har likevel to mangler:
 
 - *Den har ingen dekomponering som i sats 1 og 2.* Grupperingsegenskapen bak kjederegelen bestemmer, sammen med symmetri og kontinuitet, Shannon-entropien opp til en konstant (Faddeev 1956). Bare Shannon-entropien deler seg altså pent i ledd.
-- *Den er ikke monoton under lukking.* Stenges lenken mellom to små aktører (andeler 21 % på hvert ledd), tvinges begge til å handle med den store. Da *faller* sti-HHI fra 0,442 til 0,420, mens K faller fra 1,036 til 0,977. Sti-HHI sier altså at konsentrasjonen gikk ned, selv om en vei ble stengt. K er monoton under lukking uten unntak (del 7).
+- *Den er ikke monoton under lukking.* Stenges lenken mellom to små aktører (andeler 21 % på hvert ledd), tvinges begge til å handle med den store. Da faller sti-HHI fra 0,442 til 0,420, og K faller fra 1,036 til 0,977. Begge faller, men de to målene peker hver sin vei: høyere HHI betyr *mer* konsentrasjon, mens høyere K betyr *mindre*. Et fall i sti-HHI sier derfor at kjeden ble mindre konsentrert, mens et fall i K sier at den ble mer konsentrert. Regnet om til effektivt antall veier går 1/HHI *opp* fra 2,26 til 2,38, mens e^K går *ned* fra 2,82 til 2,66. Sti-HHI sier altså at kjeden fikk flere effektive veier, selv om en vei ble stengt. K gir riktig retning, og K er monoton under lukking uten unntak (del 7).
 
 Derfor er Shannon bærebjelken, og HHI kommer inn gjennom sats 3 og markup-grensene.
 
