@@ -135,4 +135,4 @@ Koden er lisensiert under [MIT](LICENSE), og tekst og data under [CC BY 4.0](LIC
 
 ## Om
 
-Kindex er et privat initiativ fra Reidar Kind. Ideen dukket først opp da han skrev masteroppgaven sin i 2003. Spørsmål, feil og forslag tas gjerne imot som [issues](https://github.com/reidarkind/kindex/issues).
+Kindex er et privat initiativ fra meg, Reidar Kind. Ideen dukket først opp mens jeg skrev masteroppgaven min i 2003, [«Analytisk modellering av strukturendringer: en studie av det norske dagligvaremarkedet»](https://snf.no/publikasjoner/2003/analytisk-modellering-av-strukturendringer-en-studie-av-det-norske-dagligvaremarkedet/) (SNF). Den opprinnelige ideen og videreutviklingen av den er mitt eget arbeid, men mye av koden, tekstene og datagrunnlaget er utviklet med hjelp av kunstig intelligens (Claude fra Anthropic). Spørsmål, feil og forslag tas gjerne imot som [issues](https://github.com/reidarkind/kindex/issues).

@@ -151,7 +151,9 @@ export const nb = {
       modellanslag: 'Avhenger av valgt konkurranseform og parametre, for eksempel fusjonssimulering.',
     },
     hvemTittel: 'Om Kindex',
-    hvem: 'Kindex er et privat initiativ fra Reidar Kind. Ideen dukket først opp da han skrev masteroppgaven sin i 2003.',
+    masterTekst: 'masteroppgaven min',
+    masterUrl: 'https://snf.no/publikasjoner/2003/analytisk-modellering-av-strukturendringer-en-studie-av-det-norske-dagligvaremarkedet/',
+    hvem: 'Kindex er et privat initiativ fra meg, Reidar Kind. Ideen dukket først opp mens jeg skrev {master} i 2003. Den opprinnelige ideen og videreutviklingen av den er mitt eget arbeid, men mye av koden, tekstene og datagrunnlaget er utviklet med hjelp av kunstig intelligens (Claude fra Anthropic).',
     omTittel: 'Hva Kindex ikke er',
     ikke:
       'Kindex er et screeningverktøy. Det peker ut kjeder og ledd som fortjener et nærmere blikk, og sier hvor mye av bildet som er ukjent. Det erstatter ikke en full konkurranseanalyse og avgjør ingen sak alene. Markup-tallene er nedre grenser, ikke anslag på faktisk markup.',

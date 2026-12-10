@@ -85,7 +85,13 @@ export function Forside() {
 
       <section id="om" className="panel om" aria-labelledby="om-t">
         <h2 id="om-t">{f.hvemTittel}</h2>
-        <p>{f.hvem}</p>
+        <p>
+          {f.hvem.split('{master}')[0]}
+          <a href={f.masterUrl} target="_blank" rel="noreferrer">
+            {f.masterTekst}
+          </a>
+          {f.hvem.split('{master}')[1]}
+        </p>
         <h3>{f.omTittel}</h3>
         <p>{f.ikke}</p>
         <p className="dempet">{f.lokalt}</p>

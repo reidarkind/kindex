@@ -151,7 +151,9 @@ export const en: Ordbok = {
       modellanslag: 'Depends on the chosen mode of competition and parameters, for example merger simulation.',
     },
     hvemTittel: 'About Kindex',
-    hvem: "Kindex is a private initiative by Reidar Kind. The idea first came up when he wrote his master's thesis in 2003.",
+    masterTekst: 'my master\'s thesis',
+    masterUrl: 'https://snf.no/publikasjoner/2003/analytisk-modellering-av-strukturendringer-en-studie-av-det-norske-dagligvaremarkedet/',
+    hvem: "Kindex is a private initiative of mine, Reidar Kind. The idea first came up while I was writing {master} in 2003. The original idea and its development are my own work, but much of the code, text and data has been developed with the help of artificial intelligence (Claude by Anthropic).",
     omTittel: 'What Kindex is not',
     ikke:
       'Kindex is a screening tool. It points to chains and stages that deserve a closer look, and says how much of the picture is unknown. It does not replace a full competition analysis and decides no case on its own. Markup numbers are lower bounds, not estimates of actual markup.',
