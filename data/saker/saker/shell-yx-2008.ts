@@ -2,10 +2,10 @@ import type { Sak } from '../../../motor/src/modell.js';
 import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Konkurransetilsynet, vedtak V2008-3 AS Norske Shell – spesifiserte eiendeler i YX Energi Norge AS, 1. februar 2008', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/vedtak-v2008-3.pdf', dato: '2008-02-01' },
+  K1: { tekst: 'Konkurransetilsynet, vedtak V2008-3 AS Norske Shell – spesifiserte eiendeler fra YX Energi Norge AS, 1. februar 2008', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/vedtak-v2008-3.pdf', dato: '2008-02-01' },
   K2: { tekst: 'Konkurransetilsynet, vedtak V2015-29 St1 Nordic / Smart Fuel (Shells norske drivstoffvirksomhet), offentlig versjon', url: 'https://konkurransetilsynet.no/wp-content/uploads/2018/08/vedtak-v2015-29-offentlig-versjon-st1-nordic-smart-fuel.pdf', dato: '2015-07-30' },
-  K3: { tekst: 'St1 Norge, pressemelding «Nå kommer St1-stasjonene til Norge» (NTB Kommunikasjon)', url: 'https://kommunikasjon.ntb.no/pressemelding/18469074/na-kommer-st1-stasjonene-til-norge', dato: '2025' },
-  K4: { tekst: 'Konkurransetilsynet, «Extends commitments against Circle K, YX and Uno-X» (V2025-14)', url: 'https://konkurransetilsynet.no/extends-commitments-against-circle-k-yx-and-uno-x/?lang=en', dato: '2025' },
+  K3: { tekst: 'St1 Norge, pressemelding «Nå kommer St1-stasjonene til Norge» (NTB Kommunikasjon)', url: 'https://kommunikasjon.ntb.no/pressemelding/18469074/na-kommer-st1-stasjonene-til-norge', dato: '2025-03-26' },
+  K4: { tekst: 'Konkurransetilsynet, «The Norwegian Competition Authority extends commitments against Circle K, YX, and Uno-X» (fornyelse i V2025-14)', url: 'https://konkurransetilsynet.no/extends-commitments-against-circle-k-yx-and-uno-x/?lang=en', dato: '2025-10-14' },
 });
 const m = 'V2008-3 § 5.3: Fåvang, volumandeler før. Intervallmidtpunkt.';
 
@@ -21,12 +21,12 @@ export const sak: Sak = {
   utfall: 'godkjent_med_vilkar',
   marked: to('Lokale markeder for salg av drivstoff fra bensinstasjoner; vedtaket behandler Egersund/Helleland og Fåvang [K1].', 'Local markets for retail fuel sales at service stations; the decision covers Egersund/Helleland and Fåvang [K1].'),
   sammendrag: to(
-    'AS Norske Shell overtok drivstoffsalget på 92 stasjoner fra YX Energi (Reitangruppen); YX beholdt 291 [K1]. Konkurransetilsynet godkjente 1. februar 2008 på vilkår om at Shell ikke overtok én av YX-stasjonene i Egersund/Helleland og YX-stasjonen på Fåvang [K1].',
-    'AS Norske Shell took over fuel sales at 92 stations from YX Energi (Reitan group); YX kept 291 [K1]. On 1 February 2008 the Norwegian Competition Authority cleared the deal on condition that Shell did not take over one of the YX stations in Egersund/Helleland and the YX station at Fåvang [K1].',
+    'AS Norske Shell overtok drivstoffsalget på 92 stasjoner fra YX Energi (Reitangruppen); YX beholdt 291 [K1]. Konkurransetilsynet godkjente 1. februar 2008 på vilkår om at Shell ikke overtok én av de to YX-stasjonene i Egersund/Helleland eller YX-stasjonen på Fåvang [K1].',
+    'AS Norske Shell took over fuel sales at 92 stations from YX Energi (Reitan group); YX kept 291 [K1]. On 1 February 2008 the Norwegian Competition Authority cleared the deal on condition that Shell did not take over one of the two YX stations in Egersund/Helleland or the YX station at Fåvang [K1].',
   ),
   vurdering: to(
-    'Nasjonalt ville Shell gå fra ca. [20–30] % til ca. [30–40] % av volumet [K1]. Lokalt fant tilsynet to problemmarkeder. På Fåvang hadde YX [50–60] % og Shell [40–50] %; kjøpet ville gitt Shell 100 % og HHI 10 000 [K1]. I Egersund/Helleland ville markedet gått fra tre til to kjeder, med fare for koordinering [K1]. Partene hadde selv skrevet et tillegg som holdt stasjonene utenfor [K1].',
-    'Nationally Shell would go from about [20–30]% to about [30–40]% of volume [K1]. Locally the authority found two problem markets. At Fåvang YX had [50–60]% and Shell [40–50]%; the deal would have given Shell 100% and an HHI of 10,000 [K1]. In Egersund/Helleland the market would have gone from three chains to two, with a risk of coordination [K1]. The parties had already signed an addendum leaving the stations out [K1].',
+    'Nasjonalt ville Shell gå fra ca. [20–30] % til ca. [30–40] % av volumet [K1]. Lokalt fant tilsynet to problemmarkeder. På Fåvang hadde YX [50–60] % og Shell [40–50] %; kjøpet ville gitt Shell 100 % og HHI 10 000 [K1]. I Egersund/Helleland ville markedet gått fra tre til to kjeder, med fare for koordinering [K1]. Etter tilsynets varsel hadde partene selv inngått en tilleggsavtale som holdt YX-stasjonene i Egersund og på Fåvang utenfor [K1].',
+    'Nationally Shell would go from about [20–30]% to about [30–40]% of volume [K1]. Locally the authority found two problem markets. At Fåvang YX had [50–60]% and Shell [40–50]%; the deal would have given Shell 100% and an HHI of 10,000 [K1]. In Egersund/Helleland the market would have gone from three chains to two, with a risk of coordination [K1]. After the authority’s notice the parties had already signed an addendum leaving the YX stations in Egersund and at Fåvang out [K1].',
   ),
   myndighetensTall: [
     { navn: to('Fåvang: YX / Shell før', 'Fåvang: YX / Shell before'), verdi: '[50–60] % / [40–50] %', kilde: ref(K.K1, '§ 5.3') },
@@ -62,8 +62,8 @@ export const sak: Sak = {
   ],
   etterpa: {
     tekst: to(
-      'Ingen ex post-studie av de to lokale markedene er funnet. Shell solgte senere sin norske drivstoffvirksomhet til St1, godkjent med vilkår i V2015-29 [K2], og stasjonene fikk St1-navn i 2025 [K3]. Tilsynet har senere akseptert tilsagn fra Circle K, YX og Uno-X, forlenget i 2025 [K4]. Kindex’ prediksjon (monopol og kraftig prisøkning på Fåvang) ble ikke prøvd, fordi stasjonen ble holdt utenfor.',
-      'No ex post study of the two local markets has been found. Shell later sold its Norwegian fuel business to St1, cleared with conditions in V2015-29 [K2], and the stations were rebranded St1 in 2025 [K3]. The authority has since accepted commitments from Circle K, YX and Uno-X, extended in 2025 [K4]. Kindex’s prediction (monopoly and a sharp price rise at Fåvang) was never tested, because the station was left out.',
+      'Ingen ex post-studie av de to lokale markedene er funnet. Shell solgte senere sin norske drivstoffvirksomhet til St1, godkjent med vilkår i V2015-29 [K2], og omprofileringen av de nærmere 300 Shell-stasjonene til St1 startet i 2025 [K3]. I 2020 gjorde tilsynet tilsagn fra Circle K og YX om ikke å publisere veiledende listepriser bindende; i 2025 ble de forlenget til 2030 og gjort gjeldende også for Uno-X [K4]. Kindex’ prediksjon (monopol og kraftig prisøkning på Fåvang) ble ikke prøvd, fordi stasjonen ble holdt utenfor.',
+      'No ex post study of the two local markets has been found. Shell later sold its Norwegian fuel business to St1, cleared with conditions in V2015-29 [K2], and the rebranding of the nearly 300 Shell stations to St1 began in 2025 [K3]. In 2020 the authority made commitments from Circle K and YX not to publish indicative list prices binding; in 2025 they were extended to 2030 and also applied to Uno-X [K4]. Kindex’s prediction (monopoly and a sharp price rise at Fåvang) was never tested, because the station was left out.',
     ),
     kilder: [ref(K.K2), ref(K.K3), ref(K.K4)],
     utvikling: 'uavklart',

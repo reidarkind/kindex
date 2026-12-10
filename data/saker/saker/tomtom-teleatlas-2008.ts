@@ -4,7 +4,7 @@ import { kilder, ref, to } from '../hjelp.js';
 const K = kilder({
   K1: { tekst: 'Europakommisjonen, vedtak i sak COMP/M.4854 TomTom / Tele Atlas, 14. mai 2008', url: 'https://ec.europa.eu/competition/mergers/cases/decisions/m4854_20080514_20682_en.pdf', dato: '2008-05-14' },
   K2: { tekst: 'Europakommisjonen, vedtak i sak COMP/M.4942 Nokia / NAVTEQ, 2. juli 2008', url: 'https://ec.europa.eu/competition/mergers/cases/decisions/m4942_20080702_20682_en.pdf', dato: '2008-07-02' },
-  K3: { tekst: 'TomTom, «TomTom reports fourth quarter and full year 2008 results» (nedskrivning av Tele Atlas)', url: 'https://corporate.tomtom.com/news-releases/news-release-details/tomtom-reports-fourth-quarter-and-full-year-2008-results', dato: '2009-02' },
+  K3: { tekst: 'TomTom NV, Annual Report and Accounts 2008 (nedskrivning av goodwill fra Tele Atlas-kjøpet)', url: 'https://cdn.financialreports.eu/financialreports/media/filings/3890/2009/10-K/3890_10-k_2009-04-09-000000_1225e8b1-4104-46cb-861e-feaf78c7e15f.pdf', dato: '2009-03' },
   K4: { tekst: 'Google Mobile Blog, «Announcing Google Maps Navigation for Android 2.0»', url: 'https://googlemobile.blogspot.com/2009/10/announcing-google-maps-navigation-for.html', dato: '2009-10-28' },
 });
 const kart = ref(K.K1, 'Betr. (77): kart med EØS-dekning 2006, Tele Atlas [50–70] %, NAVTEQ [30–50] %. Intervallmidtpunkt.');
@@ -29,14 +29,14 @@ export const sak: Sak = {
     'TomTom, the largest maker of portable navigation devices, acquired Tele Atlas, one of the two suppliers of digital maps with EEA coverage. The Commission cleared the deal unconditionally on 14 May 2008 after phase II [K1]. Nokia’s acquisition of the other map supplier, NAVTEQ, was cleared on 2 July 2008 [K2].',
   ),
   vurdering: to(
-    'Kartmarkedet var et duopol: Tele Atlas [50–70] % og NAVTEQ [30–50] % [K1]. Kommisjonen fant at TomTom kunne ha evne til å lukke rivalenes tilgang til kart, men ikke insentiv: kart var under 10 % av engrosprisen på en PND, og NAVTEQ måtte ha økt prisen med [400–500] % før full lukking lønte seg [K1]. Garmin var beskyttet av en langsiktig NAVTEQ-kontrakt [K1]. Kommisjonen anså inntreden fra Google eller Microsoft som lite sannsynlig og mobiltelefoner som komplement til PND-er [K1].',
-    'The map market was a duopoly: Tele Atlas [50–70]% and NAVTEQ [30–50]% [K1]. The Commission found that TomTom might have the ability to foreclose rivals’ access to maps, but not the incentive: maps were under 10% of a PND’s wholesale price, and NAVTEQ would have had to raise its price by [400–500]% before total foreclosure paid [K1]. Garmin was protected by a long-term NAVTEQ contract [K1]. The Commission saw entry by Google or Microsoft as unlikely and mobile phones as complements to PNDs [K1].',
+    'Kartmarkedet var et duopol: Tele Atlas [50–70] % og NAVTEQ [30–50] % [K1]. Kommisjonen fant at TomTom kunne ha evne til å lukke rivalenes tilgang til kart, men ikke insentiv: kart var under 10 % av engrosprisen på en PND, og NAVTEQ måtte ha økt prisen med [400–500] % før full lukking lønte seg [K1]. Garmin var beskyttet av en langsiktig NAVTEQ-kontrakt [K1]. Kommisjonen anså inntreden fra kartdatabaser fra Google eller Microsoft som lite sannsynlig, og vedtaket gjengir at mobiltelefoner med navigasjon og PND-er trolig ville være komplementer i overskuelig fremtid [K1].',
+    'The map market was a duopoly: Tele Atlas [50–70]% and NAVTEQ [30–50]% [K1]. The Commission found that TomTom might have the ability to foreclose rivals’ access to maps, but not the incentive: maps were under 10% of a PND’s wholesale price, and NAVTEQ would have had to raise its price by [400–500]% before total foreclosure paid [K1]. Garmin was protected by a long-term NAVTEQ contract [K1]. The Commission saw entry with map databases by Google or Microsoft as unlikely, and the decision reports that navigation-enabled mobile phones and PNDs were likely to be complements in the foreseeable future [K1].',
   ),
   myndighetensTall: [
     { navn: to('Kart med EØS-dekning 2006: Tele Atlas / NAVTEQ', 'Maps with EEA coverage 2006: Tele Atlas / NAVTEQ'), verdi: '[50–70] % / [30–50] %', kilde: ref(K.K1, 'betr. (77)') },
     { navn: to('PND i EØS 2006: TomTom / Mio-Navman / Garmin / Medion / MyGuide', 'PNDs in the EEA 2006: TomTom / Mio-Navman / Garmin / Medion / MyGuide'), verdi: '[30–50] / [10–20] / [10–20] / [0–10] / [0–5] %', kilde: ref(K.K1, 'tabell 6, betr. (177)') },
     { navn: to('Kritisk prisøkning for full lukking', 'Critical price increase for total foreclosure'), verdi: '[400–500] %', kilde: ref(K.K1, 'betr. (216)–(230)') },
-    { navn: to('Tele Atlas’ snittpris per kart', 'Tele Atlas average map price'), verdi: '18,70 € (1. kv. 2006) → 14,60 € (1. kv. 2007)', kilde: ref(K.K1, 'betr. (84)') },
+    { navn: to('Tele Atlas’ snittpris per kart', 'Tele Atlas average map price'), verdi: '18,70 € (1. kv. 2006) → 14,60 € (1. kv. 2007)', kilde: ref(K.K1, 'tabell 2, betr. (83)–(84)') },
   ],
   kjede: {
     id: 'navigasjon-2006',
@@ -92,14 +92,14 @@ export const sak: Sak = {
   ],
   etterpa: {
     tekst: to(
-      'TomTom skrev ned Tele Atlas med over 1 mrd. euro i regnskapet for 2008 [K3]. Kommisjonen antok at Google neppe ville bygge egne kart og at telefoner var komplementer til PND-er [K1]; Google lanserte gratis sving-for-sving-navigasjon på Android i oktober 2009 [K4]. Ingen ex post-studie av lukking er funnet. Kindex’ prediksjon (evne til lukking) ble aldri prøvd; markedet ble omskapt av inntreden Kommisjonen anså som lite sannsynlig.',
-      'TomTom wrote down Tele Atlas by more than €1bn in its 2008 accounts [K3]. The Commission assumed that Google was unlikely to build its own maps and that phones were complements to PNDs [K1]; Google launched free turn-by-turn navigation on Android in October 2009 [K4]. No ex post study of foreclosure has been found. Kindex’s prediction (ability to foreclose) was never tested; the market was reshaped by entry the Commission had considered unlikely.',
+      'TomTom tok en nedskrivning av goodwill fra Tele Atlas-kjøpet på 1 048 mill. euro i regnskapet for 2008 [K3]. Kommisjonen anså det som lite sannsynlig at Google eller Microsoft ville gå inn med egne kart, og vedtaket gjengir at telefoner trolig ville være komplementer til PND-er [K1]; Google lanserte gratis sving-for-sving-navigasjon på Android, først i USA, i oktober 2009 [K4]. Ingen ex post-studie av lukking er funnet. Kindex’ prediksjon (evne til lukking) ble aldri prøvd; markedet ble endret av inntreden fra Google, som vedtaket anså som lite sannsynlig.',
+      'TomTom took a goodwill impairment of €1,048 million on the Tele Atlas acquisition in its 2008 accounts [K3]. The Commission considered entry with own maps by Google or Microsoft unlikely, and the decision reports that phones were likely to be complements to PNDs [K1]; Google launched free turn-by-turn navigation on Android, initially in the United States, in October 2009 [K4]. No ex post study of foreclosure has been found. Kindex’s prediction (ability to foreclose) was never tested; the market was changed by entry from Google, which the decision had considered unlikely.',
     ),
     kilder: [ref(K.K2), ref(K.K3), ref(K.K4)],
     utvikling: 'uavklart',
     begrunnelse: to(
-      'Ingen kilde dokumenterer lukking eller fravær av lukking [K3]. Ettertiden viser at Kommisjonens antakelser om inntreden ikke holdt [K1, K4], men det sier lite om lukkingsbekymringen.',
-      'No source documents foreclosure or its absence [K3]. Hindsight shows that the Commission’s assumptions about entry did not hold [K1, K4], but that says little about the foreclosure concern.',
+      'Ingen kilde som er funnet, dokumenterer lukking eller fravær av lukking; nedskrivningen av Tele Atlas [K3] sier ingenting om lukking. Ettertiden viser at Google gikk inn i navigasjon på telefon langt raskere enn vedtakets antakelser om inntreden tilsa [K1, K4], men det sier lite om lukkingsbekymringen.',
+      'No source found documents foreclosure or its absence; the Tele Atlas impairment [K3] says nothing about foreclosure. Hindsight shows that Google entered phone navigation much sooner than the decision’s assumptions about entry suggested [K1, K4], but that says little about the foreclosure concern.',
     ),
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 

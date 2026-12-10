@@ -6,7 +6,7 @@ import { kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
   K1: { tekst: 'Melding om foretakssammenslutning Lerøy Seafood Group ASA – Havfisk ASA – Norway Seafoods Group AS (offentlig versjon), Konkurransetilsynet sak 2016/0292', url: 'https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf', dato: '2016-06-30' },
-  K2: { tekst: 'Dagens Næringsliv, «Konkurransetilsynet har godkjent Lerøys oppkjøp»', url: 'https://www.dn.no/havfisk/lsg/leroy-seafood/hfisk/konkurransetilsynet-har-godkjent-leroys-oppkjop/1-1-5716684', dato: '2016' },
+  K2: { tekst: 'Aker ASA, børsmelding «Lerøy Acquisition of Havfisk and Norway Seafoods approved by competition authorities» (Cision)', url: 'https://news.cision.com/aker-asa/r/aker-asa--leroy-acquisition-of-havfisk-and-norway-seafoods-approved-by-competition-authorities,c3012345', dato: '2016-08-26' },
   K3: { tekst: 'Fiskeridirektoratet, åpne data: fangstdata (seddel) koblet med fartøydata, bearbeidet i Kindex-katalogen «torsk»', url: 'https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-yrkesfiske/apne-data-fangstdata-seddel-koblet-med-fartoydata', dato: '2015' },
   K4: { tekst: 'Nærings- og fiskeridepartementet, «Nytt utvalg skal vurdere leveringspliktene for torsketrålere»', url: 'https://www.regjeringen.no/no/aktuelt/nytt-utvalg-skal-vurdere-leveringspliktene-for-torsketralere/id3116822/', dato: '2025-08-25' },
 });
@@ -52,16 +52,16 @@ export const sak: Sak = {
     'Whitefish catch (upstream) and purchasing and primary processing of whitefish (downstream); the parties argued primary processing is at least EEA-wide [K1].',
   ),
   sammendrag: to(
-    'Lerøy Seafood Group kjøpte trålrederiet Havfisk og foredlingsselskapet Norway Seafoods i 2016. Havfisk hadde om lag 11 % av kvotefaktorene for hvitfisk, og Norway Seafoods kjøpte over 70 000 tonn råstoff fra over 600 fartøy [K1]. Konkurransetilsynet godkjente kjøpet uten inngrep [K2].',
-    'Lerøy Seafood Group acquired the trawler company Havfisk and the processor Norway Seafoods in 2016. Havfisk held about 11% of whitefish quota factors, and Norway Seafoods bought more than 70,000 tonnes of raw material from more than 600 vessels [K1]. The Norwegian Competition Authority cleared the deal without intervention [K2].',
+    'Lerøy Seafood Group kjøpte trålrederiet Havfisk og foredlingsselskapet Norway Seafoods i 2016. Havfisk hadde om lag 11 % av kvotefaktorene for hvitfisk, og Norway Seafoods kjøpte over 70 000 tonn råstoff fra over 600 fartøy [K1]. Kjøpet ble meldt til Konkurransetilsynet [K1], og konkurransemyndighetene godkjente det 26. august 2016 uten at det ble meldt om vilkår [K2].',
+    'Lerøy Seafood Group acquired the trawler company Havfisk and the processor Norway Seafoods in 2016. Havfisk held about 11% of whitefish quota factors, and Norway Seafoods bought more than 70,000 tonnes of raw material from more than 600 vessels [K1]. The deal was notified to the Norwegian Competition Authority [K1], and the competition authorities cleared it on 26 August 2016 with no conditions reported [K2].',
   ),
   vurdering: to(
-    'Partene oppga at kvoteandelen på om lag 11 % indikerte en tilsvarende markedsandel oppstrøms, og at det ikke fantes vertikalt berørte markeder [K1]. Havfisk leverte allerede fersk fisk til Norway Seafoods i tråd med kvotenes forpliktelser: 7 540 tonn fersk og 2 152 tonn fryst torsk i 2015 [K1]. Andelstabellene i meldingen er sladdet, og ingen HHI er oppgitt [K1].',
-    'The parties stated that the quota share of about 11% indicated a similar upstream market share, and that there were no vertically affected markets [K1]. Havfisk already supplied fresh fish to Norway Seafoods in line with the quota obligations: 7,540 tonnes fresh and 2,152 tonnes frozen cod in 2015 [K1]. The share tables in the notification are redacted, and no HHI is given [K1].',
+    'Partene oppga at kvoteandelen på om lag 11 % indikerte en tilsvarende markedsandel oppstrøms hvis markedet avgrenses nasjonalt, og betydelig lavere i et EØS-marked, slik at fangst av hvitfisk ikke var et vertikalt berørt marked [K1]. Havfisk leverte allerede fersk fisk til Norway Seafoods i tråd med kvotenes forpliktelser: 7 540 tonn fersk og 2 152 tonn fryst torsk i 2015 [K1]. Andelstabellene i meldingen er sladdet, og ingen HHI er oppgitt [K1].',
+    'The parties stated that the quota share of about 11% indicated a similar upstream market share if the market is national, and a considerably lower one in an EEA market, so that whitefish catch was not a vertically affected market [K1]. Havfisk already supplied fresh fish to Norway Seafoods in line with the quota obligations: 7,540 tonnes fresh and 2,152 tonnes frozen cod in 2015 [K1]. The share tables in the notification are redacted, and no HHI is given [K1].',
   ),
   myndighetensTall: [
     { navn: to('Havfisk, andel av kvotefaktorer hvitfisk', 'Havfisk, share of whitefish quota factors'), verdi: 'ca. 11 %', kilde: ref(K.K1, 'avsn. 4, 42, 67') },
-    { navn: to('Havfisk fangst 2015 (torsk)', 'Havfisk catch 2015 (cod)'), verdi: '58 200 t (28 900 t torsk)', kilde: ref(K.K1, 'avsn. 43') },
+    { navn: to('Havfisk fangst 2015 (torsk)', 'Havfisk catch 2015 (cod)'), verdi: '58 200 t sløyd vekt (28 900 t torsk)', kilde: ref(K.K1, 'avsn. 43') },
     { navn: to('Norway Seafoods, innkjøp', 'Norway Seafoods, purchases'), verdi: 'over 70 000 t rundvekt fra over 600 fartøy', kilde: ref(K.K1, 'avsn. 4, 31') },
   ],
   kjede,
@@ -107,8 +107,8 @@ export const sak: Sak = {
       'Buyer stage: ΔHHI 12 to 367, within the EU safe harbours. The Havfisk trawlers (only GADUS identified, 2.3% of the vessel stage [K3]) are integrated without foreclosure and are within the non-horizontal safe harbour. K falls by 0.025 nats. No grounds for intervention; Lerøy gets about 9% of purchases.',
     ),
     motMyndigheten: to(
-      'Enig: godkjent uten inngrep [K2].',
-      'Agrees: cleared without intervention [K2].',
+      'Enig: kjøpet ble godkjent, og ingen vilkår ble meldt [K2].',
+      'Agrees: the deal was cleared, and no conditions were reported [K2].',
     ),
    },
   kilder: K.alle,

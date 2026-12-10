@@ -70,7 +70,7 @@ Hver faktapåstand har en kildehenvisning, og kontrollskriptet (`data/saker/kont
 | Evanston Northwestern / Highland Park Hospital | FTC, 2000 | Godkjent | Bør undersøkes | Konkurransen svekket | **Bommet** | Traff |
 | United States v. Microsoft | Domstol (USA), 2001 | Oppsplitting vurdert, ikke pålagt | Bør undersøkes | Uavklart | Uavklart | Uavklart |
 | SAS / Braathens | Konkurransetilsynet, 2001 | Godkjent | Grunnlag for inngrep | Konkurransen svekket | **Bommet** | Traff |
-| Whirlpool / Maytag | DOJ, 2006 | Godkjent | Grunnlag for inngrep | Konkurransen svekket | **Bommet** | Traff |
+| Whirlpool / Maytag | DOJ, 2006 | Godkjent | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
 | Google / DoubleClick | FTC, 2007 | Godkjent | Bør undersøkes | Konkurransen svekket | **Bommet** | Traff |
 | Miller / Coors (MillerCoors) | DOJ, 2008 | Godkjent | Bør undersøkes | Konkurransen svekket | **Bommet** | Traff |
 | Shell / 92 YX-stasjoner | Konkurransetilsynet, 2008 | Godkjent med vilkår | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
@@ -89,7 +89,7 @@ Hver faktapåstand har en kildehenvisning, og kontrollskriptet (`data/saker/kont
 
 **Slik regnes dommene.** Hva som skjedde, bygger bare på dokumenterte senere utviklinger, aldri på Kindex. Der myndigheten grep inn, betyr «konkurransen svekket» at det som ble observert, bekreftet faren (AT&T: rivalene vokste da strukturen ble brutt opp). Myndigheten *bommet* når den godkjente (med eller uten vilkår) og konkurransen svekket seg, eller når en klagenemnd eller domstol omgjorde vedtaket fordi grunnlaget ikke holdt. Den *traff* når den godkjente og konkurransen holdt, eller grep inn og det som ble observert, bekreftet faren. Kindex *traff* når den varslet (grunnlag for inngrep eller bør undersøkes) og konkurransen svekket seg, eller ikke varslet og konkurransen holdt. Den *bommet* når den ikke varslet og konkurransen svekket seg, eller ga grunnlag for inngrep i en sak som ble godkjent som meldt og konkurransen holdt. Bør undersøkes og holdt gir *delvis*. Er utviklingen uavklart, er dommen uavklart. Hele regelen står i `data/saker/README.md`.
 
-Les tabellen med forbehold. Sju av sakene er valgt fordi myndigheten etter alt å dømme tok feil, så tabellen er ikke et representativt mål på hvor ofte myndigheter eller Kindex treffer. At konkurransen svekket seg etter en godkjenning, betyr heller ikke alltid at vedtaket var årsaken, og flere av funnene er omstridt. Begrunnelsen i hver sak sier hvor sterkt grunnlaget er.
+Les tabellen med forbehold. Sju av sakene ble valgt ut fordi myndigheten så ut til å ha tatt feil (for Whirlpool/Maytag viste kildekontrollen at funnene spriker), så tabellen er ikke et representativt mål på hvor ofte myndigheter eller Kindex treffer. At konkurransen svekket seg etter en godkjenning, betyr heller ikke alltid at vedtaket var årsaken, og flere av funnene er omstridt. Begrunnelsen i hver sak sier hvor sterkt grunnlaget er.
 
 Se `data/saker/README.md` for reglene og hvordan sakene er modellert.
 

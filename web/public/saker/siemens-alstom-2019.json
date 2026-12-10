@@ -16,8 +16,8 @@
   "en": "High-speed and very high-speed rolling stock (EEA and Switzerland), mainline signalling (ETCS on-board and trackside, standalone interlockings) and metro signalling [K1]."
  },
  "sammendrag": {
-  "nb": "Siemens ville kjøpe Alstom og skape Europas største togprodusent. Kommisjonen forbød fusjonen 6. februar 2019 fordi den ville skadet konkurransen i svært høyhastighetstog og signalsystemer, og tiltakene partene tilbød ikke løste problemene [K1, K2].",
-  "en": "Siemens planned to acquire Alstom and create Europe’s largest train maker. The Commission prohibited the merger on 6 February 2019 because it would have harmed competition in very high-speed trains and signalling systems, and the remedies offered did not solve the problems [K1, K2]."
+  "nb": "Siemens ville kjøpe Alstom og slå sammen de to største leverandørene av signalsystemer og rullende materiell i Europa [K2]. Kommisjonen forbød fusjonen 6. februar 2019 fordi den ville skadet konkurransen i svært høyhastighetstog og signalsystemer, og tiltakene partene tilbød ikke løste problemene [K1, K2].",
+  "en": "Siemens planned to acquire Alstom, combining the two largest suppliers of signalling systems and rolling stock in Europe [K2]. The Commission prohibited the merger on 6 February 2019 because it would have harmed competition in very high-speed trains and signalling systems, and the remedies offered did not solve the problems [K1, K2]."
  },
  "vurdering": {
   "nb": "I svært høyhastighetstog hadde Alstom [50–60] % og Siemens [10–20] % av ordreinngangen 2008–2018, samlet [70–80] % [K1]. HHI etter var «betydelig høyere enn 2 000» og økningen «langt over 250» i alle avgrensninger; tallene er sladdet [K1]. Kommisjonen anså inntreden fra kinesiske CRRC som svært lite sannsynlig i overskuelig fremtid [K1, K2]. Lisensen til Velaro-plattformen hadde for mange begrensninger, og salg av Pendolino løste ikke problemet fordi toget ikke er et svært høyhastighetstog [K1, K2].",
@@ -258,8 +258,8 @@
  ],
  "etterpa": {
   "tekst": {
-   "nb": "Alstom kjøpte i stedet Bombardier Transportation, godkjent med vilkår i juli 2020, blant annet salg av Bombardiers del av Zefiro V300-plattformen [K3]. Hitachi kjøpte Thales’ signalvirksomhet, godkjent med vilkår i 2023 [K4]. CRRC la inn bud i en bulgarsk anbudskonkurranse om elektriske tog, men trakk budet i mars 2024 etter at Kommisjonen åpnet en granskning etter forordningen om utenlandske subsidier [K5]. Ingen ex post-studie av priser eller anbud er funnet; Kindex’ prisprediksjon kan ikke prøves fordi fusjonen ble stanset.",
-   "en": "Alstom instead bought Bombardier Transportation, cleared with conditions in July 2020, including the sale of Bombardier’s part of the Zefiro V300 platform [K3]. Hitachi bought Thales’s signalling business, cleared with conditions in 2023 [K4]. CRRC bid in a Bulgarian tender for electric trains but withdrew in March 2024 after the Commission opened an investigation under the Foreign Subsidies Regulation [K5]. No ex post study of prices or tenders has been found; Kindex’s price prediction cannot be tested because the merger was stopped."
+   "nb": "Alstom gikk i stedet for Bombardier Transportation; Kommisjonen godkjente oppkjøpet med vilkår i juli 2020, blant annet salg av Bombardiers bidrag til Zefiro V300-plattformen [K3]. Hitachi Rails kjøp av Thales’ Ground Transportation Systems ble godkjent med vilkår om salg av signalvirksomhet i Frankrike og Tyskland i oktober 2023 [K4]. CRRC Qingdao Sifang la inn bud i en bulgarsk anbudskonkurranse om 20 elektriske push-pull-tog, men trakk seg 26. mars 2024 etter at Kommisjonen åpnet en grundig granskning etter forordningen om utenlandske subsidier [K5]. Ingen ex post-studie av priser eller anbud er funnet; Kindex’ prisprediksjon kan ikke prøves fordi fusjonen ble stanset.",
+   "en": "Alstom instead went for Bombardier Transportation; the Commission cleared the acquisition with conditions in July 2020, including the sale of Bombardier’s assets in the Zefiro V300 platform [K3]. Hitachi Rail’s acquisition of Thales’s Ground Transportation Systems was cleared in October 2023, subject to the sale of signalling activities in France and Germany [K4]. CRRC Qingdao Sifang bid in a Bulgarian tender for 20 electric push-pull trains but withdrew on 26 March 2024 after the Commission opened an in-depth investigation under the Foreign Subsidies Regulation [K5]. No ex post study of prices or tenders has been found; Kindex’s price prediction cannot be tested because the merger was stopped."
   },
   "kilder": [
    {
@@ -272,19 +272,19 @@
     "id": "K4",
     "tekst": "Railway Gazette, «Hitachi Rail’s acquisition of Thales GTS approved» (M.10507)",
     "url": "https://railwaygazette.com/business/hitachi-rails-acquisition-of-thales-gts-approved/65230.article",
-    "dato": "2023-10"
+    "dato": "2023-10-30"
    },
    {
     "id": "K5",
-    "tekst": "International Railway Journal, «CRRC withdraws controversial bid for Bulgarian train contract»",
-    "url": "https://www.railjournal.com/news/crrc-withdraws-controversial-bid-for-bulgarian-train-contract/",
-    "dato": "2024-03"
+    "tekst": "Europakommisjonen, STATEMENT/24/1729 «Statement by Commissioner Breton on withdrawal by CRRC Qingdao Sifang Locomotive Co., Ltd. from public procurement following the Commission's opening of an investigation under the Foreign Subsidies Regulation»",
+    "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_24_1729/STATEMENT_24_1729_EN.pdf",
+    "dato": "2024-03-26"
    }
   ],
   "utvikling": "uavklart",
   "begrunnelse": {
-   "nb": "Fusjonen ble ikke gjennomført, og det finnes ingen ex post-studie [K3, K4]. CRRC-saken viser at kinesisk inntreden ble forsøkt, men i et annet segment og uten å lykkes [K5].",
-   "en": "The merger did not happen, and there is no ex post study [K3, K4]. The CRRC case shows that Chinese entry was attempted, but in another segment and without success [K5]."
+   "nb": "Fusjonen ble ikke gjennomført; Alstom og Hitachi valgte andre oppkjøp [K3, K4], og ingen ex post-studie er funnet. CRRC-saken viser at kinesisk inntreden ble forsøkt, men i et annet segment og uten å lykkes [K5].",
+   "en": "The merger did not happen; Alstom and Hitachi made other acquisitions [K3, K4], and no ex post study has been found. The CRRC case shows that Chinese entry was attempted, but in another segment and without success [K5]."
   }
  },
  "kindex": {
@@ -321,13 +321,13 @@
    "id": "K4",
    "tekst": "Railway Gazette, «Hitachi Rail’s acquisition of Thales GTS approved» (M.10507)",
    "url": "https://railwaygazette.com/business/hitachi-rails-acquisition-of-thales-gts-approved/65230.article",
-   "dato": "2023-10"
+   "dato": "2023-10-30"
   },
   {
    "id": "K5",
-   "tekst": "International Railway Journal, «CRRC withdraws controversial bid for Bulgarian train contract»",
-   "url": "https://www.railjournal.com/news/crrc-withdraws-controversial-bid-for-bulgarian-train-contract/",
-   "dato": "2024-03"
+   "tekst": "Europakommisjonen, STATEMENT/24/1729 «Statement by Commissioner Breton on withdrawal by CRRC Qingdao Sifang Locomotive Co., Ltd. from public procurement following the Commission's opening of an investigation under the Foreign Subsidies Regulation»",
+   "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/statement_24_1729/STATEMENT_24_1729_EN.pdf",
+   "dato": "2024-03-26"
   }
  ],
  "antakelser": [

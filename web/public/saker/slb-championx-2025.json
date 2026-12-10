@@ -215,8 +215,8 @@
  ],
  "etterpa": {
   "tekst": {
-   "nb": "SLB fullførte kjøpet 16. juli 2025 [K3], og LongRange Capital overtok US Synthetic 21. juli 2025 [K4]. Leveringsavtalene med Baker Hughes og Weatherford og lisenstakeren ble godkjent 14. juli 2025 [K2]. Ingen rapporter om brudd på leveringsplikten er funnet. Kindex’ prediksjon gjelder hva som ville skjedd uten leveringsplikt; den kan ikke prøves.",
-   "en": "SLB completed the acquisition on 16 July 2025 [K3], and LongRange Capital took over US Synthetic on 21 July 2025 [K4]. The supply agreements with Baker Hughes and Weatherford and the licensee were approved on 14 July 2025 [K2]. No reports of breaches of the supply obligation have been found. Kindex’s prediction concerns what would have happened without a supply obligation; it cannot be tested."
+   "nb": "SLB fullførte kjøpet 16. juli 2025 [K3], og LongRange Capital kunngjorde 21. juli 2025 at den hadde fullført kjøpet av US Synthetic fra ChampionX [K4]. Leveringsavtalene med Baker Hughes og Weatherford og lisenstakeren ble godkjent 14. juli 2025 [K2]. Ingen rapporter om brudd på leveringsplikten er funnet. Kindex’ prediksjon gjelder hva som ville skjedd uten leveringsplikt; den kan ikke prøves.",
+   "en": "SLB completed the acquisition on 16 July 2025 [K3], and on 21 July 2025 LongRange Capital announced that it had completed its purchase of US Synthetic from ChampionX [K4]. The supply agreements with Baker Hughes and Weatherford and the licensee were approved on 14 July 2025 [K2]. No reports of breaches of the supply obligation have been found. Kindex’s prediction concerns what would have happened without a supply obligation; it cannot be tested."
   },
   "kilder": [
    {
@@ -233,8 +233,8 @@
    },
    {
     "id": "K4",
-    "tekst": "LongRange Capital, «LongRange Capital Completes Acquisition of US Synthetic», Business Wire",
-    "url": "https://www.businesswire.com/news/home/20250721179890/en/LongRange-Capital-Completes-Acquisition-of-US-Synthetic",
+    "tekst": "LongRange Capital, «LongRange Capital Completes Acquisition of US Synthetic», pressemelding via Business Wire (kopi hos FinancialContent)",
+    "url": "https://markets.financialcontent.com/wral/article/bizwire-2025-7-21-longrange-capital-completes-acquisition-of-us-synthetic",
     "dato": "2025-07-21"
    }
   ],
@@ -276,8 +276,8 @@
   },
   {
    "id": "K4",
-   "tekst": "LongRange Capital, «LongRange Capital Completes Acquisition of US Synthetic», Business Wire",
-   "url": "https://www.businesswire.com/news/home/20250721179890/en/LongRange-Capital-Completes-Acquisition-of-US-Synthetic",
+   "tekst": "LongRange Capital, «LongRange Capital Completes Acquisition of US Synthetic», pressemelding via Business Wire (kopi hos FinancialContent)",
+   "url": "https://markets.financialcontent.com/wral/article/bizwire-2025-7-21-longrange-capital-completes-acquisition-of-us-synthetic",
    "dato": "2025-07-21"
   },
   {

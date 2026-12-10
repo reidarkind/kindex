@@ -70,7 +70,7 @@ Every factual claim has a source reference, and the check script (`data/saker/ko
 | Evanston Northwestern / Highland Park Hospital | FTC, 2000 | Cleared | Should be investigated | Competition weakened | **Missed** | Hit |
 | United States v. Microsoft | Court (US), 2001 | Breakup considered, not ordered | Should be investigated | Unresolved | Unresolved | Unresolved |
 | SAS / Braathens | Norwegian Competition Authority, 2001 | Cleared | Grounds for intervention | Competition weakened | **Missed** | Hit |
-| Whirlpool / Maytag | DOJ, 2006 | Cleared | Grounds for intervention | Competition weakened | **Missed** | Hit |
+| Whirlpool / Maytag | DOJ, 2006 | Cleared | Grounds for intervention | Unresolved | Unresolved | Unresolved |
 | Google / DoubleClick | FTC, 2007 | Cleared | Should be investigated | Competition weakened | **Missed** | Hit |
 | Miller / Coors (MillerCoors) | DOJ, 2008 | Cleared | Should be investigated | Competition weakened | **Missed** | Hit |
 | Shell / 92 YX stations | Norwegian Competition Authority, 2008 | Cleared with conditions | Grounds for intervention | Unresolved | Unresolved | Unresolved |
@@ -89,7 +89,7 @@ Every factual claim has a source reference, and the check script (`data/saker/ko
 
 **How the verdicts are computed.** What happened rests only on documented later developments, never on Kindex. Where the authority intervened, “competition weakened” means that what was observed confirmed the harm (AT&T: rivals grew once the structure was broken up). The authority *missed* when it cleared (with or without conditions) and competition weakened, or when an appeals body or court overturned the decision because its basis did not hold. It *hit* when it cleared and competition held, or intervened and what was observed confirmed the harm. Kindex *hit* when it flagged the case (grounds for intervention or should be investigated) and competition weakened, or did not flag it and competition held. It *missed* when it did not flag the case and competition weakened, or gave grounds for intervention in a case cleared as notified where competition held. Should be investigated and held gives *partly*. If the development is unresolved, so is the verdict. The full rule is in `data/saker/README.md`.
 
-Read the table with care. Seven of the cases were chosen because the authority by all accounts got it wrong, so the table is not a representative measure of how often authorities or Kindex get it right. Nor does a weakening of competition after a clearance always mean the decision caused it, and several of the findings are disputed. The reasoning in each case says how strong the evidence is.
+Read the table with care. Seven of the cases were chosen because the authority appeared to have got it wrong (for Whirlpool/Maytag the source check showed that the findings diverge), so the table is not a representative measure of how often authorities or Kindex get it right. Nor does a weakening of competition after a clearance always mean the decision caused it, and several of the findings are disputed. The reasoning in each case says how strong the evidence is.
 
 See `data/saker/README.md` for the rules and how the cases are modelled.
 

@@ -5,7 +5,7 @@ const K = kilder({
   K1: { tekst: 'Konkurransetilsynet, vedtak V2025-1 Schlumberger Limited – ChampionX Corporation, konkurranseloven § 16 – inngrep mot foretakssammenslutning (vilkår), offentlig versjon, 26. mai 2025', url: encodeURI('https://konkurransetilsynet.no/wp-content/uploads/2025/08/V2025-1-Offentlig-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-§-16-inngrep-mot-foretakssammenslutning-vilkar-.pdf'), dato: '2025-05-26' },
   K2: { tekst: 'Konkurransetilsynet, vedtak V2025-10 (godkjenning av leveringsavtaler, lisensavtale og lisenstaker), offentlig versjon, 14. juli 2025', url: encodeURI('https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-10-Offentlig-versjon-Schlumberger-Limited-ChampionX-Corporation-konkurranseloven-§-16-godkjenning-av-leveringsavtaler-lisensavtale-og-lisens-1.pdf'), dato: '2025-07-14' },
   K3: { tekst: 'SLB, «SLB completes acquisition of ChampionX», pressemelding', url: 'https://www.slb.com/news-and-insights/newsroom/press-release/2025/slb-completes-acquisition-of-championx', dato: '2025-07-16' },
-  K4: { tekst: 'LongRange Capital, «LongRange Capital Completes Acquisition of US Synthetic», Business Wire', url: 'https://www.businesswire.com/news/home/20250721179890/en/LongRange-Capital-Completes-Acquisition-of-US-Synthetic', dato: '2025-07-21' },
+  K4: { tekst: 'LongRange Capital, «LongRange Capital Completes Acquisition of US Synthetic», pressemelding via Business Wire (kopi hos FinancialContent)', url: 'https://markets.financialcontent.com/wral/article/bizwire-2025-7-21-longrange-capital-completes-acquisition-of-us-synthetic', dato: '2025-07-21' },
   K5: { tekst: 'Konkurransetilsynet, «Schlumberger’s acquisition of ChampionX approved with remedies», pressemelding', url: 'https://konkurransetilsynet.no/schlumbergers-acquisition-of-championx-approved-with-remedies/?lang=en', dato: '2025-05-26' },
 });
 
@@ -87,8 +87,8 @@ export const sak: Sak = {
   ],
   etterpa: {
     tekst: to(
-      'SLB fullførte kjøpet 16. juli 2025 [K3], og LongRange Capital overtok US Synthetic 21. juli 2025 [K4]. Leveringsavtalene med Baker Hughes og Weatherford og lisenstakeren ble godkjent 14. juli 2025 [K2]. Ingen rapporter om brudd på leveringsplikten er funnet. Kindex’ prediksjon gjelder hva som ville skjedd uten leveringsplikt; den kan ikke prøves.',
-      'SLB completed the acquisition on 16 July 2025 [K3], and LongRange Capital took over US Synthetic on 21 July 2025 [K4]. The supply agreements with Baker Hughes and Weatherford and the licensee were approved on 14 July 2025 [K2]. No reports of breaches of the supply obligation have been found. Kindex’s prediction concerns what would have happened without a supply obligation; it cannot be tested.',
+      'SLB fullførte kjøpet 16. juli 2025 [K3], og LongRange Capital kunngjorde 21. juli 2025 at den hadde fullført kjøpet av US Synthetic fra ChampionX [K4]. Leveringsavtalene med Baker Hughes og Weatherford og lisenstakeren ble godkjent 14. juli 2025 [K2]. Ingen rapporter om brudd på leveringsplikten er funnet. Kindex’ prediksjon gjelder hva som ville skjedd uten leveringsplikt; den kan ikke prøves.',
+      'SLB completed the acquisition on 16 July 2025 [K3], and on 21 July 2025 LongRange Capital announced that it had completed its purchase of US Synthetic from ChampionX [K4]. The supply agreements with Baker Hughes and Weatherford and the licensee were approved on 14 July 2025 [K2]. No reports of breaches of the supply obligation have been found. Kindex’s prediction concerns what would have happened without a supply obligation; it cannot be tested.',
     ),
     kilder: [ref(K.K2), ref(K.K3), ref(K.K4)],
     utvikling: 'uavklart',

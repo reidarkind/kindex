@@ -28,7 +28,7 @@ export const sak: Sak = {
   ),
   myndighetensTall: [
     { navn: to('Fjernsamband 1984: AT&T / MCI / Sprint (inntekt)', 'Long distance 1984: AT&T / MCI / Sprint (revenue)'), verdi: '90,1 / 4,5 / 2,7 %; HHI 8 155', kilde: ref(K.K2, 'tabell 3.2') },
-    { navn: to('Lokale Bell-selskaper, andel av lokal telefoni (ca. 1974)', 'Local Bell companies, share of local service (c. 1974)'), verdi: 'over 85 %', kilde: ref(K.K3, 's. 7') },
+    { navn: to('Lokale Bell-selskaper, andel av lokal telefoni (ca. 1974)', 'Local Bell companies, share of local service (c. 1974)'), verdi: 'over 85 %', kilde: ref(K.K3, 's. 1 og 6') },
   ],
   kjede: {
     id: 'telefoni-usa-1984',
@@ -55,7 +55,7 @@ export const sak: Sak = {
         id: 'lokal',
         navn: 'Lokal aksess',
         marked: 'Lokale telefonnett i USA',
-        aktorer: [{ id: 'bell', navn: 'Lokale Bell-selskaper', andel: 0.85, konsern: 'AT&T', anslatt: true, kilde: ref(K.K3, 's. 7: «over 85 %» rundt 1974; satt til 85 %.') }],
+        aktorer: [{ id: 'bell', navn: 'Lokale Bell-selskaper', andel: 0.85, konsern: 'AT&T', anslatt: true, kilde: ref(K.K3, 's. 6: «more than 85%» av lokal telefoni (1974-tall); satt til 85 %.') }],
         malegrunnlag: 'annet',
         dekningsgrad: 0.85,
         restantakelse: 'atomistisk',

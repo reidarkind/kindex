@@ -2,9 +2,9 @@ import type { Sak } from '../../../motor/src/modell.js';
 import { LOGIT_EPS, S0_STANDARD, kilder, ref, to } from '../hjelp.js';
 
 const K = kilder({
-  K1: { tekst: 'Konkurransetilsynet, vedtak V2025-11 Retriever Aktiebolag – Infomedia AS (offentlig versjon), 16. juli 2025', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf', dato: '2025-07-16' },
+  K1: { tekst: 'Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025', url: 'https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf', dato: '2025-07-16' },
   K2: { tekst: 'Konkurransetilsynet, «Retriever and Infomedia merger approved subject to divestment of Infomedia Norway», pressemelding', url: 'https://konkurransetilsynet.no/retriever-and-infomedia-merger-approved-subject-to-divestment-of-infomedia-norway/?lang=en', dato: '2025-07-16' },
-  K3: { tekst: 'Kom24, «Hypefactors kjøper Infomedia Norge»', url: 'https://www.kom24.no/hypefactors-infomedia-infomedia-norge/hypefactors-kjoper-infomedia-norge/896260', dato: '2026-02-24' },
+  K3: { tekst: 'Kom24, «Hypefactors kjøper konkursrammede Infomedia Norge»', url: 'https://www.kom24.no/hypefactors-infomedia-infomedia-norge/hypefactors-kjoper-infomedia-norge/896260', dato: '2026-02-24' },
   K4: { tekst: 'Kom24, «Konkurransetilsynet på banen igjen: – Markedet er sterkt konsentrert»', url: 'https://www.kom24.no/infomedia-infomedia-norge-infomedia-konkursen/konkurransetilsynet-pa-banen-igjen-markedet-er-sterkt-konsentrert/909261', dato: '2026-04-17' },
 });
 const m = (avsn: string, mnok: number) =>
@@ -22,12 +22,12 @@ export const sak: Sak = {
   utfall: 'godkjent_med_vilkar',
   marked: to('Medieovervåkingstjenester (bred overvåking, arkiv og analyse) i Norge; offentlige kunder som eget segment [K1].', 'Media-monitoring services (broad monitoring, archive and analysis) in Norway; public customers as a separate segment [K1].'),
   sammendrag: to(
-    'Retriever og Infomedia, de to største tilbyderne av medieovervåking i Norden, slo seg sammen. Konkurransetilsynet godkjente fusjonen 16. juli 2025 på vilkår om at Infomedia Norge ble solgt som en fullt operativ enhet til en uavhengig kjøper [K1, K2].',
-    'Retriever and Infomedia, the two largest media-monitoring providers in the Nordics, merged. The Norwegian Competition Authority cleared the merger on 16 July 2025 on condition that Infomedia Norway was sold as a fully operational unit to an independent buyer [K1, K2].',
+    'Retriever og Infomedia, de to største tilbyderne av medieovervåking i Norge, slo seg sammen. Konkurransetilsynet godkjente fusjonen 16. juli 2025 på vilkår om at Infomedia Norge ble solgt som en fullt operativ enhet til en uavhengig og egnet kjøper godkjent av tilsynet [K1, K2].',
+    'Retriever and Infomedia, the two largest media-monitoring providers in Norway, merged. The Norwegian Competition Authority cleared the merger on 16 July 2025 on condition that Infomedia Norway was sold as a fully operational unit to an independent and suitable buyer approved by the authority [K1, K2].',
   ),
   vurdering: to(
-    'Tilsynet beskrev markedet som sterkt konsentrert, med høy samlet andel og stor økning; tallene er sladdet [K1]. Offentlige kunder var et selvstendig grunnlag for inngrep [K1]. Kjøperen skulle få tilgang på markedsvilkår til Opoint-plattformen, varemerket Infomedia og støttetjenester i fem år [K1].',
-    'The authority described the market as highly concentrated, with a high combined share and a large increment; the figures are redacted [K1]. Public customers were an independent ground for intervention [K1]. The buyer was to get access on market terms to the Opoint platform, the Infomedia trademark and support services for five years [K1].',
+    'Tilsynet beskrev markedet som sterkt konsentrert, med høy samlet andel og stor økning; tallene er sladdet [K1]. Offentlige kunder var et eget segment, som kunne gi et selvstendig inngrepsgrunnlag, og tilsynet fant at fusjonen også der ville hindre effektiv konkurranse i betydelig grad [K1]. Kjøperen skulle på markedsmessige vilkår få bruksrett til Opoints tekniske plattform, lisens til varemerket Infomedia og støttetjenester, slik at Infomedia kunne drives videre som en effektiv konkurrent i fem år [K1].',
+    'The authority described the market as highly concentrated, with a high combined share and a large increment; the figures are redacted [K1]. Public customers were a separate segment that could form an independent ground for intervention, and the authority found that the merger would significantly impede effective competition there too [K1]. The buyer was to get, on market terms, a right to use Opoint’s technical platform, a licence to the Infomedia trademark and support services, so that Infomedia could continue as an effective competitor for five years [K1].',
   ),
   myndighetensTall: [
     { navn: to('HHI før og etter, ΔHHI (2023)', 'HHI before and after, ΔHHI (2023)'), verdi: 'sladdet; «sterkt konsentrert»', kilde: ref(K.K1, 'avsn. 389') },
@@ -65,14 +65,14 @@ export const sak: Sak = {
   ],
   etterpa: {
     tekst: to(
-      'Infomedia Norge gikk konkurs i februar 2026, og danske Hypefactors kjøpte virksomheten ut av boet [K3]. I april 2026 oppnevnte tilsynet en forvalter og kalte markedet sterkt konsentrert; Retriever var eneste tilbyder i flere offentlige anbud, og Innlandet fylkeskommune avlyste en konkurranse fordi prisen var betydelig høyere enn ventet [K4]. Kindex’ prediksjon om prisøkning (5–21 % for partene) gjaldt den meldte fusjonen; utfallet ligner den: konkurransen fra Infomedia Norge svekket seg, og offentlige kunder møtte færre tilbud og høyere priser.',
-      'Infomedia Norway went bankrupt in February 2026, and Denmark’s Hypefactors bought the business out of the estate [K3]. In April 2026 the authority appointed a trustee and called the market highly concentrated; Retriever was the only bidder in several public tenders, and Innlandet county cancelled a tender because the price was considerably higher than expected [K4]. Kindex’s price prediction (5–21% for the parties) was for the notified merger; the outcome resembles it: competition from Infomedia Norway weakened, and public customers faced fewer bids and higher prices.',
+      'Infomedia Norge gikk konkurs i februar 2026, og danske Hypefactors kjøpte virksomheten ut av boet [K3]. I april 2026 opplyste tilsynet at det var oppnevnt en forvalter som skulle følge opp at vedtaket ble etterlevd, og kalte markedet sterkt konsentrert; Retriever var eneste tilbyder i flere offentlige anbud, og Innlandet fylkeskommune avlyste en konkurranse fordi prisen var betydelig høyere enn ventet [K4]. Kindex’ prediksjon om prisøkning (5–21 % for partene) gjaldt den meldte fusjonen; utfallet ligner den: konkurransen fra Infomedia Norge svekket seg, og flere offentlige kunder fikk bare ett tilbud.',
+      'Infomedia Norway went bankrupt in February 2026, and Denmark’s Hypefactors bought the business out of the estate [K3]. In April 2026 the authority said a trustee had been appointed to monitor compliance with the decision, and called the market highly concentrated; Retriever was the only bidder in several public tenders, and Innlandet county cancelled a tender because the price was considerably higher than expected [K4]. Kindex’s price prediction (5–21% for the parties) was for the notified merger; the outcome resembles it: competition from Infomedia Norway weakened, and several public customers received only one bid.',
     ),
     kilder: [ref(K.K3), ref(K.K4)],
     utvikling: 'konkurransen_svekket',
     begrunnelse: to(
-      'Tiltaket skulle bevare Infomedia Norge som konkurrent [K1], men selskapet gikk konkurs, og Retriever ble eneste tilbyder i flere anbud med høyere priser [K3, K4]. Kildene er pressen, ikke en ex post-studie.',
-      'The remedy was meant to keep Infomedia Norway as a competitor [K1], but the company went bankrupt, and Retriever became the only bidder in several tenders with higher prices [K3, K4]. The sources are press reports, not an ex post study.',
+      'Tiltaket skulle bevare Infomedia Norge som konkurrent [K1], men selskapet gikk konkurs [K3], og Retriever ble eneste tilbyder i flere offentlige anbud; ett ble avlyst fordi prisen var betydelig høyere enn ventet [K4]. Kildene er pressen, ikke en ex post-studie.',
+      'The remedy was meant to keep Infomedia Norway as a competitor [K1], but the company went bankrupt [K3], and Retriever became the only bidder in several public tenders; one was cancelled because the price was considerably higher than expected [K4]. The sources are press reports, not an ex post study.',
     ),
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 

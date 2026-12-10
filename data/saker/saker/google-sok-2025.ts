@@ -4,7 +4,8 @@ import { kilder, ref, to } from '../hjelp.js';
 const K = kilder({
   K1: { tekst: 'United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (ansvar), 5. august 2024', url: 'https://www.texasattorneygeneral.gov/sites/default/files/images/press/Google%20Search%20Engine%20Monopoly%20Ruling.pdf', dato: '2024-08-05' },
   K2: { tekst: 'United States District Court for the District of Columbia, United States v. Google LLC, Memorandum Opinion (tiltak), ECF 1436, 2. september 2025', url: 'https://storage.courtlistener.com/recap/gov.uscourts.dcd.223205/gov.uscourts.dcd.223205.1436.0.pdf', dato: '2025-09-02' },
-  K3: { tekst: 'U.S. Department of Justice, Memorandum Opinion om endelig dom, ECF 1461, 5. desember 2025', url: 'https://www.justice.gov/atr/media/1421681/dl', dato: '2025-12-05' },
+  K3: { tekst: 'United States District Court for the District of Columbia, United States v. Google LLC, No. 1:20-cv-03010-APM, Memorandum Opinion (endelig dom), ECF 1461, 5. desember 2025', url: 'https://www.justice.gov/atr/media/1421681/dl', dato: '2025-12-05' },
+  K4: { tekst: 'U.S. Department of Justice og saksøkende delstater, Final Response Brief and Opening Brief on Cross-Appeal, United States v. Google LLC, D.C. Circuit nr. 26-5023, 26-5047, 26-5049', url: 'https://www.justice.gov/atr/media/1454586/dl?inline=', dato: '2026-10-21' },
 });
 const s = (x: string) => ref(K.K1, `FoF ¶23–25 (s. 13–14): andel av generelle søk i USA 2020. ${x}`);
 const p = (x: string) => ref(K.K1, `FoF ¶62–64 (s. 25–26): andel av søk i USA etter tilgangspunkt. ${x}`);
@@ -30,12 +31,12 @@ export const sak: Sak = {
   utfall: 'oppsplitting_vurdert_ikke_palagt',
   marked: to('Generelle søketjenester i USA og annonser i generelle søk i USA [K1].', 'General search services in the US and general search text ads in the US [K1].'),
   sammendrag: to(
-    'Justisdepartementet saksøkte Google for å opprettholde et monopol i generelle søk gjennom eksklusive standardavtaler med Apple, Android-produsenter, mobiloperatører og nettlesere. Retten fant Google ansvarlig 5. august 2024 [K1]. I tiltaksdommen 2. september 2025 forbød retten eksklusive avtaler og påla Google å dele data med kvalifiserte konkurrenter, men avviste krav om salg av Chrome og Android [K2]. Den endelige dommen kom 5. desember 2025 [K3].',
-    'The Justice Department sued Google for maintaining a monopoly in general search through exclusive default agreements with Apple, Android makers, carriers and browsers. The court found Google liable on 5 August 2024 [K1]. In the remedies ruling of 2 September 2025 it banned exclusive agreements and ordered Google to share data with qualified competitors, but rejected demands to divest Chrome and Android [K2]. The final judgment came on 5 December 2025 [K3].',
+    'Justisdepartementet saksøkte Google for å opprettholde et monopol i generelle søk gjennom eksklusive standardavtaler med Apple, Android-produsenter, mobiloperatører og nettlesere. Retten fant Google ansvarlig 5. august 2024 [K1]. I tiltaksdommen 2. september 2025 forbød retten eksklusive avtaler og påla Google å dele data med kvalifiserte konkurrenter, men avviste krav om salg av Chrome og betinget salg av Android [K2]. Den endelige dommen kom 5. desember 2025 [K3].',
+    'The Justice Department sued Google for maintaining a monopoly in general search through exclusive default agreements with Apple, Android makers, carriers and browsers. The court found Google liable on 5 August 2024 [K1]. In the remedies ruling of 2 September 2025 it banned exclusive agreements and ordered Google to share data with qualified competitors, but rejected demands for a divestiture of Chrome and a contingent divestiture of Android [K2]. The final judgment came on 5 December 2025 [K3].',
   ),
   vurdering: to(
-    'Google hadde 89,2 % av generelle søk i USA i 2020, 94,9 % på mobil; Bing 5,5 % [K1]. Om lag 50 % av søkene gikk gjennom tilgangspunkter med de omstridte avtalene (Apple 28 %, Android 19,4 %, tredjeparts nettlesere 2,3 %), 20 % gjennom Chrome og bare 30 % gjennom tilgangspunkter uten Google som standard [K1]. Retten fant salg av Chrome «a poor fit» og «incredibly messy and highly risky», og saksøkernes ekspert anslo bare 7 % andelsforskyvning av et salg [K2]. Forbud mot betalinger for standardplassering ble avvist som for spekulativt [K2].',
-    'Google had 89.2% of general search queries in the US in 2020, 94.9% on mobile; Bing 5.5% [K1]. About 50% of queries went through access points covered by the challenged agreements (Apple 28%, Android 19.4%, third-party browsers 2.3%), 20% through Chrome and only 30% through access points without Google as default [K1]. The court found a Chrome divestiture “a poor fit” and “incredibly messy and highly risky”, and the plaintiffs’ expert estimated only a 7% share shift from a sale [K2]. A ban on payments for default placement was rejected as too speculative [K2].',
+    'Google hadde 89,2 % av generelle søk i USA i 2020, 94,9 % på mobil; Bing 5,5 % [K1]. Om lag 50 % av søkene gikk gjennom tilgangspunkter med de omstridte avtalene (Apple 28 %, Android 19,4 %, tredjeparts nettlesere 2,3 %), 20 % gjennom Chrome og bare 30 % gjennom tilgangspunkter uten Google som standard [K1]. Retten fant salg av Chrome «a poor fit» og «incredibly messy and highly risky», og saksøkernes ekspert anslo bare 7 % andelsforskyvning av et salg [K2]. Et fullt forbud mot betalinger for standardplassering ble avvist, først og fremst fordi det ville skade produsenter, operatører og nettleserutviklere; retten fant også ekspertens anslag på 31 % andelsforskyvning for spekulativt [K2].',
+    'Google had 89.2% of general search queries in the US in 2020, 94.9% on mobile; Bing 5.5% [K1]. About 50% of queries went through access points covered by the challenged agreements (Apple 28%, Android 19.4%, third-party browsers 2.3%), 20% through Chrome and only 30% through access points without Google as default [K1]. The court found a Chrome divestiture “a poor fit” and “incredibly messy and highly risky”, and the plaintiffs’ expert estimated only a 7% share shift from a sale [K2]. A complete ban on payments for default placement was rejected, mainly because it would harm device makers, carriers and browser developers; the court also found the expert’s estimate of a 31% share shift too speculative [K2].',
   ),
   myndighetensTall: [
     { navn: to('Googles andel av generelle søk i USA 2020 (alle / mobil)', 'Google share of US general search 2020 (all / mobile)'), verdi: '89,2 % / 94,9 %', kilde: ref(K.K1, 'FoF ¶23–24') },
@@ -100,14 +101,14 @@ export const sak: Sak = {
   ],
   etterpa: {
     tekst: to(
-      'Den endelige dommen 5. desember 2025 krever at standardavtaler ikke varer mer enn ett år og at kvalifiserte konkurrenter sertifiseres årlig [K3]. Det er for tidlig å se virkninger på andelene, og Kindex’ prediksjon om at forbudet mot eksklusive avtaler gir lite så lenge Google har 89 %, kan ennå ikke prøves.',
-      'The final judgment of 5 December 2025 requires default agreements to last no more than one year and qualified competitors to be certified annually [K3]. It is too early to see effects on shares, and Kindex’s prediction that the ban on exclusive agreements achieves little while Google has 89% cannot yet be tested.',
+      'Den endelige dommen 5. desember 2025 krever at standardavtaler ikke varer mer enn ett år og at kvalifiserte konkurrenter sertifiseres årlig [K3]. Google anket dommen, og saksøkerne anket over at retten avviste forbudet mot betalinger, men ikke over avslaget på salg av Chrome; ankesaken var ikke avgjort i oktober 2026 [K4]. Det er for tidlig å se virkninger på andelene, og Kindex’ prediksjon om at forbudet mot eksklusive avtaler gir lite så lenge Google har 89 %, kan ennå ikke prøves.',
+      'The final judgment of 5 December 2025 requires default agreements to last no more than one year and qualified competitors to be certified annually [K3]. Google appealed, and the plaintiffs cross-appealed the rejection of the payment ban, but not the refusal to order a Chrome divestiture; the appeal had not been decided in October 2026 [K4]. It is too early to see effects on shares, and Kindex’s prediction that the ban on exclusive agreements achieves little while Google has 89% cannot yet be tested.',
     ),
-    kilder: [ref(K.K3)],
+    kilder: [ref(K.K3), ref(K.K4)],
     utvikling: 'uavklart',
     begrunnelse: to(
-      'Tiltakene trådte i kraft i 2026, og det finnes ingen data om virkningen ennå [K3].',
-      'The remedies took effect in 2026, and there are no data on their effect yet [K3].',
+      'Den endelige dommen kom i desember 2025 og er anket av begge sider, og det finnes ingen data om virkningen ennå [K3, K4].',
+      'The final judgment came in December 2025 and has been appealed by both sides, and there are no data on its effect yet [K3, K4].',
     ),
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 

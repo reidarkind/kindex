@@ -1,6 +1,6 @@
 {
  "versjon": 1,
- "generert": "2026-12-10T07:47:10+00:00",
+ "generert": "2026-12-10T07:59:58+00:00",
  "saker": [
   {
    "id": "att-1982",
@@ -101,9 +101,9 @@
    "sakstype": "horisontal_fusjon",
    "utfall": "godkjent",
    "beslutning": "grunnlag_for_inngrep",
-   "utvikling": "konkurransen_svekket",
-   "myndighetenIEttertid": "bommet",
-   "kindexIEttertid": "traff"
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart"
   },
   {
    "id": "google-doubleclick-2007",

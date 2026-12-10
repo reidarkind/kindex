@@ -16,8 +16,8 @@
   "en": "Short-haul foreign package holidays sold in the United Kingdom; long-haul is a separate market [K1]."
  },
  "sammendrag": {
-  "nb": "Airtours la inn bud på First Choice i april 1999. Kommisjonen forbød fusjonen 22. september 1999 fordi den ville gi Airtours/First Choice, Thomson og Thomas Cook en kollektiv dominerende stilling [K1, K2]. Retten i første instans annullerte forbudet 6. juni 2002 [K2].",
-  "en": "Airtours bid for First Choice in April 1999. The Commission prohibited the merger on 22 September 1999 because it would give Airtours/First Choice, Thomson and Thomas Cook a collective dominant position [K1, K2]. The Court of First Instance annulled the prohibition on 6 June 2002 [K2]."
+  "nb": "Airtours la inn et overtakelsesbud på First Choice 29. april 1999 [K2]. Kommisjonen forbød fusjonen 22. september 1999 fordi den ville gi Airtours/First Choice, Thomson og Thomas Cook en kollektiv dominerende stilling [K1, K2]. Retten i første instans annullerte forbudet 6. juni 2002 [K2].",
+  "en": "Airtours launched a takeover bid for First Choice on 29 April 1999 [K2]. The Commission prohibited the merger on 22 September 1999 because it would give Airtours/First Choice, Thomson and Thomas Cook a collective dominant position [K1, K2]. The Court of First Instance annulled the prohibition on 6 June 2002 [K2]."
  },
  "vurdering": {
   "nb": "Kommisjonen mente at de tre store etter fusjonen ville få insentiv til å begrense kapasiteten og dermed heve prisene, uten avtale, og at små turoperatører ville bli ytterligere marginalisert [K1, K2]. Med Nielsens tall hadde Airtours 19,4 %, First Choice 15,0 %, Thomson 30,7 % og Thomas Cook 20,4 % sommeren 1998 [K1]. Kommisjonen regnet at de tre største ville gå fra om lag 70 % til 83 %, og at HHI ville stige fra om lag 1 700 til over 2 150 [K1]. Saken gjaldt samordnede virkninger, ikke en ensidig prisøkning hos partene [K1].",
@@ -213,8 +213,8 @@
  ],
  "etterpa": {
   "tekst": {
-   "nb": "Retten i første instans fant at Kommisjonen ikke hadde bevist at fusjonen ville skape en kollektiv dominerende stilling: markedet var ikke gjennomsiktig nok, Kommisjonen hadde ikke vist hvordan avvik kunne straffes, og den undervurderte små turoperatører, nye aktører og forbrukerne [K2]. I 2007 godkjente Kommisjonen uten fase 2 både Thomas Cooks fusjon med MyTravel (tidligere Airtours) og TUIs (Thomson) kjøp av First Choice [K3, K4]. Etter dem hadde de to gruppene 70–80 % av kortreisene; Kommisjonen avviste samordning med henvisning til kriteriene fra Airtours-dommen og fremveksten av uavhengige og dynamiske pakker [K3]. Ingen ex post-studie av priser er funnet.",
-   "en": "The Court of First Instance found that the Commission had not proved that the merger would create a collective dominant position: the market was not transparent enough, the Commission had not shown how deviation could be punished, and it underestimated small tour operators, new entrants and consumers [K2]. In 2007 the Commission cleared, without a phase 2 investigation, both Thomas Cook’s merger with MyTravel (formerly Airtours) and TUI’s (Thomson’s) acquisition of First Choice [K3, K4]. Afterwards the two groups held 70–80% of short-haul; the Commission rejected coordination with reference to the criteria from the Airtours judgment and the rise of independent and dynamic packaging [K3]. No ex post price study has been found."
+   "nb": "Retten i første instans fant at Kommisjonen ikke hadde bevist at fusjonen ville skape en kollektiv dominerende stilling: Kommisjonen tok feil i at fusjonen ville gjøre det lettere for de store å forstå og følge hverandres strategier, den hadde ikke vist hvordan avvik kunne straffes, og den undervurderte små turoperatører, nye aktører og forbrukerne [K2]. I 2007 godkjente Kommisjonen uten fase 2 både Thomas Cooks fusjon med MyTravel, som het Airtours fram til 2002 [K4, K5], og TUIs kjøp av First Choice, det siste med vilkår om salg av TUIs virksomhet i Irland [K3]. TUI hadde kjøpt Thomson i 1999 [K3]. Etter dem hadde de to gruppene 70–80 % av kortreisene [K3]. Kommisjonen avviste samordnede virkninger etter kriteriene Retten satte opp i Airtours-dommen, blant annet fordi mangfoldet av produkter og fremveksten av uavhengige reiser og dynamiske pakker gjorde markedet mindre gjennomsiktig [K3, K4]. Ingen ex post-studie av priser er funnet.",
+   "en": "The Court of First Instance found that the Commission had not proved that the merger would create a collective dominant position: the Commission was wrong that the merger would make it easier for the large operators to read and follow each other’s strategies, it had not shown how deviation could be punished, and it underestimated small tour operators, new entrants and consumers [K2]. In 2007 the Commission cleared, without a phase 2 investigation, both Thomas Cook’s merger with MyTravel, which was called Airtours until 2002 [K4, K5], and TUI’s acquisition of First Choice, the latter subject to the sale of TUI’s business in Ireland [K3]. TUI had bought Thomson in 1999 [K3]. Afterwards the two groups held 70–80% of short-haul [K3]. The Commission rejected coordinated effects under the criteria the court set out in the Airtours judgment, partly because the variety of products and the rise of independent travel and dynamic packaging made the market less transparent [K3, K4]. No ex post price study has been found."
   },
   "kilder": [
    {
@@ -225,7 +225,7 @@
    },
    {
     "id": "K3",
-    "tekst": "Europakommisjonen, sak COMP/M.4600 TUI/First Choice, vedtak etter artikkel 6(1)(b)",
+    "tekst": "Europakommisjonen, sak COMP/M.4600 TUI/First Choice, vedtak etter artikkel 6(1)(b) med tilsagn etter artikkel 6(2)",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4600_20070604_20212_en.pdf",
     "dato": "2007-06-04"
    },
@@ -234,12 +234,18 @@
     "tekst": "Europakommisjonen, sak COMP/M.4601 KarstadtQuelle/MyTravel, vedtak etter artikkel 6(1)(b)",
     "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4601_20070504_20310_en.pdf",
     "dato": "2007-05-04"
+   },
+   {
+    "id": "K5",
+    "tekst": "Financial Services Authority, Final Notice til MyTravel Group plc",
+    "url": "https://www.fca.org.uk/publication/final-notices/mytravel_14jul05.pdf",
+    "dato": "2005-07-14"
    }
   ],
   "utvikling": "uavklart",
   "begrunnelse": {
-   "nb": "Fusjonen ble ikke gjennomført, og det finnes ingen ex post-studie av markedet etter forbudet [K2]. Markedet ble senere enda mer konsentrert gjennom to fusjoner Kommisjonen godkjente [K3, K4], men det sier ikke om samordningen i 1999 ville skjedd.",
-   "en": "The merger did not happen, and there is no ex post study of the market after the prohibition [K2]. The market later became even more concentrated through two mergers the Commission cleared [K3, K4], but that does not show whether the 1999 coordination would have happened."
+   "nb": "Fusjonen ble ikke gjennomført; First Choice var fortsatt selvstendig da TUI kjøpte selskapet i 2007 [K3], og ingen ex post-studie av markedet etter forbudet er funnet. Markedet ble senere enda mer konsentrert gjennom to fusjoner Kommisjonen godkjente [K3, K4], men det sier ikke om samordningen i 1999 ville skjedd.",
+   "en": "The merger did not go ahead; First Choice was still independent when TUI bought it in 2007 [K3], and no ex post study of the market after the prohibition has been found. The market later became even more concentrated through two mergers the Commission cleared [K3, K4], but that does not show whether the 1999 coordination would have happened."
   },
   "omgjort": {
    "av": {
@@ -280,7 +286,7 @@
   },
   {
    "id": "K3",
-   "tekst": "Europakommisjonen, sak COMP/M.4600 TUI/First Choice, vedtak etter artikkel 6(1)(b)",
+   "tekst": "Europakommisjonen, sak COMP/M.4600 TUI/First Choice, vedtak etter artikkel 6(1)(b) med tilsagn etter artikkel 6(2)",
    "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4600_20070604_20212_en.pdf",
    "dato": "2007-06-04"
   },
@@ -289,6 +295,12 @@
    "tekst": "Europakommisjonen, sak COMP/M.4601 KarstadtQuelle/MyTravel, vedtak etter artikkel 6(1)(b)",
    "url": "https://ec.europa.eu/competition/mergers/cases/decisions/m4601_20070504_20310_en.pdf",
    "dato": "2007-05-04"
+  },
+  {
+   "id": "K5",
+   "tekst": "Financial Services Authority, Final Notice til MyTravel Group plc",
+   "url": "https://www.fca.org.uk/publication/final-notices/mytravel_14jul05.pdf",
+   "dato": "2005-07-14"
   }
  ],
  "antakelser": [

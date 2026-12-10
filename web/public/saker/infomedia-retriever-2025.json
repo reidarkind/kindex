@@ -16,12 +16,12 @@
   "en": "Media-monitoring services (broad monitoring, archive and analysis) in Norway; public customers as a separate segment [K1]."
  },
  "sammendrag": {
-  "nb": "Retriever og Infomedia, de to største tilbyderne av medieovervåking i Norden, slo seg sammen. Konkurransetilsynet godkjente fusjonen 16. juli 2025 på vilkår om at Infomedia Norge ble solgt som en fullt operativ enhet til en uavhengig kjøper [K1, K2].",
-  "en": "Retriever and Infomedia, the two largest media-monitoring providers in the Nordics, merged. The Norwegian Competition Authority cleared the merger on 16 July 2025 on condition that Infomedia Norway was sold as a fully operational unit to an independent buyer [K1, K2]."
+  "nb": "Retriever og Infomedia, de to største tilbyderne av medieovervåking i Norge, slo seg sammen. Konkurransetilsynet godkjente fusjonen 16. juli 2025 på vilkår om at Infomedia Norge ble solgt som en fullt operativ enhet til en uavhengig og egnet kjøper godkjent av tilsynet [K1, K2].",
+  "en": "Retriever and Infomedia, the two largest media-monitoring providers in Norway, merged. The Norwegian Competition Authority cleared the merger on 16 July 2025 on condition that Infomedia Norway was sold as a fully operational unit to an independent and suitable buyer approved by the authority [K1, K2]."
  },
  "vurdering": {
-  "nb": "Tilsynet beskrev markedet som sterkt konsentrert, med høy samlet andel og stor økning; tallene er sladdet [K1]. Offentlige kunder var et selvstendig grunnlag for inngrep [K1]. Kjøperen skulle få tilgang på markedsvilkår til Opoint-plattformen, varemerket Infomedia og støttetjenester i fem år [K1].",
-  "en": "The authority described the market as highly concentrated, with a high combined share and a large increment; the figures are redacted [K1]. Public customers were an independent ground for intervention [K1]. The buyer was to get access on market terms to the Opoint platform, the Infomedia trademark and support services for five years [K1]."
+  "nb": "Tilsynet beskrev markedet som sterkt konsentrert, med høy samlet andel og stor økning; tallene er sladdet [K1]. Offentlige kunder var et eget segment, som kunne gi et selvstendig inngrepsgrunnlag, og tilsynet fant at fusjonen også der ville hindre effektiv konkurranse i betydelig grad [K1]. Kjøperen skulle på markedsmessige vilkår få bruksrett til Opoints tekniske plattform, lisens til varemerket Infomedia og støttetjenester, slik at Infomedia kunne drives videre som en effektiv konkurrent i fem år [K1].",
+  "en": "The authority described the market as highly concentrated, with a high combined share and a large increment; the figures are redacted [K1]. Public customers were a separate segment that could form an independent ground for intervention, and the authority found that the merger would significantly impede effective competition there too [K1]. The buyer was to get, on market terms, a right to use Opoint’s technical platform, a licence to the Infomedia trademark and support services, so that Infomedia could continue as an effective competitor for five years [K1]."
  },
  "myndighetensTall": [
   {
@@ -32,7 +32,7 @@
    "verdi": "sladdet; «sterkt konsentrert»",
    "kilde": {
     "id": "K1",
-    "tekst": "Konkurransetilsynet, vedtak V2025-11 Retriever Aktiebolag – Infomedia AS (offentlig versjon), 16. juli 2025",
+    "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
     "dato": "2025-07-16",
     "merknad": "avsn. 389"
@@ -46,7 +46,7 @@
    "verdi": "158 / 51 / 37,4 mill. kr",
    "kilde": {
     "id": "K1",
-    "tekst": "Konkurransetilsynet, vedtak V2025-11 Retriever Aktiebolag – Infomedia AS (offentlig versjon), 16. juli 2025",
+    "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
     "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
     "dato": "2025-07-16",
     "merknad": "avsn. 127, 122, 137"
@@ -70,7 +70,7 @@
       "anslatt": true,
       "kilde": {
        "id": "K1",
-       "tekst": "Konkurransetilsynet, vedtak V2025-11 Retriever Aktiebolag – Infomedia AS (offentlig versjon), 16. juli 2025",
+       "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
        "dato": "2025-07-16",
        "merknad": "Anslag: norsk omsetning 2023 for hele selskapet, 158 mill. kr (avsn. 127), delt på summen for Retriever, Infomedia og Meltwater (246,4 mill. kr) og skalert til 90 %, fordi de tre andre tilbyderne i tilsynets tabell 2 (Mynewsdesk, Notified, Cision) antas å ha om lag 10 %. Tilsynets egne andeler er sladdet."
@@ -83,7 +83,7 @@
       "anslatt": true,
       "kilde": {
        "id": "K1",
-       "tekst": "Konkurransetilsynet, vedtak V2025-11 Retriever Aktiebolag – Infomedia AS (offentlig versjon), 16. juli 2025",
+       "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
        "dato": "2025-07-16",
        "merknad": "Anslag: norsk omsetning 2023 for hele selskapet, 51 mill. kr (avsn. 122), delt på summen for Retriever, Infomedia og Meltwater (246,4 mill. kr) og skalert til 90 %, fordi de tre andre tilbyderne i tilsynets tabell 2 (Mynewsdesk, Notified, Cision) antas å ha om lag 10 %. Tilsynets egne andeler er sladdet."
@@ -96,7 +96,7 @@
       "anslatt": true,
       "kilde": {
        "id": "K1",
-       "tekst": "Konkurransetilsynet, vedtak V2025-11 Retriever Aktiebolag – Infomedia AS (offentlig versjon), 16. juli 2025",
+       "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
        "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
        "dato": "2025-07-16",
        "merknad": "Anslag: norsk omsetning 2023 for hele selskapet, 37.4 mill. kr (avsn. 137), delt på summen for Retriever, Infomedia og Meltwater (246,4 mill. kr) og skalert til 90 %, fordi de tre andre tilbyderne i tilsynets tabell 2 (Mynewsdesk, Notified, Cision) antas å ha om lag 10 %. Tilsynets egne andeler er sladdet."
@@ -121,7 +121,7 @@
     },
     "kilde": {
      "id": "K1",
-     "tekst": "Konkurransetilsynet, vedtak V2025-11 Retriever Aktiebolag – Infomedia AS (offentlig versjon), 16. juli 2025",
+     "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
      "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
      "dato": "2025-07-16",
      "merknad": "tabell 2 (sladdet) og avsn. 122–137"
@@ -168,13 +168,13 @@
  ],
  "etterpa": {
   "tekst": {
-   "nb": "Infomedia Norge gikk konkurs i februar 2026, og danske Hypefactors kjøpte virksomheten ut av boet [K3]. I april 2026 oppnevnte tilsynet en forvalter og kalte markedet sterkt konsentrert; Retriever var eneste tilbyder i flere offentlige anbud, og Innlandet fylkeskommune avlyste en konkurranse fordi prisen var betydelig høyere enn ventet [K4]. Kindex’ prediksjon om prisøkning (5–21 % for partene) gjaldt den meldte fusjonen; utfallet ligner den: konkurransen fra Infomedia Norge svekket seg, og offentlige kunder møtte færre tilbud og høyere priser.",
-   "en": "Infomedia Norway went bankrupt in February 2026, and Denmark’s Hypefactors bought the business out of the estate [K3]. In April 2026 the authority appointed a trustee and called the market highly concentrated; Retriever was the only bidder in several public tenders, and Innlandet county cancelled a tender because the price was considerably higher than expected [K4]. Kindex’s price prediction (5–21% for the parties) was for the notified merger; the outcome resembles it: competition from Infomedia Norway weakened, and public customers faced fewer bids and higher prices."
+   "nb": "Infomedia Norge gikk konkurs i februar 2026, og danske Hypefactors kjøpte virksomheten ut av boet [K3]. I april 2026 opplyste tilsynet at det var oppnevnt en forvalter som skulle følge opp at vedtaket ble etterlevd, og kalte markedet sterkt konsentrert; Retriever var eneste tilbyder i flere offentlige anbud, og Innlandet fylkeskommune avlyste en konkurranse fordi prisen var betydelig høyere enn ventet [K4]. Kindex’ prediksjon om prisøkning (5–21 % for partene) gjaldt den meldte fusjonen; utfallet ligner den: konkurransen fra Infomedia Norge svekket seg, og flere offentlige kunder fikk bare ett tilbud.",
+   "en": "Infomedia Norway went bankrupt in February 2026, and Denmark’s Hypefactors bought the business out of the estate [K3]. In April 2026 the authority said a trustee had been appointed to monitor compliance with the decision, and called the market highly concentrated; Retriever was the only bidder in several public tenders, and Innlandet county cancelled a tender because the price was considerably higher than expected [K4]. Kindex’s price prediction (5–21% for the parties) was for the notified merger; the outcome resembles it: competition from Infomedia Norway weakened, and several public customers received only one bid."
   },
   "kilder": [
    {
     "id": "K3",
-    "tekst": "Kom24, «Hypefactors kjøper Infomedia Norge»",
+    "tekst": "Kom24, «Hypefactors kjøper konkursrammede Infomedia Norge»",
     "url": "https://www.kom24.no/hypefactors-infomedia-infomedia-norge/hypefactors-kjoper-infomedia-norge/896260",
     "dato": "2026-02-24"
    },
@@ -187,8 +187,8 @@
   ],
   "utvikling": "konkurransen_svekket",
   "begrunnelse": {
-   "nb": "Tiltaket skulle bevare Infomedia Norge som konkurrent [K1], men selskapet gikk konkurs, og Retriever ble eneste tilbyder i flere anbud med høyere priser [K3, K4]. Kildene er pressen, ikke en ex post-studie.",
-   "en": "The remedy was meant to keep Infomedia Norway as a competitor [K1], but the company went bankrupt, and Retriever became the only bidder in several tenders with higher prices [K3, K4]. The sources are press reports, not an ex post study."
+   "nb": "Tiltaket skulle bevare Infomedia Norge som konkurrent [K1], men selskapet gikk konkurs [K3], og Retriever ble eneste tilbyder i flere offentlige anbud; ett ble avlyst fordi prisen var betydelig høyere enn ventet [K4]. Kildene er pressen, ikke en ex post-studie.",
+   "en": "The remedy was meant to keep Infomedia Norway as a competitor [K1], but the company went bankrupt [K3], and Retriever became the only bidder in several public tenders; one was cancelled because the price was considerably higher than expected [K4]. The sources are press reports, not an ex post study."
   }
  },
  "kindex": {
@@ -205,7 +205,7 @@
  "kilder": [
   {
    "id": "K1",
-   "tekst": "Konkurransetilsynet, vedtak V2025-11 Retriever Aktiebolag – Infomedia AS (offentlig versjon), 16. juli 2025",
+   "tekst": "Konkurransetilsynet, vedtak V2025-11 Infomedia Retriever Holding AB – Retriever Aktiebolag og Infomedia A/S (offentlig versjon), 16. juli 2025",
    "url": "https://konkurransetilsynet.no/wp-content/uploads/2025/07/V2025-11-Offentlig-versjon-Retriever-Aktiebolag-og-Infomedia-AS.pdf",
    "dato": "2025-07-16"
   },
@@ -217,7 +217,7 @@
   },
   {
    "id": "K3",
-   "tekst": "Kom24, «Hypefactors kjøper Infomedia Norge»",
+   "tekst": "Kom24, «Hypefactors kjøper konkursrammede Infomedia Norge»",
    "url": "https://www.kom24.no/hypefactors-infomedia-infomedia-norge/hypefactors-kjoper-infomedia-norge/896260",
    "dato": "2026-02-24"
   },

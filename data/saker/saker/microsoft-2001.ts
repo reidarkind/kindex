@@ -6,6 +6,7 @@ const K = kilder({
   K2: { tekst: 'United States Court of Appeals for the District of Columbia Circuit (en banc), United States v. Microsoft Corp., 253 F.3d 34, 28. juni 2001', url: 'https://www.justice.gov/atr/case-document/file/504276/dl', dato: '2001-06-28' },
   K3: { tekst: 'Europakommisjonen, pressemelding IP/09/1941 «Antitrust: Commission accepts Microsoft commitments to give users browser choice»', url: 'https://ec.europa.eu/commission/presscorner/detail/en/IP_09_1941', dato: '2009-12-16' },
   K4: { tekst: 'Europakommisjonen, pressemelding IP/13/196 «Antitrust: Commission fines Microsoft for non-compliance with browser choice commitments»', url: 'https://ec.europa.eu/commission/presscorner/detail/en/IP_13_196', dato: '2013-03-06' },
+  K5: { tekst: 'United States District Court for the District of Columbia, United States v. Microsoft Corp., Civil Action No. 98-1232 (CKK), Final Judgment, 12. november 2002', url: 'https://www.justice.gov/atr/case-document/file/503541/dl', dato: '2002-11-12' },
 });
 
 export const sak: Sak = {
@@ -20,8 +21,8 @@ export const sak: Sak = {
   utfall: 'oppsplitting_vurdert_ikke_palagt',
   marked: to('Lisensiering av operativsystemer for Intel-kompatible PC-er, globalt [K1].', 'Licensing of operating systems for Intel-compatible PCs, worldwide [K1].'),
   sammendrag: to(
-    'Tingretten fant i 1999 at Microsoft hadde monopol på operativsystemer for PC og hadde brukt det til å bekjempe Netscapes nettleser [K1]. Dommer Jackson påla i juni 2000 at Microsoft skulle deles i et operativsystemselskap og et applikasjonsselskap. Lagmannsretten (D.C. Circuit, en banc) stadfestet ansvaret for monopolopprettholdelse 28. juni 2001, men opphevet oppsplittingen [K2]. Saken endte med forlik uten oppsplitting.',
-    'In 1999 the district court found that Microsoft had a monopoly in PC operating systems and had used it to fight Netscape’s browser [K1]. In June 2000 Judge Jackson ordered Microsoft split into an operating-systems company and an applications company. The D.C. Circuit, sitting en banc, affirmed liability for monopoly maintenance on 28 June 2001 but vacated the breakup [K2]. The case ended in a settlement without a breakup.',
+    'Tingretten fant i 1999 at Microsoft hadde monopol på operativsystemer for PC og hadde brukt det til å bekjempe Netscapes nettleser [K1]. Dommer Jackson påla 7. juni 2000 at Microsoft skulle deles i et operativsystemselskap og et applikasjonsselskap [K2]. Lagmannsretten (D.C. Circuit, en banc) stadfestet ansvaret for monopolopprettholdelse 28. juni 2001, men opphevet oppsplittingen [K2]. Saken endte med en dom på atferdsvilkår som partene samtykket til, 12. november 2002, uten oppsplitting [K5].',
+    'In 1999 the district court found that Microsoft had a monopoly in PC operating systems and had used it to fight Netscape’s browser [K1]. On 7 June 2000 Judge Jackson ordered Microsoft split into an operating-systems company and an applications company [K2]. The D.C. Circuit, sitting en banc, affirmed liability for monopoly maintenance on 28 June 2001 but vacated the breakup [K2]. The case ended with a consent final judgment imposing conduct provisions on 12 November 2002, without a breakup [K5].',
   ),
   vurdering: to(
     'Microsoft hadde over 90 % av operativsystemene for Intel-kompatible PC-er hvert år i et tiår og minst 95 % de siste årene [K1]. Nettleserbruken snudde: Navigator gikk fra 77 % til 48 % og Internet Explorer fra 20 % til 49 % av treffene fra januar 1997 til august 1998 [K1]. Lagmannsretten opphevet oppsplittingen blant annet fordi tingretten ikke hadde holdt bevisopptak om tiltaket og fordi deler av ansvarsgrunnlaget ble omgjort [K2].',
