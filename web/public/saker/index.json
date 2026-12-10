@@ -1,6 +1,6 @@
 {
  "versjon": 1,
- "generert": "2026-12-10T09:32:46+00:00",
+ "generert": "2026-12-10T10:08:24+00:00",
  "saker": [
   {
    "id": "att-1982",
@@ -592,6 +592,30 @@
     "ledd": 1,
     "aktorer": 3,
     "storsteAndel": 0.577,
+    "anslatt": true
+   }
+  },
+  {
+   "id": "ng-mckesson-2025",
+   "fil": "ng-mckesson-2025.json",
+   "tittel": {
+    "nb": "NorgesGruppen / McKesson Norway (Vitusapotek)",
+    "en": "NorgesGruppen / McKesson Norway (Vitusapotek)"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2025,
+   "land": "NO",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent",
+   "beslutning": "bor_undersokes",
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Salg av reseptfrie legemidler (LUA) i apotek og dagligvare, Norge 2023/2024",
+    "ledd": 1,
+    "aktorer": 6,
+    "storsteAndel": 0.221,
     "anslatt": true
    }
   },

@@ -15,6 +15,7 @@ import { sak as infomediaRetriever } from './infomedia-retriever-2025.js';
 import { sak as leroyHavfisk } from './leroy-havfisk-2016.js';
 import { sak as microsoft } from './microsoft-2001.js';
 import { sak as millerCoors } from './miller-coors-2008.js';
+import { sak as ngMckesson } from './ng-mckesson-2025.js';
 import { sak as sasBraathens } from './sas-braathens-2001.js';
 import { sak as satsElixia } from './sats-elixia-2014.js';
 import { sak as shellYx } from './shell-yx-2008.js';
@@ -27,7 +28,7 @@ import { sak as tomtomTeleAtlas } from './tomtom-teleatlas-2008.js';
 import { sak as whirlpoolMaytag } from './whirlpool-maytag-2006.js';
 
 export const SAKER: Sak[] = [
-  icaNg, coopIca, teliaTele2, satsElixia, shellYx, infomediaRetriever, slbChampionx, leroyHavfisk,
+  icaNg, coopIca, teliaTele2, satsElixia, shellYx, infomediaRetriever, ngMckesson, slbChampionx, leroyHavfisk,
   siemensAlstom, tomtomTeleAtlas,
   att, microsoft, googleSok, amazonWholeFoods,
   evanston, whirlpoolMaytag, millerCoors, sasBraathens, airtours, ticketmaster, googleDoubleclick,

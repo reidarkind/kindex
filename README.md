@@ -55,7 +55,7 @@ Et eksempel fra katalogen: Coop/ICA-fusjonen i 2015 reduserte antallet effektive
 
 ## Saksbiblioteket
 
-Appen har et bibliotek med 26 kjente konkurransesaker fra Norge, Sverige, EU og USA, regnet med Kindex. Hver sak har tre lag:
+Appen har et bibliotek med 27 kjente konkurransesaker fra Norge, Sverige, EU og USA, regnet med Kindex. Hver sak har tre lag:
 
 1. **Hva myndigheten gjorde:** saken, markedet, vurderingen, utfallet og myndighetens egne tall.
 2. **Hva Kindex ville konkludert:** en åpen regel i motoren (`vurderSak`) gjør tallene før vedtaket om til én av tre beslutninger: ingen grunn til inngrep, bør undersøkes eller grunnlag for inngrep. Den bruker terskelsettet som gjaldt da vedtaket ble fattet, fusjonssimulering og de vertikale målene, og viser scenariene (meldt transaksjon og vedtaket med tiltak) side om side.
@@ -90,6 +90,7 @@ Hver faktapåstand har en kildehenvisning, og kontrollskriptet (`data/saker/kont
 | Siemens / Alstom | Europakommisjonen, 2019 | Forbudt | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
 | United States v. Google (søk) | Domstol (USA), 2025 | Oppsplitting vurdert, ikke pålagt | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
 | Retriever / Infomedia | Konkurransetilsynet, 2025 | Godkjent med vilkår | Grunnlag for inngrep | Konkurransen svekket | **Bommet** | Traff |
+| NorgesGruppen / McKesson Norway (Vitusapotek) | Konkurransetilsynet, 2025 | Godkjent | Bør undersøkes | Uavklart | Uavklart | Uavklart |
 | Schlumberger (SLB) / ChampionX | Konkurransetilsynet, 2025 | Godkjent med vilkår | Grunnlag for inngrep | Uavklart | Uavklart | Uavklart |
 
 **Slik regnes dommene.** Hva som skjedde, bygger bare på dokumenterte senere utviklinger, aldri på Kindex. Der myndigheten grep inn, betyr «konkurransen svekket» at det som ble observert, bekreftet faren (AT&T: rivalene vokste da strukturen ble brutt opp). Myndigheten *bommet* når den godkjente (med eller uten vilkår) og konkurransen svekket seg, eller når en klagenemnd eller domstol omgjorde vedtaket fordi grunnlaget ikke holdt. Den *traff* når den godkjente og konkurransen holdt, eller grep inn og det som ble observert, bekreftet faren. Kindex *traff* når den varslet (grunnlag for inngrep eller bør undersøkes) og konkurransen svekket seg, eller ikke varslet og konkurransen holdt. Den *bommet* når den ikke varslet og konkurransen svekket seg, eller ga grunnlag for inngrep i en sak som ble godkjent som meldt og konkurransen holdt. Bør undersøkes og holdt gir *delvis*. Er utviklingen uavklart, er dommen uavklart. Hele regelen står i `data/saker/README.md`.

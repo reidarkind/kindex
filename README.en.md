@@ -55,7 +55,7 @@ An example from the catalogue: the Coop/ICA merger in 2015 reduced the effective
 
 ## The case library
 
-The app has a library of 26 well-known competition cases from Norway, Sweden, the EU and the US, computed with Kindex. Each case has three layers:
+The app has a library of 27 well-known competition cases from Norway, Sweden, the EU and the US, computed with Kindex. Each case has three layers:
 
 1. **What the authority did:** the case, the market, the assessment, the outcome and the authority's own figures.
 2. **What Kindex would have concluded:** an open rule in the engine (`vurderSak`) turns the figures before the decision into one of three decisions: no grounds for intervention, should be investigated, or grounds for intervention. It uses the threshold set in force when the decision was taken, merger simulation and the vertical measures, and shows the scenarios (notified transaction and the decision with remedies) side by side.
@@ -90,6 +90,7 @@ Every factual claim has a source reference, and the check script (`data/saker/ko
 | Siemens / Alstom | European Commission, 2019 | Prohibited | Grounds for intervention | Unresolved | Unresolved | Unresolved |
 | United States v. Google (search) | Court (US), 2025 | Breakup considered, not ordered | Grounds for intervention | Unresolved | Unresolved | Unresolved |
 | Retriever / Infomedia | Norwegian Competition Authority, 2025 | Cleared with conditions | Grounds for intervention | Competition weakened | **Missed** | Hit |
+| NorgesGruppen / McKesson Norway (Vitusapotek) | Norwegian Competition Authority, 2025 | Cleared | Should be investigated | Unresolved | Unresolved | Unresolved |
 | Schlumberger (SLB) / ChampionX | Norwegian Competition Authority, 2025 | Cleared with conditions | Grounds for intervention | Unresolved | Unresolved | Unresolved |
 
 **How the verdicts are computed.** What happened rests only on documented later developments, never on Kindex. Where the authority intervened, “competition weakened” means that what was observed confirmed the harm (AT&T: rivals grew once the structure was broken up). The authority *missed* when it cleared (with or without conditions) and competition weakened, or when an appeals body or court overturned the decision because its basis did not hold. It *hit* when it cleared and competition held, or intervened and what was observed confirmed the harm. Kindex *hit* when it flagged the case (grounds for intervention or should be investigated) and competition weakened, or did not flag it and competition held. It *missed* when it did not flag the case and competition weakened, or gave grounds for intervention in a case cleared as notified where competition held. Should be investigated and held gives *partly*. If the development is unresolved, so is the verdict. The full rule is in `data/saker/README.md`.
