@@ -241,6 +241,20 @@
   "begrunnelse": {
    "nb": "Den eneste ex post-studien finner bare svake tegn på at partene reduserte salget og sier selv at den ikke kan konkludere [K1]. Prisvirkningen er simulert, ikke observert [K2]. Forbehold: simuleringen mot en kapasitetskrig (om lag 20 %) avhenger av at truslene om nye ruter var troverdige [K2].",
    "en": "The only ex post study finds only weak signs that the parties reduced sales and says itself that it cannot conclude [K1]. The price effect is simulated, not observed [K2]. Caveat: the simulation against a capacity war (about 20%) depends on the threats of new routes being credible [K2]."
+  },
+  "hvorforUavklart": {
+   "nb": "Den eneste ex post-studien bruker kapasitet og passasjertall, ikke priser, og sier selv at resultatene er for svake til å konkludere [K1]. Prisvirkningen finnes bare som simulering, og den avhenger av hva man antar ville skjedd uten oppkjøpet [K2].",
+   "en": "The only ex post study uses capacity and passenger figures, not prices, and says itself that the results are too weak to conclude [K1]. The price effect exists only as a simulation, and it depends on what one assumes would have happened without the acquisition [K2]."
+  },
+  "avgjorende": {
+   "svekket": {
+    "nb": "prisene på overfarten Kristiansand/Larvik–Nord-Jylland steg mer etter 1996 enn på andre utenlandsruter, eller kapasiteten der ble redusert, slik studien fant svake tegn til for partenes salg [K1]",
+    "en": "prices on the Kristiansand/Larvik–Northern Jutland crossing rose more after 1996 than on other international routes, or capacity there was cut, as the study found weak signs of for the parties’ sales [K1]"
+   },
+   "holdt": {
+    "nb": "prisene og kapasiteten på Kristiansand/Larvik–Nord-Jylland utviklet seg som på andre utenlandsruter etter 1996, og de andre selskapene vant passasjerer fra Color Line [K1]",
+    "en": "prices and capacity on Kristiansand/Larvik–Northern Jutland developed as on other international routes after 1996, and the other companies won passengers from Color Line [K1]"
+   }
   }
  },
  "kindex": {

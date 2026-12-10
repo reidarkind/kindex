@@ -28,7 +28,7 @@
  * Kindex-beslutningen mot det som faktisk skjedde (sak.etterpa.utvikling og sak.etterpa.omgjort).
  * Se `ettertidsregel` og kommentarene ved funksjonene.
  */
-import type { Ettertidsdom, Kjede, Ledd, Parameterspenn, Sak, Scenariosteg, Utfall } from './modell.js';
+import type { Ettertidsdom, Kjede, Ledd, Parameterspenn, Sak, Scenariosteg, Utfall, Utvikling } from './modell.js';
 import { analyser } from './analyser.js';
 import { sammenlign } from './sammenlign.js';
 import { simulerFusjon } from './simulering.js';
@@ -161,6 +161,18 @@ export interface Saksvurdering {
   myndighetenIEttertid?: Ettertidsvurdering;
   /** Kindex-beslutningen (den regnede) i ettertid (mangler når saken ikke har etterpa). */
   kindexIEttertid?: Ettertidsvurdering;
+  /**
+   * Dommene i ettertid hvis utviklingen hadde vært svekket eller holdt, med samme regel
+   * (ettertidHvis). Til «Hva ville avgjort saken?» (etterpa.avgjorende). Mangler uten etterpa.
+   */
+  hvis?: Record<'svekket' | 'holdt', EttertidHvis>;
+}
+
+/** Myndigheten og Kindex i ettertid for én tenkt utvikling. */
+export interface EttertidHvis {
+  utvikling: Exclude<Utvikling, 'uavklart'>;
+  myndigheten: Ettertidsvurdering;
+  kindex: Ettertidsvurdering;
 }
 
 /** Dommen i ettertid over myndigheten eller Kindex, med regelgrenen som slo til. */
@@ -613,6 +625,10 @@ export function vurderSak(sak: Sak, valg: Saksvalg = {}): Saksvurdering {
   if (sak.etterpa) {
     ut.myndighetenIEttertid = myndighetenIEttertid(sak, sprak);
     ut.kindexIEttertid = kindexIEttertid(sak, beslutning, sprak);
+    ut.hvis = {
+      svekket: ettertidHvis(sak, 'konkurransen_svekket', beslutning, sprak),
+      holdt: ettertidHvis(sak, 'konkurransen_holdt', beslutning, sprak),
+    };
   }
   return ut;
 }
@@ -792,4 +808,23 @@ export function kindexIEttertid(sak: Ettertidssak, beslutning: Beslutning, sprak
           `Kindex gave “${navn}”, and competition held, but the transaction did not go ahead as notified, so the alarm cannot be tested.`,
         ),
       };
+}
+
+/**
+ * Myndigheten og Kindex i ettertid for en tenkt utvikling, med samme regel som
+ * myndighetenIEttertid og kindexIEttertid. Alt annet i saken (utfall, omgjøring) er som før, så en
+ * omgjøring gir fortsatt bommet for myndigheten. Brukes til etterpa.avgjorende: hva ville dommen
+ * blitt hvis konkurransen svekket seg, og hvis den holdt.
+ */
+export function ettertidHvis(
+  sak: Ettertidssak,
+  utvikling: Exclude<Utvikling, 'uavklart'>,
+  beslutning: Beslutning,
+  sprak?: Sprak,
+): EttertidHvis {
+  const tenkt: Ettertidssak = {
+    utfall: sak.utfall,
+    etterpa: { ...(sak.etterpa ?? { tekst: { nb: '' }, begrunnelse: { nb: '' } }), utvikling },
+  };
+  return { utvikling, myndigheten: myndighetenIEttertid(tenkt, sprak), kindex: kindexIEttertid(tenkt, beslutning, sprak) };
 }

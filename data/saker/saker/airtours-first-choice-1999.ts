@@ -91,6 +91,20 @@ export const sak: Sak = {
       ),
       feilGrunnlag: true,
     },
+    hvorforUavklart: to(
+      'Fusjonen ble forbudt og aldri gjennomført, så samordningen Kommisjonen fryktet kunne ikke observeres [K2]. Ingen ex post-studie av priser eller kapasitet etter 1999 er funnet, og de senere fusjonene i 2007 ble vurdert i et marked som hadde endret seg [K3, K4]. Myndighetens dom er bommet uansett, fordi Retten annullerte forbudet [K2].',
+      'The merger was prohibited and never went ahead, so the coordination the Commission feared could not be observed [K2]. No ex post study of prices or capacity after 1999 has been found, and the later mergers in 2007 were assessed in a market that had changed [K3, K4]. The authority’s verdict is missed regardless, because the court annulled the prohibition [K2].',
+    ),
+    avgjorende: {
+      svekket: to(
+        'de tre store turoperatørene i Storbritannia samordnet kapasiteten på kortreiser etter 1999, for eksempel ved å kutte kapasitet i takt og holde prisene oppe, slik Kommisjonen fryktet [K1]',
+        'the three large UK tour operators coordinated short-haul capacity after 1999, for example by cutting capacity in step and keeping prices up, as the Commission feared [K1]',
+      ),
+      holdt: to(
+        'små turoperatører, nye aktører og uavhengige reiser vant andeler og holdt prisene på kortreiser nede etter 1999, slik Retten la vekt på og Kommisjonen selv fant i 2007 [K2, K3, K4]',
+        'small tour operators, new entrants and independent travel won share and kept short-haul prices down after 1999, as the court stressed and the Commission itself found in 2007 [K2, K3, K4]',
+      ),
+    },
   },
   kindex: {
     beslutning: 'bor_undersokes',

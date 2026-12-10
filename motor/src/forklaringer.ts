@@ -951,7 +951,7 @@ const NB = {
   ettertid: {
     navn: 'Myndigheten og Kindex i ettertid',
     beskrivelse:
-      'En åpen regel som dømmer myndighetens vedtak og Kindex-beslutningen mot det som faktisk skjedde: traff, bommet, delvis eller uavklart. Hva som skjedde (konkurransen svekket, holdt eller uavklart) bygger bare på dokumenterte senere utviklinger med kilder, aldri på Kindex. Er utviklingen uavklart, er dommen uavklart.',
+      'En åpen regel som dømmer myndighetens vedtak og Kindex-beslutningen mot det som faktisk skjedde: traff, bommet, delvis eller uavklart. Hva som skjedde (konkurransen svekket, holdt eller uavklart) bygger bare på dokumenterte senere utviklinger med kilder, aldri på Kindex. Er utviklingen uavklart, er dommen uavklart. Der saken er uavklart eller grunnlaget svakt, viser saken hva som ville avgjort den, og regelen gir dommene for begge utfallene (svekket og holdt).',
     formel:
       'Myndigheten: omgjort pga. feil grunnlag ⇒ bommet; godkjent (med eller uten vilkår) og svekket ⇒ bommet, og holdt ⇒ traff; stanset og faren bekreftet ⇒ traff, og holdt ⇒ uavklart; oppsplitting ikke pålagt og svekket ⇒ bommet, og holdt ⇒ traff. Kindex: varslet (grunnlag eller bør undersøkes) og svekket ⇒ traff; ingen grunn og svekket ⇒ bommet; ingen grunn og holdt ⇒ traff; bør undersøkes og holdt ⇒ delvis; grunnlag og holdt ⇒ bommet bare når godkjent som meldt.',
     latex: '\\text{dom} = f(\\text{utfall}, \\text{beslutning}, \\text{utvikling}, \\text{omgjort})',

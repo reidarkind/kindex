@@ -8,6 +8,7 @@ import {
   FORKLARINGER,
   FORKLARINGER_EN,
   forklaring,
+  ettertidHvis,
   kindexIEttertid,
   myndighetenIEttertid,
   oppsplitting,
@@ -310,6 +311,36 @@ describe('ettertid: myndigheten og Kindex mot det som skjedde', () => {
     expect(v.kindexIEttertid).toMatchObject({ dom: 'traff', kode: 'varslet_svekket' });
     expect(v.kindexIEttertid!.begrunnelse).toMatch(/^Kindex gave “grounds for intervention”/);
     expect(vurderSak(fusjonssak([0.4, 0.35, 0.25])).myndighetenIEttertid).toBeUndefined();
+  });
+
+  it('ettertidHvis: samme regel for en tenkt utvikling', () => {
+    const s = sak('godkjent', 'uavklart');
+    const sv = ettertidHvis(s, 'konkurransen_svekket', 'grunnlag_for_inngrep');
+    expect(sv.utvikling).toBe('konkurransen_svekket');
+    expect([sv.myndigheten.dom, sv.kindex.dom]).toEqual(['bommet', 'traff']);
+    const ho = ettertidHvis(s, 'konkurransen_holdt', 'grunnlag_for_inngrep');
+    expect([ho.myndigheten.kode, ho.kindex.kode]).toEqual(['godkjent_holdt', 'grunnlag_holdt_observert']);
+    // Lik den faktiske dommen når utviklingen er den samme.
+    for (const u of ['godkjent', 'godkjent_med_vilkar', 'forbudt', 'oppsplitting_vurdert_ikke_palagt'] as const)
+      for (const x of ['konkurransen_svekket', 'konkurransen_holdt'] as const)
+        for (const b of ['ingen_grunn_til_inngrep', 'bor_undersokes', 'grunnlag_for_inngrep'] as const) {
+          const h = ettertidHvis(sak(u, 'uavklart'), x, b);
+          expect(h.myndigheten.dom, `${u} ${x}`).toBe(m(u, x));
+          expect(h.kindex.dom, `${u} ${b} ${x}`).toBe(k(u, b, x));
+        }
+    // Omgjøringen gjelder fortsatt, og saken endres ikke.
+    const o = { av: { nb: 'domstol' }, aar: 2002, grunn: { nb: 'g' } };
+    const so = sak('forbudt', 'uavklart', o);
+    expect(ettertidHvis(so, 'konkurransen_svekket', 'grunnlag_for_inngrep').myndigheten.dom).toBe('bommet');
+    expect(so.etterpa!.utvikling).toBe('uavklart');
+  });
+
+  it('vurderSak gir dommene for svekket og holdt', () => {
+    const v = vurderSak({ ...fusjonssak([0.4, 0.35, 0.25]), ...sak('godkjent', 'uavklart') });
+    expect(v.myndighetenIEttertid!.dom).toBe('uavklart');
+    expect(v.hvis!.svekket).toMatchObject({ myndigheten: { dom: 'bommet' }, kindex: { dom: 'traff' } });
+    expect(v.hvis!.holdt).toMatchObject({ myndigheten: { dom: 'traff' }, kindex: { dom: 'bommet' } });
+    expect(vurderSak(fusjonssak([0.4, 0.35, 0.25])).hvis).toBeUndefined();
   });
 
   it('forklaringen finnes på begge språk', () => {

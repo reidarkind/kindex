@@ -83,6 +83,20 @@ export const sak: Sak = {
       'Kundene bekrefter at konkurrenten forsvant og at det ikke fantes alternativer i Sverige, noe som strider mot Konkurrensverkets premiss [K1]. Men det finnes ingen data om priser eller kvalitet etter oppkjøpet, bare intervjuer to år etter, og Boliden ville ikke uttale seg om prisene [K1]. Det er for tynt til å si at konkurransen svekket seg i markedet, utover at strukturen ble slik regelen forutsa.',
       'The customers confirm that the competitor disappeared and that there were no alternatives in Sweden, which contradicts Konkurrensverket’s premise [K1]. But there are no data on prices or quality after the acquisition, only interviews two years later, and Boliden would not comment on prices [K1]. That is too thin to say that competition weakened in the market, beyond the structure turning out as the rule predicted.',
     ),
+    hvorforUavklart: to(
+      'Det eneste som finnes etter oppkjøpet, er intervjuer med Skega og to kunder i 1997, og ingen priser eller anbudsresultater [K1]. Kundene sa at det ikke fantes alternativer, men ingen prisøkning er dokumentert, og Boliden ville ikke uttale seg om prisene [K1].',
+      'All there is after the acquisition is interviews with Skega and two customers in 1997, and no prices or tender results [K1]. The customers said there were no alternatives, but no price increase is documented, and Boliden would not comment on prices [K1].',
+    ),
+    avgjorende: {
+      svekket: to(
+        'prisene på gummifôringer til LKAB og Boliden steg mer etter 1995 enn prisene på fôringer i stål og polyuretan, eller LKAB fortsatt bare fikk ett anbud der de før fikk to [K1]',
+        'rubber-lining prices to LKAB and Boliden rose more after 1995 than prices of steel and polyurethane linings, or LKAB still received only one bid where it used to get two [K1]',
+      ),
+      holdt: to(
+        'nye leverandører, for eksempel finske Teknikum som LKAB forsøkte å bygge opp [K1], vant anbud hos LKAB eller Boliden, og prisene på gummifôringer ikke steg mer enn for andre fôringer',
+        'new suppliers, such as Finnish Teknikum, which LKAB tried to build up [K1], won tenders at LKAB or Boliden, and rubber-lining prices did not rise more than those of other linings',
+      ),
+    },
   },
   kindex: {
     beslutning: 'grunnlag_for_inngrep',

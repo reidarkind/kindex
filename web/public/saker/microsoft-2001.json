@@ -218,6 +218,20 @@
   "begrunnelse": {
    "nb": "Ansvaret ble stadfestet [K2], og EU måtte senere gripe inn mot den samme bindingen [K3, K4], så bindingen var fortsatt et problem. Kildene i saken viser ikke om konkurransen om nettlesere svekket seg eller holdt etter forliket, og om en oppsplitting ville virket bedre, kan ikke avgjøres. Utviklingen er derfor uavklart.",
    "en": "Liability was affirmed [K2], and the EU later had to act against the same tie [K3, K4], so the tie remained a problem. The sources in the case do not show whether browser competition weakened or held after the settlement, and whether a breakup would have worked better cannot be determined. The development is therefore unresolved."
+  },
+  "hvorforUavklart": {
+   "nb": "Kildene i saken sier ikke hvordan konkurransen om nettlesere og operativsystemer utviklet seg etter forliket i 2002 [K5]. At EU måtte gripe inn mot den samme bindingen i 2009 og 2013, viser at problemet varte, men ikke om det var større eller mindre enn uten forliket [K3, K4]. Hva en oppsplitting ville gitt, kan ikke observeres.",
+   "en": "The sources in the case do not say how competition in browsers and operating systems developed after the 2002 settlement [K5]. That the EU had to act against the same tie in 2009 and 2013 shows the problem lasted, but not whether it was larger or smaller than without the settlement [K3, K4]. What a breakup would have achieved cannot be observed."
+  },
+  "avgjorende": {
+   "svekket": {
+    "nb": "Internet Explorer fortsatte å vinne andeler etter forliket i 2002, og konkurrerende nettlesere ikke vant fram før valgskjermbildet i EØS fra 2009 [K3, K5]",
+    "en": "Internet Explorer kept gaining share after the 2002 settlement, and rival browsers made no headway before the EEA choice screen from 2009 [K3, K5]"
+   },
+   "holdt": {
+    "nb": "konkurrerende nettlesere vant andeler på Windows i årene etter forliket i 2002, uten hjelp fra EUs valgskjermbilde [K3, K5]",
+    "en": "rival browsers won share on Windows in the years after the 2002 settlement, without help from the EU choice screen [K3, K5]"
+   }
   }
  },
  "kindex": {

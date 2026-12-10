@@ -71,6 +71,20 @@ export const sak: Sak = {
       'Tiltaket hindret monopolet på Fåvang [K1], og ingen senere kilde sier hva som skjedde i de lokale markedene [K2, K3].',
       'The remedy prevented the monopoly at Fåvang [K1], and no later source says what happened in the local markets [K2, K3].',
     ),
+    hvorforUavklart: to(
+      'Ingen ex post-studie av de to lokale markedene, Egersund/Helleland og Fåvang, er funnet [K1]. Shell solgte senere hele den norske drivstoffvirksomheten til St1 [K2, K3], så strukturen fra 2008 varte ikke, og ingen kilde viser priser eller marginer lokalt.',
+      'No ex post study of the two local markets, Egersund/Helleland and Fåvang, has been found [K1]. Shell later sold its whole Norwegian fuel business to St1 [K2, K3], so the 2008 structure did not last, and no source shows local prices or margins.',
+    ),
+    avgjorende: {
+      svekket: to(
+        'pumpeprisene eller marginene i Egersund/Helleland eller rundt Fåvang steg mer enn i sammenlignbare tettsteder etter 2008, selv om YX beholdt stasjonene tilsynet holdt utenfor [K1]',
+        'pump prices or margins in Egersund/Helleland or around Fåvang rose more than in comparable towns after 2008, even though YX kept the stations the authority left out [K1]',
+      ),
+      holdt: to(
+        'pumpeprisene og marginene i Egersund/Helleland og rundt Fåvang fulgte sammenlignbare tettsteder etter 2008, og YX-stasjonene som ble holdt utenfor, fortsatte å konkurrere med Shell [K1]',
+        'pump prices and margins in Egersund/Helleland and around Fåvang tracked comparable towns after 2008, and the YX stations left out kept competing with Shell [K1]',
+      ),
+    },
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 
     prediksjon: to(

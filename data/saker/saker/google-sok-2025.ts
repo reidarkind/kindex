@@ -110,6 +110,20 @@ export const sak: Sak = {
       'Den endelige dommen kom i desember 2025 og er anket av begge sider, og det finnes ingen data om virkningen ennå [K3, K4].',
       'The final judgment came in December 2025 and has been appealed by both sides, and there are no data on its effect yet [K3, K4].',
     ),
+    hvorforUavklart: to(
+      'Den endelige dommen kom i desember 2025, og begge sider har anket [K3, K4]. Tiltakene (ettårige standardavtaler og datadeling) har ikke virket lenge nok til at andelene kan vise noe, og det finnes ingen data om virkningen ennå [K3].',
+      'The final judgment came in December 2025, and both sides have appealed [K3, K4]. The remedies (one-year default agreements and data sharing) have not run long enough for shares to show anything, and there are no data on their effect yet [K3].',
+    ),
+    avgjorende: {
+      svekket: to(
+        'Googles andel av generelle søk i USA holdt seg rundt 89 % etter at ettårige standardavtaler og datadeling tok til å virke, uten at Bing eller nye søketjenester vant standardplasseringer hos Apple eller Android-produsentene [K1, K3]',
+        'Google’s share of general search in the US stayed around 89% after the one-year default agreements and data sharing took effect, without Bing or new search engines winning default placements at Apple or Android makers [K1, K3]',
+      ),
+      holdt: to(
+        'Bing eller kvalifiserte konkurrenter som fikk data etter dommen, vant standardplasseringer eller tok merkbar andel av søkene i USA, slik at Googles andel falt klart under 89 % uten salg av Chrome [K1, K2, K3]',
+        'Bing or qualified competitors that received data under the judgment won default placements or took a noticeable share of US searches, so that Google’s share fell clearly below 89% without a Chrome divestiture [K1, K2, K3]',
+      ),
+    },
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 
     prediksjon: to(

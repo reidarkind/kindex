@@ -267,6 +267,16 @@
   "begrunnelse": {
    "nb": "DoubleClicks annonseserver gikk fra [40–50] % av utgiversiden i EØS i 2006 til 91 % i verden i 2022, og en domstol fant monopolisering og ulovlig kobling [K2, K3]. Forbehold: domstolen fant ikke at oppkjøpet var konkurransebegrensende, bare at det hjalp Google å få monopolmakt, og dommen er ikke endelig: salg av AdX ble avvist 2. september 2026, og Google har varslet anke [K4, K5].",
    "en": "DoubleClick’s ad server went from [40–50]% of the publisher side in the EEA in 2006 to 91% worldwide in 2022, and a court found monopolisation and unlawful tying [K2, K3]. Caveats: the court did not find the acquisition anticompetitive, only that it helped Google gain monopoly power, and the judgment is not final: a divestiture of AdX was rejected on 2 September 2026, and Google has announced an appeal [K4, K5]."
+  },
+  "avgjorende": {
+   "svekket": {
+    "nb": "ankedomstolen stadfestet monopoliseringen, og det ble vist at kjøpet av DoubleClick, ikke senere atferd, ga Google kontrollen over utgivernes annonseservere (91 % i 2022) [K3, K5]",
+    "en": "the appeals court upheld the monopolisation ruling, and it was shown that the DoubleClick acquisition, not later conduct, gave Google control of publisher ad serving (91% in 2022) [K3, K5]"
+   },
+   "holdt": {
+    "nb": "ankedomstolen opphevet dommen om monopolisering og kobling, eller det ble vist at DFPs vekst fra [40–50] % i EØS i 2006 til 91 % i 2022 kom av et bedre produkt, ikke av koblingen til AdX [K2, K3, K5]",
+    "en": "the appeals court overturned the monopolisation and tying ruling, or it was shown that DFP’s growth from [40–50]% in the EEA in 2006 to 91% in 2022 came from a better product, not from the tie to AdX [K2, K3, K5]"
+   }
   }
  },
  "kindex": {

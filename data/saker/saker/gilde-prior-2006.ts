@@ -97,6 +97,16 @@ export const sak: Sak = {
       ),
       feilGrunnlag: true,
     },
+    avgjorende: {
+      svekket: to(
+        'partenes priser på hvitt kjøtt steg etter fusjonen mer enn prisene til andre leverandører, slik at tapet av Gilde som mulig ny konkurrent til Prior, som tilsynet la vekt på, ble synlig i markedet [K1, K2]',
+        'the parties’ prices for white meat rose after the merger more than other suppliers’ prices, so that the loss of Gilde as a possible new rival to Prior, which the authority stressed, became visible in the market [K1, K2]',
+      ),
+      holdt: to(
+        'en studie som leses direkte og ser på priser i dagligvarehandelen, ikke bare partenes egne priser, også fant ingen priseffekt på rødt eller hvitt kjøtt etter 2006 [K3]',
+        'a study read directly and looking at grocery retail prices, not just the parties’ own prices, also found no price effect on red or white meat after 2006 [K3]',
+      ),
+    },
   },
   kindex: {
     beslutning: 'bor_undersokes',

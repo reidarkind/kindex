@@ -31,6 +31,11 @@ describe('saksbiblioteket', () => {
         expect(plass.every((i) => i >= 0)).toBe(true);
         expect([...plass].sort((a, b) => a - b)).toEqual(plass);
         expect(document.getElementById('kilde-K1')).not.toBeNull();
+        // Uavklarte saker forklarer hvorfor, og hva som ville avgjort dem.
+        if (s.utvikling === 'uavklart') {
+          expect(screen.getByRole('heading', { name: sprak === 'nb' ? 'Hvorfor uavklart?' : 'Why unresolved?' })).toBeInTheDocument();
+          expect(screen.getByRole('heading', { name: sprak === 'nb' ? 'Hva ville avgjort saken?' : 'What would settle it?' })).toBeInTheDocument();
+        }
         expect(screen.queryByText(/Noe gikk galt|Something went wrong/)).toBeNull();
         expect(document.title).toBe(`${tittel} – Kindex`);
       });
@@ -71,6 +76,31 @@ describe('saksbiblioteket', () => {
     expect(await screen.findByText(/vilkårene strakk ikke til/, {}, T)).toBeInTheDocument();
     expect(screen.getByText(/Kindex ga «grunnlag for inngrep», og konkurransen svekket seg/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Hvordan dommene regnes' })).toBeInTheDocument();
+  });
+
+  it('uavklart sak: hvorfor uavklart, og hva som ville avgjort den, med dommene fra motoren', async () => {
+    vis(<App />, { sti: '/saker/svedala-skega-1995' });
+    const h = await screen.findByRole('heading', { name: 'Hva ville avgjort saken?' }, T);
+    expect(screen.getByRole('heading', { name: 'Hvorfor uavklart?' })).toBeInTheDocument();
+    const rader = within(h.closest('section')!).getAllByRole('listitem');
+    expect(rader).toHaveLength(2);
+    // Godkjent uten tiltak, Kindex «grunnlag for inngrep»: svekket ⇒ myndigheten bommet, Kindex traff; holdt ⇒ omvendt.
+    expect(within(rader[0]!).getByText('Konkurransen svekket')).toBeInTheDocument();
+    expect(within(rader[0]!).getByText('Hvis')).toBeInTheDocument();
+    expect(await within(rader[0]!).findByTitle('Myndigheten i ettertid: Bommet', {}, T)).toBeInTheDocument();
+    expect(within(rader[0]!).getByTitle('Kindex i ettertid: Traff')).toBeInTheDocument();
+    expect(within(rader[1]!).getByTitle('Myndigheten i ettertid: Traff')).toBeInTheDocument();
+    expect(within(rader[1]!).getByTitle('Kindex i ettertid: Bommet')).toBeInTheDocument();
+  });
+
+  it('avgjort sak med svakt grunnlag: hva kunne snudd dommen (en)', async () => {
+    vis(<App />, { sti: '/saker/sats-elixia-2014', sprak: 'en' });
+    const h = await screen.findByRole('heading', { name: 'What could overturn the verdict?' }, T);
+    expect(screen.queryByRole('heading', { name: 'Why unresolved?' })).toBeNull();
+    const rader = within(h.closest('section')!).getAllByRole('listitem');
+    expect(rader).toHaveLength(2);
+    expect(within(rader[1]!).getByText('If')).toBeInTheDocument();
+    expect(await within(rader[1]!).findByTitle('The authority in hindsight: Hit', {}, T)).toBeInTheDocument();
   });
 
   it('omgjort vedtak vises med grunn, og myndigheten bommet uansett utviklingen', async () => {

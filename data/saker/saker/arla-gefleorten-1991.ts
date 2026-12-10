@@ -78,6 +78,20 @@ export const sak: Sak = {
       'Funnene er blandede og kvalitative [K1]. Gefleorten overlevde som uavhengig konkurrent og presset prisene lokalt, men melk, det minst konkurranseutsatte produktet, steg mest i pris; forfatteren peker på utviklingen i 1991 som hovedforklaringen og sier at virkningen av vedtaket ikke kan isoleres [K1]. Etterpå-vurderingen bygger på intervjuer, ikke en ex post-analyse av priser.',
       'The findings are mixed and qualitative [K1]. Gefleorten survived as an independent competitor and pressed prices locally, but milk, the least exposed product, rose most in price; the author points to the development in 1991 as the main explanation and says the effect of the decision cannot be isolated [K1]. The hindsight rests on interviews, not an ex post price analysis.',
     ),
+    hvorforUavklart: to(
+      'Fusjonen ble stanset, så det som kan observeres er markedet med Gefleorten som selvstendig konkurrent [K1]. Bengtssons funn spriker: Gefleorten presset prisene lokalt, men melkeprisen steg likevel mer enn matvareprisene, og han sier selv at virkningen av ett vedtak nesten ikke kan leses ut av prisindekser [K1]. Det finnes ingen sammenligning av priser der Gefleorten var til stede og der Arla var alene.',
+      'The merger was stopped, so what can be observed is the market with Gefleorten as an independent competitor [K1]. Bengtsson’s findings diverge: Gefleorten pressed prices locally, but the milk price still rose more than food prices, and he says himself that the effect of a single decision can hardly be read out of price indices [K1]. There is no comparison of prices where Gefleorten was present and where Arla was alone.',
+    ),
+    avgjorende: {
+      svekket: to(
+        'konsummelk i butikkene i Gävle og Uppland, der Gefleorten konkurrerte, var tydelig billigere etter 1991 enn i områder der Arla var alene, eller Arla fikk gjennom prisøkninger der som Gefleorten ikke fulgte, slik i 1996 [K1]',
+        'consumer milk in the shops in Gävle and Uppland, where Gefleorten competed, was clearly cheaper after 1991 than in areas where Arla was alone, or Arla made price increases stick there that Gefleorten did not follow, as in 1996 [K1]',
+      ),
+      holdt: to(
+        'melkeprisene i Gävle og Uppland ikke var lavere enn i områder der Arla var alene, slik at Gefleortens nei til å følge Arlas prisøkning i 1996 [K1] ikke ga varig lavere priser',
+        'milk prices in Gävle and Uppland were no lower than in areas where Arla was alone, so that Gefleorten’s refusal to follow Arla’s price increase in 1996 [K1] did not lead to lastingly lower prices',
+      ),
+    },
   },
   kindex: {
     beslutning: 'grunnlag_for_inngrep',

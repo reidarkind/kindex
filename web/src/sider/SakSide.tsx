@@ -237,6 +237,13 @@ export function SakSide() {
               <UtviklingMerke u={sak.etterpa.utvikling} />
             </p>
             <SakTekst t={sak.etterpa.begrunnelse} kilder={kilder} />
+            {sak.etterpa.hvorforUavklart && (
+              <>
+                <h3>{o.saker.hvorforUavklartTittel}</h3>
+                <SakTekst t={sak.etterpa.hvorforUavklart} kilder={kilder} />
+              </>
+            )}
+            {sak.etterpa.avgjorende && <Avgjorende sak={sak} tilstand={vurdering} kilder={kilder} />}
           </>
         ) : (
           <p className="dempet">{o.saker.ingenDom}</p>
@@ -319,6 +326,55 @@ function Ettertidsdommer({ tilstand }: { tilstand: Lasting<Saksvurdering> }) {
         </button>
       </p>
     </>
+  );
+}
+
+/**
+ * Hva ville avgjort saken (uavklart) eller snudd dommen (ellers): én rad for svekket og én for
+ * holdt, med dommene motoren regner for hver (Saksvurdering.hvis, ettertidHvis).
+ */
+function Avgjorende({ sak, tilstand, kilder }: { sak: Sak; tilstand: Lasting<Saksvurdering>; kilder: ReadonlySet<string> }) {
+  const o = useT();
+  const a = sak.etterpa?.avgjorende;
+  if (!a) return null;
+  const uavklart = sak.etterpa!.utvikling === 'uavklart';
+  const hvis = tilstand.status === 'ok' ? tilstand.data.hvis : undefined;
+  const rader = [
+    { u: 'konkurransen_svekket' as const, t: a.svekket, d: hvis?.svekket },
+    { u: 'konkurransen_holdt' as const, t: a.holdt, d: hvis?.holdt },
+  ];
+  return (
+    <section className="avgjorende" aria-labelledby="avgjorende-t">
+      <h3 id="avgjorende-t">{uavklart ? o.saker.avgjorendeTittel : o.saker.snuddTittel}</h3>
+      <p className="dempet liten">{uavklart ? o.saker.avgjorendeForklaring : o.saker.snuddForklaring}</p>
+      <ul className="avgjorende-rader">
+        {rader.map((r) => (
+          <li key={r.u} className="panel avgjorende-rad">
+            <p>
+              <UtviklingMerke u={r.u} />
+            </p>
+            <p>
+              <strong>{o.saker.hvis}</strong> <SakTekst t={r.t} kilder={kilder} innebygd />
+            </p>
+            <p className="liten">
+              <span aria-hidden="true">→ </span>
+              {tilstand.status === 'laster' ? (
+                <span className="laster" role="status">
+                  {o.saker.regnerDom}
+                </span>
+              ) : tilstand.status === 'feil' ? (
+                <span className="feil">{o.saker.motorFeil(tilstand.feil)}</span>
+              ) : (
+                <>
+                  {o.saker.felt.myndighetenIEttertid}: <EttertidMerke d={r.d?.myndigheten.dom} hvem="myndigheten" /> · {o.saker.felt.kindexIEttertid}:{' '}
+                  <EttertidMerke d={r.d?.kindex.dom} hvem="kindex" />
+                </>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

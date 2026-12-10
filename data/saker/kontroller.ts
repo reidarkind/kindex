@@ -116,6 +116,9 @@ function sjekkHenvisninger(f: string[], s: Sak): void {
     ['etterpa.begrunnelse', s.etterpa?.begrunnelse, true],
     ['etterpa.omgjort.grunn', s.etterpa?.omgjort?.grunn, true],
     ['etterpa.omgjort.av', s.etterpa?.omgjort?.av, false],
+    ['etterpa.hvorforUavklart', s.etterpa?.hvorforUavklart, true],
+    ['etterpa.avgjorende.svekket', s.etterpa?.avgjorende?.svekket, false],
+    ['etterpa.avgjorende.holdt', s.etterpa?.avgjorende?.holdt, false],
     ...s.scenarier.map((sc): [string, Tospraklig | undefined, boolean] => [`scenario ${sc.id}.beskrivelse`, sc.beskrivelse, false]),
     ...(s.myndighetensTall ?? []).map((m, i): [string, Tospraklig | undefined, boolean] => [`myndighetensTall[${i}].navn`, m.navn, false]),
   ];
@@ -189,7 +192,17 @@ function sjekkSak(s: Sak, fil: string): string[] {
       if (typeof o.aar !== 'number' || o.aar < s.aar) f.push(`etterpa.omgjort.aar ugyldig: ${String(o.aar)}`);
       if (o.feilGrunnlag !== undefined && typeof o.feilGrunnlag !== 'boolean') f.push('etterpa.omgjort.feilGrunnlag må være boolsk');
     }
-    for (const k of Object.keys(s.etterpa)) if (!['tekst', 'katalogkjede', 'kilder', 'utvikling', 'begrunnelse', 'omgjort'].includes(k)) f.push(`etterpa: ukjent felt ${k}`);
+    const uavklart = s.etterpa.utvikling === 'uavklart';
+    if (s.etterpa.hvorforUavklart) sjekkTo(f, 'etterpa.hvorforUavklart', s.etterpa.hvorforUavklart);
+    else if (uavklart) f.push('etterpa.hvorforUavklart mangler (påkrevd når utvikling er uavklart)');
+    const a = s.etterpa.avgjorende;
+    if (a) {
+      sjekkTo(f, 'etterpa.avgjorende.svekket', a.svekket);
+      sjekkTo(f, 'etterpa.avgjorende.holdt', a.holdt);
+      for (const k of Object.keys(a)) if (!['svekket', 'holdt'].includes(k)) f.push(`etterpa.avgjorende: ukjent felt ${k}`);
+    } else if (uavklart) f.push('etterpa.avgjorende mangler (påkrevd når utvikling er uavklart)');
+    for (const k of Object.keys(s.etterpa))
+      if (!['tekst', 'katalogkjede', 'kilder', 'utvikling', 'begrunnelse', 'omgjort', 'hvorforUavklart', 'avgjorende'].includes(k)) f.push(`etterpa: ukjent felt ${k}`);
   }
   if (!s.kindex) f.push('kindex mangler');
   else {

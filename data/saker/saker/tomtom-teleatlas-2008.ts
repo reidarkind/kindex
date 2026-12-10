@@ -101,6 +101,20 @@ export const sak: Sak = {
       'Ingen kilde som er funnet, dokumenterer lukking eller fravær av lukking; nedskrivningen av Tele Atlas [K3] sier ingenting om lukking. Ettertiden viser at Google gikk inn i navigasjon på telefon langt raskere enn vedtakets antakelser om inntreden tilsa [K1, K4], men det sier lite om lukkingsbekymringen.',
       'No source found documents foreclosure or its absence; the Tele Atlas impairment [K3] says nothing about foreclosure. Hindsight shows that Google entered phone navigation much sooner than the decision’s assumptions about entry suggested [K1, K4], but that says little about the foreclosure concern.',
     ),
+    hvorforUavklart: to(
+      'Ingen studie har undersøkt om Tele Atlas endret vilkårene for PND-produsenter som konkurrerte med TomTom, og nedskrivningen av kjøpet sier ingenting om lukking [K3]. Googles gratis navigasjon på telefon endret markedet kort tid etter [K4], så det er vanskelig å skille en eventuell lukking fra virkningen av inntreden.',
+      'No study has examined whether Tele Atlas changed its terms to PND makers competing with TomTom, and the impairment of the acquisition says nothing about foreclosure [K3]. Google’s free phone navigation changed the market soon after [K4], so any foreclosure is hard to separate from the effect of entry.',
+    ),
+    avgjorende: {
+      svekket: to(
+        'Tele Atlas hevet kartprisene eller forverret kartleveransene til PND-produsenter som konkurrerte med TomTom etter 2008, slik at de bare hadde NAVTEQ å gå til [K1]',
+        'Tele Atlas raised map prices or degraded map supply to PND makers competing with TomTom after 2008, leaving them only NAVTEQ to turn to [K1]',
+      ),
+      holdt: to(
+        'Tele Atlas fortsatte å levere kart på uendrede vilkår til PND-produsenter som konkurrerte med TomTom, og NAVTEQ forble et reelt alternativ for dem [K1]',
+        'Tele Atlas kept supplying maps on unchanged terms to PND makers competing with TomTom, and NAVTEQ remained a real alternative for them [K1]',
+      ),
+    },
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 
     prediksjon: to(

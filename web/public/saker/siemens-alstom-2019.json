@@ -285,6 +285,20 @@
   "begrunnelse": {
    "nb": "Fusjonen ble ikke gjennomført; Alstom og Hitachi valgte andre oppkjøp [K3, K4], og ingen ex post-studie er funnet. CRRC-saken viser at kinesisk inntreden ble forsøkt, men i et annet segment og uten å lykkes [K5].",
    "en": "The merger did not happen; Alstom and Hitachi made other acquisitions [K3, K4], and no ex post study has been found. The CRRC case shows that Chinese entry was attempted, but in another segment and without success [K5]."
+  },
+  "hvorforUavklart": {
+   "nb": "Fusjonen ble forbudt, og Alstom og Hitachi gjorde andre oppkjøp [K3, K4], så virkningen av fusjonen kan ikke observeres. Ingen ex post-studie av priser eller anbud i svært høyhastighetstog eller signalsystemer er funnet [K1].",
+   "en": "The merger was prohibited, and Alstom and Hitachi made other acquisitions [K3, K4], so the merger’s effect cannot be observed. No ex post study of prices or tenders in very high-speed trains or signalling has been found [K1]."
+  },
+  "avgjorende": {
+   "svekket": {
+    "nb": "anbud på svært høyhastighetstog og signalsystemer i Europa etter 2019 der både Alstom og Siemens bød, ga klart lavere priser enn anbud med bare én av dem, og CRRC fortsatt ikke vant slike anbud [K1, K5]",
+    "en": "tenders for very high-speed trains and signalling in Europe after 2019 in which both Alstom and Siemens bid produced clearly lower prices than tenders with only one of them, and CRRC still did not win such tenders [K1, K5]"
+   },
+   "holdt": {
+    "nb": "CRRC eller andre nye leverandører vant anbud på svært høyhastighetstog eller signalsystemer i Europa etter 2019, eller Alstom og Siemens sjelden bød mot hverandre, slik at fusjonen ikke ville fjernet en viktig konkurrent [K1, K5]",
+    "en": "CRRC or other new suppliers won tenders for very high-speed trains or signalling in Europe after 2019, or Alstom and Siemens rarely bid against each other, so the merger would not have removed an important rival [K1, K5]"
+   }
   }
  },
  "kindex": {

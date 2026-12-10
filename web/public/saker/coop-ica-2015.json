@@ -642,6 +642,20 @@
   "begrunnelse": {
    "nb": "Strukturen etter fusjonen har holdt seg og blitt mer konsentrert [K4, K5], men det finnes ingen ex post-studie av prisene, og de lokale tiltakenes virkning er ikke evaluert. Grunnlaget er for tynt til å si om konkurransen svekket seg eller holdt.",
    "en": "The post-merger structure has persisted and become more concentrated [K4, K5], but there is no ex post price study, and the effect of the local remedies has not been evaluated. The evidence is too thin to say whether competition weakened or held."
+  },
+  "hvorforUavklart": {
+   "nb": "Konsentrasjonen har økt siden fusjonen [K4, K5], men det finnes ingen ex post-studie av prisene, og salget av 93 butikker til NorgesGruppen og Bunnpris er ikke evaluert [K1]. Struktur alene sier ikke om prisene ble høyere enn de ellers ville vært.",
+   "en": "Concentration has risen since the merger [K4, K5], but there is no ex post price study, and the sale of 93 stores to NorgesGruppen and Bunnpris has not been evaluated [K1]. Structure alone does not say whether prices ended up higher than they otherwise would have been."
+  },
+  "avgjorende": {
+   "svekket": {
+    "nb": "en prisstudie viste at prisene steg mer etter 2015 i lokalmarkedene der Coop og ICA overlappet enn ellers i landet, eller at butikkene som ble solgt til NorgesGruppen og Bunnpris, ikke holdt konkurransen oppe der [K1]",
+    "en": "a price study showed that prices rose more after 2015 in the local markets where Coop and ICA overlapped than elsewhere in the country, or that the stores sold to NorgesGruppen and Bunnpris did not keep competition up there [K1]"
+   },
+   "holdt": {
+    "nb": "prisene i lokalmarkedene der Coop og ICA overlappet, fulgte resten av landet etter 2015, og Coop brukte det større volumet til å snevre inn forskjellen i innkjøpspriser mot NorgesGruppen [K1, K7]",
+    "en": "prices in the local markets where Coop and ICA overlapped tracked the rest of the country after 2015, and Coop used the larger volume to narrow the gap in purchase prices to NorgesGruppen [K1, K7]"
+   }
   }
  },
  "kindex": {

@@ -82,6 +82,16 @@ export const sak: Sak = {
       'Den fagfellevurderte strukturstudien finner prisøkning og samordning mellom de to største etter fusjonen [K4]. Funnene er ikke entydige: studien av regionale forskjeller finner at besparelsene i snitt veide opp for konsentrasjonen, men Miller og Weinberg finner i tillegg en felles prisøkning på om lag 4 % i alle regioner som regionale forskjeller i konsentrasjon og besparelser ikke forklarer [K3, K4]. DOJ fikk rett i at besparelsene var reelle [K1, K4].',
       'The peer-reviewed structural study finds price increases and coordination between the two largest firms after the merger [K4]. The findings are not unanimous: the study of regional variation finds that the savings on average offset the concentration, but Miller and Weinberg also find a common price rise of about 4% across all regions that regional differences in concentration and savings do not explain [K3, K4]. The DOJ was right that the savings were real [K1, K4].',
     ),
+    avgjorende: {
+      svekket: to(
+        'studier med data for årene etter fusjonen viste at prisene til MillerCoors og Anheuser-Busch ble liggende over nivået ved ensidig prissetting, slik Miller og Weinberg fant rett etter fusjonen [K4]',
+        'studies with data for the years after the merger showed that MillerCoors and Anheuser-Busch prices stayed above the level under unilateral pricing, as Miller and Weinberg found just after the merger [K4]',
+      ),
+      holdt: to(
+        'den felles prisøkningen på om lag 4 % i alle regioner viste seg å skyldes kostnader eller etterspørsel som traff all øl, slik at besparelsene veide opp for konsentrasjonen, som Ashenfelter, Hosken og Weinberg fant i snitt [K3, K4]',
+        'the common price rise of about 4% across all regions turned out to stem from costs or demand affecting all beer, so that the savings offset the concentration, as Ashenfelter, Hosken and Weinberg found on average [K3, K4]',
+      ),
+    },
   },
   kindex: {
     beslutning: 'bor_undersokes',

@@ -610,7 +610,7 @@ export const FORKLARINGSTEKSTER_EN: Record<ForklaringId, Forklaringstekst> = {
   ettertid: {
     navn: 'The authority and Kindex in hindsight',
     beskrivelse:
-      'An open rule that judges the authority’s decision and the Kindex decision against what actually happened: hit, missed, partly or unresolved. What happened (competition weakened, held or unresolved) rests only on documented later developments with sources, never on Kindex. If the development is unresolved, so is the verdict.',
+      'An open rule that judges the authority’s decision and the Kindex decision against what actually happened: hit, missed, partly or unresolved. What happened (competition weakened, held or unresolved) rests only on documented later developments with sources, never on Kindex. If the development is unresolved, so is the verdict. Where a case is unresolved or the evidence weak, the case shows what would settle it, and the rule gives the verdicts for both outcomes (weakened and held).',
     sats: 'Section 8.3',
     forutsetning:
       'The development is an assessment of documented sources (ex post studies, later decisions and judgments, shares and prices), and many cases are unresolved. Without a counterfactual, a weakening may have causes other than the decision. Being overturned affects only the authority’s verdict.',

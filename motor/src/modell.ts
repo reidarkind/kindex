@@ -318,6 +318,18 @@ export interface Sak {
     begrunnelse: Tospraklig;
     /** Når en klagenemnd, et departement eller en domstol omgjorde eller annullerte vedtaket. */
     omgjort?: Omgjoring;
+    /**
+     * Hvorfor utviklingen er uavklart (manglende data, sprikende funn, virkning umulig å
+     * observere), med kildehenvisninger [Kn]. Påkrevd når utvikling er 'uavklart'.
+     */
+    hvorforUavklart?: Tospraklig;
+    /**
+     * Hva som ville avgjort saken (ved 'uavklart') eller kunne snudd dommen (ellers): én konkret
+     * observasjon som ville telt som svekket konkurranse, og én som ville telt som at den holdt,
+     * med [Kn] der de bygger på kilder. Motoren regner dommene for hver (ettertidHvis).
+     * Påkrevd når utvikling er 'uavklart'.
+     */
+    avgjorende?: { svekket: Tospraklig; holdt: Tospraklig };
   };
   /**
    * Lag 2: hva Kindex ville konkludert ut fra tallene før vedtaket. Beslutningen regnes av

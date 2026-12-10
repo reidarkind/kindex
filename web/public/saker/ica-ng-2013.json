@@ -542,6 +542,20 @@
   "begrunnelse": {
    "nb": "Samarbeidet ble aldri gjennomført i den formen som ble avtalt: departementet krevde at ICA beholdt eget grossistledd, og saken ble avsluttet uten vedtak da Coop kjøpte ICA [K2, K7, K3]. Ettertiden viser derfor ikke hva det ville gjort. Det som skjedde i stedet, ICAs exit og høyere konsentrasjon [K3, K5], sier ikke om stansen var riktig.",
    "en": "The cooperation was never implemented in the form agreed: the ministry required ICA to keep its own wholesale operation, and the case was closed without a decision when Coop bought ICA [K2, K7, K3]. Hindsight therefore does not show what it would have done. What happened instead, ICA’s exit and higher concentration [K3, K5], does not say whether stopping it was right."
+  },
+  "hvorforUavklart": {
+   "nb": "Samarbeidet ble aldri gjennomført slik det var avtalt: departementet krevde at ICA beholdt eget grossistledd, og saken ble lukket uten vedtak da Coop kjøpte ICA [K2, K7]. Det som skjedde etterpå, er et annet marked enn det samarbeidet ville gitt, så virkningen av samarbeidet kan ikke observeres [K3].",
+   "en": "The cooperation was never implemented as agreed: the ministry required ICA to keep its own wholesale operation, and the case was closed without a decision when Coop bought ICA [K2, K7]. What happened afterwards is a different market from the one the cooperation would have produced, so its effect cannot be observed [K3]."
+  },
+  "avgjorende": {
+   "svekket": {
+    "nb": "innkjøpsvilkårene i 2013–2014, mens samarbeidet virket med ICAs eget grossistledd, viste at NorgesGruppens fordel overfor leverandørene økte og Coop og Rema fikk dårligere vilkår [K2]",
+    "en": "purchasing terms in 2013–2014, while the cooperation ran with ICA’s own wholesale arm, showed that NorgesGruppen’s advantage with suppliers grew and Coop and Rema got worse terms [K2]"
+   },
+   "holdt": {
+    "nb": "innkjøpsprisene til Coop og Rema ikke endret seg i forhold til NorgesGruppens i 2013–2014, mens samarbeidet virket med ICAs eget grossistledd [K2]",
+    "en": "Coop’s and Rema’s purchase prices did not change relative to NorgesGruppen’s in 2013–2014, while the cooperation ran with ICA’s own wholesale arm [K2]"
+   }
   }
  },
  "kindex": {

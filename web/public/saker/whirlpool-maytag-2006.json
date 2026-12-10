@@ -256,6 +256,20 @@
   "begrunnelse": {
    "nb": "Funnene er blandede. Den fagfellevurderte studien fant prisøkning for tørketromler og oppvaskmaskiner, men ikke for vaskemaskiner og kjøleskap, og partenes andeler falt i alle fire gruppene [K3]. Økningen for tørketromler gjaldt nye modeller, mens eldre Whirlpool-modeller ble billigere, og en senere studie med data som dekker Sears finner ingen tydelig prisøkning for tørketromler [K4]. Det er dermed ikke godt dokumentert at konkurransen ble svekket i markedet Kindex modellerer.",
    "en": "The findings are mixed. The peer-reviewed study found price increases for dryers and dishwashers, but not for washers and refrigerators, and the parties’ shares fell in all four categories [K3]. The dryer increase concerned new models, while older Whirlpool models became cheaper, and a later study with data covering Sears finds no clear price increase for dryers [K4]. It is therefore not well documented that competition weakened in the market Kindex models."
+  },
+  "hvorforUavklart": {
+   "nb": "Studiene spriker. Den fagfellevurderte studien fant prisøkning for tørketromler og oppvaskmaskiner, men dataene dekket ikke salg hos Sears [K3, K4]. Montags data, som dekker Sears, viser ingen tydelig prisøkning for vaskemaskiner og tørketromler [K4].",
+   "en": "The studies diverge. The peer-reviewed study found price increases for dryers and dishwashers, but its data did not cover sales at Sears [K3, K4]. Montag’s data, which cover Sears, show no clear price increase for washers and dryers [K4]."
+  },
+  "avgjorende": {
+   "svekket": {
+    "nb": "prisene på tørketromler i USA, også medregnet salget hos Sears, steg tydelig mer etter 2006 enn i sammenligningsgruppen, ikke bare for nye modeller [K3, K4]",
+    "en": "dryer prices in the United States, including sales at Sears, rose clearly more after 2006 than in the comparison group, not just for new models [K3, K4]"
+   },
+   "holdt": {
+    "nb": "prisøkningen for tørketromler forsvant når salget hos Sears ble regnet med, og LG og Samsung vant andeler fra Whirlpool og Maytag, slik Montag finner tegn til [K4]",
+    "en": "the dryer price increase disappeared once sales at Sears were included, and LG and Samsung won share from Whirlpool and Maytag, as Montag finds signs of [K4]"
+   }
   }
  },
  "kindex": {

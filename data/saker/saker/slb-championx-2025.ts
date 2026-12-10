@@ -96,6 +96,20 @@ export const sak: Sak = {
       'Vilkårene gjelder i fem år, og det finnes ennå ingen dokumentert erfaring med dem [K2, K3].',
       'The conditions run for five years, and there is no documented experience with them yet [K2, K3].',
     ),
+    hvorforUavklart: to(
+      'Vilkårene gjelder i fem år fra 2025, og det finnes ennå ingen dokumentert erfaring med leveringsplikten, lisensen eller salget av US Synthetic [K1, K2, K4]. Ingen kilde viser priser eller leveranser av kvartssensorer til SLBs konkurrenter etter kjøpet.',
+      'The conditions run for five years from 2025, and there is no documented experience yet with the supply obligation, the licence or the sale of US Synthetic [K1, K2, K4]. No source shows prices or deliveries of quartz sensors to SLB’s rivals after the acquisition.',
+    ),
+    avgjorende: {
+      svekket: to(
+        'Baker Hughes, Weatherford eller Halliburton fikk dårligere pris, leveringstid eller kvalitet på kvartssensorer fra Quartzdyne enn SLB, eller lisenstakeren ikke kom i gang som uavhengig produsent i løpet av vilkårenes fem år [K1, K2]',
+        'Baker Hughes, Weatherford or Halliburton got worse prices, delivery times or quality on quartz sensors from Quartzdyne than SLB, or the licensee did not get going as an independent producer within the five years of the conditions [K1, K2]',
+      ),
+      holdt: to(
+        'Quartzdyne leverte til alle på samme vilkår gjennom de fem årene, lisenstakeren begynte å produsere sensorer, og US Synthetic konkurrerte som uavhengig selskap under LongRange Capital [K1, K2, K4]',
+        'Quartzdyne supplied everyone on the same terms throughout the five years, the licensee began producing sensors, and US Synthetic competed as an independent company under LongRange Capital [K1, K2, K4]',
+      ),
+    },
   },
   kindex: { beslutning: 'grunnlag_for_inngrep', 
     prediksjon: to(

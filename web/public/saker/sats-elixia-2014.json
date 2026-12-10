@@ -255,6 +255,16 @@
   "begrunnelse": {
    "nb": "Prisene økte ifølge VG, og standardprisen var lik i nesten alle regioner etter fusjonen [K3], som tyder på at de lokale tiltakene ikke holdt prisene nede. Det finnes ingen økonometrisk ex post-studie, og tallet på 77 % er en avisoverskrift [K3], så grunnlaget er svakt.",
    "en": "Prices rose according to VG, and the standard price was the same in almost all regions after the merger [K3], suggesting that the local remedies did not hold prices down. There is no econometric ex post study, and the 77% figure is a newspaper headline [K3], so the evidence is weak."
+  },
+  "avgjorende": {
+   "svekket": {
+    "nb": "målte medlemspriser etter 2014, ikke bare VG-overskriften om 77 % som rapporten gjengir, viste at prisene steg i de lokale markedene der Sats og Elixia overlappet [K3]",
+    "en": "measured membership prices after 2014, not just the VG headline of 77% cited in the report, showed that prices rose in the local markets where Sats and Elixia overlapped [K3]"
+   },
+   "holdt": {
+    "nb": "målte medlemspriser viste at den felles standardprisen etter fusjonen [K3] ikke lå over prisene før, justert for kostnader, eller sentrene som ble solgt til kjøperen tilsynet godkjente, vokste som reelle konkurrenter [K2]",
+    "en": "measured membership prices showed that the common standard price after the merger [K3] was not above prices before, adjusted for costs, or the centres sold to the buyer the authority approved grew into real competitors [K2]"
+   }
   }
  },
  "kindex": {

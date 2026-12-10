@@ -309,6 +309,16 @@
   "begrunnelse": {
    "nb": "En ex post-studie på lånenivå finner ingen økning i renten eller i konsentrasjonen av nye bedriftslån i markedene der begge bankene var til stede [K3]. Forbehold: studien gjelder bare bedriftslån fram til 2007, ikke personkunder, og den kan ikke skille virkningen av vilkårene fra effektivitetsgevinster [K3]. Larsens dom over vedtaket gjelder beslutningsstandarden, ikke hva som skjedde i markedet [K2].",
    "en": "A loan-level ex post study finds no increase in interest rates or in the concentration of new business loans in the markets where both banks were present [K3]. Caveats: the study covers only business loans up to 2007, not households, and it cannot separate the effect of the conditions from efficiency gains [K3]. Larsen’s verdict on the decision concerns the decision standard, not what happened in the market [K2]."
+  },
+  "avgjorende": {
+   "svekket": {
+    "nb": "rentene til personkunder, som ikke er undersøkt ex post, steg mer etter 2003 i markedene der både DnB og Gjensidige NOR var til stede enn ellers, eller bedriftsrentene i disse markedene steg etter 2007, som studien ikke dekker [K3]",
+    "en": "household interest rates, which have not been studied ex post, rose more after 2003 in the markets where both DnB and Gjensidige NOR were present than elsewhere, or business loan rates in those markets rose after 2007, which the study does not cover [K3]"
+   },
+   "holdt": {
+    "nb": "en tilsvarende studie av utlån og innskudd til personkunder også fant at rentene ikke steg i markedene der begge bankene var til stede [K3]",
+    "en": "a similar study of household loans and deposits also found that rates did not rise in the markets where both banks were present [K3]"
+   }
   }
  },
  "kindex": {

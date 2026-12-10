@@ -1397,6 +1397,19 @@ input:invalid {
   gap: 1rem;
 }
 
+.avgjorende-rader {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.avgjorende-rad p {
+  margin: 0.3rem 0;
+}
+
 .matrisetabell td,
 .matrisetabell th {
   vertical-align: top;
