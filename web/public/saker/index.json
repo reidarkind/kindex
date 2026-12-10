@@ -1,6 +1,6 @@
 {
  "versjon": 1,
- "generert": "2026-12-10T10:08:24+00:00",
+ "generert": "2026-12-10T10:20:15+00:00",
  "saker": [
   {
    "id": "att-1982",
@@ -206,6 +206,7 @@
    "utvikling": "konkurransen_holdt",
    "myndighetenIEttertid": "traff",
    "kindexIEttertid": "uavklart",
+   "katalogkjede": "bank",
    "kjede": {
     "navn": "Utlån til personkunder på Østlandet 2002",
     "ledd": 1,
@@ -611,6 +612,7 @@
    "utvikling": "uavklart",
    "myndighetenIEttertid": "uavklart",
    "kindexIEttertid": "uavklart",
+   "katalogkjede": "apotek",
    "kjede": {
     "navn": "Salg av reseptfrie legemidler (LUA) i apotek og dagligvare, Norge 2023/2024",
     "ledd": 1,

@@ -5,7 +5,9 @@ import type { Lasting } from '../lib/bruk';
 import { hentSak, hentSakskatalog } from '../lib/saker';
 import { hentKatalog, hentKjedefil } from '../lib/katalog';
 import { useLast } from '../lib/bruk';
-import { analyser, useMotor, vurderSak } from '../lib/motorKlient';
+import { analyser, useMotor, vurderEtterTerskelsett, vurderSak } from '../lib/motorKlient';
+import { egneSomSett, useInnstillinger } from '../lib/innstillinger';
+import { hash as hashTekst } from '../lib/format';
 import { lagre, nyId } from '../lib/lagring';
 import { prosent } from '../lib/format';
 import { useTittel } from '../lib/tittel';
@@ -18,6 +20,7 @@ import { Linjegraf, type Serie } from '../komponenter/Linjegraf';
 import { useForklar } from '../komponenter/Forklaring';
 import { KildeLenke, SakTekst, useTospraklig, useKildeTilbake, kildeAnker } from '../komponenter/Kildetekst';
 import { BeslutningMerke, EttertidMerke, UtfallMerke, UtviklingMerke } from '../komponenter/Saksmerker';
+import { Terskelsetttabell } from '../komponenter/Terskelsetttabell';
 
 const HHI = { skala: 10000, desimaler: 0 } as const;
 const PST1 = { desimaler: 1, suffiks: ' %' } as const;
@@ -228,6 +231,7 @@ export function SakSide() {
           <span className="lagnr">{o.saker.lagNr(2)}</span> {lag[1]}
         </h2>
         <Beslutningsboks sak={sak} tilstand={vurdering} />
+        <EtterTerskelsett sak={sak} />
         {sak.kindex && (
           <>
             <h3>{o.saker.prediksjon}</h3>
@@ -499,6 +503,38 @@ function Beslutningsboks({ sak, tilstand }: { sak: Sak; tilstand: Lasting<Saksvu
       </details>
       <p className="dempet liten">{o.saker.screening}</p>
     </div>
+  );
+}
+
+/** Saken under hvert terskelsett (motoren: vurderEtterTerskelsett), med egne terskler når de er slått på. */
+function EtterTerskelsett({ sak }: { sak: Sak }) {
+  const o = useT();
+  const t = o.terskelrad;
+  const { sprak } = useSprak();
+  const inn = useInnstillinger();
+  const egne = inn.brukEgne ? [egneSomSett(inn.egne, o)] : [];
+  const valg = { sprak, ...(egne.length ? { egne } : {}) };
+  const res = useMotor(`terskelrad:${sak.id}:${hashTekst(JSON.stringify(valg))}`, () => vurderEtterTerskelsett(sak, valg));
+  return (
+    <section className="etter-terskelsett" aria-labelledby="terskelsett-t">
+      <h3 id="terskelsett-t" tabIndex={-1}>
+        {t.tittel}
+      </h3>
+      <p className="dempet liten">
+        {t.ingress} <Link to="/grenseverdier">{t.tilGrenseverdier}</Link>
+      </p>
+      {res.status === 'laster' ? (
+        <p className="laster" role="status">
+          {t.regner}
+        </p>
+      ) : res.status === 'feil' ? (
+        <p className="feil" role="alert">
+          {t.feil(res.feil)}
+        </p>
+      ) : (
+        <Terskelsetttabell v={res.data} tittelId="terskelsett-t" />
+      )}
+    </section>
   );
 }
 

@@ -4,7 +4,7 @@
  */
 import * as motor from '@kindex/motor';
 
-export type Funksjonsnavn = 'analyser' | 'sammenlign' | 'simulerFusjon' | 'vurderSak';
+export type Funksjonsnavn = 'analyser' | 'sammenlign' | 'simulerFusjon' | 'vurderSak' | 'vurderEtterTerskelsett' | 'vurderScenarioEtterTerskelsett';
 
 export interface Forespørsel {
   id: number;

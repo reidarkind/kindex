@@ -22,6 +22,8 @@ export {
 } from './scenarier.js';
 export {
   vurderSak,
+  vurderEtterTerskelsett,
+  vurderScenarioEtterTerskelsett,
   sakensTerskelsett,
   saksregel,
   SAKSREGEL,
@@ -41,6 +43,11 @@ export {
   type Fusjonsnokkeltall,
   type Vertikalnokkeltall,
   type Terskelsettvalg,
+  type Terskelsettvalg2,
+  type Terskelsettrad,
+  type Terskelsettvurdering,
+  type Fusjonssone,
+  type Sakskjerne,
 } from './saksvurdering.js';
 export {
   FORKLARINGER,
@@ -84,6 +91,9 @@ export {
   vurderEndring,
   vurderNiva,
   nivaband,
+  sone,
+  soneNavn,
+  type Sone,
   type Terskelsett,
   type Terskelregel,
   type Endringsvurdering,

@@ -6,6 +6,8 @@ Regelen gir `kindex.beslutning` for den meldte transaksjonen (det første scenar
 
 **Terskelsettet** er det som gjaldt da vedtaket ble fattet (`sakensTerskelsett`): saker i USA (land `US`, FTC eller DOJ) bruker `usa2010` før 2023 og `usa2023` fra 2023; andre (EU, EØS, Norge) bruker `eu2004` før 2027 og `eu2026` fra 2027. `usa2010` brukes også for saker før 2010 (AT&T 1982); eldre retningslinjer er ikke lagt inn. For de amerikanske settene regnes «innenfor trygg havn» som verken presumpsjon eller «warrant scrutiny». Settet kan overstyres med `valg.terskelsett`.
 
+**Alle settene side om side.** `vurderEtterTerskelsett(sak, { sprak?, sett?, egne? })` gir én rad per terskelsett (standard alle fire, pluss egne terskler): HHI før og etter, ΔHHI med intervall, sonen (`trygg_havn`, `granskning` eller `presumpsjon`) med settets egne ord, reglene som slår til, og Kindex-beslutningen med settet byttet inn. Regelen er den samme funksjonen som i `vurderSak`, og raden merket `gjaldt` gir samme beslutning. `vurderScenarioEtterTerskelsett(kjede, steg)` gjør det samme for et scenario i Mine markeder. Per desember 2026 er Gilde/Prior den eneste saken der beslutningen skifter med settet.
+
 **Grunnlag for inngrep** (`grunnlag_for_inngrep`) når minst én av disse holder:
 
 1. *Horisontalt:* et fusjonssteg er utenfor terskelsettets trygge havner **og** simulert andelsvektet snittprisendring på leddet ved sentrale parametre er over 5 %.

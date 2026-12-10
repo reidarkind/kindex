@@ -97,6 +97,7 @@ export const sak: Sak = {
       'NorgesGruppen gjennomførte kjøpet 30. januar 2026 og skriver at integrasjonen går etter planen, også med tanke på synergier; kort etter eierskiftet vant Vitusapotek storbyanbudet for multidose og legemiddelleveranser til kommuner for tredje gang på rad [K8]. Ingen kilde som er funnet, sier noe om prisene på reseptfrie legemidler i NorgesGruppens butikker og NMDs apotek etter oppkjøpet, eller om at andre apotek har mistet lokaler hos NorgesGruppen.',
       'NorgesGruppen completed the acquisition on 30 January 2026 and writes that integration is going to plan, including synergies; shortly after the change of ownership Vitusapotek won the large-city tender for multi-dose and medicine supply to municipalities for the third time running [K8]. No source found says anything about prices of non-prescription medicines in NorgesGruppen stores and NMD pharmacies after the acquisition, or about other pharmacies losing premises leased from NorgesGruppen.',
     ),
+    katalogkjede: 'apotek',
     kilder: [ref(K.K8)],
     utvikling: 'uavklart',
     begrunnelse: to(

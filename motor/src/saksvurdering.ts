@@ -34,7 +34,7 @@ import { sammenlign } from './sammenlign.js';
 import { simulerFusjon } from './simulering.js';
 import { utforSteg } from './scenarier.js';
 import { eksakt, intervall, tall, type Tall } from './tall.js';
-import { terskelsett as slaOppSett, TERSKELSETT, type Terskelsett } from './terskler.js';
+import { sone, soneNavn, terskelsett as slaOppSett, TERSKELSETT, unntakTekst, type Endringsvurdering, type Sone, type Terskelsett } from './terskler.js';
 import type { Analyse } from './typer.js';
 import { desimal, heltall, tx, type Sprak } from './sprak.js';
 
@@ -64,10 +64,22 @@ export interface Fusjonsnokkeltall {
   ledd: string;
   leddNavn: string;
   parter: string[];
+  /** HHI på leddet rett før steget. */
+  hhiFor: Tall;
   deltaHHI: Tall;
   hhiEtter: Tall;
-  /** Innenfor trygg havn (EU) eller under presumpsjon og granskning (USA). */
+  /** Innenfor trygg havn (EU) eller under presumpsjon og granskning (USA). Samme som sone === 'trygg_havn'. */
   tryggHavn: boolean;
+  /** Sonen under terskelsettet (null når andelene på leddet ikke endret seg). */
+  sone: Sone | null;
+  /** Sonen med settets egne ord, på valgt språk. */
+  soneTekst: string;
+  /** Nivåbåndet HHI etter havner i. */
+  nivaEtter: string;
+  /** Tekstene til reglene i settet som slår til (trygge havner i EU, presumpsjoner og granskning i USA). */
+  regler: string[];
+  /** Sonen er den samme i begge ender av HHI-intervallet (ufullstendige data). */
+  sikker: boolean;
   /** Terskelsettets tekst om endringen. */
   terskeltekst: string;
   /** Simulert andelsvektet snittprisendring (prosent), med spenn over parameterrutenettet. */
@@ -317,12 +329,69 @@ export function saksregel(sprak?: Sprak): string {
  */
 export function vurderSak(sak: Sak, valg: Saksvalg = {}): Saksvurdering {
   const sprak = valg.sprak;
+  const r = regnBeslutning(sak, valg.terskelsett ?? sakensTerskelsett(sak), sprak);
+  const beslutning = r.beslutning;
+  const ut: Saksvurdering = {
+    sak: sak.id,
+    beslutning,
+    grunnlag: r.grunnlag,
+    scenario: r.scenario,
+    terskelsett: { id: r.sett.id, navn: r.sett.navn, overstyrt: valg.terskelsett !== undefined },
+    begrunnelser: r.kriterier.filter((x) => x.utslag === beslutning),
+    kriterier: r.kriterier,
+    scenarier: r.scenarier,
+    klasse: 'modellanslag',
+    forklaring: 'saksvurdering',
+    regel: saksregel(sprak),
+  };
+  if (r.statusQuo) ut.statusQuo = r.statusQuo;
+  if (sak.etterpa) {
+    ut.myndighetenIEttertid = myndighetenIEttertid(sak, sprak);
+    ut.kindexIEttertid = kindexIEttertid(sak, beslutning, sprak);
+    ut.hvis = {
+      svekket: ettertidHvis(sak, 'konkurransen_svekket', beslutning, sprak),
+      holdt: ettertidHvis(sak, 'konkurransen_holdt', beslutning, sprak),
+    };
+  }
+  return ut;
+}
+
+/**
+ * Reglene som slår til i retning av sonen: de trygge havnene innenfor, presumpsjoner og granskning
+ * utenfor. Er en trygg havn opphevet av unntaket for en stor part (EU 2004), står unntaket i stedet.
+ */
+function reglerSomSlarTil(sett: Terskelsett, vurd: Endringsvurdering, s: Sone | null, sprak: Sprak | undefined): string[] {
+  const slar = vurd.regler.filter((x) => x.slarTil);
+  const iRetning = slar.filter((x) => (s === 'trygg_havn' ? x.regel.utfall === 'trygg_havn' : x.regel.utfall !== 'trygg_havn')).map((x) => x.regel.tekst);
+  if (s !== 'trygg_havn' && sett.unntakPartMinst !== undefined && slar.some((x) => x.regel.utfall === 'trygg_havn')) iRetning.push(unntakTekst(sett.unntakPartMinst, sprak));
+  return iRetning;
+}
+
+/** Det regelen trenger av en sak: kjeden, scenariene og sakstypen (status quo eller meldt). */
+export type Sakskjerne = Pick<Sak, 'id' | 'kjede' | 'scenarier' | 'sakstype'>;
+
+type Simulert = ReturnType<typeof simuler>;
+
+interface Regnet {
+  sett: Terskelsett;
+  beslutning: Beslutning;
+  grunnlag: Saksvurdering['grunnlag'];
+  scenario: string;
+  kriterier: Saksbegrunnelse[];
+  scenarier: Scenarionokkeltall[];
+  statusQuo?: Saksvurdering['statusQuo'];
+}
+
+/**
+ * Kindex-regelen med terskelsettet som parameter. Eneste sted regelen står; vurderSak og
+ * vurderEtterTerskelsett kaller begge denne. `simCache` deler simuleringene mellom kall med ulike
+ * terskelsett (simuleringen avhenger ikke av settet), nøkkel «scenarioindeks:stegindeks».
+ */
+function regnBeslutning(sak: Sakskjerne, settValg: Terskelsettvalg, sprak: Sprak | undefined, simCache?: Map<string, Simulert>): Regnet {
   const v = tx(sprak);
   const pkt = (x: number | null | undefined): string => (x === null || x === undefined || Number.isNaN(x) ? '–' : heltall(Math.round(x * 1e4), sprak));
   const pst = (x: number | null | undefined): string => (x === null || x === undefined || Number.isNaN(x) ? '–' : desimal(x, sprak, 1));
-  const settValg: Terskelsettvalg = valg.terskelsett ?? sakensTerskelsett(sak);
   const sett = slaOppSett(settValg, sprak);
-  const settId = sett.id as keyof typeof TERSKELSETT;
   const terskelvalg = { terskelsett: [typeof settValg === 'string' ? settValg : sett], ...(sprak ? { sprak } : {}) };
   const a0 = analyser(sak.kjede, terskelvalg);
   const kriterier: Saksbegrunnelse[] = [];
@@ -330,7 +399,7 @@ export function vurderSak(sak: Sak, valg: Saksvalg = {}): Saksvurdering {
   const forste = sak.scenarier[0];
   const statusQuoSak = sak.sakstype === 'oppsplitting' || sak.sakstype === 'atferd';
 
-  for (const sc of sak.scenarier) {
+  for (const [si, sc] of sak.scenarier.entries()) {
     const ut: Scenarionokkeltall = {
       id: sc.id,
       status: 'ok',
@@ -352,23 +421,32 @@ export function vurderSak(sak: Sak, valg: Saksvalg = {}): Saksvurdering {
     let k = sak.kjede;
     const konserner = new Set<string>();
     try {
-      for (const st of sc.steg) {
+      for (const [ji, st] of sc.steg.entries()) {
         if (st.type === 'horisontal_fusjon') {
           const etter = utforSteg(k, st, sprak);
           const s1 = sammenlign(k, etter, terskelvalg);
           const t = k.ledd.findIndex((l) => l.id === st.ledd);
           const le = s1.ledd[t];
           const vurd = le?.terskler[0];
-          const tryggHavn = vurd ? (sett.type === 'trygg_havn' ? !!vurd.tryggHavn : !vurd.presumpsjon && !vurd.granskning) : false;
-          const sim = simuler(k, st, sprak);
+          const soneNa = vurd ? sone(vurd) : null;
+          const tryggHavn = soneNa === 'trygg_havn';
+          const simNokkel = `${si}:${ji}`;
+          const sim = simCache?.get(simNokkel) ?? simuler(k, st, sprak);
+          simCache?.set(simNokkel, sim);
           const leddNavn = k.ledd[t]!.navn;
           const f: Fusjonsnokkeltall = {
             ledd: st.ledd,
             leddNavn,
             parter: [...st.aktorer],
+            hhiFor: s1.for.ledd[t]?.HHI ?? tall(eksakt(NaN), 'identitet', 'HHI'),
             deltaHHI: le?.deltaHHI ?? tall(eksakt(NaN), 'identitet', 'delta_hhi'),
             hhiEtter: s1.etter.ledd[t]?.HHI ?? tall(eksakt(NaN), 'identitet', 'HHI'),
             tryggHavn,
+            sone: soneNa,
+            soneTekst: soneNa ? soneNavn(sett.type, soneNa, sprak) : '',
+            nivaEtter: vurd?.nivaEtter ?? '',
+            regler: vurd ? reglerSomSlarTil(sett, vurd, soneNa, sprak) : [],
+            sikker: vurd?.sikker ?? true,
             terskeltekst: vurd?.tekst ?? '',
             ...sim,
           };
@@ -608,29 +686,132 @@ export function vurderSak(sak: Sak, valg: Saksvalg = {}): Saksvurdering {
       ? 'bor_undersokes'
       : 'ingen_grunn_til_inngrep';
 
-  const ut: Saksvurdering = {
-    sak: sak.id,
+  const ut: Regnet = {
+    sett,
     beslutning,
     grunnlag: statusQuoSak ? 'status_quo' : 'meldt',
     scenario: statusQuoSak ? '' : (forste?.id ?? ''),
-    terskelsett: { id: settId, navn: sett.navn, overstyrt: valg.terskelsett !== undefined },
-    begrunnelser: kriterier.filter((x) => x.utslag === beslutning),
     kriterier,
     scenarier,
-    klasse: 'modellanslag',
-    forklaring: 'saksvurdering',
-    regel: saksregel(sprak),
   };
   if (statusQuo) ut.statusQuo = statusQuo;
-  if (sak.etterpa) {
-    ut.myndighetenIEttertid = myndighetenIEttertid(sak, sprak);
-    ut.kindexIEttertid = kindexIEttertid(sak, beslutning, sprak);
-    ut.hvis = {
-      svekket: ettertidHvis(sak, 'konkurransen_svekket', beslutning, sprak),
-      holdt: ettertidHvis(sak, 'konkurransen_holdt', beslutning, sprak),
-    };
-  }
   return ut;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Samme sak under alle terskelsettene
+// ---------------------------------------------------------------------------------------------
+
+/** Ett fusjonssteg under ett terskelsett. */
+export type Fusjonssone = Pick<
+  Fusjonsnokkeltall,
+  'ledd' | 'leddNavn' | 'parter' | 'hhiFor' | 'hhiEtter' | 'deltaHHI' | 'sone' | 'soneTekst' | 'nivaEtter' | 'regler' | 'sikker' | 'terskeltekst'
+>;
+
+/** Saken eller scenariet under ett terskelsett. */
+export interface Terskelsettrad {
+  sett: { id: string; navn: string; type: Terskelsett['type']; egne: boolean };
+  /** Settet som gjaldt da vedtaket ble fattet (sakensTerskelsett). Alltid false uten sak. */
+  gjaldt: boolean;
+  /** Fusjonsstegene i det vurderte scenariet, i rekkefølge. Tom ved status quo og uten fusjon. */
+  fusjoner: Fusjonssone[];
+  /** Den strengeste sonen blant fusjonsstegene (presumpsjon > granskning > trygg havn); null uten fusjon. */
+  sone: Sone | null;
+  soneTekst: string | null;
+  /** Alle fusjonsstegene har samme sone i begge ender av HHI-intervallet. */
+  sikker: boolean;
+  /** Kindex-beslutningen med dette settet (samme regel som vurderSak). */
+  beslutning: Beslutning;
+  begrunnelser: Saksbegrunnelse[];
+}
+
+export interface Terskelsettvurdering {
+  sak: string;
+  grunnlag: Saksvurdering['grunnlag'];
+  scenario: string;
+  rader: Terskelsettrad[];
+  /** Ingen fusjonssteg i det vurderte scenariet (status quo eller bare vertikale steg): HHI-sonene gjelder ikke. */
+  utenSoner: boolean;
+  /** Beslutningen er ikke den samme under alle settene. */
+  ulikBeslutning: boolean;
+  /** Sonen er ikke den samme under alle settene. */
+  ulikSone: boolean;
+}
+
+export interface Terskelsettvalg2 {
+  sprak?: Sprak;
+  /** De forhåndsvalgte settene som skal med, i rekkefølge. Standard: alle fire. */
+  sett?: (keyof typeof TERSKELSETT)[];
+  /** Brukerens egne terskler, som egne rader etter de forhåndsvalgte. */
+  egne?: Terskelsett[];
+}
+
+const SONEORDEN: Record<Sone, number> = { trygg_havn: 0, granskning: 1, presumpsjon: 2 };
+
+const harSaksdata = (sak: Sak | Sakskjerne): sak is Sak => 'aar' in sak && 'myndighet' in sak && 'land' in sak;
+
+/**
+ * Saken (eller et scenario, se vurderScenarioEtterTerskelsett) under hvert terskelsett: HHI før og
+ * etter, ΔHHI, sonen med settets egne ord, reglene som slår til og Kindex-beslutningen med settet
+ * byttet inn. Regelen er den samme som i vurderSak (regnBeslutning); simuleringene regnes én gang.
+ * Raden for settet som gjaldt for saken, gir samme beslutning som vurderSak(sak).
+ */
+export function vurderEtterTerskelsett(sak: Sak | Sakskjerne, valg: Terskelsettvalg2 = {}): Terskelsettvurdering {
+  const sprak = valg.sprak;
+  const gjaldt = harSaksdata(sak) ? sakensTerskelsett(sak) : null;
+  const simCache = new Map<string, Simulert>();
+  const settene: Terskelsettvalg[] = [...(valg.sett ?? (Object.keys(TERSKELSETT) as (keyof typeof TERSKELSETT)[])), ...(valg.egne ?? [])];
+  let grunnlag: Saksvurdering['grunnlag'] = 'meldt';
+  let scenario = '';
+  const rader = settene.map((sv): Terskelsettrad => {
+    const r = regnBeslutning(sak, sv, sprak, simCache);
+    grunnlag = r.grunnlag;
+    scenario = r.scenario;
+    const sc = r.grunnlag === 'meldt' ? r.scenarier[0] : undefined;
+    const fusjoner: Fusjonssone[] = (sc?.fusjoner ?? []).map((f) => ({
+      ledd: f.ledd,
+      leddNavn: f.leddNavn,
+      parter: f.parter,
+      hhiFor: f.hhiFor,
+      hhiEtter: f.hhiEtter,
+      deltaHHI: f.deltaHHI,
+      sone: f.sone,
+      soneTekst: f.soneTekst,
+      nivaEtter: f.nivaEtter,
+      regler: f.regler,
+      sikker: f.sikker,
+      terskeltekst: f.terskeltekst,
+    }));
+    const soner = fusjoner.map((f) => f.sone).filter((x): x is Sone => x !== null);
+    const verst = soner.length ? soner.reduce((a, b) => (SONEORDEN[b] > SONEORDEN[a] ? b : a)) : null;
+    return {
+      sett: { id: r.sett.id, navn: r.sett.navn, type: r.sett.type, egne: typeof sv !== 'string' },
+      gjaldt: typeof sv === 'string' && sv === gjaldt,
+      fusjoner,
+      sone: verst,
+      soneTekst: verst ? soneNavn(r.sett.type, verst, sprak) : null,
+      sikker: fusjoner.every((f) => f.sikker),
+      beslutning: r.beslutning,
+      begrunnelser: r.kriterier.filter((x) => x.utslag === r.beslutning),
+    };
+  });
+  return {
+    sak: sak.id,
+    grunnlag,
+    scenario,
+    rader,
+    utenSoner: rader.every((x) => x.fusjoner.length === 0),
+    ulikBeslutning: new Set(rader.map((x) => x.beslutning)).size > 1,
+    ulikSone: new Set(rader.map((x) => x.sone)).size > 1,
+  };
+}
+
+/**
+ * Ett scenario på et marked (Mine markeder) under hvert terskelsett, med samme regel som sakene.
+ * Scenariet vurderes som en meldt transaksjon; ingen rad er merket som gjeldende.
+ */
+export function vurderScenarioEtterTerskelsett(kjede: Kjede, steg: Scenariosteg[], valg: Terskelsettvalg2 = {}): Terskelsettvurdering {
+  return vurderEtterTerskelsett({ id: 'scenario', kjede, sakstype: 'horisontal_fusjon', scenarier: [{ id: 'scenario', navn: { nb: 'Scenario', en: 'Scenario' }, steg }] }, valg);
 }
 
 // ---------------------------------------------------------------------------------------------

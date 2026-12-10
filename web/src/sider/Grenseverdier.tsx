@@ -103,6 +103,9 @@ export function Grenseverdier() {
     <section>
       <h1>{g.tittel}</h1>
       <p className="ingress">{g.ingress}</p>
+      <p>
+        {g.alleSett} <Link to="/saker/gilde-prior-2006#terskelsett-t">{g.eksempelSak}</Link>
+      </p>
       <fieldset className="panel">
         <legend>{g.iAnalysene}</legend>
         {SETT_IDER.map((id) => (

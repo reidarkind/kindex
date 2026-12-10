@@ -20,7 +20,13 @@ import {
   utforSteg,
   vertikalIntegrasjon,
   vurderSak,
+  vurderEtterTerskelsett,
+  vurderScenarioEtterTerskelsett,
+  sone,
+  soneNavn,
+  TERSKELSETT,
   type Kjede,
+  type Terskelsett,
   type Sak,
   type Utfall,
   type Utvikling,
@@ -235,6 +241,93 @@ describe('vurderSak', () => {
     expect(FORKLARINGER.saksvurdering.klasse).toBe('modellanslag');
     expect(FORKLARINGER_EN.saksvurdering.navn).toBe('Kindex decision in a case');
     expect(forklaring('saksvurdering', 'en').anker).toBe('del-8-3');
+  });
+});
+
+describe('vurderEtterTerskelsett', () => {
+  const mappe = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'web', 'public', 'saker');
+  const lesSak = (id: string): Sak => JSON.parse(readFileSync(join(mappe, `${id}.json`), 'utf8')) as Sak;
+
+  it('gir én rad per forhåndsvalgt sett, og raden som gjaldt er lik vurderSak', () => {
+    const sak = fusjonssak([0.4, 0.3, 0.2, 0.1]);
+    const v = vurderEtterTerskelsett(sak);
+    expect(v.rader.map((r) => r.sett.id)).toEqual(['eu2004', 'eu2026', 'usa2010', 'usa2023']);
+    expect(v.rader.filter((r) => r.gjaldt).map((r) => r.sett.id)).toEqual(['eu2004']);
+    for (const r of v.rader) {
+      const s = vurderSak(sak, { terskelsett: r.sett.id as keyof typeof TERSKELSETT });
+      expect(r.beslutning, r.sett.id).toBe(s.beslutning);
+      expect(r.fusjoner[0]!.deltaHHI.verdi.punkt).toBeCloseTo(0.24, 10);
+      expect(r.fusjoner[0]!.hhiFor.verdi.punkt).toBeCloseTo(0.3, 10);
+      expect(r.fusjoner[0]!.hhiEtter.verdi.punkt).toBeCloseTo(0.54, 10);
+    }
+    expect(v.rader.map((r) => r.sone)).toEqual(['granskning', 'granskning', 'presumpsjon', 'presumpsjon']);
+    expect(v.utenSoner).toBe(false);
+  });
+
+  it('viser når beslutningen avhenger av settet (stor part, liten økning)', () => {
+    // ΔHHI = 2 · 60 · 0,5 = 60 punkter: under USA-tersklene, men EU 2004s unntak for en part over 50 % slår inn.
+    const v = vurderEtterTerskelsett(fusjonssak([0.6, 0.005, 0.2, 0.195]), { sprak: 'en' });
+    const b = Object.fromEntries(v.rader.map((r) => [r.sett.id, r.beslutning]));
+    expect(b.usa2010).toBe('ingen_grunn_til_inngrep');
+    expect(b.usa2023).toBe('ingen_grunn_til_inngrep');
+    expect(b.eu2004).not.toBe('ingen_grunn_til_inngrep');
+    expect(v.ulikBeslutning).toBe(true);
+    expect(v.rader[0]!.soneTekst).toBe('Outside the safe harbours');
+    expect(v.rader[3]!.soneTekst).toBe('Below the thresholds, no presumption');
+    // EU 2004: den trygge havnen (over 2 000, økning under 150) slår til, men unntaket for en part over 50 % opphever den.
+    expect(v.rader[0]!.fusjoner[0]!.regler).toEqual(['One party has at least 50% before the merger; the safe harbours do not apply.']);
+    expect(v.rader[3]!.fusjoner[0]!.regler).toEqual([]);
+  });
+
+  it('tar med egne terskler som en egen rad', () => {
+    const egne: Terskelsett = {
+      id: 'egne',
+      navn: 'Mine',
+      type: 'presumpsjon',
+      status: '',
+      kilde: '',
+      nivaer: [{ fra: 0, til: null, navn: 'alle' }],
+      regler: [{ utfall: 'presumpsjon', hhiOver: 1000, deltaOver: 50, tekst: 'Over 1 000 og 50.' }],
+    };
+    const v = vurderEtterTerskelsett(fusjonssak([0.6, 0.005, 0.2, 0.195]), { sett: ['usa2023'], egne: [egne] });
+    expect(v.rader.map((r) => [r.sett.id, r.sett.egne, r.gjaldt])).toEqual([
+      ['usa2023', false, false],
+      ['egne', true, false],
+    ]);
+    expect(v.rader[1]!.sone).toBe('presumpsjon');
+    expect(v.rader[1]!.fusjoner[0]!.regler).toEqual(['Over 1 000 og 50.']);
+  });
+
+  it('gir ingen soner for et rent vertikalt scenario', () => {
+    const k = lagKjede([{ andeler: [0.5, 0.5] }, { andeler: [0.5, 0.5] }]);
+    const v = vurderScenarioEtterTerskelsett(k, [{ type: 'vertikal_integrasjon', t: 0, oppstrom: 'L0-0', nedstrom: 'L1-0', konsern: 'X', lukking: 'ingen' }]);
+    expect(v.utenSoner).toBe(true);
+    expect(v.rader.every((r) => r.sone === null && r.fusjoner.length === 0)).toBe(true);
+    expect(v.rader.every((r) => r.gjaldt === false)).toBe(true);
+    expect(v.ulikBeslutning).toBe(false);
+  });
+
+  it('gir samme beslutning som vurderSak i saksbiblioteket for settet som gjaldt', () => {
+    for (const id of ['coop-ica-2015', 'shell-yx-2008', 'miller-coors-2008', 'ng-mckesson-2025', 'gilde-prior-2006', 'att-1982']) {
+      const sak = lesSak(id);
+      const v = vurderEtterTerskelsett(sak);
+      const g = v.rader.find((r) => r.gjaldt)!;
+      expect(g.sett.id, id).toBe(sakensTerskelsett(sak));
+      expect(g.beslutning, id).toBe(vurderSak(sak).beslutning);
+    }
+    // Gilde/Prior: EU-settene sier «bør undersøkes», USA-settene «ingen grunn til inngrep».
+    const gilde = vurderEtterTerskelsett(lesSak('gilde-prior-2006'));
+    expect(gilde.rader.map((r) => r.beslutning)).toEqual(['bor_undersokes', 'bor_undersokes', 'ingen_grunn_til_inngrep', 'ingen_grunn_til_inngrep']);
+    // Miller/Coors: «warrant scrutiny» etter USA 2010, presumpsjon etter USA 2023.
+    const mc = vurderEtterTerskelsett(lesSak('miller-coors-2008'));
+    expect(mc.rader.map((r) => r.sone)).toEqual(['granskning', 'granskning', 'granskning', 'presumpsjon']);
+  });
+
+  it('sone og soneNavn bruker settets egne ord', () => {
+    expect(sone({ type: 'trygg_havn', tryggHavn: false, presumpsjon: null, granskning: null })).toBe('granskning');
+    expect(sone({ type: 'presumpsjon', tryggHavn: null, presumpsjon: false, granskning: true })).toBe('granskning');
+    expect(soneNavn('trygg_havn', 'trygg_havn')).toBe('Innenfor trygg havn');
+    expect(soneNavn('presumpsjon', 'presumpsjon', 'en')).toBe('Presumption of harm');
   });
 });
 

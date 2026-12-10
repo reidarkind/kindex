@@ -1869,3 +1869,26 @@ main:focus {
   color: var(--modell);
   background: var(--modell-bg);
 }
+
+/* Vurdering etter grenseverdier (Terskelsetttabell) */
+.terskelsetttabell tr.gjaldt th,
+.terskelsetttabell tr.gjaldt td,
+.terskelsetttabell tr.valgt th,
+.terskelsetttabell tr.valgt td {
+  background: var(--aksent-lys);
+}
+
+.terskelsetttabell tr.gjaldt th[scope='row'],
+.terskelsetttabell tr.valgt th[scope='row'] {
+  box-shadow: inset 3px 0 0 var(--aksent);
+}
+
+.settmerke {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: normal;
+  padding: 0 0.35rem;
+  border: 1px solid var(--aksent);
+  border-radius: 999px;
+  color: var(--aksent);
+}

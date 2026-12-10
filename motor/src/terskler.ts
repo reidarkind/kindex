@@ -265,6 +265,12 @@ function slarTil(r: Terskelregel, d: Endringsdata): boolean {
   return true;
 }
 
+/** Teksten når de trygge havnene ikke gjelder fordi en part er for stor før (EU 2004). */
+export function unntakTekst(partMinst: number, sprak?: Sprak): string {
+  const p = Math.round(partMinst * 100);
+  return tx(sprak)(`En part har minst ${p} % før; de trygge havnene gjelder ikke.`, `One party has at least ${p}% before the merger; the safe harbours do not apply.`);
+}
+
 /** Vurderer en endring (typisk en horisontal fusjon) mot et terskelsett. */
 export function vurderEndring(sett: Terskelsett, d: Endringsdata, sprak?: Sprak): Endringsvurdering {
   const v_ = tx(sprak);
@@ -275,8 +281,7 @@ export function vurderEndring(sett: Terskelsett, d: Endringsdata, sprak?: Sprak)
   let merknad = sett.merknad;
   if (tryggHavn && sett.unntakPartMinst !== undefined && (d.storstePartFor ?? 0) >= sett.unntakPartMinst) {
     tryggHavn = false;
-    const p = Math.round(sett.unntakPartMinst * 100);
-    merknad = `${merknad ?? ''} ${v_(`En part har minst ${p} % før; de trygge havnene gjelder ikke.`, `One party has at least ${p}% before the merger; the safe harbours do not apply.`)}`.trim();
+    merknad = `${merknad ?? ''} ${unntakTekst(sett.unntakPartMinst, sprak)}`.trim();
   }
   const presumpsjon = har('presumpsjon');
   const granskning = har('granskning');
@@ -301,6 +306,31 @@ export function vurderEndring(sett: Terskelsett, d: Endringsdata, sprak?: Sprak)
   const v: Endringsvurdering = { sett: sett.id, navn: sett.navn, type: sett.type, nivaEtter, tryggHavn, presumpsjon, granskning, regler, tekst };
   if (merknad) v.merknad = merknad;
   return v;
+}
+
+/**
+ * Sonen en endring havner i under et terskelsett, felles for EU og USA:
+ * 'trygg_havn': innenfor en trygg havn (EU), eller verken presumpsjon eller «warrant scrutiny» (USA);
+ * 'granskning': utenfor de trygge havnene (EU), eller «warrant scrutiny» uten presumpsjon (USA 2010);
+ * 'presumpsjon': presumpsjon for skade (bare USA og egne terskler).
+ * Kindex-regelen (vurderSak) regner bare 'trygg_havn' som innenfor.
+ */
+export type Sone = 'trygg_havn' | 'granskning' | 'presumpsjon';
+
+/** Sonen for en endringsvurdering. */
+export function sone(v: Pick<Endringsvurdering, 'type' | 'tryggHavn' | 'presumpsjon' | 'granskning'>): Sone {
+  if (v.type === 'trygg_havn') return v.tryggHavn ? 'trygg_havn' : 'granskning';
+  return v.presumpsjon ? 'presumpsjon' : v.granskning ? 'granskning' : 'trygg_havn';
+}
+
+/** Sonen med settets egne ord: trygg havn (EU) eller presumpsjon og «warrant scrutiny» (USA). */
+export function soneNavn(type: Terskelsett['type'], s: Sone, sprak?: Sprak): string {
+  const v = tx(sprak);
+  if (type === 'trygg_havn')
+    return s === 'trygg_havn' ? v('Innenfor trygg havn', 'Within a safe harbour') : v('Utenfor de trygge havnene', 'Outside the safe harbours');
+  if (s === 'presumpsjon') return v('Presumpsjon for skade', 'Presumption of harm');
+  if (s === 'granskning') return v('Bør granskes («warrant scrutiny»)', 'Warrants scrutiny');
+  return v('Under tersklene, ingen presumpsjon', 'Below the thresholds, no presumption');
 }
 
 export interface Nivavurdering {

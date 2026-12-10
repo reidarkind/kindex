@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
-import type { Analysevalg, Kjede, Sammenligning, Tall as TallT } from '@kindex/motor';
+import type { Analysevalg, Kjede, Sammenligning, Scenariosteg, Tall as TallT, Terskelsett } from '@kindex/motor';
 import { REST_ID } from '@kindex/motor/typer';
 import type { LagretMarked, LagretScenario } from '../lib/lagring';
 import { nyId } from '../lib/lagring';
 import { LUKKINGER, OPERASJONER, beskriv, byggScenario, type Lukkingsvalg, type Operasjon } from '../lib/scenario';
 import { useSprak, useT, type Ordbok } from '../i18n';
 import { medSprak } from '../lib/sprakMotor';
-import { sammenlign, useMotor } from '../lib/motorKlient';
+import { sammenlign, useMotor, vurderScenarioEtterTerskelsett } from '../lib/motorKlient';
+import { Terskelsetttabell } from './Terskelsetttabell';
 import { fmt, hash, prosent } from '../lib/format';
 import { Tall } from './Tall';
 import { TallFelt } from './TallFelt';
@@ -345,7 +346,54 @@ function Sammenligningstabell({ kjede, rader }: { kjede: Kjede; rader: { s: Lagr
   );
 }
 
-function Detaljer({ kjede, s, r, onSimulering }: { kjede: Kjede; s: LagretScenario; r: Sammenligning; onSimulering: (o: NonNullable<LagretScenario['simulering']>) => void }) {
+/**
+ * Scenariet under alle terskelsettene (motoren: vurderScenarioEtterTerskelsett), uansett hvilke som
+ * er valgt i analysene. De valgte utheves; egne terskler får en egen rad når de er slått på.
+ */
+function EtterTerskelsett({ kjede, steg, valg }: { kjede: Kjede; steg: Scenariosteg[]; valg: Analysevalg }) {
+  const o = useT();
+  const t = o.terskelrad;
+  const { sprak } = useSprak();
+  const valgteSett = valg.terskelsett ?? ['eu2026'];
+  const egne = valgteSett.filter((x): x is Terskelsett => typeof x !== 'string');
+  const valgte = new Set(valgteSett.map((x) => (typeof x === 'string' ? x : x.id)));
+  const motorvalg = { sprak, ...(egne.length ? { egne } : {}) };
+  const res = useMotor(steg.length ? hash(JSON.stringify([kjede, steg, motorvalg])) : null, () => vurderScenarioEtterTerskelsett(kjede, steg, motorvalg));
+  const id = `terskelsett-${hash(JSON.stringify(steg))}`;
+  return (
+    <section aria-labelledby={id}>
+      <h4 id={id}>{t.tittel}</h4>
+      <p className="dempet liten">{t.ingressScenario}</p>
+      {!steg.length ? (
+        <p className="dempet">{t.ikkeSteg}</p>
+      ) : res.status === 'laster' ? (
+        <p className="laster" role="status">
+          {t.regner}
+        </p>
+      ) : res.status === 'feil' ? (
+        <p className="feil" role="alert">
+          {t.feil(res.feil)}
+        </p>
+      ) : (
+        <Terskelsetttabell v={res.data} valgte={valgte} tittelId={id} />
+      )}
+    </section>
+  );
+}
+
+function Detaljer({
+  kjede,
+  s,
+  r,
+  valg,
+  onSimulering,
+}: {
+  kjede: Kjede;
+  s: LagretScenario;
+  r: Sammenligning;
+  valg: Analysevalg;
+  onSimulering: (o: NonNullable<LagretScenario['simulering']>) => void;
+}) {
   const o = useT();
   const sc = o.scenario;
   const navn = (t: number) => {
@@ -448,6 +496,7 @@ function Detaljer({ kjede, s, r, onSimulering }: { kjede: Kjede; s: LagretScenar
           </ul>
         </>
       )}
+      <EtterTerskelsett kjede={kjede} steg={r.steg} valg={valg} />
       {r.ledd.some((l) => l.markup.length) && (
         <details>
           <summary>
@@ -546,7 +595,7 @@ function Sammenligninger({ marked, bygget, valg: valg0, onEndre }: { marked: Lag
         {rader.map(({ s, r }) => (
           <article key={s.id} className="panel">
             <h3>{s.navn}</h3>
-            <Detaljer kjede={marked.kjede} s={s} r={r} onSimulering={(o) => settSim(s.id, o)} />
+            <Detaljer kjede={marked.kjede} s={s} r={r} valg={valg} onSimulering={(o) => settSim(s.id, o)} />
           </article>
         ))}
       </div>

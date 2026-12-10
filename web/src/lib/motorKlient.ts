@@ -4,7 +4,7 @@
  * nå, og «bakgrunn» for historikk og følsomhet, så de ikke blokkerer hverandre.
  */
 import { useEffect, useState } from 'react';
-import type { Analyse, Analysevalg, Kjede, Sak, Saksvalg, Saksvurdering, Sammenligning, Sammenligningsvalg } from '@kindex/motor';
+import type { Analyse, Analysevalg, Kjede, Sak, Saksvalg, Saksvurdering, Sammenligning, Sammenligningsvalg, Scenariosteg, Terskelsettvalg2, Terskelsettvurdering } from '@kindex/motor';
 import type { Forespørsel, Funksjonsnavn, Svar } from './motorFunksjoner';
 import { hash } from './format';
 import type { Lasting } from './bruk';
@@ -102,6 +102,16 @@ export function sammenlign(f: Kjede, e: Kjede, valg: Sammenligningsvalg = {}): P
 /** Kindex-beslutningen og nøkkeltallene for en sak (saksbiblioteket). */
 export function vurderSak(sak: Sak, valg: Saksvalg = {}): Promise<Saksvurdering> {
   return kall<Saksvurdering>('vurderSak', [sak, valg], { nokkel: `${sak.id}:${hash(JSON.stringify([sak, valg]))}` });
+}
+
+/** Saken under hvert terskelsett, med Kindex-beslutningen per sett (motoren: vurderEtterTerskelsett). */
+export function vurderEtterTerskelsett(sak: Sak, valg: Terskelsettvalg2 = {}): Promise<Terskelsettvurdering> {
+  return kall<Terskelsettvurdering>('vurderEtterTerskelsett', [sak, valg], { kø: 'bakgrunn', nokkel: `${sak.id}:${hash(JSON.stringify([sak, valg]))}` });
+}
+
+/** Et scenario på et marked under hvert terskelsett (motoren: vurderScenarioEtterTerskelsett). */
+export function vurderScenarioEtterTerskelsett(kjede: Kjede, steg: Scenariosteg[], valg: Terskelsettvalg2 = {}): Promise<Terskelsettvurdering> {
+  return kall<Terskelsettvurdering>('vurderScenarioEtterTerskelsett', [kjede, steg, valg], { kø: 'bakgrunn' });
 }
 
 /**
