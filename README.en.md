@@ -10,7 +10,7 @@
 
 Three chain groups account for 97 percent of grocery sales in Norway, and each owns its own wholesaler. Nortura slaughters almost two in three animals. Tine receives three in four litres of milk. We know these markets are concentrated. What we cannot see is what that means for competition along the whole chain, from farmer and fisher to the shop shelf.
 
-**Today's tools look at one stage at a time.** Competition authorities measure concentration with the HHI, one market at a time. But exclusive deals, refusals to supply and ownership ties *between* stages can close most of the paths a product has to the consumer without a single market share changing. The HHI does not pick that up.
+**The standard measure looks at one stage at a time.** Competition authorities measure concentration with the HHI, one market at a time. But exclusive deals, refusals to supply and ownership ties *between* stages can close most of the paths a product has to the consumer without a single market share changing. The HHI does not pick that up.
 
 **And the analyses are closed.** Market shares in merger decisions are often redacted, and the models behind them are rarely public. A supplier, a journalist, a ministry or a researcher cannot check the numbers for themselves.
 
@@ -55,7 +55,7 @@ An example from the catalogue: the Coop/ICA merger in 2015 reduced the effective
 
 ## The case library
 
-The app has a library of 27 well-known competition cases from Norway, Sweden, the EU and the US, computed with Kindex. Each case has three layers:
+The app has a library of 28 well-known competition cases from Norway, Sweden, the EU and the US, computed with Kindex. Each case has three layers:
 
 1. **What the authority did:** the case, the market, the assessment, the outcome and the authority's own figures.
 2. **What Kindex would have concluded:** an open rule in the engine (`vurderSak`) turns the figures before the decision into one of three decisions: no grounds for intervention, should be investigated, or grounds for intervention. It uses the threshold set in force when the decision was taken, merger simulation and the vertical measures, and shows the scenarios (notified transaction and the decision with remedies) side by side.

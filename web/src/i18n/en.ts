@@ -118,7 +118,7 @@ export const en: Ordbok = {
     ingress:
       'Three chain groups account for 97 percent of grocery sales in Norway, and each owns its own wholesaler. We know these markets are concentrated. What we cannot see is what that means for competition along the whole chain, from farmer and fisher to the shop shelf.',
     problem: [
-      ["Today's tools look at one stage at a time.", 'The HHI measures one market at a time. Exclusive deals, refusals to supply and ownership ties between stages can close most paths to the consumer without a single share changing.'],
+      ["The standard measure looks at one stage at a time.", 'The HHI measures one market at a time. Exclusive deals, refusals to supply and ownership ties between stages can close most paths to the consumer without a single share changing.'],
       ['The analyses are closed.', 'Shares in merger decisions are often redacted, and the models behind them are rarely public. Few can check the numbers themselves.'],
     ],
     hvaTittel: 'What Kindex does',

@@ -118,7 +118,7 @@ export const nb = {
     ingress:
       'Tre kjedegrupper står for 97 prosent av dagligvaresalget i Norge, og hver av dem eier sin egen grossist. At markedene er konsentrerte, vet vi. Hva det betyr for konkurransen gjennom hele kjeden, fra bonde og fisker til butikkhylla, ser vi ikke.',
     problem: [
-      ['Dagens verktøy ser bare ett ledd om gangen.', 'HHI måler ett marked om gangen. Eksklusivavtaler, leveringsnekt og eierbindinger mellom leddene kan stenge de fleste veiene til forbrukeren uten at en eneste andel endrer seg.'],
+      ['Tilsynenes standardmål ser bare ett ledd om gangen.', 'HHI måler ett marked om gangen. Eksklusivavtaler, leveringsnekt og eierbindinger mellom leddene kan stenge de fleste veiene til forbrukeren uten at en eneste andel endrer seg.'],
       ['Analysene er lukket.', 'Andelene i fusjonsvedtak er ofte sladdet, og modellene bak er sjelden offentlige. Få kan regne etter selv.'],
     ] as [string, string][],
     hvaTittel: 'Hva Kindex gjør',
