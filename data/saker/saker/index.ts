@@ -7,6 +7,7 @@ import { sak as colorLarvik } from './color-larvik-1996.js';
 import { sak as coopIca } from './coop-ica-2015.js';
 import { sak as dnbGjensidige } from './dnb-gjensidige-2003.js';
 import { sak as evanston } from './evanston-highland-park-2000.js';
+import { sak as exxonMobil } from './exxon-mobil-1999.js';
 import { sak as gildePrior } from './gilde-prior-2006.js';
 import { sak as googleDoubleclick } from './google-doubleclick-2007.js';
 import { sak as googleSok } from './google-sok-2025.js';
@@ -31,6 +32,6 @@ export const SAKER: Sak[] = [
   icaNg, coopIca, teliaTele2, satsElixia, shellYx, infomediaRetriever, ngMckesson, slbChampionx, leroyHavfisk,
   siemensAlstom, tomtomTeleAtlas,
   att, microsoft, googleSok, amazonWholeFoods,
-  evanston, whirlpoolMaytag, millerCoors, sasBraathens, airtours, ticketmaster, googleDoubleclick,
+  evanston, whirlpoolMaytag, millerCoors, sasBraathens, airtours, ticketmaster, googleDoubleclick, exxonMobil,
   colorLarvik, dnbGjensidige, gildePrior, arlaGefleorten, svedalaSkega,
 ];
