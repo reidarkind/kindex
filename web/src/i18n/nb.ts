@@ -696,6 +696,17 @@ export const nb = {
     laster: 'Laster artikkelen …',
     kildekode: (h: string) => `I kildekoden: ${h}`,
     ikkeOversatt: '',
+    arbeidsnotat: 'Arbeidsnotat (engelsk): Path entropy and market power in vertical chains',
+    arbeidsnotatTekst: 'En kortere, akademisk utgave av teorien, plassert i litteraturen.',
+  },
+  arbeidsnotat: {
+    tittel: 'Arbeidsnotat',
+    laster: 'Laster arbeidsnotatet …',
+    innholdEtikett: 'Innhold i arbeidsnotatet',
+    ingress: 'Arbeidsnotatet er en kortere, akademisk utgave av teorien bak K-index, på engelsk. Fullstendige bevis, regneeksempler og koblingen til appen står i grunnlagsartikkelen.',
+    tilMetode: 'Til grunnlagsartikkelen',
+    siter: 'Anbefalt sitering',
+    sitering: 'Kind, R. (2026): «Path entropy and market power in vertical chains». Arbeidsnotat, Kindex.',
   },
   mine: {
     tittel: 'Mine markeder',

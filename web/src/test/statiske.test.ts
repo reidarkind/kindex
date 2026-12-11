@@ -24,10 +24,10 @@ beforeAll(() => {
 const finn = (sti: string) => r.sider.find((s) => s.sti === sti)!;
 
 describe('statiske sider', () => {
-  it('lager én side per sak og kjede på hvert språk, pluss oversikt, metode, begreper, grenseverdier og engelsk forside', () => {
+  it('lager én side per sak og kjede på hvert språk, pluss oversikt, metode, arbeidsnotat, begreper, grenseverdier og engelsk forside', () => {
     const n = grunnlag.saksindeks.saker.length;
     const m = grunnlag.katalog.kjeder.length;
-    expect(r.sider).toHaveLength(2 * (n + m) + 8 + 1);
+    expect(r.sider).toHaveLength(2 * (n + m) + 10 + 1);
     expect(new Set(r.sider.map((s) => s.sti)).size).toBe(r.sider.length);
   });
 
@@ -47,6 +47,9 @@ describe('statiske sider', () => {
     }
     expect(finn('sak/coop-ica-2015/').html).toContain('"@type":"Article"');
     expect(finn('metode/').html).toContain('"@type":"ScholarlyArticle"');
+    expect(finn('en/working-paper/').html).toContain('"genre":"Working paper"');
+    expect(finn('metode/').html).toContain('href="/kindex/arbeidsnotat/"');
+    expect(finn('arbeidsnotat/').html).toContain('<article class="artikkel" lang="en">');
     expect(finn('katalog/dagligvare/').html).toContain('"@type":"Dataset"');
     expect(finn('en/').html).toContain('"@type":"WebApplication"');
   });
@@ -135,5 +138,12 @@ describe('statiske sider', () => {
     expect(m.html).toContain('<math');
     expect(m.html).not.toContain('```latex');
     expect(finn('en/method/').html).toContain('id="summary"');
+  });
+
+  it('arbeidsnotatet har inline-matematikk som MathML, ikke rå \\( … \\)', () => {
+    const a = finn('en/working-paper/');
+    expect(a.html).toContain('id="abstract"');
+    expect(a.html).toContain('<math');
+    expect(a.html).not.toContain('\\(');
   });
 });

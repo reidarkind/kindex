@@ -693,6 +693,17 @@ export const en: Ordbok = {
     laster: 'Loading the paper …',
     kildekode: (h) => `In the source code: ${h}`,
     ikkeOversatt: 'The English translation of the foundation paper is not available yet. The Norwegian original is shown.',
+    arbeidsnotat: 'Working paper: Path entropy and market power in vertical chains',
+    arbeidsnotatTekst: 'A shorter, academic version of the theory, placed in the literature.',
+  },
+  arbeidsnotat: {
+    tittel: 'Working paper',
+    laster: 'Loading the working paper …',
+    innholdEtikett: 'Contents of the working paper',
+    ingress: 'The working paper is a shorter, academic version of the theory behind the K-index. Complete proofs, worked examples and the link to the app are in the foundation paper.',
+    tilMetode: 'To the foundation paper',
+    siter: 'Suggested citation',
+    sitering: 'Kind, R. (2026): “Path entropy and market power in vertical chains”. Working paper, Kindex.',
   },
   mine: {
     tittel: 'My markets',
