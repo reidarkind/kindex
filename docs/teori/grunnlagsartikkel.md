@@ -1,6 +1,6 @@
 # K-index: grunnlagsartikkel
 
-Dec 9, 2026 · @Reidar Kind
+Dec 11, 2026 · @Reidar Kind
 
 ## Leseveiledning
 
@@ -30,10 +30,10 @@ Del 6 og 10 bruker i tillegg en treleddskjede med råvare, distribusjon og detal
 
 K-index måler hvor mange reelle veier varene har fra råvare til forbruker. Teknisk er K-index Shannon-entropien over veiene, og e^K er det effektive antallet uavhengige veier. Høy K betyr mange veier og lav konsentrasjon. Det er motsatt av HHI, der et høyt tall betyr høy konsentrasjon. Artikkelen legger det matematiske grunnlaget for appen Kindex, som regner K-index for norske verdikjeder.
 
-- **Én identitet bærer alt.** K er summen av ett tall per ledd, h\_t, som måler hvor mange reelle leverandører kundene på neste ledd har. Vertikale bindinger senker h\_t, altså gir kundene færre reelle leverandører, uten å endre en eneste markedsandel.
+- **Ett tall per ledd.** Etter kjederegelen for entropi er K summen av ett tall per ledd, h\_t, som måler hvor mange reelle leverandører kundene på neste ledd har. Vertikale bindinger senker h\_t, altså gir kundene færre reelle leverandører, uten å endre en eneste markedsandel.
 - **Markup.** Under Cournot, logit-Bertrand og CES-Bertrand er gjennomsnittlig markup på et ledd minst m(e^(−h\_t)), der m er modellens markup-funksjon. Over hele kjeden er summen av Lerner-indekser minst (T/ε)·e^(−K/T). Begge grensene stiger når h\_t og K faller: færre reelle alternativer gir høyere markup-gulv.
 - **HHI.** HHI er alltid minst e^(−H). Et ledd som flagges på entropi (for lav h\_t), flagges derfor også på HHI (for høy HHI). HHI-tersklene oversettes til entropi med ln(1/HHI).
-- **To kanaler.** Fusjoner vurderes med ΔHHI på leddet og med fusjonssimulering (tillegg B). Lukking vurderes med fallet i h\_t og med tilgangstapet (1/α)·ln(1 − q). Tallet er negativt, fordi det er en endring i konsumentoverskudd. Tapet er minst så stort også når prisene tilpasser seg, så lenge hele aktører stenges ute (sats 17). Vertikal integrasjon uten lukking gir ikke utslag i K-index, og senker markup.
+- **To kanaler.** Fusjoner vurderes med ΔHHI på leddet og med fusjonssimulering (tillegg B). Lukking vurderes med fallet i h\_t og med tilgangstapet (1/α)·ln(1 − q). Tallet er negativt, fordi det er en endring i konsumentoverskudd. Tapet er minst så stort også når prisene tilpasser seg, så lenge hele aktører stenges ute (sats 17). Vertikal integrasjon uten lukking gir ikke utslag i K-index, og senker markup når prisene er lineære. Med andre kontraktsformer kan integrasjon skade også uten lukking (del 6.2).
 - **Friksjon.** Fra observerte volumstrømmer er tilgangsmatrisen bestemt opp til rad- og kolonneskalering. Ankerlenker som antas friksjonsfrie fastlegger den, når de binder sammen hele grafen (del 7.4).
 - **Ufullstendige data.** Med ukjente andeler eller koblinger gir K-index et intervall. Observerer man de to største dagligvareaktørene, ligger HHI mellom 0,275 og 0,349.
 - **Verifikasjon.** 409 satser og hjelpesetninger er maskinbevist i Lean 4 med Mathlib. Det som ikke er det, er merket.
@@ -80,14 +80,14 @@ Tabellen samler symbolene og begrepene artikkelen bruker. Begrepene følger ordl
 
 *Denne delen forklarer hvorfor vi trenger et nytt mål, hva artikkelen viser, og hvordan appen bruker metoden.*
 
-Konkurransetilsyn måler konsentrasjon ledd for ledd med HHI. Det målet ser ikke det som skjer *mellom* leddene. Eksklusivavtaler, leveringsnekt og vertikal integrasjon kan fjerne de fleste veiene fra råvare til forbruker uten at en eneste markedsandel endres.
+Konkurransetilsyn måler konsentrasjon ledd for ledd med HHI. Leddvis HHI ser ikke det som skjer *mellom* leddene. Eksklusivavtaler, leveringsnekt og vertikal integrasjon kan fjerne de fleste veiene fra råvare til forbruker uten at en eneste markedsandel endres. Det finnes HHI-baserte mål for vertikale forhold, men de fanger eierskap og insentiver, ikke kontrakter eller lenker som faktisk er stengt (del 1.2).
 
 Et lite eksempel viser problemet. I 2 × 2-eksemplet kan begge leverandørene selge til begge kjedene, og det finnes fire veier. Nekter L2 å levere til kjede X, finnes det bare tre veier, og kjede X har bare én leverandør. HHI på hvert ledd er uendret, fordi ingen andel er endret. K-index faller, fordi det er færre reelle veier. Et fall i K betyr altså mer konsentrasjon.
 
 Riso og Zoia (2026) foreslår konsentrasjonsmål som tar hensyn til nettverkets topologi. K-index går en annen vei og måler entropien over veiene: hvor uforutsigbart det er hvilken vei et tilfeldig forbrukt produkt har tatt gjennom verdikjeden. Artikkelen viser fire ting:
 
 1. K deler seg eksakt i ett tall per ledd, *leddets entropi slik kundene møter det*. Summen av dem er K.
-2. Hvert slikt tall gir en nedre grense for markup på leddet, under enhver konkurranseform der en aktørs markup er stigende og konveks i markedsandelen. Cournot, logit-Bertrand og CES-Bertrand er alle slike.
+2. Hvert slikt tall gir en nedre grense for markup på leddet, under enhver konkurranseform der en aktørs markup er stigende og konveks i markedsandelen. Cournot, logit-Bertrand og CES-Bertrand er alle slike. At markup har denne formen, er en antakelse (del 4.1).
 3. På ett ledd uten vertikale bindinger faller grensen sammen med HHI-resultatet i det symmetriske tilfellet. Vertikale bindinger hever den med faktoren e^I, der I er den gjensidige informasjonen mellom to ledd. Faktoren er minst 1, fordi I aldri er negativ.
 4. Når andeler eller koblinger er ukjente, gir K-index et intervall i stedet for et tall.
 
@@ -131,6 +131,26 @@ Før svaret vises, kontrollerer appen det mot gjenkjenningssatsen (A2, A9): rikt
 **Parametre som spenn.** Elastisiteter (ε, α, σ) og utenforandelen S₀ er sjelden kjent. Appen tar dem inn som spenn, med et sentralt valg, og viser resultatet for hele spennet. Det som ikke avhenger av parametrene (strukturtall, ΔHHI, h\_t), vises for seg.
 
 **Terskler.** Standard er EUs retningslinjer, merket som «EU-praksis som Konkurransetilsynet viser til» (del 8). Tersklene er parametre, og brukeren kan velge amerikanske i stedet.
+
+### 1.2 Forhold til litteraturen
+
+*Byggesteinene i K-index er kjente. Denne delen sier hvor de kommer fra, hvilke mål som ligger nærmest, og hva som er nytt.*
+
+- **Entropi som konsentrasjonsmål.** Finkelstein og Friedberg (1967) foreslo e^H som konsentrasjonsmål i amerikansk fusjonsrett, med en egen, vedtatt regel for vertikal binding (kommentert av Stigler 1967). Theil (1967) og Hart (1971) brukte entropi som konsentrasjonsmål. K-index utvider dette til veier gjennom flere ledd, og fallet ved binding følger av modellen i stedet for å bli vedtatt.
+- **Vertikale konsentrasjonsmål.** Gans (2007) lager en vertikal HHI (VHHI) for to ledd fra en forhandlingsmodell. Integrasjon kommer inn gjennom eierskap. Moresi og Salop (2021) viser at vertikale fusjoner øker «effektiv konsentrasjon» uten at andelene endres, og måler insentivet med dHHI, som bygger på O'Brien og Salop (2000). K-index måler tilgang, uavhengig av om bindingen er eierskap eller kontrakt. Målene kan gi motsatt svar. Leveringsnekt uten fusjon gir dHHI = 0, mens K faller. Fusjon uten nekt gir dHHI > 0, mens K står stille (del 6.2–6.4).
+- **Markup i handel mellom foretak.** Dhyne, Kikkawa og Magerman (2022) modellerer og estimerer at en leverandørs markup stiger med dens andel av hver kundes innkjøp. Det er antakelsen bak sats 7. Kundemøtt HHI er det salgsvektede snittet av slike innkjøpsandeler, mens deres mål er vektet med innkjøp. De to er like bare uten vertikale bindinger (del 5.2).
+- **Informasjonsteori og økologi.** Kjederegelen h\_t = H\_t − I\_t er standard informasjonsteori (Cover og Thomas 2006). I\_t er den gjennomsnittlige gjensidige informasjonen (AMI) i Ulanowicz' nettverksanalyse (Ulanowicz 2004). e^(h\_t), e^(I\_t) og e^(H\_t) er alfa-, beta- og gammamangfold hos Jost (2007).
+- **Maks-entropi og identifikasjon.** Den strukturelle koblingen er Wilsons transportmodell og Sinkhorn-skalering. Identifikasjonen av friksjon i sats 19–20 har samme struktur som log-lineære modeller (Goodman 1968), gravitasjonsmodeller (Anderson og van Wincoop 2003), matching (Choo og Siow 2006) og modeller med faste effekter for arbeidstaker og foretak (Abowd, Kramarz og Margolis 1999).
+
+**Hva som er nytt her.** Vi har ikke funnet noen som bruker entropien over veier gjennom en verdikjede som konkurransemål. Det nye er:
+
+- veientropi over T ledd som konkurransemål, med retning: kundemøtt h\_t skilles fra leverandørmøtt g\_t
+- markup-gulvene i sats 7 og 8
+- lukkingspotensialet Λ med prisrespons (sats 16–18)
+- eierskap og kontrakter i samme rammeverk, der begge virker gjennom hvilke lenker som er åpne
+- maskinsjekkede bevis i Lean
+
+Matematikken bak er kjent. Bidraget ligger i kombinasjonen, tolkningen og bruken.
 
 ## 2. Modell
 
@@ -213,9 +233,19 @@ K = \sum_{t=1}^{T} H_t \;-\; \sum_{t=1}^{T-1} I_t , \qquad I_t \ge 0
 h_t = H(i_t \mid i_{t+1}) = H_t - I_t , \qquad K = \sum_{t=1}^{T} h_t
 ```
 
-*Status: Lean (`chain_rule` for to ledd og `chain_rule_T` for T ledd, også med nuller).* Dette er artikkelens bærende identitet. K er ikke bare ett tall for kjeden, men en sum av ett tall per ledd. Hvert av dem måler hvor mange reelle leverandøralternativer kundene på neste ledd har.
+*Status: Lean (`chain_rule` for to ledd og `chain_rule_T` for T ledd, også med nuller). Identiteten er kjederegelen for entropi (Cover og Thomas 2006).* Den bærer resten av artikkelen. K er ikke bare ett tall for kjeden, men en sum av ett tall per ledd. Hvert av dem måler hvor mange reelle leverandøralternativer kundene på neste ledd har.
 
 *Eksempel.* Nekter L2 å levere til X, har kjede X bare L1 å kjøpe fra (entropi 0). Kjede Y kjøper 20 % fra L1 og 80 % fra L2 (entropi 0,500). Snittet er h₁ = 0,250, mot 0,673 med åpen tilgang. Kundene møter altså e^0,250 = 1,28 effektive leverandører, mot 1,96 før. Siste ledd har h₂ = H₂ = 0,693, og K = 0,250 + 0,693 = 0,943.
+
+**Merknad (Ulanowicz' nettverksanalyse).** I\_t er den gjennomsnittlige gjensidige informasjonen (AMI) i Ulanowicz' nettverksanalyse, regnet på koblingen mellom to ledd. Det finnes også en sammenheng for hele kjeden. Les kjeden som ett strømnettverk med import inn på første ledd, strømmene mellom leddene og eksport ut av siste ledd, og samme volum V gjennom hvert ledd. Da er Ulanowicz' symmetriske overhead
+
+```latex
+\Phi = 2V\cdot K
+```
+
+> **Bevis.** Ulanowicz og Norden (1990, likn. 10–12) deler overheaden i import, interne strømmer og tap. I kjeden gir det V·H₁, V·Σ (h\_t + g\_t) og V·H\_T, der g\_t er entropien i kundevalget slik leverandørene på ledd t møter det (del 7.3). Kjederegelen lest oppover gir Σ h\_t + H\_T = K, og lest nedover H₁ + Σ g\_t = K. Summen er 2V·K. ∎
+
+*Status: bevist i teksten; kontrollert numerisk. Vi har ikke funnet sammenhengen skrevet ut i litteraturen vi har gjennomgått, men den følger direkte av kjente identiteter.* Forskjellen er retningen: Ulanowicz summerer h\_t og g\_t, mens K-index holder dem fra hverandre. h\_t er knyttet til selgermakt (del 5.2) og g\_t til kjøpermakt (del 7.3).
 
 ### 3.2 Forholdet til HHI
 
@@ -223,7 +253,7 @@ h_t = H(i_t \mid i_{t+1}) = H_t - I_t , \qquad K = \sum_{t=1}^{T} h_t
 
 **HHI i ord.** HHI er summen av kvadrerte andeler. Det er sannsynligheten for at to tilfeldig valgte enheter kommer fra samme aktør. Høy HHI betyr derfor høy konsentrasjon: HHI er 1 ved monopol og 1/n med n like store aktører. 1/HHI er også et effektivt antall aktører. Dagligvareleddet har HHI = 0,333, altså 3,01 effektive aktører, mot 3,24 målt med entropi.
 
-Entropi er brukt som konsentrasjonsmål siden Theil (1967) og Hart (1971). HHI og Shannon-entropi er to medlemmer av samme familie. HHI er e^(−H₂), der H₂ er Rényi-entropien av orden 2. Shannon er orden 1 (Rényi 1961; Hannah og Kay 1977). Ordenen sier hvor mye vekt de store aktørene får: jo høyere orden, jo mer vekt.
+Entropi er brukt som konsentrasjonsmål siden Finkelstein og Friedberg (1967), Theil (1967) og Hart (1971). HHI og Shannon-entropi er to medlemmer av samme familie. HHI er e^(−H₂), der H₂ er Rényi-entropien av orden 2. Shannon er orden 1 (Rényi 1961; Hannah og Kay 1977). Ordenen sier hvor mye vekt de store aktørene får: jo høyere orden, jo mer vekt.
 
 **Hva sier dette?** Satsen under sier at HHI aldri er lavere enn e^(−H). Det betyr at entropien alltid ser minst like mange effektive aktører som HHI. Et ledd som er konsentrert målt med entropi, er derfor også konsentrert målt med HHI.
 
@@ -239,8 +269,8 @@ Følgen er at e^H aldri er mindre enn 1/HHI, HHI-ens tallekvivalent (Adelman 196
 
 **Hvorfor Shannon og ikke orden 2 over veier.** Summen av p(ω)² over veier («sti-HHI») ser ut som den naturlige generaliseringen. Den har likevel to mangler:
 
-- *Den har ingen dekomponering som i sats 1 og 2.* Grupperingsegenskapen bak kjederegelen bestemmer, sammen med symmetri og kontinuitet, Shannon-entropien opp til en konstant (Faddeev 1956). Bare Shannon-entropien deler seg altså pent i ledd.
-- *Den er ikke monoton under lukking.* Stenges lenken mellom to små aktører (andeler på omtrent 21 % på hvert ledd: 21,2 og 21,4 %), tvinges begge til å handle med den store. Da faller sti-HHI fra 0,442 til 0,420, og K faller fra 1,036 til 0,977. Begge faller, men de to målene peker hver sin vei: høyere HHI betyr *mer* konsentrasjon, mens høyere K betyr *mindre*. Et fall i sti-HHI sier derfor at kjeden ble mindre konsentrert, mens et fall i K sier at den ble mer konsentrert. Regnet om til effektivt antall veier går 1/HHI *opp* fra 2,26 til 2,38, mens e^K går *ned* fra 2,82 til 2,66. Sti-HHI sier altså at kjeden fikk flere effektive veier, selv om en vei ble stengt. K gir riktig retning, og K er monoton under lukking uten unntak (del 7).
+- *Den har ingen dekomponering som i sats 1 og 2.* Grupperingsegenskapen bak kjederegelen bestemmer, sammen med symmetri og kontinuitet, Shannon-entropien opp til en konstant (Faddeev 1956). Bare Shannon-entropien deler seg altså pent i ledd. Jost (2007) viser det samme for mangfold: bare Shannon kan deles i uavhengige alfa- og betakomponenter når vektene er ulike, og det er nettopp situasjonen her.
+- *Den er ikke monoton under lukking.* Stenges lenken mellom to små aktører (andeler på omtrent 21 % på hvert ledd: 21,2 og 21,4 %), tvinges begge til å handle med den store. Da faller sti-HHI fra 0,442 til 0,420, og K faller fra 1,036 til 0,977. Begge faller, men de to målene peker hver sin vei: høyere HHI betyr *mer* konsentrasjon, mens høyere K betyr *mindre*. Et fall i sti-HHI sier derfor at kjeden ble mindre konsentrert, mens et fall i K sier at den ble mer konsentrert. Regnet om til effektivt antall veier går 1/HHI *opp* fra 2,26 til 2,38, mens e^K går *ned* fra 2,82 til 2,66. Sti-HHI sier altså at kjeden fikk flere effektive veier, selv om en vei ble stengt. K gir riktig retning, og K er monoton under lukking uten unntak (del 7). Cournot-indeksen til Gans (2007, proposisjon 2) inneholder et slikt sti-HHI-ledd, og den har samme mangel.
 
 Derfor er Shannon bærebjelken, og HHI kommer inn gjennom sats 3 og markup-grensene.
 
@@ -271,6 +301,8 @@ I hver modell er en aktørs markup en funksjon m av dens egen markedsandel s.
 | Bertrand med CES, substitusjonselastisitet σ | Lerner = 1/(σ − (σ − 1)s) | minst 1/(σ − (σ − 1)·HHI) |
 
 *Status: Lean. Cournot-raden er `cournot_lerner` og `cournot_hhi`, logit-raden `logit_foc_common_markup` og CES-raden `ces_foc_common_lerner`. For logit og CES er det også maskinbevist at førsteordensbetingelsen gir beste respons når rivalenes priser holdes faste (`logit_best_response`, `ces_best_response`). For Cournot med konstant elastisitet er det også maskinbevist (`eq_best_response`, tillegg B.1). Cournot-resultatet er Cowling og Waterson (1976). Logit- og CES-formlene er standard (Anderson, de Palma og Thisse 1992).* Alle tre funksjonene er stigende og konvekse i s.
+
+At markup har denne formen, er en antakelse om konkurranseformen. Dhyne, Kikkawa og Magerman (2022) finner på belgiske data at markup stiger med leverandørens andel av kundens innkjøp. Om den stiger stadig raskere (konveksitet), tester de ikke direkte. De finner også at markup avhenger av andelene på eget ledd, ikke av andelene lenger ned i kjeden (tabell D.13 i nettvedlegget). Det støtter å måle ledd for ledd.
 
 *Stigende og konveks* betyr at markup øker med andelen, og at den øker stadig raskere jo større andelen er.
 
@@ -334,7 +366,7 @@ Med konstant etterspørselselastisitet ε og n\_t like store aktører på ledd t
 
 ### 5.2 Fra kundemøtt entropi til markup
 
-**Antakelse.** Leverandørene på ledd t konkurrerer om hver kunde på ledd t+1 for seg, med andeler lik kundens leverandørportefølje i den strukturelle koblingen.
+**Antakelse.** Leverandørene på ledd t konkurrerer om hver kunde på ledd t+1 for seg, med andeler lik kundens leverandørportefølje i den strukturelle koblingen. Prisene er lineære: hver enhet selges til samme pris, uten fastbeløp. Antakelsen om kundevis konkurranse er modellen i Dhyne, Kikkawa og Magerman (2022), som også gir empirisk støtte for den. Sats 7 er derfor en entropigrense på et kjent mål, ikke en ny markup-modell.
 
 **Kundemøtt HHI.** Hver kunde har sin egen HHI, regnet fra hvor mye den kjøper fra hver leverandør. Kundemøtt HHI er snittet av dem, vektet med kundenes volum.
 
@@ -354,6 +386,10 @@ Siste likhet er poenget. Vertikale bindinger endrer ikke H\_t, men de øker I\_t
 
 For en generell markup-funksjon m\_t som er stigende og konveks, er grensen m\_t(e^(−h\_t)). *Status: følger av sats 5 og sats 7; ikke maskinbevist som én sats.*
 
+**Merknad (salgsvekting).** Kundemøtt HHI kan også leses fra leverandørens side. Den er det salgsvektede snittet av leverandørenes andeler av kundenes innkjøp. Dhyne, Kikkawa og Magerman (2022) bruker samme andeler, men vektet med kundenes innkjøp. De to snittene er like bare når I\_t = 0. Med bindinger er det salgsvektede større. Det er den riktige vekten for snitt-Lerner, fordi leddets Lerner-indeks er et salgsvektet snitt av Lerner-indeksene per lenke.
+
+**Merknad (nøstet CES).** Under Cournot med nøstet CES-etterspørsel, der σ er substitusjonen mellom leverandører og ρ mellom produktgrupper, er snitt-Lerner på leddet eksakt 1/σ + (1/ρ − 1/σ)·HHI-kunde (Dhyne, Kikkawa og Magerman 2022, vedlegg E.2.1; formen er Atkeson og Burstein 2008). Sats 7 er grensetilfellet σ → ∞, og entropigrensen gjelder for hele familien når 1/ρ > 1/σ.
+
 **Hva sier dette?** Legger man sammen leddgrensene for alle ledd, får man en grense som bare avhenger av K. Det er et gulv for hele kjeden. Gulvet er skarpt bare når alle ledd er like konsentrerte.
 
 **Sats 8 (K-markup-grensen).** Med felles elastisitet ε er summen av leddenes Lerner-indekser begrenset av K alene:
@@ -362,7 +398,7 @@ For en generell markup-funksjon m\_t som er stigende og konveks, er grensen m\_t
 \sum_{t=1}^{T}\bar L_t \;\ge\; \frac{1}{\varepsilon}\sum_{t=1}^{T} e^{-h_t} \;\ge\; \frac{T}{\varepsilon}\,e^{-K/T}
 ```
 
-*Status: Lean (`chain_amgm`).* Likhet krever at alle ledd er like konsentrerte. Siste ulikhet er ulikheten mellom aritmetisk og geometrisk snitt.
+*Status: Lean (`chain_amgm`).* Likhet krever at alle ledd er like konsentrerte. Siste ulikhet er ulikheten mellom aritmetisk og geometrisk snitt. Som sats 7 forutsetter satsen lineære priser. Med effektive kontrakter, for eksempel todelte tariffer, påvirker konsentrasjon oppstrøms ikke sluttprisen (Gans 2007; del 6.5).
 
 *Eksempel.* I 2 × 2-eksemplet med L2s leveringsnekt og ε = 2 er h₁ = 0,250 og h₂ = 0,693. Eksakt sum Lerner er (0,84 + 0,50)/2 = 0,67. Leddgrensene gir (0,779 + 0,500)/2 = 0,639. K-grensen gir (2/2)·e^(−0,943/2) = 0,624.
 
@@ -406,9 +442,11 @@ Markup *faller*, fordi internleveransen ikke lenger bærer margin. Integreres to
 
 Når bare én aktør integrerer, er nettoeffekten tvetydig (Salinger 1988). Det er et resultat fra litteraturen som K-index ikke opphever.
 
+Konklusjonen om at markup faller, gjelder modellen med lineære priser. I Gans' (2007) forhandlingsmodell øker integrasjon av en netto leverandør hans vertikale HHI, også uten lukking. Moresi og Salop (2021) finner prispress nedstrøms fra en vertikal fusjon også uten lukking, og Kadner-Graziano (2025) viser at vertikale fusjoner kan heve prisene uten lukking. K-index ser ikke slike virkninger. Det er en kjent type II-risiko (del 8.3).
+
 ### 6.3 Eksklusivavtaler og leveringsnekt
 
-Bindinger setter nuller i tilgangsmatrisen. Andelene står stille, så leddvis HHI ser ingenting. K-index ser dem gjennom I₁ og h₁. I tabellen stiger I₁, e^(−h₁) og kundemøtt HHI når bindingene strammer til, mens h₁, K og e^K faller. Alle seks sier det samme: mer konsentrasjon.
+Bindinger setter nuller i tilgangsmatrisen. Andelene står stille, så leddvis HHI ser ingenting. K-index ser dem gjennom I₁ og h₁. Gans' VHHI ser bindingen bare når den er eierskap, ikke når den er en kontrakt. Finkelstein og Friedberg (1967) lot et entropimål falle ved vertikal binding etter en vedtatt regel. I K-index følger fallet av modellen, fordi h\_t = H\_t − I\_t. I tabellen stiger I₁, e^(−h₁) og kundemøtt HHI når bindingene strammer til, mens h₁, K og e^K faller. Alle seks sier det samme: mer konsentrasjon.
 
 | Scenario | I₁ | h₁ | e^(−h₁) | HHI-kunde, ledd 1 | K | e^K |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -437,7 +475,7 @@ Ta scenario A som et oppkjøp der råvareaktør 1 kjøper distributør 1, og dis
 
 Marginen på leddet *faller*, fordi 40 % av volumet nå går internt uten margin, og rivalene knapt møter høyere konsentrasjon. Samtidig mister råvareaktør 2 og 3 tilgang til 40 % av markedet. Tilgangstapet er (1/α)·ln(1 − 0,20) = −0,223/α til faste priser (del 7). Minustegnet viser at konsumentoverskuddet faller.
 
-K-index avgjør altså ikke saken alene. Den viser de to vektskålene med tall fra samme datagrunnlag. Selve avveiningen hører hjemme i saksverktøy som vGUPPI (Moresi og Salop 2013) og forhandlingsbasert simulering (Sheu og Taragin 2021).
+K-index avgjør altså ikke saken alene. Den viser de to vektskålene med tall fra samme datagrunnlag. Selve avveiningen hører hjemme i saksverktøy som vGUPPI (Moresi og Salop 2013), dHHI (Moresi og Salop 2021) og forhandlingsbasert simulering (Sheu og Taragin 2021). Moresi og Salop (2013) argumenterer for at slike insentivmål er mer informative enn strukturmål som HHI. K-index krever ikke marginer, diversjonsrater eller markedsavgrensning ut over leddene, og den kan måle lukking som allerede har skjedd. Den erstatter ikke insentivmålene i en fusjonssak.
 
 ### 6.5 Oppstrøms konsolidering: motmakt og trusselen om lukking
 
@@ -536,6 +574,8 @@ Tre egenskaper gjør målet nyttig:
 
 Sammenslåingen av bakerier flytter potensialet på leverandørsiden fra 0,056 til 0,693, altså til samme nivå som kjedenes. Det er motmakten fra 6.5 uttrykt i K.
 
+**Merknad (dHHI).** I det symmetriske tilfellet er Moresi og Salops dHHI proporsjonal med s(1 − s). Det er et mål av orden 2 på den samme ja/nei-oppdelingen («gikk enheten gjennom siloen eller ikke»), nemlig én minus HHI for oppdelingen, delt på to. Λ(s) er Shannon-målet, av orden 1, på samme oppdeling. Andelen s er likevel ikke den samme. I dHHI er det nedstrømspartnerens andel, i Λ den lukkende aktørens. Målene rangerer saker likt bare når siloen er symmetrisk.
+
 ## 7. Tilgangskanalen
 
 *Markup er én kanal. Den andre er verdien av å* ha *veiene: flere reelle alternativer gir bedre treff og lavere forventet kostnad, også når marginene er uendret. Denne delen gjør den verdien om til kroner, og viser hvor mye en lukking koster.*
@@ -621,7 +661,9 @@ For homogene mellomvarer uten treffvariasjon er tilgangsverdien liten, og markup
 
 Kjederegelen kan like gjerne leses nedover. Med g\_t som entropien i kundevalget slik leverandørene på ledd t møter det, er K summen av første ledds entropi og alle g\_t.
 
-Under Cournot-oligopsoni (få kjøpere som velger hvor mye de kjøper) er prisnedslaget kjøper-HHI delt på tilbudselastisiteten, og satsene 5–8 gjelder speilvendt. Samme K gir dermed både selgermakt (oppover) og kjøpermakt (nedover). Fiskeres valg mellom mottak er et eksempel på det siste.
+Under Cournot-oligopsoni (få kjøpere som velger hvor mye de kjøper) er prisnedslaget kjøper-HHI delt på tilbudselastisiteten, og satsene 5–8 gjelder speilvendt. Samme K gir dermed både selgermakt (oppover) og kjøpermakt (nedover). Fiskeres valg mellom mottak er et mulig eksempel. Summen av de to lesningene er Ulanowicz' overhead (merknaden i del 3.1).
+
+Speilingen er et teoretisk resultat. Dhyne, Kikkawa og Magerman (2022, fotnote 12) fant ikke støtte for kjøpermakt på belgiske data, og den teoretiske kanalen står i vedlegg E.1 hos dem. Appen viser kjøper-HHI, men artikkelen påstår ikke at kanalen er empirisk viktig før den er testet.
 
 ### 7.4 Tre nivåer og identifikasjon
 
@@ -651,7 +693,7 @@ blant koblinger med andelene som rad- og kolonnesummer og null der A er null. Er
 
 > **Bevis.** (a) La Q være tillatt. Fordi ln P\_ij = ln u\_i + ln A\_ij + ln v\_j, og Q og P har samme rad- og kolonnesummer, er Σ (Q\_ij − P\_ij)·ln P\_ij = Σ (Q\_ij − P\_ij)·ln A\_ij. Dermed er KL(Q ‖ A) − KL(P ‖ A) = Σ Q\_ij ln(Q\_ij/P\_ij), som er ikke-negativ og null bare når Q = P (Gibbs' ulikhet). (b) Sannsynligheten for vei ω er proporsjonal med e^(α·δ\_ω), og δ\_ω er en sum av leddledd og lenkeledd. Summeres alle andre ledd ut, står det igjen en faktor som bare avhenger av i, faktoren e^(−α·c\_ij), og en faktor som bare avhenger av j. ∎
 
-*Status: Lean (`friction_coupling_min_kl` for (a), `logit_product_form` for (b)). A2 er det binære spesialtilfellet (`product_form_max_entropy`).*
+*Status: Lean (`friction_coupling_min_kl` for (a), `logit_product_form` for (b)). A2 er det binære spesialtilfellet (`product_form_max_entropy`). Resultatet er kjent: (a) er I-projeksjonen til Csiszár (1975), og (b) er strukturen i gravitasjonsmodeller og i Choo og Siow (2006). Her er det maskinbevist.*
 
 Sats 19 gjør friksjonsnivået like kontrollerbart som det strukturelle: appen kjører Sinkhorn med A i stedet for B, og godtar svaret bare når det har produktform og riktige summer. Del (b) gir tolkningen: −ln A\_ij/α er kilekostnaden på lenken i kroner per enhet, regnet i forhold til ankrene under. Jo lavere A\_ij, jo høyere kilekostnad.
 
@@ -677,7 +719,7 @@ Sats 19 gjør friksjonsnivået like kontrollerbart som det strukturelle: appen k
 
 > **Bevis.** (a) er sats A3. (b): to faktoriseringer u · A · v = u′ · A′ · v′ gir A′\_ij = (u\_i/u′\_i) · A\_ij · (v\_j/v′\_j). (c): skriv a = ln u og b = ln v. Hvert anker gir ligningen a\_i + b\_j = ln P\_ij. Langs en sti i ankergrafen bestemmer én verdi den neste, så i en sammenhengende graf er a og b bestemt opp til (a + k, b − k). Den konstanten faller bort i A\_ij = P\_ij · e^(−a\_i − b\_j). Har grafen c komponenter, kan k velges for seg i hver. Lenker innenfor en komponent merker ikke valget. En felles konstant for alle komponentene endrer heller ingenting, så det er c − 1 frie faktorer, og de endrer A bare på lenkene mellom komponentene. ∎
 
-*Status: (a) Lean (`cross_ratio_invariant`); (b) Lean (`factorization_scaling`); (c) Lean (`anchor_identification` for en sammenhengende ankergraf, `anchor_components` og `anchor_components_realizable` for flere komponenter). Lean viser entydigheten. Eksistensen står under.*
+*Status: (a) Lean (`cross_ratio_invariant`); (b) Lean (`factorization_scaling`); (c) Lean (`anchor_identification` for en sammenhengende ankergraf, `anchor_components` og `anchor_components_realizable` for flere komponenter). Lean viser entydigheten. Eksistensen står under.* Resultatene er kjente. Kryssforholdene og identifikasjon opp til rad- og kolonneskalering er Goodman (1968). Normeringen svarer til «multilateral resistance» i Anderson og van Wincoop (2003). Identifikasjon innen sammenhengende komponenter er kjent fra Abowd, Kramarz og Margolis (1999). Bidraget her er anvendelsen på lukking i verdikjeder og testen av ankerantakelsen.
 
 **Når finnes normeringen?** Ligningene a\_i + b\_j = ln P\_ij er én per anker. Med flere ankre enn i et tre er det flere ligninger enn ukjente, og de har ikke alltid en løsning. Svaret er dette: er ankergrafen sammenhengende, finnes a og b hvis og bare hvis kryssforholdet rundt hver sykel i ankergrafen er 1. Er ankergrafen et utspennende tre, finnes de alltid. Med normeringen er Â\_ij = P\_ij · e^(−a\_i − b\_j) = 1 på hvert anker.
 
@@ -804,7 +846,7 @@ Kilder og datoer: `04_terskler.md` i overleveringsmappen. Nivågrensene oversett
 | 2 000 | 5,0 | 1,609 |
 | 2 500 | 4,0 | 1,386 |
 
-Økningsgrensene har ingen entropiekvivalent. Fusjoner vurderes derfor med ΔHHI direkte (del 6.1 og 8.2).
+Økningsgrensene har ingen entropiekvivalent. Fusjoner vurderes derfor med ΔHHI direkte (del 6.1 og 8.2). Nocke og Whinston (2022) viser at det er endringen i HHI, ikke nivået, som bør styre fusjonskontrollen. Nivåflagg på h\_t er derfor screening av markeder, ikke en test av enkeltfusjoner.
 
 **EUs nye retningslinjer.** Retningslinjene fra 7. desember 2026 erstatter retningslinjene fra 2004 (horisontale) og 2008 (ikke-horisontale). De horisontale tersklene er de samme som i utkastet fra april: kategorien «over 2 000 med økning under 150» er borte, og «under 50 % med økning under 150» er ny. Retningslinjene beskriver markeder med HHI under 1 000 som ukonsentrerte og over 2 000 som høyt konsentrerte (pkt. 69).
 
@@ -855,7 +897,7 @@ La nullhypotesen være at en transaksjon ikke endrer konkurransebildet. En type 
 
 **Vertikal lukking.** Her måler K-index bare kostnadssiden. Gevinsten ved at internleveransen går uten margin er ikke med. Et utslag er derfor et pålitelig varsel om at saken bør undersøkes, ikke en konklusjon om skade. I del 6.4 slår K-index ut mens marginen på leddet samlet faller.
 
-**Uten lukking.** Integrasjon som holder alle lenker åpne gir aldri utslag. Skade som oppstår uten formell lukking, for eksempel gjennom vridde vilkår, fanges først på friksjonsnivået i del 7.4.
+**Uten lukking.** Integrasjon som holder alle lenker åpne gir aldri utslag. Skade som oppstår uten formell lukking, for eksempel gjennom vridde vilkår, fanges først på friksjonsnivået i del 7.4. Moresi og Salop (2021) og Kadner-Graziano (2025) viser at slik skade kan oppstå, også når alle lenker er åpne.
 
 ## 9. Ufullstendige data: intervaller
 
@@ -1001,6 +1043,9 @@ Matematikken er formalisert i Lean 4.36.0 med Mathlib, i 20 filer under `lean/Ki
 - **Grenser, ikke anslag.** Markup-satsene gir gulv. Faktisk markup kan ligge langt over, særlig med skjeve andeler eller samordnet atferd.
 - **Atferd må antas.** Satsene dekker atferd der markup er stigende og konveks i andelen. Hvilken modell som passer et marked, sier K-index ingenting om.
 - **Kundevis konkurranse.** Sats 7 forutsetter at leverandørene konkurrerer om hver kunde for seg, med felles elastisitet. Forhandlinger mellom store parter er ikke modellert.
+- **Lineære priser.** Sats 7 og 8 forutsetter lineære priser. Med effektive kontrakter påvirker konsentrasjon oppstrøms ikke sluttprisen (Gans 2007).
+- **Formen på markup.** At markup stiger med andelen, har empirisk støtte (Dhyne, Kikkawa og Magerman 2022). At den er konveks, er ikke testet direkte.
+- **Glisne nettverk.** Virkelige nettverk mellom foretak er glisne. Medianforetaket i Dhyne mfl. kjøper fra to leverandører per sektor. Strukturelt nivå med åpen tilgang undervurderer derfor bindingene, og I\_t der er et nedre anslag.
 - **Utenforalternativ.** Med et utenforalternativ i logit gjelder sats 5 på andelene blant de interne varene, med markup-funksjonen justert tilsvarende.
 - **Gitte andeler.** Andeler er endogene. Fusjonssimuleringen i tillegg B lar dem tilpasse seg, men bare innenfor den valgte konkurranseformen. Høy konsentrasjon kan komme av at den beste aktøren har vokst (Demsetz 1973), og da er den ikke et velferdstap.
 - **Faste proporsjoner og statikk.** Kjedemodellen har én innsatsenhet per produktenhet. Nyetablering, investering og innovasjon er utenfor.
@@ -1328,6 +1373,8 @@ Referansene er kontrollert mot forlag, tidsskrift eller RePEc i desember 2026. F
 - Adelman, M. A. (1969): «Comment on the "H" Concentration Measure as a Numbers-Equivalent», *Review of Economics and Statistics* 51(1), 99–101. [doi:10.2307/1926955](https://doi.org/10.2307/1926955)
 - Rényi, A. (1961): «On Measures of Entropy and Information», *Proceedings of the Fourth Berkeley Symposium on Mathematical Statistics and Probability*, bind 1, 547–561. University of California Press. [projecteuclid.org](https://projecteuclid.org/euclid.bsmsp/1200512181)
 - Faddeev, D. K. (1956): «On the Concept of Entropy of a Finite Probabilistic Scheme», *Uspekhi Matematicheskikh Nauk* 11(1), 227–231. På russisk. [mathnet.ru](https://www.mathnet.ru/eng/rm7756)
+- Finkelstein, M. O. og R. M. Friedberg (1967): «The Application of an Entropy Theory of Concentration to the Clayton Act», *Yale Law Journal* 76(4), 677–717. [doi:10.2307/795029](https://doi.org/10.2307/795029)
+- Stigler, G. J. (1967): «Comment», *Yale Law Journal* 76(4), 718–720. [doi:10.2307/795030](https://doi.org/10.2307/795030)
 - Riso, L. og M. G. Zoia (2026): «Structural Concentration in Weighted Networks: A Class of Topology-Aware Indices», [arXiv:2603.21918](https://arxiv.org/abs/2603.21918).
 
 **Markup og markedsstruktur**
@@ -1340,6 +1387,8 @@ Referansene er kontrollert mot forlag, tidsskrift eller RePEc i desember 2026. F
 - Nocke, V. og N. Schutz (2025): «An Aggregative Games Approach to Merger Analysis in Multiproduct-Firm Oligopoly», *RAND Journal of Economics* 56(3), 233–250. [doi:10.1111/1756-2171.12500](https://doi.org/10.1111/1756-2171.12500)
 - Anderson, S. P., N. Erkal og D. Piccinin (2020): «Aggregative Games and Oligopoly Theory: Short-Run and Long-Run Analysis», *RAND Journal of Economics* 51(2), 470–495. [doi:10.1111/1756-2171.12322](https://doi.org/10.1111/1756-2171.12322)
 - Demsetz, H. (1973): «Industry Structure, Market Rivalry, and Public Policy», *Journal of Law and Economics* 16(1), 1–9. [doi:10.1086/466752](https://doi.org/10.1086/466752)
+- Atkeson, A. og A. Burstein (2008): «Pricing-to-Market, Trade Costs, and International Relative Prices», *American Economic Review* 98(5), 1998–2031. [doi:10.1257/aer.98.5.1998](https://doi.org/10.1257/aer.98.5.1998)
+- Dhyne, E., A. K. Kikkawa og G. Magerman (2022): «Imperfect Competition in Firm-to-Firm Trade», *Journal of the European Economic Association* 20(5), 1933–1970. [doi:10.1093/jeea/jvac013](https://doi.org/10.1093/jeea/jvac013)
 - Azar, J., M. C. Schmalz og I. Tecu (2018): «Anticompetitive Effects of Common Ownership», *Journal of Finance* 73(4), 1513–1565. [doi:10.1111/jofi.12698](https://doi.org/10.1111/jofi.12698)
 
 **Fusjonssimulering**
@@ -1347,6 +1396,7 @@ Referansene er kontrollert mot forlag, tidsskrift eller RePEc i desember 2026. F
 - Salant, S. W., S. Switzer og R. J. Reynolds (1983): «Losses from Horizontal Merger: The Effects of an Exogenous Change in Industry Structure on Cournot-Nash Equilibrium», *Quarterly Journal of Economics* 98(2), 185–199. [doi:10.2307/1885620](https://doi.org/10.2307/1885620)
 - Farrell, J. og C. Shapiro (1990): «Horizontal Mergers: An Equilibrium Analysis», *American Economic Review* 80(1), 107–126. [RePEc](https://ideas.repec.org/a/aea/aecrev/v80y1990i1p107-26.html)
 - Werden, G. J. og L. M. Froeb (1994): «The Effects of Mergers in Differentiated Products Industries: Logit Demand and Merger Policy», *Journal of Law, Economics, and Organization* 10(2), 407–426. [doi:10.1093/oxfordjournals.jleo.a036857](https://doi.org/10.1093/oxfordjournals.jleo.a036857)
+- Nocke, V. og M. D. Whinston (2022): «Concentration Thresholds for Horizontal Mergers», *American Economic Review* 112(6), 1915–1948. [doi:10.1257/aer.20201038](https://doi.org/10.1257/aer.20201038)
 - Werden, G. J. (1996): «A Robust Test for Consumer Welfare Enhancing Mergers among Sellers of Differentiated Products», *Journal of Industrial Economics* 44(4), 409–413. [doi:10.2307/2950522](https://doi.org/10.2307/2950522)
 
 **Vertikale forhold**
@@ -1358,6 +1408,10 @@ Referansene er kontrollert mot forlag, tidsskrift eller RePEc i desember 2026. F
 - Hart, O. og J. Tirole (1990): «Vertical Integration and Market Foreclosure», *Brookings Papers on Economic Activity: Microeconomics* 1990, 205–286. [doi:10.2307/2534783](https://doi.org/10.2307/2534783)
 - Rey, P. og J. Tirole (2007): «A Primer on Foreclosure», i M. Armstrong og R. Porter (red.), *Handbook of Industrial Organization*, bind 3, 2145–2220. North-Holland. [doi:10.1016/S1573-448X(06)03033-0](https://doi.org/10.1016/S1573-448X%2806%2903033-0)
 - Moresi, S. og S. C. Salop (2013): «vGUPPI: Scoring Unilateral Pricing Incentives in Vertical Mergers», *Antitrust Law Journal* 79(1), 185–214. Arbeidsnotatversjon: [doi:10.2139/ssrn.2085999](https://doi.org/10.2139/ssrn.2085999).
+- Moresi, S. og S. C. Salop (2021): «When Vertical Is Horizontal: How Vertical Mergers Lead to Increases in "Effective Concentration"», *Review of Industrial Organization* 59(2), 177–204. [doi:10.1007/s11151-021-09827-w](https://doi.org/10.1007/s11151-021-09827-w)
+- O'Brien, D. P. og S. C. Salop (2000): «Competitive Effects of Partial Ownership: Financial Interest and Corporate Control», *Antitrust Law Journal* 67, 559–614. [scholarship.law.georgetown.edu](https://scholarship.law.georgetown.edu/facpub/209)
+- Gans, J. S. (2007): «Concentration-Based Merger Tests and Vertical Market Structure», *Journal of Law and Economics* 50(4), 661–681. [doi:10.1086/519819](https://doi.org/10.1086/519819)
+- Kadner-Graziano, A. S. (2025): «Vertical Mergers without Foreclosure», *Journal of Economics & Management Strategy* 34(2), 593–611. [doi:10.1111/jems.12611](https://doi.org/10.1111/jems.12611)
 - Sheu, G. og C. Taragin (2021): «Simulating Mergers in a Vertical Supply Chain with Bargaining», *RAND Journal of Economics* 52(3), 596–632. [doi:10.1111/1756-2171.12385](https://doi.org/10.1111/1756-2171.12385)
 
 * Galbraith, J. K. (1952): *American Capitalism: The Concept of Countervailing Power*. Houghton Mifflin.
@@ -1378,6 +1432,20 @@ Referansene er kontrollert mot forlag, tidsskrift eller RePEc i desember 2026. F
 - Galichon, A. (2016): *Optimal Transport Methods in Economics*. Princeton University Press. ISBN 9780691172767.
 
 * Ford, L. R. Jr. og D. R. Fulkerson (1956): «Maximal Flow Through a Network», *Canadian Journal of Mathematics* 8, 399–404. [doi:10.4153/CJM-1956-045-5](https://doi.org/10.4153/CJM-1956-045-5)
+
+**Informasjonsteori, nettverksanalyse og mangfold**
+
+- Cover, T. M. og J. A. Thomas (2006): *Elements of Information Theory*, 2. utg. Wiley. [doi:10.1002/047174882X](https://doi.org/10.1002/047174882X)
+- Ulanowicz, R. E. og J. S. Norden (1990): «Symmetrical Overhead in Flow Networks», *International Journal of Systems Science* 21(2), 429–437. [doi:10.1080/00207729008910372](https://doi.org/10.1080/00207729008910372)
+- Ulanowicz, R. E. (2004): «Quantitative Methods for Ecological Network Analysis», *Computational Biology and Chemistry* 28(5–6), 321–339. [doi:10.1016/j.compbiolchem.2004.09.001](https://doi.org/10.1016/j.compbiolchem.2004.09.001)
+- Jost, L. (2007): «Partitioning Diversity into Independent Alpha and Beta Components», *Ecology* 88(10), 2427–2439. [doi:10.1890/06-1736.1](https://doi.org/10.1890/06-1736.1)
+
+**Identifikasjon fra strømmer**
+
+- Goodman, L. A. (1968): «The Analysis of Cross-Classified Data: Independence, Quasi-Independence, and Interactions in Contingency Tables with or without Missing Entries», *Journal of the American Statistical Association* 63(324), 1091–1131. [doi:10.1080/01621459.1968.10480916](https://doi.org/10.1080/01621459.1968.10480916)
+- Abowd, J. M., F. Kramarz og D. N. Margolis (1999): «High Wage Workers and High Wage Firms», *Econometrica* 67(2), 251–333. [doi:10.1111/1468-0262.00020](https://doi.org/10.1111/1468-0262.00020)
+- Anderson, J. E. og E. van Wincoop (2003): «Gravity with Gravitas: A Solution to the Border Puzzle», *American Economic Review* 93(1), 170–192. [doi:10.1257/000282803321455214](https://doi.org/10.1257/000282803321455214)
+- Choo, E. og A. Siow (2006): «Who Marries Whom and Why», *Journal of Political Economy* 114(1), 175–201. [doi:10.1086/498585](https://doi.org/10.1086/498585)
 
 **Regelverk**
 

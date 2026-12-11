@@ -1,6 +1,6 @@
 {
  "versjon": 1,
- "generert": "2026-12-10T20:08:39+00:00",
+ "generert": "2026-12-11T09:13:02+00:00",
  "saker": [
   {
    "id": "att-1982",
@@ -123,6 +123,30 @@
     "ledd": 1,
     "aktorer": 7,
     "storsteAndel": 0.307
+   }
+  },
+  {
+   "id": "exxon-mobil-1999",
+   "fil": "exxon-mobil-1999.json",
+   "tittel": {
+    "nb": "Exxon / Mobil: CARB-bensin i California",
+    "en": "Exxon / Mobil: CARB gasoline in California"
+   },
+   "myndighet": "ftc",
+   "aar": 1999,
+   "land": "US",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "godkjent_med_vilkar",
+   "beslutning": "bor_undersokes",
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "CARB-bensin California 1999",
+    "navnEn": "CARB gasoline California 1999",
+    "ledd": 2,
+    "aktorer": 22,
+    "storsteAndel": 0.264
    }
   },
   {

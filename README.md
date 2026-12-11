@@ -10,7 +10,7 @@
 
 Tre kjedegrupper står for 97 prosent av dagligvaresalget i Norge, og hver av dem eier sin egen grossist. Nortura slakter nesten to av tre dyr. Tine tar imot tre av fire liter melk. At markedene er konsentrerte, vet vi. Hva det betyr for konkurransen gjennom hele kjeden, fra bonde og fisker til butikkhylla, ser vi ikke.
 
-**Dagens verktøy ser bare ett ledd om gangen.** Konkurransemyndigheter måler konsentrasjon med HHI, ett marked om gangen. Men eksklusivavtaler, leveringsnekt og eierbindinger *mellom* leddene kan stenge de fleste veiene en vare har til forbrukeren, uten at en eneste markedsandel endrer seg. Det fanger ikke HHI opp.
+**Tilsynenes standardmål ser bare ett ledd om gangen.** Konkurransemyndigheter måler konsentrasjon med HHI, ett marked om gangen. Men eksklusivavtaler, leveringsnekt og eierbindinger *mellom* leddene kan stenge de fleste veiene en vare har til forbrukeren, uten at en eneste markedsandel endrer seg. Det fanger ikke HHI opp.
 
 **Analysene er dessuten lukket.** Markedsandelene i fusjonsvedtak er ofte sladdet, og modellene bak er sjelden offentlige. En leverandør, en journalist, et departement eller en forsker kan ikke regne etter selv.
 
@@ -55,7 +55,7 @@ Et eksempel fra katalogen: Coop/ICA-fusjonen i 2015 reduserte antallet effektive
 
 ## Saksbiblioteket
 
-Appen har et bibliotek med 27 kjente konkurransesaker fra Norge, Sverige, EU og USA, regnet med Kindex. Hver sak har tre lag:
+Appen har et bibliotek med 28 kjente konkurransesaker fra Norge, Sverige, EU og USA, regnet med Kindex. Hver sak har tre lag:
 
 1. **Hva myndigheten gjorde:** saken, markedet, vurderingen, utfallet og myndighetens egne tall.
 2. **Hva Kindex ville konkludert:** en åpen regel i motoren (`vurderSak`) gjør tallene før vedtaket om til én av tre beslutninger: ingen grunn til inngrep, bør undersøkes eller grunnlag for inngrep. Den bruker terskelsettet som gjaldt da vedtaket ble fattet, fusjonssimulering og de vertikale målene, og viser scenariene (meldt transaksjon og vedtaket med tiltak) side om side.

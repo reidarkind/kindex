@@ -15,7 +15,7 @@ Kindex er i drift på https://reidarkind.github.io/kindex/ (norsk og engelsk). K
     - bøker (2023–2025)
 
     Anslag er merket og har kilde, og usikkerheten vises som intervaller. Datagrunnlaget står i `05_datakilder.md`.
-  - *Saker:* 27 konkurransesaker fra Norge, Sverige, EU og USA i tre lag: hva myndigheten gjorde, hva Kindex ville sagt, og hva ettertiden viste. Uavklarte saker forklarer hva som vil avgjøre dem. Hver sak har vurdering under alle terskelsett, og priseffekten av salgsvilkår der det er relevant.
+  - *Saker:* 28 konkurransesaker fra Norge, Sverige, EU og USA i tre lag: hva myndigheten gjorde, hva Kindex ville sagt, og hva ettertiden viste. Uavklarte saker forklarer hva som vil avgjøre dem. Hver sak har vurdering under alle terskelsett, og priseffekten av salgsvilkår der det er relevant.
   - *Mine markeder:* egne kjeder med fusjon, salg, oppsplitting, inn- og utgang som scenariosteg, kalibrering mot marginer, følsomhet og veiviser.
   - *Grenseverdier:* seks terskelsett (EU 2004 og 2026, USA 1982, 1992/1997, 2010 og 2023), valgt etter vedtaksår.
   - *Metode og Begreper:* grunnlagsartikkelen og 46 begreper på enkelt språk.
