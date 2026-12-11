@@ -65,6 +65,7 @@ export function lesGrunnlag(): Omit<Grunnlag, 'base' | 'opphav' | 'sistEndret'> 
     katalog,
     kjedefiler,
     artikkel: { nb: readFileSync(join(rot, 'docs', 'teori', 'grunnlagsartikkel.md'), 'utf8'), en: existsSync(enFil) ? readFileSync(enFil, 'utf8') : null },
+    arbeidsnotat: readFileSync(join(rot, 'docs', 'teori', 'working-paper.en.md'), 'utf8'),
   };
 }
 

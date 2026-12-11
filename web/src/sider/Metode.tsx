@@ -26,9 +26,11 @@ function useArtikkel(sprak: 'nb' | 'en'): { md: string | null; oversatt: boolean
   return en === null ? { md: artikkel, oversatt: false } : { md: en, oversatt: true };
 }
 
-/** Gjør ```latex-blokkene i artikkelen om til display-matematikk. */
+/** Gjør ```latex-blokkene om til display-matematikk og \( … \) om til inline-matematikk. */
 export function forbered(md: string): string {
-  return md.replace(/```latex\n([\s\S]*?)```/g, (_, tex: string) => `$$\n${tex.trim()}\n$$`);
+  return md
+    .replace(/```latex\n([\s\S]*?)```/g, (_, tex: string) => `$$\n${tex.trim()}\n$$`)
+    .replace(/\\\((.+?)\\\)/g, (_, tex: string) => `$${tex.trim()}$`);
 }
 
 function tekstAv(barn: ReactNode): string {
@@ -56,13 +58,23 @@ export function alleAnkre(md: string): Set<string> {
   return a;
 }
 
-export function Metode() {
+/** Viser en artikkel i markdown med innholdsliste, ankre og matematikk. Brukes av metoden og arbeidsnotatet. */
+export function ArtikkelVisning({
+  kilde,
+  sti,
+  lang,
+  innholdEtikett,
+  topp,
+}: {
+  kilde: string;
+  sti: string;
+  lang: string;
+  innholdEtikett: string;
+  topp?: ReactNode;
+}) {
   const o = useT();
-  const { sprak } = useSprak();
-  useTittel(o.metode.tittel);
-  const { md: kilde, oversatt } = useArtikkel(sprak);
-  const md = useMemo(() => (kilde ? forbered(kilde) : ''), [kilde]);
-  const innhold = useMemo(() => (kilde ? innholdsliste(kilde) : []), [kilde]);
+  const md = useMemo(() => forbered(kilde), [kilde]);
+  const innhold = useMemo(() => innholdsliste(kilde), [kilde]);
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
@@ -74,28 +86,22 @@ export function Metode() {
       return () => clearTimeout(t);
     }
   }, [hash, md]);
-  if (!kilde)
-    return (
-      <p className="laster" role="status">
-        {o.metode.laster}
-      </p>
-    );
   return (
     <div className="metode">
-      <nav className="innhold" aria-label={o.metode.innholdEtikett}>
+      <nav className="innhold" aria-label={innholdEtikett}>
         <strong>{o.metode.innhold}</strong>
         <ul>
           {innhold.map((h) => (
             <li key={h.id + h.tekst} className={h.nivå === 3 ? 'under' : ''}>
-              <Link to={{ pathname: '/metode', hash: h.id }} replace>
+              <Link to={{ pathname: sti, hash: h.id }} replace>
                 {h.tekst}
               </Link>
             </li>
           ))}
         </ul>
       </nav>
-      <article className="artikkel" lang={oversatt ? sprak : 'nb'}>
-        {!oversatt && <p className="advarsel">{o.metode.ikkeOversatt}</p>}
+      <article className="artikkel" lang={lang}>
+        {topp}
         <ReactMarkdown
           remarkPlugins={[remarkGfm, remarkMath]}
           rehypePlugins={[rehypeKatex]}
@@ -127,7 +133,7 @@ export function Metode() {
             ),
             a: ({ href, children }) =>
               href?.startsWith('#') ? (
-                <Link to={{ pathname: '/metode', hash: href.slice(1) }}>{children}</Link>
+                <Link to={{ pathname: sti, hash: href.slice(1) }}>{children}</Link>
               ) : !href || !/^(https?:|mailto:)/.test(href) ? (
                 <span title={href ? o.metode.kildekode(href) : undefined}>{children}</span>
               ) : (
@@ -141,5 +147,36 @@ export function Metode() {
         </ReactMarkdown>
       </article>
     </div>
+  );
+}
+
+export function Metode() {
+  const o = useT();
+  const { sprak } = useSprak();
+  useTittel(o.metode.tittel);
+  const { md: kilde, oversatt } = useArtikkel(sprak);
+  if (!kilde)
+    return (
+      <p className="laster" role="status">
+        {o.metode.laster}
+      </p>
+    );
+  return (
+    <ArtikkelVisning
+      kilde={kilde}
+      sti="/metode"
+      lang={oversatt ? sprak : 'nb'}
+      innholdEtikett={o.metode.innholdEtikett}
+      topp={
+        <>
+          {!oversatt && <p className="advarsel">{o.metode.ikkeOversatt}</p>}
+          <p className="arbeidsnotat-lenke">
+            <Link to="/arbeidsnotat">{o.metode.arbeidsnotat}</Link>
+            <br />
+            <span className="dempet">{o.metode.arbeidsnotatTekst}</span>
+          </p>
+        </>
+      }
+    />
   );
 }

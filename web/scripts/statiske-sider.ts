@@ -42,6 +42,8 @@ export interface Grunnlag {
   /** Kjedefilene i katalogen, etter filnavn (f.eks. «torsk/2025.json»). */
   kjedefiler: Record<string, Kjede>;
   artikkel: { nb: string; en: string | null };
+  /** Arbeidsnotatet (docs/teori/working-paper.en.md), bare på engelsk. */
+  arbeidsnotat: string;
   /** Siste endringsdato (YYYY-MM-DD) for kildefilene bak en side. */
   sistEndret: (kilder: string[]) => string;
 }
@@ -172,6 +174,10 @@ const S = {
     apneSak: 'Åpne saken interaktivt i Kindex',
     apneKjede: 'Åpne kjeden interaktivt i Kindex',
     apneMetode: 'Les artikkelen i Kindex',
+    arbeidsnotat: 'Arbeidsnotat',
+    arbeidsnotatLenke: 'Arbeidsnotat (engelsk): Path entropy and market power in vertical chains',
+    arbeidsnotatIngress: 'Arbeidsnotatet er en kortere, akademisk utgave av teorien bak K-index, på engelsk. Fullstendige bevis, regneeksempler og koblingen til appen står i grunnlagsartikkelen.',
+    siter: 'Anbefalt sitering',
     apneBegreper: 'Åpne begrepene i Kindex',
     apneGrenser: 'Prøv grenseverdiene i Kindex',
     bunn: 'Kindex er et åpent screeningverktøy for konsentrasjon og markedsmakt i verdikjeder, et privat initiativ av Reidar Kind, utviklet med hjelp av kunstig intelligens. Tekst og data: CC BY 4.0. Kode: MIT.',
@@ -229,6 +235,10 @@ const S = {
     apneSak: 'Open the case interactively in Kindex',
     apneKjede: 'Open the chain interactively in Kindex',
     apneMetode: 'Read the paper in Kindex',
+    arbeidsnotat: 'Working paper',
+    arbeidsnotatLenke: 'Working paper: Path entropy and market power in vertical chains',
+    arbeidsnotatIngress: 'The working paper is a shorter, academic version of the theory behind the K-index. Complete proofs, worked examples and the link to the app are in the foundation paper.',
+    siter: 'Suggested citation',
     apneBegreper: 'Open the glossary in Kindex',
     apneGrenser: 'Try the thresholds in Kindex',
     bunn: 'Kindex is an open screening tool for concentration and market power in value chains, a private initiative by Reidar Kind, developed with the help of artificial intelligence. Text and data: CC BY 4.0. Code: MIT.',
@@ -277,6 +287,7 @@ const STI = {
   forside: { nb: '', en: 'en/' },
   oversikt: { nb: 'oversikt/', en: 'en/overview/' },
   metode: { nb: 'metode/', en: 'en/method/' },
+  arbeidsnotat: { nb: 'arbeidsnotat/', en: 'en/working-paper/' },
   begreper: { nb: 'begreper/', en: 'en/glossary/' },
   grenser: { nb: 'grenseverdier/', en: 'en/thresholds/' },
   sak: (id: string) => ({ nb: `sak/${id}/`, en: `en/case/${id}/` }),
@@ -737,7 +748,10 @@ ${antakelser}
 /* ------------------------------------------------------------------ metode ---- */
 
 /** Gjør ```latex-blokkene i artikkelen om til display-matematikk (som sider/Metode.tsx). */
-const forbered = (md: string) => md.replace(/```latex\n([\s\S]*?)```/g, (_, tex: string) => `$$\n${tex.trim()}\n$$`);
+const forbered = (md: string) =>
+  md
+    .replace(/```latex\n([\s\S]*?)```/g, (_, tex: string) => `$$\n${tex.trim()}\n$$`)
+    .replace(/\\\((.+?)\\\)/g, (_, tex: string) => `$${tex.trim()}$`);
 
 function tekstAv(barn: ReactNode): string {
   if (typeof barn === 'string' || typeof barn === 'number') return String(barn);
@@ -812,7 +826,7 @@ function metodeSide(g: Grunnlag, sprak: Sprak): Side {
     .map((h) => `<li><a href="#${h.id}">${esc(h.tekst)}</a></li>`)
     .join('')}</ul></nav>
 <article class="artikkel"${lang !== sprak ? ` lang="${lang}"` : ''}>
-<p class="knapper">${knapp(appLenke(b, sprak, '/metode'), s.apneMetode)}</p>
+<p class="knapper">${knapp(appLenke(b, sprak, '/metode'), s.apneMetode)} ${knapp(`${b}${STI.arbeidsnotat[sprak]}`, s.arbeidsnotat, true)}</p>
 ${artikkelHtml(md)}
 </article>
 </div>`;
@@ -842,6 +856,62 @@ ${artikkelHtml(md)}
         sprak === 'nb'
           ? ['K-index', 'entropi', 'HHI', 'markedskonsentrasjon', 'markedsmakt', 'verdikjede', 'vertikal integrasjon', 'fusjonskontroll', 'fusjonssimulering']
           : ['K-index', 'entropy', 'HHI', 'market concentration', 'market power', 'value chain', 'vertical integration', 'merger control', 'merger simulation'],
+      isPartOf: { '@type': 'WebSite', name: 'Kindex', url: g.opphav + b },
+    },
+    innhold,
+  });
+}
+
+/* ------------------------------------------------------------------ arbeidsnotat ---- */
+
+const ARBEIDSNOTAT_TITTEL = 'Path entropy and market power in vertical chains';
+
+function arbeidsnotatSide(g: Grunnlag, sprak: Sprak): Side {
+  const s = S[sprak];
+  const b = g.base;
+  const md = g.arbeidsnotat;
+  const sti = STI.arbeidsnotat;
+  const url = g.opphav + b + sti.en;
+  const tittel = `${ARBEIDSNOTAT_TITTEL}${sprak === 'nb' ? ' (arbeidsnotat)' : ' (working paper)'} | Kindex`;
+  const beskrivelse = kort(sammendrag(md), 200);
+  const sitering = `Kind, R. (2026): ${sprak === 'nb' ? '«' : '“'}${ARBEIDSNOTAT_TITTEL}${sprak === 'nb' ? '»' : '”'}. ${sprak === 'nb' ? 'Arbeidsnotat' : 'Working paper'}, Kindex. <a href="${url}">${url}</a>`;
+  const innhold = `<div class="metode">
+<nav class="innhold" aria-label="${s.innhold}"><strong>${s.innhold}</strong><ul>${innholdsliste(md)
+    .map((h) => `<li><a href="#${h.id}">${esc(h.tekst)}</a></li>`)
+    .join('')}</ul></nav>
+<article class="artikkel" lang="en">
+<div class="panel"${sprak === 'nb' ? ' lang="nb"' : ''}>
+<p>${esc(s.arbeidsnotatIngress)}</p>
+<p class="liten"><strong>${s.siter}:</strong> ${sitering}</p>
+<p class="knapper">${knapp(`${b}${STI.metode[sprak]}`, s.metode, true)}</p>
+</div>
+${artikkelHtml(md)}
+</article>
+</div>`;
+  const lastmod = g.sistEndret(['docs/teori/working-paper.en.md']);
+  return side({
+    g,
+    sprak,
+    sti,
+    tittel,
+    beskrivelse,
+    type: 'article',
+    lastmod,
+    brodsmuler: [{ navn: s.forside, sti: STI.forside[sprak] }, { navn: s.metode, sti: STI.metode[sprak] }, { navn: s.arbeidsnotat }],
+    jsonld: {
+      '@type': 'ScholarlyArticle',
+      headline: ARBEIDSNOTAT_TITTEL,
+      name: ARBEIDSNOTAT_TITTEL,
+      genre: 'Working paper',
+      description: beskrivelse,
+      abstract: sammendrag(md),
+      inLanguage: 'en',
+      url,
+      author: FORFATTER,
+      license: LISENS_TEKST,
+      datePublished: '2026-12',
+      dateModified: lastmod,
+      keywords: ['K-index', 'path entropy', 'vertical concentration', 'mutual information', 'foreclosure', 'exclusive dealing', 'markup bounds', 'merger screening', 'formal verification'],
       isPartOf: { '@type': 'WebSite', name: 'Kindex', url: g.opphav + b },
     },
     innhold,
@@ -1137,7 +1207,7 @@ export function lagSider(g: Grunnlag): Resultat {
     }
   }
   for (const sprak of ['nb', 'en'] as const) {
-    sider.push(oversiktSide(g, sprak, kjedeK[sprak]), metodeSide(g, sprak), begrepSide(g, sprak), grenseSide(g, sprak));
+    sider.push(oversiktSide(g, sprak, kjedeK[sprak]), metodeSide(g, sprak), arbeidsnotatSide(g, sprak), begrepSide(g, sprak), grenseSide(g, sprak));
   }
   sider.push(engelskForside(g));
   settTallsprak('nb-NO');
