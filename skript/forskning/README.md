@@ -8,5 +8,6 @@ Skriptene regner tallene i `docs/forskning/`. De er uavhengige av regnemotoren i
 | `ms.py` | `overlapp_moresi_salop.md` |
 | `dkm.py` | `overlapp_dhyne_kikkawa_magerman.md` |
 | `beregn.py`, `ff.py`, `hirata.py` | `overlapp_ulanowicz_jost.md` |
+| `sluttsedler_*.py` | `sluttsedler_datagrunnlag.md` (leser `data/raw/fiskeridir/`; kjør `sluttsedler_uttrekk.py` først, med `--with pandas --with numpy --with statsmodels --with pyarrow`) |
 
 Kjør med `uv run --with numpy python -I skript/forskning/<skript>.py`.
