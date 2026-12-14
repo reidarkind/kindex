@@ -1,0 +1,309 @@
+# Forhåndsregistrering: kjøpermakt i førstehåndsomsetning av fisk
+
+Desember 2026. Fase 1 av testen som `sluttsedler_datagrunnlag.md` (del 6) anbefaler.
+
+**Status.** Dette dokumentet er skrevet og committet *før* noen regresjon av utfall på kjøpermakt-målene er kjørt på panelet. Piloten i datagrunnlaget (del 4) er kjent. Den brukte linjedata for torsk og hyse i Nord-Norge 2015–2021, juridiske enheter og bare prisen som utfall. Valgene under er gjort med kjennskap til den. Alt annet som står her, er bestemt før utfallene er sett. Endringer etter registreringen skal stå i en egen logg nederst, med dato og grunn.
+
+**Hva fase 1 gjør.** Fase 1 skriver ned testen, bygger panelet (`skript/forskning/sluttsedler_panel.py`) og lager beskrivende tall. Den kjører ikke de registrerte regresjonene. Det gjør fase 2. De beskrivende tallene legges til som del 11 i en egen commit etter registreringen.
+
+---
+
+## 1. Hypoteser
+
+### 1.1 Teorien
+
+Arbeidsnotatet (del 3.3 og 4.3) bruker h\_t for selgermakt og g\_t for kjøpermakt. Leddet her er fartøy → kjøper. Selgerne er fartøy, kjøperne er mottak og foredlere. Kjøpermakt er speilet av DKM sin modell. DKM finner at leverandørens markup stiger med leverandørens andel av kundens innkjøp. Speilet er at kjøperens *markdown* stiger med kjøperens andel av fartøyets salg.
+
+Skriv x\_vb for kjøpergruppe b sin andel av fartøy v sitt salg i markedet og året, og s\_v for fartøyets andel av markedet. Under Cournot-oligopsoni med tilbudselastisitet η per fartøy gir speilet av sats 7
+
+```latex
+\bar M = \frac{\mathrm{HHI}^{\text{kjøpermøtt}}}{\eta} \;\ge\; \frac{e^{-g}}{\eta},
+\qquad \mathrm{HHI}^{\text{kjøpermøtt}} = \sum_v s_v \sum_b x_{vb}^2,
+\qquad g = H(\text{kjøper}\mid\text{fartøy}) = H_K - I .
+```
+
+M̄ er snittet av markdown, (verdi for kjøper − pris)/pris. Speilet er bare teori. Arbeidsnotatet sier det samme (del 3.3). DKM rapporterer ingen støtte for kjøpermakt i sine data (fotnote 12).
+
+### 1.2 Kobling til K-index
+
+K-index for kjeden er summen av leddenes entropi. For ett ledd fartøy → kjøper er g = H\_K − I og h = H\_F − I, der H\_F og H\_K er entropien i fartøyenes og kjøpernes markedsandeler og I er den gjensidige informasjonen. Høy I betyr at fartøy og kjøpere er bundet til hverandre. Gitt H\_K senker høy I g og hever gulvet for markdown. Vi regner H\_F, H\_K, I, h, g og kjøpermøtt HHI per marked og år.
+
+### 1.3 Hypotesene som testes
+
+Utfallene er definert i del 3. Fortegnene gjelder kjøpermakt.
+
+| Nr. | Nivå | Påstand | Fortegn | Status |
+| --- | --- | --- | --- | --- |
+| H1 | Par | Prisen faller med x\_vb, sammenlignet innen samme fartøy, marked og år | β < 0 | Primær |
+| H2 | Fartøy | Prisen faller når fartøyets kjøpermøtte HHI stiger, innen samme fartøy over tid | β < 0 | Primær |
+| H3a | Par og fartøy | Andelen solgt på minsteprisen stiger med x\_vb og kjøpermøtt HHI | β > 0 | Sekundær |
+| H3b | Par og fartøy | Andelen nedgradert vare stiger med x\_vb og kjøpermøtt HHI | β > 0 | Sekundær |
+| H4 | Hendelse | Fartøy som solgte til både Lerøy og Norway Seafoods eller Havfisk før 2016, får lavere relativ pris etter sammenslåingen, mer jo større ΔHHI | β < 0 | Primær |
+| H5 | Marked | Gitt H\_K har markeder med høy I lavere relativ pris | β < 0 | Utforskende |
+
+Hovedutvalget for H1–H4 er hvitfisk (torsk, hyse, sei). Pelagisk (sild, makrell) testes for seg. Der går nesten alt over elektronisk auksjon, så bindingen er svakere og tolkningen en annen (se datagrunnlaget del 2.2).
+
+---
+
+## 2. Utvalg
+
+- **År:** 2008–2021. Da har 95–97 % av verdien kjøper-ID (datagrunnlaget, tabell 1). 2021 er med, men sedler med salgsdato i desember 2021 tas ut, fordi kjøper-ID forsvinner fra da.
+- **Arter:** torsk (Torsk, Nordøstarktisk torsk), hyse (Hyse, Nordøstarktisk hyse), sei, sild (alle sildeslag) og makrell. Artene følger `ARTSGRUPPE` i `sluttsedler_felles.py`.
+- **Marked:** artsgruppe × landingsregion × redskapsgruppe × år. Regionene er Nord-Norge, Midt-Norge, Vestlandet og Sør- og Østlandet, som i datagrunnlaget. Redskapsgruppen er «Redskap - hovedgruppe» (konvensjonelle, trål, not, annet).
+- **Dokumenter:** bare sluttsedler.
+
+**Eksklusjonsregler**, i denne rekkefølgen:
+
+1. Rundvekt ≤ 0 eller beløp for fisker mangler.
+2. Landet utenfor Norge (landingsfylke tomt). Region «Utland/ukjent» er ute.
+3. Salgsdato i desember 2021.
+4. Ukjent fartøy etter koblingen i del 5.5.
+5. Ukjent kjøper (tom «Mottaker ID»).
+6. Markeder med færre enn 20 fartøy eller færre enn 5 kjøpergrupper i året.
+7. Par der fartøyets eier og kjøperen er i samme konsern (del 5.6). De er med i en robusthetstest.
+8. For prisutfallene: linjer uten pris, linjer med «Anvendelse hovedgruppe» ulik konsum for hvitfisk, og linjer med pris mer enn faktor 3 fra cellemedianen.
+
+Andelene (x, s, HHI, entropi) regnes på *alle* linjer som overlever regel 1–7. Prisutfallene regnes bare på linjene som også overlever regel 8.
+
+---
+
+## 3. Enhet og variabler
+
+### 3.1 Enhet
+
+Fartøy v × kjøpergruppe b × marked m × år t. Kjøpergruppe er konsern etter del 5.4, ikke juridisk enhet. Panelet vektes med rundvekt i paret.
+
+### 3.2 Pris
+
+Prisen per linje l er **kroner per kg rundvekt**: «Beløp for fisker» delt på «Rundvekt». «Enhetspris for fisker» er per kg produktvekt og brukes ikke (datagrunnlaget, del 2.1).
+
+### 3.3 Utfall
+
+**Y1: relativ log pris.** For hver linje regnes log p\_l minus det vektede snittet av log p i referansecellen. Cellen er art × produkttilstand × konserveringsmåte × størrelsesgruppe × salgsdato × landingsfylke. Kvalitet er *ikke* med i cellen, fordi kjøperen setter kvaliteten (del 4.2). Y1 for paret er snittet av linjeavvikene, vektet med rundvekt. Celler med bare én kjøpergruppe gir ingen informasjon og tas ut.
+
+**Y2: andel solgt på minsteprisen.** Det åpne uttrekket har ingen kolonne for minstepris (133 kolonner, lest fra filhodet). Råfisklaget publiserer minstepriser i rundskriv, og fra oktober 2016 dynamiske minstepriser for torsk hver 14. dag (verifisert via Råfisklagets årsberetning 2016). Vi har ikke funnet en samlet, maskinlesbar serie for 2008–2021. Vi bruker derfor en proxy:
+
+- Cellen for gulvet er art × produkttilstand × konserveringsmåte × størrelsesgruppe × salgslag × ISO-uke.
+- Gulvet f\_c er den rundvektvektede 5-persentilen av pris per kg rundvekt i cellen.
+- En linje er «på gulvet» når p\_l ≤ 1,02 · f\_c.
+- Y2 for paret er andelen rundvekt på gulvet.
+- Bare hvitfisk. Bare celler med minst 30 linjer og minst 3 kjøpergrupper.
+
+Proxyen fanger at minsteprisen gir en masse i bunnen av fordelingen. Den er feil når hele cellen ligger over minsteprisen. Da måler den bare bunnen av fordelingen. Robusthet: 10-persentilen, og et gulv fra bunching (den laveste prisen med minst 5 % av cellens vekt innen ±1 %). Hvis minsteprislistene kan samles inn (open question, del 10), erstatter de proxyen i fase 2. Det må i så fall avgjøres og loggføres før utfallene kjøres.
+
+**Y3: kvalitetsfordelingen.** Y3 er andelen av parets rundvekt med kvalitet under A: «B», «Skadd», «Vrak», «Frostskadet», «Afrika» og «Offal». «Ekstra» og «A» regnes som god vare. «Uspesifisert» tas ut av nevneren. Bare hvitfisk, fordi kvalitetsfeltet ikke brukes for pelagisk (datagrunnlaget, del 2.1). I torsk 2019 er 99,0 % av rundvekten A. Utfallet er altså sjeldent, se del 9.
+
+### 3.4 Forklaringsvariabler
+
+Alle andeler regnes på rundvekt i markedet og året, ikke på verdi. Da står ikke prisen på begge sider.
+
+- x\_vbmt: kjøpergruppens andel av fartøyets salg i markedet.
+- σ\_vbmt: fartøyets andel av kjøpergruppens innkjøp i markedet (kontroll, speilet av DKM sin selgerandel).
+- HHI^K\_vmt = Σ\_b x\_vbmt²: kjøpermøtt HHI for fartøyet.
+- g\_vmt = −Σ\_b x\_vbmt ln x\_vbmt: fartøyets kjøperentropi (alternativ til HHI^K).
+- s\_vmt og m\_bmt: fartøyets og kjøpergruppens markedsandel.
+- Per marked og år: H\_F, H\_K, I, h, g og kjøpermøtt HHI (del 1.2).
+
+---
+
+## 4. Spesifikasjoner, faste effekter og klynging
+
+**H1 (par).**
+
+```latex
+Y_{vbmt} = \beta_1 x_{vbmt} + \beta_2 \sigma_{vbmt} + \beta_3 \ln Q_{vbmt}
+         + \alpha_{vmt} + \gamma_{bmt} + \varepsilon_{vbmt}
+```
+
+α\_vmt er fartøy × marked × år. γ\_bmt er kjøpergruppe × marked × år. β\_1 identifiseres bare fra fartøy som selger til minst to kjøpergrupper i markedet og året. Det er sammenligningen DKM gjør, speilet.
+
+**H2 (fartøy).** Y aggregert til fartøy × marked × år.
+
+```latex
+Y_{vmt} = \beta\,\mathrm{HHI}^{K}_{vmt} + \delta\, s_{vmt} + \alpha_{vm} + \tau_{mt} + \varepsilon_{vmt}
+```
+
+α\_vm er fartøy × marked. τ\_mt er marked × år. β identifiseres av endringer i samme fartøy over tid.
+
+**H5 (marked).** Y1 regnes da mot en nasjonal referansecelle (vare × måned × år, uten fylke), fordi den lokale cellen fjerner forskjellene mellom markeder. Regresjon av markedets snitt på I og H\_K, med faste effekter for artsgruppe × redskap, region og år.
+
+**Klynging.** Toveis på fartøy og kjøpergruppe (Cameron, Gelbach og Miller 2011, verifisert via api.crossref.org). Robusthet: klynging på kjøpergruppe × region, fordi de største gruppene er få.
+
+**Vekter.** Rundvekt i enheten.
+
+---
+
+## 5. Trusler mot identifikasjonen
+
+### 5.1 Minstepriser
+
+Fiskesalslagslova gir salgslagene rett til å fastsette minstepris, og det er forbudt å selge under den (§§ 11–12, verifisert via lovdata.no). Prisen er altså avkortet nedenfra. Kjøpermakt kan vise seg som at prisen ligger *på* gulvet, ikke under. Tiltak:
+
+- Y2 måler andelen på gulvet direkte.
+- Y1 er relativ til cellen på samme dag og i samme fylke. Et gulv som er felles i cellen, faller ut.
+- Råfisklaget innførte dynamiske minstepriser for torsk fra oktober 2016 og for sei fra februar 2017 (verifisert via årsberetning 2016). Minsteprisen regnes da fra oppnådde snittpriser. Vi deler utvalget i før og etter disse datoene som robusthet. Overgangen ligger nær Lerøy-hendelsen. Kontrollgruppen i del 6 møter den samme overgangen.
+
+### 5.2 Kjøperen setter kvaliteten
+
+Kvalitet er «kjøparane sine lokale vurderingar» (datagrunnlaget, del 2.1). Forringet vare kan prises inntil 40 % under minsteprisen etter avtale (rundskriv 20/2020, verifisert via rafisklaget.no). Kjøpermakt kan derfor gå gjennom graderingen. Tiltak: kvalitet er ikke med i referansecellen for Y1, og Y3 er eget utfall. Robusthet: Y1 med kvalitet i cellen. Hvis H1 bare gjelder uten kvalitet i cellen, tolkes det som at effekten går gjennom graderingen.
+
+### 5.3 Endogen matching
+
+Fartøy som er bundet til én kjøper, er ulike andre fartøy (lengde, redskap, havn). Piloten viste at fortegnet snur med fartøyfaste effekter. Tiltak:
+
+- H1 har fartøy × marked × år-effekter. Bare variasjon mellom kjøpere for samme fartøy brukes.
+- H2 har fartøy × marked-effekter. Bare endringer over tid brukes.
+- H4 bruker en eierhendelse som fartøyene ikke styrer.
+- Robusthet: et instrument i DKM-stil for x\_vb, kjøpergruppens innkjøp fra *andre* fartøy i markedet (leave-one-out). Eksklusjonen er svak, fordi begge følger størrelse. Den rapporteres, men brukes ikke i beslutningsregelen.
+
+### 5.4 Juridisk enhet eller konsern
+
+Kjøpermakt virker på konsernnivå. «Mottaker ID» er juridisk enhet. Enhetsregisteret har «overordnetEnhet» bare for underenheter, ikke for eierskap. Fremgangsmåten:
+
+1. Er «Mottaker ID» en underenhet, brukes hovedenheten.
+2. En kuratert konsernliste for de største kjøperne. Hver gruppe har en kilde og et gyldighetsrom i år. Medlemskap avgjøres av navnet enheten hadde midt i året, eller et tidligere navn i Enhetsregisteret, som må inneholde gruppens navnestamme.
+3. Alle andre enheter er sin egen gruppe.
+
+Gruppene i hovedspesifikasjonen:
+
+| Gruppe | År | Navnestammer | Kilde |
+| --- | --- | --- | --- |
+| Aker (Norway Seafoods og Havfisk) | 2008–2015 | NORWAY SEAFOODS, AKER SEAFOODS, HAVFISK | Meldingen Lerøy/Havfisk/Norway Seafoods: begge kontrollert av Aker (verifisert via konkurransetilsynet.no) |
+| Austevoll (Lerøy og Norway Pelagic) | 2008–2013 | LERØY, NORWAY PELAGIC | Meldingen over: Lerøy kontrollert av Austevoll Seafood ASA. EU-sak M.7035: Norway Pelagic ASA heleid av Austevoll (verifisert via ec.europa.eu) |
+| Lerøy | 2014–2015 | LERØY | Som over |
+| Lerøy (med Norway Seafoods og Havfisk) | 2016–2021 | LERØY, NORWAY SEAFOODS, AKER SEAFOODS, HAVFISK | Meldingen over, aksjekjøpsavtaler datert 2. juni 2016 |
+| Pelagia | 2014–2021 | PELAGIA, NORWAY PELAGIC | EU-sak M.7035: felleskontrollert foretak av Austevoll og Kverva (Kvefi), med Norway Pelagic, Welcon og Egersund Fisk, godkjent 19.12.2013 (verifisert via ec.europa.eu) |
+| Nergård | 2008–2021 | NERGÅRD | Nergård AS, årsregnskap 2024: morselskap i Nergård-konsernet med datterselskapene Nergård Senja, Nergård Seafood, Nergård Fisk, Nergård Sørøya, Nergård Sild og Nergård Havfiske (verifisert via nergard.no) |
+
+Begrensninger vi kjenner:
+
+- Pelagia er felleskontrollert av Austevoll og Kverva. Hovedspesifikasjonen behandler Pelagia som egen gruppe. Robusthet: Pelagia i Austevoll-gruppen med Lerøy.
+- Egersund Fisk inngikk i Pelagia, men vi har ikke funnet organisasjonsnummeret. Enheter med «EGERSUND» i navnet er derfor *ikke* lagt til Pelagia. Det er et åpent spørsmål.
+- Nergård-listen er fra 2024. Vi har ikke kontrollert når hver enhet kom inn. Lofoten Viking (52,3 % i 2024) og Global Sildeinvest (49 % fra 31.12.2023) er ikke slått sammen med Nergård.
+- Navnestammer som ikke er kontrollert mot en kilde (for eksempel SPERRE, FOSNAVAAG, PRESTFJORD, GLOBAL), brukes bare i en robusthetstest.
+
+Dekningen rapporteres i del 11: hvor stor del av verdien som ligger i enheter som er slått sammen til en gruppe med flere enheter.
+
+### 5.5 Utenlandske fartøy
+
+Om lag 15 % av verdien mangler «Fartøy ID», og nesten alt er utenlandske fartøy (datagrunnlaget, del 1.1). Fartøyet identifiseres da med «Radiokallesignal (seddel)», ellers med «Registreringsmerke (seddel)», sammen med fartøynasjonaliteten. Linjer uten noen av dem er ute (regel 4). Robusthet: bare norske fartøy.
+
+### 5.6 Vertikal integrasjon
+
+Noen fartøy eies av samme konsern som kjøperen. Eksempler er Havfisk sine trålere og Norway Seafoods sine anlegg før 2016 (begge Aker), og Nergård Havfiske. Prisen i slike par er en internpris. Fartøyets eier finnes i «Fisker ID» når den er et organisasjonsnummer. For fartøy på 28 meter og mer slås «Fisker ID» opp i Enhetsregisteret, og navnet sjekkes mot navnestammene i del 5.4. Treff gir integrerte par, som tas ut av hovedutvalget (regel 7). Mindre fartøy sjekkes ikke. Det er en kjent mangel.
+
+---
+
+## 6. Hendelsesstudie
+
+### 6.1 Lerøy, Havfisk og Norway Seafoods 2016
+
+Lerøy Seafood Group meldte 30. juni 2016 kjøpet av 64,4 % av Havfisk ASA og 73,6 % av Norway Seafoods Group AS. Aksjekjøpsavtalene er datert 2. juni 2016. Norway Seafoods hadde «Norges største innkjøpsnettverk for hvitfisk (tretten stasjoner)» og kjøpte fra over 600 fartøy (verifisert via konkurransetilsynet.no, meldingen, offentlig versjon). Datoen da kontrollen gikk over, har vi ikke verifisert. 2016 er derfor et overgangsår og tas ut av estimeringen. Før er 2008–2015, etter er 2017–2021.
+
+**Behandling.** For hvert fartøy og hvitfiskmarked regnes andelene i 2014–2015 til Lerøy-enhetene (a\_L) og til Norway Seafoods og Havfisk (a\_N). Den mekaniske økningen i kjøpermøtt HHI ved sammenslåingen er ΔHHI\_vm = 2 a\_L a\_N. Det er dHHI-logikken brukt per fartøy, med andeler fra før hendelsen.
+
+**Spesifikasjon.**
+
+```latex
+Y_{vmt} = \sum_{k \ne 2015} \beta_k\, \Delta\mathrm{HHI}_{vm}\, \mathbf{1}[t = k] + \alpha_{vm} + \tau_{mt} + \varepsilon_{vmt}
+```
+
+Kontrollgruppen er fartøy i samme marked med ΔHHI = 0. H4 er gjennomsnittet av β\_k for 2017–2021. Det er én hendelsesdato, så vanlig toveis faste effekter er gyldig her. Robusthet: binær behandling (ΔHHI > 0) med estimatoren til Sun og Abraham (2021), og fartøy som solgte til Norway Seafoods eller Havfisk *uten* Lerøy som egen gruppe (kjøperen forsvinner ikke, men eieren skifter).
+
+**Forhåndstest.** β\_k for 2008–2014 skal samlet ikke være forskjellig fra null (F-test, 5 %). Feiler den, rapporteres H4, men den teller ikke i beslutningsregelen.
+
+### 6.2 Pelagia 2014 (sekundær)
+
+EU-kommisjonen godkjente 19. desember 2013 at Austevoll og Kvefi (Kverva) etablerte et felleskontrollert foretak. Austevoll bidro med Norway Pelagic ASA og Welcon Invest, Kvefi med Egersund Fisk AS (verifisert via ec.europa.eu, sak M.7035). Foretaket er Pelagia AS. Hendelsen brukes bare hvis Egersund Fisk sine kjøper-ID-er kan identifiseres med kilde før fase 2. Ellers endrer den ingen gruppe i dataene og kan ikke testes.
+
+### 6.3 Kjøpere som går ut
+
+En kjøpergruppe regnes som utgått når den hadde minst 1 % av markedets rundvekt i år t − 1 og ingen kjøp i noe marked i år t og t + 1. Fartøy med x\_vb ≥ 0,2 til gruppen i år t − 1 er behandlet. Dette er en sekundær hendelsesstudie med samme form som 6.1, stablet per hendelse. Den bygger bare på dataene og krever ingen ekstern kilde.
+
+---
+
+## 7. Robusthet
+
+Hver test rapporteres for H1, H2 og H4 på Y1.
+
+1. Kvalitet med i referansecellen for Y1.
+2. Referansecelle med måned i stedet for dato.
+3. Kjøper som juridisk enhet, ikke gruppe.
+4. Bredere grupper: Pelagia i Austevoll-gruppen, og navnestammene som ikke er kontrollert.
+5. Integrerte par med.
+6. Bare norske fartøy.
+7. Før og etter dynamiske minstepriser (oktober 2016 for torsk, februar 2017 for sei).
+8. Bare 2008–2020 (uten 2021).
+9. Markeder med minst 50 fartøy og 10 kjøpergrupper.
+10. g\_vmt i stedet for HHI^K\_vmt i H2.
+11. Klynging på kjøpergruppe × region.
+12. Andeler på verdi i stedet for rundvekt.
+13. Hver art for seg.
+14. Leave-one-out-instrumentet (5.3), bare rapportert.
+
+---
+
+## 8. Beslutningsregel
+
+**Primærfamilien** er H1, H2 og H4 på Y1 i hvitfisk. Tre tester. Signifikans justeres med Holm på 5 %.
+
+**Minste interessante effekt.** 0,5 % lavere pris per standardavvik i x\_vb (H1) eller HHI^K (H2). For H4: 1 % lavere pris for et fartøy med ΔHHI = 0,1. Mindre effekter har liten økonomisk betydning gitt at restvariasjonen i prisen er 4–6 % (datagrunnlaget, tabell 4).
+
+**Støtte** når
+
+- minst én primærtest er negativ og signifikant etter Holm,
+- ingen primærtest er positiv og signifikant,
+- og fortegnet holder i minst 9 av de 13 første robusthetstestene for den testen som gir støtte.
+
+**Forkastet** når alle tre primærtestene har et 95 %-intervall som utelukker den minste interessante effekten (det vil si at nedre grense er over −0,5 % per SD, eller over −1 % for H4). En positiv og signifikant primærtest regnes også som mot hypotesen.
+
+**Uavklart** ellers.
+
+Sekundærhypotesene (H3a, H3b, pelagisk, 6.2 og 6.3) og H5 rapporteres med ujusterte p-verdier og påvirker ikke konklusjonen.
+
+---
+
+## 9. Statistisk styrke
+
+Vi bruker piloten (datagrunnlaget, tabell 7) som grunnlag. Torsk i Nord-Norge 2015–2021, med fartøy × år og kjøper × år: standardfeilen på x\_vb var 0,002–0,003, og ett standardavvik i x\_vb er om lag 0,4. Standardfeilen per standardavvik er da om lag 0,1 prosentpoeng. Minste påvisbare effekt med 80 % styrke og 5 % nivå er 2,8 standardfeil, altså om lag 0,3 % per SD. Det er under den minste interessante effekten. Panelet dobler antall år og tar med hyse og sei. Styrken bør derfor holde for H1.
+
+For hyse var standardfeilen per SD om lag 0,25 prosentpoeng, og minste påvisbare effekt om lag 0,7 %. Hyse alene har altså ikke nok styrke.
+
+For H2 er variasjonen innen fartøy over tid ukjent før panelet er bygd. Fase 1 rapporterer standardavviket i HHI^K innen fartøy (del 11).
+
+For H4 avhenger styrken av hvor mange fartøy som er eksponert. Regel: har færre enn 50 fartøy ΔHHI ≥ 0,05, flyttes H4 ut av primærfamilien. Holm gjelder da for to tester. Tallet rapporteres i del 11 og er kjent før fase 2.
+
+Y3 har et snitt under 1 % for torsk. Utfallet er sjeldent, og styrken er lav. Det er en grunn til at H3b er sekundær.
+
+---
+
+## 10. Åpne spørsmål før fase 2
+
+1. Kan Råfisklagets minsteprislister 2008–2021 samles inn og kodes? Da erstatter de proxyen for Y2.
+2. Egersund Fisk sine kjøper-ID-er og Pelagia-hendelsen (6.2).
+3. Skal konsernlisten utvides med eierdata, for eksempel fra Aksjonærregisteret eller årsregnskap? Det må gjøres før utfallene kjøres.
+4. Datoen da Lerøy fikk kontroll over Havfisk og Norway Seafoods.
+5. Bør Fiskeridirektoratet spørres om kjøper-ID for 2022–2025?
+
+---
+
+## Kilder
+
+- Dhyne, E., A. K. Kikkawa og G. Magerman (2022): «Imperfect Competition in Firm-to-Firm Trade», *Journal of the European Economic Association* 20(5), 1933–1970. [doi:10.1093/jeea/jvac013](https://doi.org/10.1093/jeea/jvac013). Verifisert via api.crossref.org.
+- Cameron, A. C., J. B. Gelbach og D. L. Miller (2011): «Robust Inference With Multiway Clustering», *Journal of Business & Economic Statistics* 29(2), 238–249. [doi:10.1198/jbes.2010.07136](https://doi.org/10.1198/jbes.2010.07136). Verifisert via api.crossref.org.
+- Sun, L. og S. Abraham (2021): «Estimating dynamic treatment effects in event studies with heterogeneous treatment effects», *Journal of Econometrics* 225(2), 175–199. [doi:10.1016/j.jeconom.2020.09.006](https://doi.org/10.1016/j.jeconom.2020.09.006). Verifisert via api.crossref.org.
+- Berry, S., M. Gaynor og F. Scott Morton (2019): «Do Increasing Markups Matter? Lessons from Empirical Industrial Organization», *Journal of Economic Perspectives* 33(3), 44–68. [doi:10.1257/jep.33.3.44](https://doi.org/10.1257/jep.33.3.44). Verifisert via api.crossref.org.
+- Konkurransetilsynet: «Melding om foretakssammenslutning. Lerøy Seafood Group ASA oppkjøp av Havfisk ASA og Norway Seafoods Group AS», 30. juni 2016, offentlig versjon. [konkurransetilsynet.no](https://konkurransetilsynet.no/wp-content/uploads/2016/06/2016_0292-1-OFF-Leroy-Leroy-Seafood-Group-ASA-Havfisk-ASA-Norway-Seafoods-Group-AS.pdf). Verifisert via URL (PDF lastet ned og lest: avsnitt 1–2, 3.2–3.3).
+- Europakommisjonen: sak COMP/M.7035, Austevoll Seafood / Kvefi / JV, vedtak 19.12.2013. [ec.europa.eu](https://ec.europa.eu/competition/mergers/cases/decisions/m7035_20131219_20310_3469503_EN.pdf). Verifisert via URL (PDF lastet ned og lest: avsnitt 1–6).
+- Norges Råfisklag: årsberetning 2016, «Dynamiske minstepriser for torsk, sei og kongekrabbe». [rafisklaget.no](https://rafisklaget.no/media/mdgb3cjr/nr_aarsberetning_2016.pdf). Verifisert via URL (PDF lastet ned og lest).
+- Norges Råfisklag: rundskriv 20/2020, «Minstepriser til fisker fra og med 4. mai». [rafisklaget.no](https://rafisklaget.no/media/5julwxkt/rundskriv-20-2020-minstepriser-til-fisker-fra-og-med-4-mai.pdf). Verifisert via URL (svarer 200; lest i datagrunnlaget).
+- Fiskesalslagslova, LOV-2013-06-21-75, §§ 8, 11 og 12. [lovdata.no](https://lovdata.no/dokument/NL/lov/2013-06-21-75). Verifisert via URL (svarer 200; lest i datagrunnlaget).
+- Nergård AS: årsregnskap 2024, konsernoversikt og note om datterselskaper. [nergard.no](https://nergard.no/wp-content/uploads/2025/05/Nergard_2024_Arsregnskap-Spreads.pdf). Verifisert via URL (PDF lastet ned og lest).
+- Brønnøysundregistrene: Enhetsregisteret, åpent API (`data.brreg.no/enhetsregisteret/api/enheter/{orgnr}`), navn og historiske navn. Verifisert via URL (svarer 200).
+- Fiskeridirektoratet: «Åpne data: fangstdata (seddel) koblet med fartøydata» og dokumentasjonen «Samansette driftsdata for fangst (setel) og fartøy». Se kildene i `sluttsedler_datagrunnlag.md`.
+
+---
+
+## Endringslogg
+
+Ingen endringer ennå.
