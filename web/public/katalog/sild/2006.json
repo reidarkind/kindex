@@ -1,0 +1,8542 @@
+{
+ "id": "sild",
+ "navn": "Sild: fartøy → kjøper",
+ "navnEn": "Herring: vessel → buyer",
+ "beskrivelse": "Førstehåndsomsetning av sild i Norge: fartøy og fartøygrupper som lander, og kjøperne (fiskemottak, foredlere, fabrikker, eksportører) som tar imot. Strømmene er observert per seddel.",
+ "beskrivelseEn": "First-hand sales of herring in Norway: the vessels and vessel groups that land, and the buyers (receiving stations, processors, plants, exporters) that receive the catch. The flows are observed per sales note.",
+ "aar": 2006,
+ "ledd": [
+  {
+   "id": "fartoy",
+   "navn": "Fartøy",
+   "navnEn": "Vessel",
+   "marked": "Landinger av sild i Norge med sluttseddel, alle redskap, norske og utenlandske fartøy, rundvekt",
+   "markedEn": "Landings of herring in Norway with a final sales note, all gear, Norwegian and foreign vessels, round weight",
+   "aktorer": [
+    {
+     "id": "kyst-nordland-4",
+     "navn": "Kystfartøy 21–27,99 m, Nordland",
+     "navnEn": "Coastal vessels 21–27.99 m, Nordland",
+     "andel": 0.090739
+    },
+    {
+     "id": "kyst-vestland-4",
+     "navn": "Kystfartøy 21–27,99 m, Vestland",
+     "navnEn": "Coastal vessels 21–27.99 m, Vestland",
+     "andel": 0.066312
+    },
+    {
+     "id": "kyst-troms-og-finnmark-4",
+     "navn": "Kystfartøy 21–27,99 m, Troms og Finnmark",
+     "navnEn": "Coastal vessels 21–27.99 m, Troms og Finnmark",
+     "andel": 0.051245
+    },
+    {
+     "id": "kyst-more-og-romsdal-4",
+     "navn": "Kystfartøy 21–27,99 m, Møre og Romsdal",
+     "navnEn": "Coastal vessels 21–27.99 m, Møre og Romsdal",
+     "andel": 0.043397
+    },
+    {
+     "id": "import",
+     "navn": "Utenlandske fartøy (import)",
+     "navnEn": "Foreign vessels (imports)",
+     "andel": 0.039153,
+     "import": true
+    },
+    {
+     "id": "kyst-trondelag-4",
+     "navn": "Kystfartøy 21–27,99 m, Trøndelag",
+     "navnEn": "Coastal vessels 21–27.99 m, Trøndelag",
+     "andel": 0.012404
+    },
+    {
+     "id": "fartoy-1997004682",
+     "navn": "Kanstadfjord (fartøy-ID 1997004682)",
+     "navnEn": "Kanstadfjord (vessel ID 1997004682)",
+     "andel": 0.009216
+    },
+    {
+     "id": "fartoy-2001015541",
+     "navn": "Talbor (fartøy-ID 2001015541)",
+     "navnEn": "Talbor (vessel ID 2001015541)",
+     "andel": 0.009037
+    },
+    {
+     "id": "kyst-nordland-2",
+     "navn": "Kystfartøy 11–14,99 m, Nordland",
+     "navnEn": "Coastal vessels 11–14.99 m, Nordland",
+     "andel": 0.008967
+    },
+    {
+     "id": "fartoy-2000013274",
+     "navn": "Harvest (fartøy-ID 2000013274)",
+     "navnEn": "Harvest (vessel ID 2000013274)",
+     "andel": 0.008796
+    },
+    {
+     "id": "fartoy-1989003120",
+     "navn": "Gerda Marie (fartøy-ID 1989003120)",
+     "navnEn": "Gerda Marie (vessel ID 1989003120)",
+     "andel": 0.008776
+    },
+    {
+     "id": "fartoy-2004028686",
+     "navn": "Libas (fartøy-ID 2004028686)",
+     "navnEn": "Libas (vessel ID 2004028686)",
+     "andel": 0.008762
+    },
+    {
+     "id": "fartoy-1999003323",
+     "navn": "Møgsterfjord (fartøy-ID 1999003323)",
+     "navnEn": "Møgsterfjord (vessel ID 1999003323)",
+     "andel": 0.00855
+    },
+    {
+     "id": "fartoy-1993003818",
+     "navn": "Kings Bay (fartøy-ID 1993003818)",
+     "navnEn": "Kings Bay (vessel ID 1993003818)",
+     "andel": 0.008528
+    },
+    {
+     "id": "fartoy-2003020565",
+     "navn": "Hardhaus (fartøy-ID 2003020565)",
+     "navnEn": "Hardhaus (vessel ID 2003020565)",
+     "andel": 0.008452
+    },
+    {
+     "id": "fartoy-2000013297",
+     "navn": "Møgsterhav (fartøy-ID 2000013297)",
+     "navnEn": "Møgsterhav (vessel ID 2000013297)",
+     "andel": 0.008429
+    },
+    {
+     "id": "fartoy-2002018602",
+     "navn": "Norderveg (fartøy-ID 2002018602)",
+     "navnEn": "Norderveg (vessel ID 2002018602)",
+     "andel": 0.008427
+    },
+    {
+     "id": "fartoy-2004030165",
+     "navn": "Birkeland (fartøy-ID 2004030165)",
+     "navnEn": "Birkeland (vessel ID 2004030165)",
+     "andel": 0.008421
+    },
+    {
+     "id": "fartoy-1999013384",
+     "navn": "Herøyhav (fartøy-ID 1999013384)",
+     "navnEn": "Herøyhav (vessel ID 1999013384)",
+     "andel": 0.008397
+    },
+    {
+     "id": "fartoy-2000013382",
+     "navn": "Havskjer (fartøy-ID 2000013382)",
+     "navnEn": "Havskjer (vessel ID 2000013382)",
+     "andel": 0.008369
+    },
+    {
+     "id": "fartoy-1999004203",
+     "navn": "Smaragd (fartøy-ID 1999004203)",
+     "navnEn": "Smaragd (vessel ID 1999004203)",
+     "andel": 0.008324
+    },
+    {
+     "id": "fartoy-1991000243",
+     "navn": "Knester (fartøy-ID 1991000243)",
+     "navnEn": "Knester (vessel ID 1991000243)",
+     "andel": 0.008313
+    },
+    {
+     "id": "fartoy-2003021026",
+     "navn": "H. Østervold (fartøy-ID 2003021026)",
+     "navnEn": "H. Østervold (vessel ID 2003021026)",
+     "andel": 0.008145
+    },
+    {
+     "id": "fartoy-1999008412",
+     "navn": "Trønderbas (fartøy-ID 1999008412)",
+     "navnEn": "Trønderbas (vessel ID 1999008412)",
+     "andel": 0.008067
+    },
+    {
+     "id": "fartoy-2004026505",
+     "navn": "Slaatterøy (fartøy-ID 2004026505)",
+     "navnEn": "Slaatterøy (vessel ID 2004026505)",
+     "andel": 0.007967
+    },
+    {
+     "id": "fartoy-1998003078",
+     "navn": "Manon (fartøy-ID 1998003078)",
+     "navnEn": "Manon (vessel ID 1998003078)",
+     "andel": 0.00789
+    },
+    {
+     "id": "fartoy-2004027185",
+     "navn": "Magnarson (fartøy-ID 2004027185)",
+     "navnEn": "Magnarson (vessel ID 2004027185)",
+     "andel": 0.007857
+    },
+    {
+     "id": "fartoy-1999005441",
+     "navn": "Selvåg Senior (fartøy-ID 1999005441)",
+     "navnEn": "Selvåg Senior (vessel ID 1999005441)",
+     "andel": 0.007781
+    },
+    {
+     "id": "fartoy-2001015702",
+     "navn": "Endre Dyrøy (fartøy-ID 2001015702)",
+     "navnEn": "Endre Dyrøy (vessel ID 2001015702)",
+     "andel": 0.00777
+    },
+    {
+     "id": "fartoy-2002019581",
+     "navn": "Kvannøy (fartøy-ID 2002019581)",
+     "navnEn": "Kvannøy (vessel ID 2002019581)",
+     "andel": 0.007608
+    },
+    {
+     "id": "fartoy-1994003806",
+     "navn": "Kings Cross (fartøy-ID 1994003806)",
+     "navnEn": "Kings Cross (vessel ID 1994003806)",
+     "andel": 0.007607
+    },
+    {
+     "id": "fartoy-2003026345",
+     "navn": "Gunnar Langva (fartøy-ID 2003026345)",
+     "navnEn": "Gunnar Langva (vessel ID 2003026345)",
+     "andel": 0.007547
+    },
+    {
+     "id": "fartoy-1999003405",
+     "navn": "Østerbris (fartøy-ID 1999003405)",
+     "navnEn": "Østerbris (vessel ID 1999003405)",
+     "andel": 0.007478
+    },
+    {
+     "id": "fartoy-1997004176",
+     "navn": "Eros (fartøy-ID 1997004176)",
+     "navnEn": "Eros (vessel ID 1997004176)",
+     "andel": 0.007336
+    },
+    {
+     "id": "fartoy-1999004873",
+     "navn": "Fiskeskjer (fartøy-ID 1999004873)",
+     "navnEn": "Fiskeskjer (vessel ID 1999004873)",
+     "andel": 0.007305
+    },
+    {
+     "id": "fartoy-2006035306",
+     "navn": "Ligrunn (fartøy-ID 2006035306)",
+     "navnEn": "Ligrunn (vessel ID 2006035306)",
+     "andel": 0.007301
+    },
+    {
+     "id": "fartoy-1999004853",
+     "navn": "Strand Senior (fartøy-ID 1999004853)",
+     "navnEn": "Strand Senior (vessel ID 1999004853)",
+     "andel": 0.007274
+    },
+    {
+     "id": "fartoy-2001016541",
+     "navn": "Svanaug Elise (fartøy-ID 2001016541)",
+     "navnEn": "Svanaug Elise (vessel ID 2001016541)",
+     "andel": 0.007252
+    },
+    {
+     "id": "fartoy-1993005459",
+     "navn": "Rogne (fartøy-ID 1993005459)",
+     "navnEn": "Rogne (vessel ID 1993005459)",
+     "andel": 0.007193
+    },
+    {
+     "id": "fartoy-1998010765",
+     "navn": "Nordervon (fartøy-ID 1998010765)",
+     "navnEn": "Nordervon (vessel ID 1998010765)",
+     "andel": 0.007177
+    },
+    {
+     "id": "fartoy-2002017164",
+     "navn": "Havbas (fartøy-ID 2002017164)",
+     "navnEn": "Havbas (vessel ID 2002017164)",
+     "andel": 0.00716
+    },
+    {
+     "id": "fartoy-2003022205",
+     "navn": "Rav (fartøy-ID 2003022205)",
+     "navnEn": "Rav (vessel ID 2003022205)",
+     "andel": 0.006967
+    },
+    {
+     "id": "fartoy-2004028746",
+     "navn": "Gardar (fartøy-ID 2004028746)",
+     "navnEn": "Gardar (vessel ID 2004028746)",
+     "andel": 0.006837
+    },
+    {
+     "id": "fartoy-2002019021",
+     "navn": "Åkerøy (fartøy-ID 2002019021)",
+     "navnEn": "Åkerøy (vessel ID 2002019021)",
+     "andel": 0.006721
+    },
+    {
+     "id": "fartoy-1996003893",
+     "navn": "Sæbjørn (fartøy-ID 1996003893)",
+     "navnEn": "Sæbjørn (vessel ID 1996003893)",
+     "andel": 0.006706
+    },
+    {
+     "id": "fartoy-2003019866",
+     "navn": "Storeknut (fartøy-ID 2003019866)",
+     "navnEn": "Storeknut (vessel ID 2003019866)",
+     "andel": 0.006639
+    },
+    {
+     "id": "fartoy-1989003092",
+     "navn": "Høststjerna (fartøy-ID 1989003092)",
+     "navnEn": "Høststjerna (vessel ID 1989003092)",
+     "andel": 0.006627
+    },
+    {
+     "id": "fartoy-2004028245",
+     "navn": "Torbas (fartøy-ID 2004028245)",
+     "navnEn": "Torbas (vessel ID 2004028245)",
+     "andel": 0.006622
+    },
+    {
+     "id": "fartoy-1998004150",
+     "navn": "Nybo (fartøy-ID 1998004150)",
+     "navnEn": "Nybo (vessel ID 1998004150)",
+     "andel": 0.006558
+    },
+    {
+     "id": "fartoy-1997004880",
+     "navn": "Zeta (fartøy-ID 1997004880)",
+     "navnEn": "Zeta (vessel ID 1997004880)",
+     "andel": 0.006503
+    },
+    {
+     "id": "fartoy-2005033587",
+     "navn": "Teigenes (fartøy-ID 2005033587)",
+     "navnEn": "Teigenes (vessel ID 2005033587)",
+     "andel": 0.0065
+    },
+    {
+     "id": "fartoy-2000013318",
+     "navn": "Staaløy (fartøy-ID 2000013318)",
+     "navnEn": "Staaløy (vessel ID 2000013318)",
+     "andel": 0.006326
+    },
+    {
+     "id": "fartoy-1996007191",
+     "navn": "Fiskebas (fartøy-ID 1996007191)",
+     "navnEn": "Fiskebas (vessel ID 1996007191)",
+     "andel": 0.006129
+    },
+    {
+     "id": "fartoy-1999003112",
+     "navn": "Siglar (fartøy-ID 1999003112)",
+     "navnEn": "Siglar (vessel ID 1999003112)",
+     "andel": 0.006093
+    },
+    {
+     "id": "fartoy-1999002858",
+     "navn": "Hargun (fartøy-ID 1999002858)",
+     "navnEn": "Hargun (vessel ID 1999002858)",
+     "andel": 0.006062
+    },
+    {
+     "id": "fartoy-1999004017",
+     "navn": "Gollenes (fartøy-ID 1999004017)",
+     "navnEn": "Gollenes (vessel ID 1999004017)",
+     "andel": 0.006042
+    },
+    {
+     "id": "fartoy-2003023465",
+     "navn": "Ordinat (fartøy-ID 2003023465)",
+     "navnEn": "Ordinat (vessel ID 2003023465)",
+     "andel": 0.006034
+    },
+    {
+     "id": "fartoy-1986002987",
+     "navn": "Vestviking (fartøy-ID 1986002987)",
+     "navnEn": "Vestviking (vessel ID 1986002987)",
+     "andel": 0.006001
+    },
+    {
+     "id": "fartoy-1999005288",
+     "navn": "Rødholmen (fartøy-ID 1999005288)",
+     "navnEn": "Rødholmen (vessel ID 1999005288)",
+     "andel": 0.005977
+    },
+    {
+     "id": "fartoy-2004027725",
+     "navn": "Herøyfjord (fartøy-ID 2004027725)",
+     "navnEn": "Herøyfjord (vessel ID 2004027725)",
+     "andel": 0.005944
+    },
+    {
+     "id": "fartoy-1998010666",
+     "navn": "Tromsøybuen (fartøy-ID 1998010666)",
+     "navnEn": "Tromsøybuen (vessel ID 1998010666)",
+     "andel": 0.005936
+    },
+    {
+     "id": "fartoy-1989003213",
+     "navn": "Haugagut (fartøy-ID 1989003213)",
+     "navnEn": "Haugagut (vessel ID 1989003213)",
+     "andel": 0.00588
+    },
+    {
+     "id": "fartoy-1999003171",
+     "navn": "Vendla (fartøy-ID 1999003171)",
+     "navnEn": "Vendla (vessel ID 1999003171)",
+     "andel": 0.005857
+    },
+    {
+     "id": "fartoy-1994002908",
+     "navn": "Elisabeth (fartøy-ID 1994002908)",
+     "navnEn": "Elisabeth (vessel ID 1994002908)",
+     "andel": 0.005812
+    },
+    {
+     "id": "fartoy-2004030226",
+     "navn": "Fonnes (fartøy-ID 2004030226)",
+     "navnEn": "Fonnes (vessel ID 2004030226)",
+     "andel": 0.005787
+    },
+    {
+     "id": "fartoy-2001016521",
+     "navn": "Leinebjørn (fartøy-ID 2001016521)",
+     "navnEn": "Leinebjørn (vessel ID 2001016521)",
+     "andel": 0.005785
+    },
+    {
+     "id": "fartoy-2003019867",
+     "navn": "Skår Senior (fartøy-ID 2003019867)",
+     "navnEn": "Skår Senior (vessel ID 2003019867)",
+     "andel": 0.005709
+    },
+    {
+     "id": "fartoy-2005033386",
+     "navn": "Sævikson (fartøy-ID 2005033386)",
+     "navnEn": "Sævikson (vessel ID 2005033386)",
+     "andel": 0.005645
+    },
+    {
+     "id": "fartoy-1999004426",
+     "navn": "Inger Hildur (fartøy-ID 1999004426)",
+     "navnEn": "Inger Hildur (vessel ID 1999004426)",
+     "andel": 0.005556
+    },
+    {
+     "id": "fartoy-2004027550",
+     "navn": "Kvalskjær (fartøy-ID 2004027550)",
+     "navnEn": "Kvalskjær (vessel ID 2004027550)",
+     "andel": 0.005505
+    },
+    {
+     "id": "fartoy-1996007913",
+     "navn": "Senior (fartøy-ID 1996007913)",
+     "navnEn": "Senior (vessel ID 1996007913)",
+     "andel": 0.005445
+    },
+    {
+     "id": "fartoy-2004030126",
+     "navn": "Krossfjord (fartøy-ID 2004030126)",
+     "navnEn": "Krossfjord (vessel ID 2004030126)",
+     "andel": 0.005419
+    },
+    {
+     "id": "fartoy-1999003055",
+     "navn": "Tromsbas (fartøy-ID 1999003055)",
+     "navnEn": "Tromsbas (vessel ID 1999003055)",
+     "andel": 0.005384
+    },
+    {
+     "id": "fartoy-1999004701",
+     "navn": "Ingrid Majala (fartøy-ID 1999004701)",
+     "navnEn": "Ingrid Majala (vessel ID 1999004701)",
+     "andel": 0.005352
+    },
+    {
+     "id": "fartoy-1988004765",
+     "navn": "Hundvåkøy (fartøy-ID 1988004765)",
+     "navnEn": "Hundvåkøy (vessel ID 1988004765)",
+     "andel": 0.005327
+    },
+    {
+     "id": "fartoy-1997003835",
+     "navn": "Røttingøy (fartøy-ID 1997003835)",
+     "navnEn": "Røttingøy (vessel ID 1997003835)",
+     "andel": 0.005253
+    },
+    {
+     "id": "fartoy-2002017544",
+     "navn": "Nordfisk (fartøy-ID 2002017544)",
+     "navnEn": "Nordfisk (vessel ID 2002017544)",
+     "andel": 0.005227
+    },
+    {
+     "id": "fartoy-1999002862",
+     "navn": "Havglans (fartøy-ID 1999002862)",
+     "navnEn": "Havglans (vessel ID 1999002862)",
+     "andel": 0.005169
+    },
+    {
+     "id": "fartoy-1997009011",
+     "navn": "Vestfart (fartøy-ID 1997009011)",
+     "navnEn": "Vestfart (vessel ID 1997009011)",
+     "andel": 0.005168
+    },
+    {
+     "id": "fartoy-1997002949",
+     "navn": "Havdrøn (fartøy-ID 1997002949)",
+     "navnEn": "Havdrøn (vessel ID 1997002949)",
+     "andel": 0.005146
+    },
+    {
+     "id": "fartoy-2002017921",
+     "navn": "Cetus (fartøy-ID 2002017921)",
+     "navnEn": "Cetus (vessel ID 2002017921)",
+     "andel": 0.005113
+    },
+    {
+     "id": "fartoy-2000013581",
+     "navn": "Roaldsen (fartøy-ID 2000013581)",
+     "navnEn": "Roaldsen (vessel ID 2000013581)",
+     "andel": 0.005034
+    },
+    {
+     "id": "fartoy-2006035905",
+     "navn": "Solvår Viking (fartøy-ID 2006035905)",
+     "navnEn": "Solvår Viking (vessel ID 2006035905)",
+     "andel": 0.004805
+    },
+    {
+     "id": "fartoy-1995001355",
+     "navn": "Bjarne Nilsen (fartøy-ID 1995001355)",
+     "navnEn": "Bjarne Nilsen (vessel ID 1995001355)",
+     "andel": 0.00474
+    },
+    {
+     "id": "fartoy-1990004501",
+     "navn": "Sjøbris (fartøy-ID 1990004501)",
+     "navnEn": "Sjøbris (vessel ID 1990004501)",
+     "andel": 0.004738
+    },
+    {
+     "id": "fartoy-1966009766",
+     "navn": "Frantsen Junior (fartøy-ID 1966009766)",
+     "navnEn": "Frantsen Junior (vessel ID 1966009766)",
+     "andel": 0.004712
+    },
+    {
+     "id": "fartoy-2000013664",
+     "navn": "Odd Lundberg (fartøy-ID 2000013664)",
+     "navnEn": "Odd Lundberg (vessel ID 2000013664)",
+     "andel": 0.004695
+    },
+    {
+     "id": "fartoy-2001014402",
+     "navn": "Einar Erlend (fartøy-ID 2001014402)",
+     "navnEn": "Einar Erlend (vessel ID 2001014402)",
+     "andel": 0.004654
+    },
+    {
+     "id": "kyst-more-og-romsdal-2",
+     "navn": "Kystfartøy 11–14,99 m, Møre og Romsdal",
+     "navnEn": "Coastal vessels 11–14.99 m, Møre og Romsdal",
+     "andel": 0.004548
+    },
+    {
+     "id": "fartoy-1960010821",
+     "navn": "Harmoni (fartøy-ID 1960010821)",
+     "navnEn": "Harmoni (vessel ID 1960010821)",
+     "andel": 0.004462
+    },
+    {
+     "id": "fartoy-1999003028",
+     "navn": "Brennholm (fartøy-ID 1999003028)",
+     "navnEn": "Brennholm (vessel ID 1999003028)",
+     "andel": 0.004425
+    },
+    {
+     "id": "kyst-agder-4",
+     "navn": "Kystfartøy 21–27,99 m, Agder",
+     "navnEn": "Coastal vessels 21–27.99 m, Agder",
+     "andel": 0.004357
+    },
+    {
+     "id": "fartoy-1988003993",
+     "navn": "Stormfuglen (fartøy-ID 1988003993)",
+     "navnEn": "Stormfuglen (vessel ID 1988003993)",
+     "andel": 0.004118
+    },
+    {
+     "id": "fartoy-2004026585",
+     "navn": "Vea (fartøy-ID 2004026585)",
+     "navnEn": "Vea (vessel ID 2004026585)",
+     "andel": 0.004061
+    },
+    {
+     "id": "fartoy-2003019783",
+     "navn": "Morten Einar (fartøy-ID 2003019783)",
+     "navnEn": "Morten Einar (vessel ID 2003019783)",
+     "andel": 0.004047
+    },
+    {
+     "id": "fartoy-1998006803",
+     "navn": "Norafjell (fartøy-ID 1998006803)",
+     "navnEn": "Norafjell (vessel ID 1998006803)",
+     "andel": 0.004045
+    },
+    {
+     "id": "fartoy-1999013374",
+     "navn": "Havsnurp (fartøy-ID 1999013374)",
+     "navnEn": "Havsnurp (vessel ID 1999013374)",
+     "andel": 0.004007
+    },
+    {
+     "id": "fartoy-1998003467",
+     "navn": "Ganthi (fartøy-ID 1998003467)",
+     "navnEn": "Ganthi (vessel ID 1998003467)",
+     "andel": 0.003877
+    },
+    {
+     "id": "fartoy-1997003315",
+     "navn": "Trygvason (fartøy-ID 1997003315)",
+     "navnEn": "Trygvason (vessel ID 1997003315)",
+     "andel": 0.003786
+    },
+    {
+     "id": "fartoy-1979004912",
+     "navn": "Straumberg (fartøy-ID 1979004912)",
+     "navnEn": "Straumberg (vessel ID 1979004912)",
+     "andel": 0.003727
+    },
+    {
+     "id": "kyst-trondelag-3",
+     "navn": "Kystfartøy 15–20,99 m, Trøndelag",
+     "navnEn": "Coastal vessels 15–20.99 m, Trøndelag",
+     "andel": 0.003692
+    },
+    {
+     "id": "fartoy-2006034608",
+     "navn": "Vesterveg (fartøy-ID 2006034608)",
+     "navnEn": "Vesterveg (vessel ID 2006034608)",
+     "andel": 0.003658
+    },
+    {
+     "id": "kyst-nordland-3",
+     "navn": "Kystfartøy 15–20,99 m, Nordland",
+     "navnEn": "Coastal vessels 15–20.99 m, Nordland",
+     "andel": 0.003607
+    },
+    {
+     "id": "fartoy-1979006694",
+     "navn": "Ketlin (fartøy-ID 1979006694)",
+     "navnEn": "Ketlin (vessel ID 1979006694)",
+     "andel": 0.003517
+    },
+    {
+     "id": "fartoy-1998008607",
+     "navn": "Skudetrål (fartøy-ID 1998008607)",
+     "navnEn": "Skudetrål (vessel ID 1998008607)",
+     "andel": 0.00345
+    },
+    {
+     "id": "fartoy-1992002230",
+     "navn": "Vesterveg (fartøy-ID 1992002230)",
+     "navnEn": "Vesterveg (vessel ID 1992002230)",
+     "andel": 0.003363
+    },
+    {
+     "id": "fartoy-1993004855",
+     "navn": "Dyrnesvåg (fartøy-ID 1993004855)",
+     "navnEn": "Dyrnesvåg (vessel ID 1993004855)",
+     "andel": 0.003294
+    },
+    {
+     "id": "kyst-troms-og-finnmark-3",
+     "navn": "Kystfartøy 15–20,99 m, Troms og Finnmark",
+     "navnEn": "Coastal vessels 15–20.99 m, Troms og Finnmark",
+     "andel": 0.003288
+    },
+    {
+     "id": "fartoy-1998003464",
+     "navn": "Lønningen (fartøy-ID 1998003464)",
+     "navnEn": "Lønningen (vessel ID 1998003464)",
+     "andel": 0.003111
+    },
+    {
+     "id": "fartoy-1998003110",
+     "navn": "Shannon (fartøy-ID 1998003110)",
+     "navnEn": "Shannon (vessel ID 1998003110)",
+     "andel": 0.002909
+    },
+    {
+     "id": "kyst-vestland-2",
+     "navn": "Kystfartøy 11–14,99 m, Vestland",
+     "navnEn": "Coastal vessels 11–14.99 m, Vestland",
+     "andel": 0.002884
+    },
+    {
+     "id": "fartoy-1987009845",
+     "navn": "Traal (fartøy-ID 1987009845)",
+     "navnEn": "Traal (vessel ID 1987009845)",
+     "andel": 0.002843
+    },
+    {
+     "id": "fartoy-1978005232",
+     "navn": "Båragutt (fartøy-ID 1978005232)",
+     "navnEn": "Båragutt (vessel ID 1978005232)",
+     "andel": 0.002843
+    },
+    {
+     "id": "fartoy-1984008706",
+     "navn": "Leanja (fartøy-ID 1984008706)",
+     "navnEn": "Leanja (vessel ID 1984008706)",
+     "andel": 0.002798
+    },
+    {
+     "id": "fartoy-2000013560",
+     "navn": "Johan Feyer (fartøy-ID 2000013560)",
+     "navnEn": "Johan Feyer (vessel ID 2000013560)",
+     "andel": 0.002715
+    },
+    {
+     "id": "kyst-rogaland-4",
+     "navn": "Kystfartøy 21–27,99 m, Rogaland",
+     "navnEn": "Coastal vessels 21–27.99 m, Rogaland",
+     "andel": 0.002634
+    },
+    {
+     "id": "fartoy-1999002827",
+     "navn": "Svanodd (fartøy-ID 1999002827)",
+     "navnEn": "Svanodd (vessel ID 1999002827)",
+     "andel": 0.002572
+    },
+    {
+     "id": "fartoy-1974004165",
+     "navn": "Kvalstein (fartøy-ID 1974004165)",
+     "navnEn": "Kvalstein (vessel ID 1974004165)",
+     "andel": 0.002431
+    },
+    {
+     "id": "kyst-vestland-3",
+     "navn": "Kystfartøy 15–20,99 m, Vestland",
+     "navnEn": "Coastal vessels 15–20.99 m, Vestland",
+     "andel": 0.002291
+    },
+    {
+     "id": "fartoy-1998003525",
+     "navn": "Fiskebank (fartøy-ID 1998003525)",
+     "navnEn": "Fiskebank (vessel ID 1998003525)",
+     "andel": 0.002288
+    },
+    {
+     "id": "fartoy-1998008856",
+     "navn": "Karu (fartøy-ID 1998008856)",
+     "navnEn": "Karu (vessel ID 1998008856)",
+     "andel": 0.002287
+    },
+    {
+     "id": "fartoy-1995000358",
+     "navn": "Svanavåg (fartøy-ID 1995000358)",
+     "navnEn": "Svanavåg (vessel ID 1995000358)",
+     "andel": 0.002211
+    },
+    {
+     "id": "kyst-vestland-1",
+     "navn": "Kystfartøy under 11 m, Vestland",
+     "navnEn": "Coastal vessels under 11 m, Vestland",
+     "andel": 0.001769
+    },
+    {
+     "id": "fartoy-2002019601",
+     "navn": "Leik (fartøy-ID 2002019601)",
+     "navnEn": "Leik (vessel ID 2002019601)",
+     "andel": 0.001575
+    },
+    {
+     "id": "fartoy-1965000228",
+     "navn": "Sævikson I (fartøy-ID 1965000228)",
+     "navnEn": "Sævikson I (vessel ID 1965000228)",
+     "andel": 0.001525
+    },
+    {
+     "id": "fartoy-1996008782",
+     "navn": "Quo Vadis (fartøy-ID 1996008782)",
+     "navnEn": "Quo Vadis (vessel ID 1996008782)",
+     "andel": 0.0015
+    },
+    {
+     "id": "fartoy-1998002208",
+     "navn": "Skude (fartøy-ID 1998002208)",
+     "navnEn": "Skude (vessel ID 1998002208)",
+     "andel": 0.001468
+    },
+    {
+     "id": "fartoy-1999004027",
+     "navn": "Fangst (fartøy-ID 1999004027)",
+     "navnEn": "Fangst (vessel ID 1999004027)",
+     "andel": 0.001463
+    },
+    {
+     "id": "fartoy-1996008968",
+     "navn": "Mostein (fartøy-ID 1996008968)",
+     "navnEn": "Mostein (vessel ID 1996008968)",
+     "andel": 0.001458
+    },
+    {
+     "id": "fartoy-1996003158",
+     "navn": "Lønnøy (fartøy-ID 1996003158)",
+     "navnEn": "Lønnøy (vessel ID 1996003158)",
+     "andel": 0.001355
+    },
+    {
+     "id": "hav-ovrige-not",
+     "navn": "Øvrige fartøy 28 m og over, not",
+     "navnEn": "Other vessels 28 m and over, seine",
+     "andel": 0.001319
+    },
+    {
+     "id": "fartoy-2003019845",
+     "navn": "Bernt Oskar (fartøy-ID 2003019845)",
+     "navnEn": "Bernt Oskar (vessel ID 2003019845)",
+     "andel": 0.001261
+    },
+    {
+     "id": "kyst-trondelag-1",
+     "navn": "Kystfartøy under 11 m, Trøndelag",
+     "navnEn": "Coastal vessels under 11 m, Trøndelag",
+     "andel": 0.001237
+    },
+    {
+     "id": "fartoy-1999000806",
+     "navn": "Håflu (fartøy-ID 1999000806)",
+     "navnEn": "Håflu (vessel ID 1999000806)",
+     "andel": 0.001196
+    },
+    {
+     "id": "kyst-viken-2",
+     "navn": "Kystfartøy 11–14,99 m, Viken",
+     "navnEn": "Coastal vessels 11–14.99 m, Viken",
+     "andel": 0.001133
+    },
+    {
+     "id": "fartoy-1974008972",
+     "navn": "Arizona (fartøy-ID 1974008972)",
+     "navnEn": "Arizona (vessel ID 1974008972)",
+     "andel": 0.001111
+    },
+    {
+     "id": "fartoy-1999008551",
+     "navn": "Ambassador (fartøy-ID 1999008551)",
+     "navnEn": "Ambassador (vessel ID 1999008551)",
+     "andel": 0.001094
+    },
+    {
+     "id": "kyst-nordland-1",
+     "navn": "Kystfartøy under 11 m, Nordland",
+     "navnEn": "Coastal vessels under 11 m, Nordland",
+     "andel": 0.001024
+    },
+    {
+     "id": "fartoy-1987010577",
+     "navn": "Kanstadfjord (fartøy-ID 1987010577)",
+     "navnEn": "Kanstadfjord (vessel ID 1987010577)",
+     "andel": 0.001021
+    },
+    {
+     "id": "fartoy-1989004789",
+     "navn": "Sjøvik (fartøy-ID 1989004789)",
+     "navnEn": "Sjøvik (vessel ID 1989004789)",
+     "andel": 0.00102
+    },
+    {
+     "id": "norske-uten-fartoydata",
+     "navn": "Norske fartøy uten lengde- eller fylkesopplysninger",
+     "navnEn": "Norwegian vessels without length or county data",
+     "andel": 0.001011
+    },
+    {
+     "id": "kyst-more-og-romsdal-3",
+     "navn": "Kystfartøy 15–20,99 m, Møre og Romsdal",
+     "navnEn": "Coastal vessels 15–20.99 m, Møre og Romsdal",
+     "andel": 0.001002
+    },
+    {
+     "id": "hav-ovrige-tral",
+     "navn": "Øvrige fartøy 28 m og over, trål",
+     "navnEn": "Other vessels 28 m and over, trawl",
+     "andel": 0.000977
+    },
+    {
+     "id": "kyst-trondelag-2",
+     "navn": "Kystfartøy 11–14,99 m, Trøndelag",
+     "navnEn": "Coastal vessels 11–14.99 m, Trøndelag",
+     "andel": 0.000863
+    },
+    {
+     "id": "kyst-viken-3",
+     "navn": "Kystfartøy 15–20,99 m, Viken",
+     "navnEn": "Coastal vessels 15–20.99 m, Viken",
+     "andel": 0.000856
+    },
+    {
+     "id": "kyst-viken-1",
+     "navn": "Kystfartøy under 11 m, Viken",
+     "navnEn": "Coastal vessels under 11 m, Viken",
+     "andel": 0.000809
+    },
+    {
+     "id": "kyst-troms-og-finnmark-2",
+     "navn": "Kystfartøy 11–14,99 m, Troms og Finnmark",
+     "navnEn": "Coastal vessels 11–14.99 m, Troms og Finnmark",
+     "andel": 0.000686
+    },
+    {
+     "id": "kyst-more-og-romsdal-1",
+     "navn": "Kystfartøy under 11 m, Møre og Romsdal",
+     "navnEn": "Coastal vessels under 11 m, Møre og Romsdal",
+     "andel": 0.000585
+    },
+    {
+     "id": "kyst-agder-3",
+     "navn": "Kystfartøy 15–20,99 m, Agder",
+     "navnEn": "Coastal vessels 15–20.99 m, Agder",
+     "andel": 0.000216
+    },
+    {
+     "id": "kyst-rogaland-2",
+     "navn": "Kystfartøy 11–14,99 m, Rogaland",
+     "navnEn": "Coastal vessels 11–14.99 m, Rogaland",
+     "andel": 0.000206
+    },
+    {
+     "id": "kyst-rogaland-1",
+     "navn": "Kystfartøy under 11 m, Rogaland",
+     "navnEn": "Coastal vessels under 11 m, Rogaland",
+     "andel": 0.000197
+    },
+    {
+     "id": "kyst-agder-2",
+     "navn": "Kystfartøy 11–14,99 m, Agder",
+     "navnEn": "Coastal vessels 11–14.99 m, Agder",
+     "andel": 2.3e-05
+    },
+    {
+     "id": "kyst-agder-1",
+     "navn": "Kystfartøy under 11 m, Agder",
+     "navnEn": "Coastal vessels under 11 m, Agder",
+     "andel": 2.1e-05
+    },
+    {
+     "id": "kyst-vestfold-og-telemark-1",
+     "navn": "Kystfartøy under 11 m, Vestfold og Telemark",
+     "navnEn": "Coastal vessels under 11 m, Vestfold og Telemark",
+     "andel": 0.0
+    },
+    {
+     "id": "kyst-vestfold-og-telemark-2",
+     "navn": "Kystfartøy 11–14,99 m, Vestfold og Telemark",
+     "navnEn": "Coastal vessels 11–14.99 m, Vestfold og Telemark",
+     "andel": 0.0
+    }
+   ],
+   "malegrunnlag": "volum",
+   "dekningsgrad": 0.999997,
+   "konkurranseform": "ukjent",
+   "kilde": {
+    "tekst": "Fiskeridirektoratet, fangstdata (seddel) koblet med fartøydata, sluttsedler for sild",
+    "tekstEn": "Fiskeridirektoratet (Directorate of Fisheries), catch data (sales notes) linked with vessel data, final sales notes for herring",
+    "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2006.csv.zip",
+    "dato": "2006",
+    "merknad": "Rundvekt summert per aktør; andel av alle landinger av sild med sluttseddel i året.",
+    "merknadEn": "Round weight summed per firm; share of all landings of herring with a final sales note in the year."
+   }
+  },
+  {
+   "id": "kjoper",
+   "navn": "Kjøper (mottak)",
+   "navnEn": "Buyer (receiving station)",
+   "marked": "Kjøp av sild i førstehånd i Norge (sluttsedler), rundvekt",
+   "markedEn": "First-hand purchases of herring in Norway (final sales notes), round weight",
+   "aktorer": [
+    {
+     "id": "k-985224757",
+     "navn": "Domstein Pelagic As",
+     "andel": 0.156972,
+     "orgnr": "985224757"
+    },
+    {
+     "id": "k-879639972",
+     "navn": "Global Florø As",
+     "andel": 0.052351,
+     "orgnr": "879639972"
+    },
+    {
+     "id": "k-979639996",
+     "navn": "Global Liavaag As",
+     "andel": 0.04976,
+     "orgnr": "979639996"
+    },
+    {
+     "id": "k-965120726",
+     "navn": "Fryseriet As",
+     "andel": 0.043202,
+     "orgnr": "965120726"
+    },
+    {
+     "id": "k-959587884",
+     "navn": "Modolv Sjøset Pelagic As",
+     "andel": 0.039605,
+     "orgnr": "959587884"
+    },
+    {
+     "id": "k-957067492",
+     "navn": "Lofoten Viking As",
+     "andel": 0.038875,
+     "orgnr": "957067492"
+    },
+    {
+     "id": "k-948208997",
+     "navn": "Grøntvedt Pelagic As",
+     "andel": 0.034895,
+     "orgnr": "948208997"
+    },
+    {
+     "id": "k-983543448",
+     "navn": "Lofoten Pelagiske As",
+     "andel": 0.034874,
+     "orgnr": "983543448"
+    },
+    {
+     "id": "k-980072967",
+     "navn": "Egersund Nor As",
+     "andel": 0.030626,
+     "orgnr": "980072967"
+    },
+    {
+     "id": "k-981955757",
+     "navn": "Fosnavaag Seafood As",
+     "andel": 0.02955,
+     "orgnr": "981955757"
+    },
+    {
+     "id": "k-843379702",
+     "navn": "Sea Star International As",
+     "andel": 0.022822,
+     "orgnr": "843379702"
+    },
+    {
+     "id": "nergard",
+     "navn": "Nergård",
+     "andel": 0.021962
+    },
+    {
+     "id": "k-978668046",
+     "navn": "Bernt Hansens Eftf As",
+     "andel": 0.01826,
+     "orgnr": "978668046"
+    },
+    {
+     "id": "k-867078312",
+     "navn": "Emy Fish As",
+     "andel": 0.017022,
+     "orgnr": "867078312"
+    },
+    {
+     "id": "k-961138973",
+     "navn": "Vedde As",
+     "andel": 0.016113,
+     "orgnr": "961138973"
+    },
+    {
+     "id": "k-837195462",
+     "navn": "Brødr Myhre As",
+     "andel": 0.015919,
+     "orgnr": "837195462"
+    },
+    {
+     "id": "k-977393191",
+     "navn": "Egersund Sildoljefabrikk As",
+     "andel": 0.014629,
+     "orgnr": "977393191"
+    },
+    {
+     "id": "k-987625937",
+     "navn": "Bø Fiskeindustri As",
+     "andel": 0.013458,
+     "orgnr": "987625937"
+    },
+    {
+     "id": "k-975967344",
+     "navn": "Nyholmen As",
+     "andel": 0.012903,
+     "orgnr": "975967344"
+    },
+    {
+     "id": "k-913212207",
+     "navn": "Bergen Fiskeindustri As",
+     "andel": 0.012722,
+     "orgnr": "913212207"
+    },
+    {
+     "id": "k-963591888",
+     "navn": "Sir Fish As",
+     "andel": 0.011873,
+     "orgnr": "963591888"
+    },
+    {
+     "id": "k-985779988",
+     "navn": "Atlantic Dawn Seafoods As",
+     "andel": 0.011746,
+     "orgnr": "985779988"
+    },
+    {
+     "id": "k-818201362",
+     "navn": "Bodø Sildoljefabrikk As",
+     "andel": 0.011191,
+     "orgnr": "818201362"
+    },
+    {
+     "id": "k-963840667",
+     "navn": "Egersund Seafood As",
+     "andel": 0.011104,
+     "orgnr": "963840667"
+    },
+    {
+     "id": "k-958596758",
+     "navn": "Vikomar As",
+     "andel": 0.01051,
+     "orgnr": "958596758"
+    },
+    {
+     "id": "k-977027373",
+     "navn": "Måløy Sildoljefabrikk As",
+     "andel": 0.010256,
+     "orgnr": "977027373"
+    },
+    {
+     "id": "k-986442499",
+     "navn": "Karmsund Fiskemel As",
+     "andel": 0.010174,
+     "orgnr": "986442499"
+    },
+    {
+     "id": "k-979114869",
+     "navn": "Maaløy Seafood As",
+     "andel": 0.009986,
+     "orgnr": "979114869"
+    },
+    {
+     "id": "k-916153120",
+     "navn": "Brødrene Sperre As",
+     "andel": 0.009206,
+     "orgnr": "916153120"
+    },
+    {
+     "id": "k-975778894",
+     "navn": "Hopen Fisk & Sild As",
+     "andel": 0.00811,
+     "orgnr": "975778894"
+    },
+    {
+     "id": "k-886541082",
+     "navn": "Welcon Moldtustranda As",
+     "andel": 0.00775,
+     "orgnr": "886541082"
+    },
+    {
+     "id": "k-966240326",
+     "navn": "Nils Sperre As",
+     "andel": 0.007704,
+     "orgnr": "966240326"
+    },
+    {
+     "id": "k-911657937",
+     "navn": "Olav E Fiskerstrand As",
+     "andel": 0.007645,
+     "orgnr": "911657937"
+    },
+    {
+     "id": "k-964786054",
+     "navn": "Koralfisk As",
+     "andel": 0.007515,
+     "orgnr": "964786054"
+    },
+    {
+     "id": "k-884652472",
+     "navn": "Harrengus As",
+     "andel": 0.006607,
+     "orgnr": "884652472"
+    },
+    {
+     "id": "k-974526425",
+     "navn": "Rosfjord Seafood As",
+     "andel": 0.006318,
+     "orgnr": "974526425"
+    },
+    {
+     "id": "k-936801978",
+     "navn": "Sevrin Tranvåg As",
+     "andel": 0.006236,
+     "orgnr": "936801978"
+    },
+    {
+     "id": "k-923015159",
+     "navn": "Fonn Egersund As",
+     "andel": 0.00552,
+     "orgnr": "923015159"
+    },
+    {
+     "id": "k-980836177",
+     "navn": "Gardar As",
+     "andel": 0.0054,
+     "orgnr": "980836177"
+    },
+    {
+     "id": "k-976549597",
+     "navn": "Global Aalesund As",
+     "andel": 0.004267,
+     "orgnr": "976549597"
+    },
+    {
+     "id": "k-985622892",
+     "navn": "Gimsøy Pelagisk As",
+     "andel": 0.004037,
+     "orgnr": "985622892"
+    },
+    {
+     "id": "k-916003765",
+     "navn": "Skude Fryseri As",
+     "andel": 0.003993,
+     "orgnr": "916003765"
+    },
+    {
+     "id": "k-952499181",
+     "navn": "As West Fish Industrier",
+     "andel": 0.0034,
+     "orgnr": "952499181"
+    },
+    {
+     "id": "k-833676342",
+     "navn": "Karsten Flem As",
+     "andel": 0.003364,
+     "orgnr": "833676342"
+    },
+    {
+     "id": "ovrige-vestland",
+     "navn": "Øvrige kjøpere, Vestland",
+     "navnEn": "Other buyers, Vestland",
+     "andel": 0.003157
+    },
+    {
+     "id": "k-979439776",
+     "navn": "Ocean Products As",
+     "andel": 0.003073,
+     "orgnr": "979439776"
+    },
+    {
+     "id": "k-984029586",
+     "navn": "Rørvik Fisk As",
+     "andel": 0.002742,
+     "orgnr": "984029586"
+    },
+    {
+     "id": "k-938407177",
+     "navn": "Torsken Havprodukter As",
+     "andel": 0.002464,
+     "orgnr": "938407177"
+    },
+    {
+     "id": "ovrige-nordland",
+     "navn": "Øvrige kjøpere, Nordland",
+     "navnEn": "Other buyers, Nordland",
+     "andel": 0.002361
+    },
+    {
+     "id": "k-983559441",
+     "navn": "Vestsmøla Fisk As",
+     "andel": 0.001627,
+     "orgnr": "983559441"
+    },
+    {
+     "id": "k-879418712",
+     "navn": "Vesterålen Shipping As",
+     "andel": 0.001491,
+     "orgnr": "879418712"
+    },
+    {
+     "id": "k-828873202",
+     "navn": "Hjalmar Johansen & Co As",
+     "andel": 0.001395,
+     "orgnr": "828873202"
+    },
+    {
+     "id": "k-912280780",
+     "navn": "Halstensen Holding As",
+     "andel": 0.001326,
+     "orgnr": "912280780"
+    },
+    {
+     "id": "k-979654189",
+     "navn": "Multinot As",
+     "andel": 0.000986,
+     "orgnr": "979654189"
+    },
+    {
+     "id": "leroy",
+     "navn": "Lerøy Seafood Group",
+     "andel": 0.000517
+    },
+    {
+     "id": "k-976200020",
+     "navn": "Njardar As",
+     "andel": 0.000478,
+     "orgnr": "976200020"
+    },
+    {
+     "id": "k-986541071",
+     "navn": "Welcon Egersund As",
+     "andel": 0.000419,
+     "orgnr": "986541071"
+    },
+    {
+     "id": "k-963164513",
+     "navn": "Brødrene Skogen Fiskehandel Jon Og Nils Johan Skogen Ans",
+     "andel": 0.000396,
+     "orgnr": "963164513"
+    },
+    {
+     "id": "k-913688368",
+     "navn": "H J Kyvik As",
+     "andel": 0.000265,
+     "orgnr": "913688368"
+    },
+    {
+     "id": "k-914589967",
+     "navn": "Gunnar Klo As",
+     "andel": 0.000159,
+     "orgnr": "914589967"
+    },
+    {
+     "id": "k-986581154",
+     "navn": "Miljøprosess As",
+     "andel": 0.000124,
+     "orgnr": "986581154"
+    },
+    {
+     "id": "k-953532476",
+     "navn": "Vågen Aqua As",
+     "andel": 5.6e-05,
+     "orgnr": "953532476"
+    },
+    {
+     "id": "k-910071793",
+     "navn": "Brødrene Aasjord As",
+     "andel": 3.5e-05,
+     "orgnr": "910071793"
+    },
+    {
+     "id": "k-953037181",
+     "navn": "Feie Røykeri As",
+     "andel": 3.3e-05,
+     "orgnr": "953037181"
+    },
+    {
+     "id": "k-945271906",
+     "navn": "Grande Fiskerute As",
+     "andel": 1.6e-05,
+     "orgnr": "945271906"
+    },
+    {
+     "id": "k-916770138",
+     "navn": "Titran Canning Co As",
+     "andel": 1.3e-05,
+     "orgnr": "916770138"
+    },
+    {
+     "id": "k-879497752",
+     "navn": "Snorre Seafood As",
+     "andel": 1.1e-05,
+     "orgnr": "879497752"
+    },
+    {
+     "id": "k-838195482",
+     "navn": "Skagerakfisk Kristiansand As",
+     "andel": 9e-06,
+     "orgnr": "838195482"
+    },
+    {
+     "id": "k-981676726",
+     "navn": "Øystein Lorentzen As",
+     "andel": 6e-06,
+     "orgnr": "981676726"
+    },
+    {
+     "id": "k-956866944",
+     "navn": "Fiskesalg As",
+     "andel": 6e-06,
+     "orgnr": "956866944"
+    },
+    {
+     "id": "k-987260874",
+     "navn": "Fiskelaget As",
+     "andel": 4e-06,
+     "orgnr": "987260874"
+    },
+    {
+     "id": "k-988409065",
+     "navn": "Nordhordland Fisk As",
+     "andel": 4e-06,
+     "orgnr": "988409065"
+    },
+    {
+     "id": "k-945746343",
+     "navn": "Finny Sirevaag As",
+     "andel": 2e-06,
+     "orgnr": "945746343"
+    },
+    {
+     "id": "k-914709628",
+     "navn": "Rieber & Søn Asa",
+     "andel": 2e-06,
+     "orgnr": "914709628"
+    },
+    {
+     "id": "ovrige-agder",
+     "navn": "Øvrige kjøpere, Agder",
+     "navnEn": "Other buyers, Agder",
+     "andel": 1e-06
+    },
+    {
+     "id": "k-965512497",
+     "navn": "Krifo Fisk As",
+     "andel": 1e-06,
+     "orgnr": "965512497"
+    },
+    {
+     "id": "k-953264560",
+     "navn": "Fjordfisk As",
+     "andel": 1e-06,
+     "orgnr": "953264560"
+    },
+    {
+     "id": "k-870983492",
+     "navn": "Fiskeeksperten Reinhartsen As",
+     "andel": 0.0,
+     "orgnr": "870983492"
+    },
+    {
+     "id": "k-837691362",
+     "navn": "Langesundfisk As",
+     "andel": 0.0,
+     "orgnr": "837691362"
+    },
+    {
+     "id": "k-977171539",
+     "navn": "Brødr Berggren As",
+     "andel": 0.0,
+     "orgnr": "977171539"
+    },
+    {
+     "id": "k-974411571",
+     "navn": "Ecco Reker Havfruen As",
+     "andel": 0.0,
+     "orgnr": "974411571"
+    },
+    {
+     "id": "k-960218515",
+     "navn": "Th Lindaas As",
+     "andel": 0.0,
+     "orgnr": "960218515"
+    },
+    {
+     "id": "k-980906175",
+     "navn": "Fredriksvern Fisk As",
+     "andel": 0.0,
+     "orgnr": "980906175"
+    },
+    {
+     "id": "k-983581528",
+     "navn": "Arendal Fiskemottak As",
+     "andel": 0.0,
+     "orgnr": "983581528"
+    }
+   ],
+   "malegrunnlag": "volum",
+   "dekningsgrad": 0.883612,
+   "restantakelse": "som_observert",
+   "konkurranseform": "ukjent",
+   "markedsstorrelseMnok": 2370.3,
+   "kilde": {
+    "tekst": "Fiskeridirektoratet, fangstdata (seddel); kjøpernavn fra Enhetsregisteret",
+    "tekstEn": "Fiskeridirektoratet (Directorate of Fisheries), catch data (sales notes); buyer names from Enhetsregisteret (Central Coordinating Register for Legal Entities)",
+    "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2006.csv.zip",
+    "dato": "2006",
+    "merknad": "Mottaker ID (orgnr) slått opp i Enhetsregisteret med navnet som gjaldt i året. Markedsstørrelse = sum «Beløp for fisker» for alle sedler for sild i året.",
+    "merknadEn": "The recipient ID (organisation number) looked up in Enhetsregisteret with the name that applied in the year. Market size = sum of “Beløp for fisker” (amount paid to the fisher) for all sales notes for herring in the year."
+   }
+  }
+ ],
+ "leddpar": [
+  {
+   "t": 0,
+   "tilgang": [],
+   "strommer": [
+    {
+     "fra": "fartoy-1960010821",
+     "til": "k-916003765",
+     "volum": 394.692
+    },
+    {
+     "fra": "fartoy-1960010821",
+     "til": "k-957067492",
+     "volum": 423.728
+    },
+    {
+     "fra": "fartoy-1960010821",
+     "til": "k-963840667",
+     "volum": 1.205
+    },
+    {
+     "fra": "fartoy-1960010821",
+     "til": "k-965120726",
+     "volum": 536.003
+    },
+    {
+     "fra": "fartoy-1960010821",
+     "til": "k-979639996",
+     "volum": 365.239
+    },
+    {
+     "fra": "fartoy-1960010821",
+     "til": "k-985224757",
+     "volum": 1414.037
+    },
+    {
+     "fra": "fartoy-1965000228",
+     "til": "k-961138973",
+     "volum": 125.17
+    },
+    {
+     "fra": "fartoy-1965000228",
+     "til": "k-965120726",
+     "volum": 96.53
+    },
+    {
+     "fra": "fartoy-1965000228",
+     "til": "k-977393191",
+     "volum": 125.528
+    },
+    {
+     "fra": "fartoy-1965000228",
+     "til": "k-985224757",
+     "volum": 195.138
+    },
+    {
+     "fra": "fartoy-1965000228",
+     "til": "nergard",
+     "volum": 299.564
+    },
+    {
+     "fra": "fartoy-1966009766",
+     "til": "k-948208997",
+     "volum": 397.521
+    },
+    {
+     "fra": "fartoy-1966009766",
+     "til": "k-966240326",
+     "volum": 521.776
+    },
+    {
+     "fra": "fartoy-1966009766",
+     "til": "k-979639996",
+     "volum": 500.671
+    },
+    {
+     "fra": "fartoy-1966009766",
+     "til": "k-980072967",
+     "volum": 524.408
+    },
+    {
+     "fra": "fartoy-1966009766",
+     "til": "k-985224757",
+     "volum": 461.783
+    },
+    {
+     "fra": "fartoy-1966009766",
+     "til": "nergard",
+     "volum": 90.481
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "k-886541082",
+     "volum": 1.4
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "k-911657937",
+     "volum": 204.637
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "k-912280780",
+     "volum": 41.306
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "k-948208997",
+     "volum": 400.817
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "k-957067492",
+     "volum": 63.7
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "k-959587884",
+     "volum": 93.342
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "k-964786054",
+     "volum": 255.71
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "k-977027373",
+     "volum": 0.574
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "k-979639996",
+     "volum": 124.208
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "k-980072967",
+     "volum": 48.266
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "k-981955757",
+     "volum": 280.409
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "k-985224757",
+     "volum": 98.596
+    },
+    {
+     "fra": "fartoy-1974004165",
+     "til": "nergard",
+     "volum": 185.121
+    },
+    {
+     "fra": "fartoy-1974008972",
+     "til": "k-957067492",
+     "volum": 95.675
+    },
+    {
+     "fra": "fartoy-1974008972",
+     "til": "k-965120726",
+     "volum": 411.072
+    },
+    {
+     "fra": "fartoy-1974008972",
+     "til": "k-985224757",
+     "volum": 60.63
+    },
+    {
+     "fra": "fartoy-1974008972",
+     "til": "k-985779988",
+     "volum": 100.645
+    },
+    {
+     "fra": "fartoy-1974008972",
+     "til": "nergard",
+     "volum": 153.538
+    },
+    {
+     "fra": "fartoy-1978005232",
+     "til": "k-818201362",
+     "volum": 220.05
+    },
+    {
+     "fra": "fartoy-1978005232",
+     "til": "k-959587884",
+     "volum": 167.367
+    },
+    {
+     "fra": "fartoy-1978005232",
+     "til": "k-965120726",
+     "volum": 42.558
+    },
+    {
+     "fra": "fartoy-1978005232",
+     "til": "k-978668046",
+     "volum": 165.359
+    },
+    {
+     "fra": "fartoy-1978005232",
+     "til": "k-985224757",
+     "volum": 1506.918
+    },
+    {
+     "fra": "fartoy-1979004912",
+     "til": "k-837195462",
+     "volum": 168.973
+    },
+    {
+     "fra": "fartoy-1979004912",
+     "til": "k-843379702",
+     "volum": 0.245
+    },
+    {
+     "fra": "fartoy-1979004912",
+     "til": "k-867078312",
+     "volum": 195.735
+    },
+    {
+     "fra": "fartoy-1979004912",
+     "til": "k-916153120",
+     "volum": 394.769
+    },
+    {
+     "fra": "fartoy-1979004912",
+     "til": "k-948208997",
+     "volum": 375.115
+    },
+    {
+     "fra": "fartoy-1979004912",
+     "til": "k-957067492",
+     "volum": 506.606
+    },
+    {
+     "fra": "fartoy-1979004912",
+     "til": "k-985224757",
+     "volum": 356.253
+    },
+    {
+     "fra": "fartoy-1979006694",
+     "til": "k-837195462",
+     "volum": 310.656
+    },
+    {
+     "fra": "fartoy-1979006694",
+     "til": "k-843379702",
+     "volum": 348.485
+    },
+    {
+     "fra": "fartoy-1979006694",
+     "til": "k-867078312",
+     "volum": 319.589
+    },
+    {
+     "fra": "fartoy-1979006694",
+     "til": "k-884652472",
+     "volum": 263.718
+    },
+    {
+     "fra": "fartoy-1979006694",
+     "til": "k-916003765",
+     "volum": 278.0
+    },
+    {
+     "fra": "fartoy-1979006694",
+     "til": "k-948208997",
+     "volum": 195.554
+    },
+    {
+     "fra": "fartoy-1979006694",
+     "til": "k-980836177",
+     "volum": 36.389
+    },
+    {
+     "fra": "fartoy-1979006694",
+     "til": "k-985224757",
+     "volum": 324.845
+    },
+    {
+     "fra": "fartoy-1979006694",
+     "til": "nergard",
+     "volum": 154.844
+    },
+    {
+     "fra": "fartoy-1984008706",
+     "til": "k-957067492",
+     "volum": 95.675
+    },
+    {
+     "fra": "fartoy-1984008706",
+     "til": "k-965120726",
+     "volum": 892.203
+    },
+    {
+     "fra": "fartoy-1984008706",
+     "til": "k-977393191",
+     "volum": 94.49
+    },
+    {
+     "fra": "fartoy-1984008706",
+     "til": "k-985224757",
+     "volum": 60.63
+    },
+    {
+     "fra": "fartoy-1984008706",
+     "til": "k-985779988",
+     "volum": 100.645
+    },
+    {
+     "fra": "fartoy-1984008706",
+     "til": "k-986442499",
+     "volum": 662.158
+    },
+    {
+     "fra": "fartoy-1984008706",
+     "til": "nergard",
+     "volum": 153.538
+    },
+    {
+     "fra": "fartoy-1986002987",
+     "til": "k-843379702",
+     "volum": 772.463
+    },
+    {
+     "fra": "fartoy-1986002987",
+     "til": "k-923015159",
+     "volum": 107.536
+    },
+    {
+     "fra": "fartoy-1986002987",
+     "til": "k-963840667",
+     "volum": 840.966
+    },
+    {
+     "fra": "fartoy-1986002987",
+     "til": "k-975967344",
+     "volum": 40.958
+    },
+    {
+     "fra": "fartoy-1986002987",
+     "til": "k-979114869",
+     "volum": 417.336
+    },
+    {
+     "fra": "fartoy-1986002987",
+     "til": "k-980836177",
+     "volum": 84.779
+    },
+    {
+     "fra": "fartoy-1986002987",
+     "til": "k-981955757",
+     "volum": 738.944
+    },
+    {
+     "fra": "fartoy-1986002987",
+     "til": "k-983543448",
+     "volum": 466.595
+    },
+    {
+     "fra": "fartoy-1986002987",
+     "til": "k-985224757",
+     "volum": 241.363
+    },
+    {
+     "fra": "fartoy-1986002987",
+     "til": "k-986442499",
+     "volum": 57.684
+    },
+    {
+     "fra": "fartoy-1987009845",
+     "til": "k-879639972",
+     "volum": 286.395
+    },
+    {
+     "fra": "fartoy-1987009845",
+     "til": "k-916003765",
+     "volum": 1.65
+    },
+    {
+     "fra": "fartoy-1987009845",
+     "til": "k-965120726",
+     "volum": 284.676
+    },
+    {
+     "fra": "fartoy-1987009845",
+     "til": "k-979639996",
+     "volum": 420.161
+    },
+    {
+     "fra": "fartoy-1987009845",
+     "til": "k-981955757",
+     "volum": 202.325
+    },
+    {
+     "fra": "fartoy-1987009845",
+     "til": "k-983543448",
+     "volum": 85.299
+    },
+    {
+     "fra": "fartoy-1987009845",
+     "til": "k-985224757",
+     "volum": 329.614
+    },
+    {
+     "fra": "fartoy-1987009845",
+     "til": "k-985779988",
+     "volum": 477.984
+    },
+    {
+     "fra": "fartoy-1987009845",
+     "til": "k-986442499",
+     "volum": 14.2
+    },
+    {
+     "fra": "fartoy-1987010577",
+     "til": "k-965120726",
+     "volum": 375.607
+    },
+    {
+     "fra": "fartoy-1987010577",
+     "til": "k-979639996",
+     "volum": 379.815
+    },
+    {
+     "fra": "fartoy-1988003993",
+     "til": "k-911657937",
+     "volum": 254.416
+    },
+    {
+     "fra": "fartoy-1988003993",
+     "til": "k-916153120",
+     "volum": 193.559
+    },
+    {
+     "fra": "fartoy-1988003993",
+     "til": "k-923015159",
+     "volum": 283.381
+    },
+    {
+     "fra": "fartoy-1988003993",
+     "til": "k-963840667",
+     "volum": 80.365
+    },
+    {
+     "fra": "fartoy-1988003993",
+     "til": "k-966240326",
+     "volum": 304.231
+    },
+    {
+     "fra": "fartoy-1988003993",
+     "til": "k-976549597",
+     "volum": 271.498
+    },
+    {
+     "fra": "fartoy-1988003993",
+     "til": "k-977393191",
+     "volum": 29.607
+    },
+    {
+     "fra": "fartoy-1988003993",
+     "til": "k-979639996",
+     "volum": 294.536
+    },
+    {
+     "fra": "fartoy-1988003993",
+     "til": "k-985224757",
+     "volum": 571.573
+    },
+    {
+     "fra": "fartoy-1988003993",
+     "til": "k-985779988",
+     "volum": 300.45
+    },
+    {
+     "fra": "fartoy-1988004765",
+     "til": "k-879639972",
+     "volum": 979.219
+    },
+    {
+     "fra": "fartoy-1988004765",
+     "til": "k-959587884",
+     "volum": 318.083
+    },
+    {
+     "fra": "fartoy-1988004765",
+     "til": "k-975967344",
+     "volum": 152.49
+    },
+    {
+     "fra": "fartoy-1988004765",
+     "til": "k-977393191",
+     "volum": 1353.266
+    },
+    {
+     "fra": "fartoy-1988004765",
+     "til": "k-980072967",
+     "volum": 59.232
+    },
+    {
+     "fra": "fartoy-1988004765",
+     "til": "k-985224757",
+     "volum": 270.845
+    },
+    {
+     "fra": "fartoy-1989003092",
+     "til": "k-959587884",
+     "volum": 470.752
+    },
+    {
+     "fra": "fartoy-1989003092",
+     "til": "k-977027373",
+     "volum": 62.62
+    },
+    {
+     "fra": "fartoy-1989003092",
+     "til": "k-979114869",
+     "volum": 313.487
+    },
+    {
+     "fra": "fartoy-1989003092",
+     "til": "k-979639996",
+     "volum": 592.934
+    },
+    {
+     "fra": "fartoy-1989003092",
+     "til": "k-981955757",
+     "volum": 115.29
+    },
+    {
+     "fra": "fartoy-1989003092",
+     "til": "k-983543448",
+     "volum": 518.631
+    },
+    {
+     "fra": "fartoy-1989003092",
+     "til": "k-985224757",
+     "volum": 2004.877
+    },
+    {
+     "fra": "fartoy-1989003092",
+     "til": "k-985779988",
+     "volum": 590.622
+    },
+    {
+     "fra": "fartoy-1989003120",
+     "til": "k-837195462",
+     "volum": 969.629
+    },
+    {
+     "fra": "fartoy-1989003120",
+     "til": "k-843379702",
+     "volum": 1224.323
+    },
+    {
+     "fra": "fartoy-1989003120",
+     "til": "k-867078312",
+     "volum": 1048.674
+    },
+    {
+     "fra": "fartoy-1989003120",
+     "til": "k-913212207",
+     "volum": 244.309
+    },
+    {
+     "fra": "fartoy-1989003120",
+     "til": "k-923015159",
+     "volum": 158.355
+    },
+    {
+     "fra": "fartoy-1989003120",
+     "til": "k-948208997",
+     "volum": 187.481
+    },
+    {
+     "fra": "fartoy-1989003120",
+     "til": "k-963591888",
+     "volum": 2.352
+    },
+    {
+     "fra": "fartoy-1989003120",
+     "til": "k-977027373",
+     "volum": 1280.051
+    },
+    {
+     "fra": "fartoy-1989003120",
+     "til": "k-979639996",
+     "volum": 638.878
+    },
+    {
+     "fra": "fartoy-1989003120",
+     "til": "k-986442499",
+     "volum": 260.851
+    },
+    {
+     "fra": "fartoy-1989003213",
+     "til": "k-837195462",
+     "volum": 142.44
+    },
+    {
+     "fra": "fartoy-1989003213",
+     "til": "k-843379702",
+     "volum": 705.413
+    },
+    {
+     "fra": "fartoy-1989003213",
+     "til": "k-867078312",
+     "volum": 159.671
+    },
+    {
+     "fra": "fartoy-1989003213",
+     "til": "k-948208997",
+     "volum": 1251.193
+    },
+    {
+     "fra": "fartoy-1989003213",
+     "til": "k-959587884",
+     "volum": 289.192
+    },
+    {
+     "fra": "fartoy-1989003213",
+     "til": "k-974526425",
+     "volum": 282.48
+    },
+    {
+     "fra": "fartoy-1989003213",
+     "til": "k-980072967",
+     "volum": 346.17
+    },
+    {
+     "fra": "fartoy-1989003213",
+     "til": "k-985224757",
+     "volum": 389.609
+    },
+    {
+     "fra": "fartoy-1989004789",
+     "til": "k-957067492",
+     "volum": 67.834
+    },
+    {
+     "fra": "fartoy-1989004789",
+     "til": "k-958596758",
+     "volum": 112.214
+    },
+    {
+     "fra": "fartoy-1989004789",
+     "til": "k-974526425",
+     "volum": 97.04
+    },
+    {
+     "fra": "fartoy-1989004789",
+     "til": "k-975778894",
+     "volum": 14.428
+    },
+    {
+     "fra": "fartoy-1989004789",
+     "til": "k-978668046",
+     "volum": 37.522
+    },
+    {
+     "fra": "fartoy-1989004789",
+     "til": "k-980072967",
+     "volum": 170.928
+    },
+    {
+     "fra": "fartoy-1989004789",
+     "til": "k-985224757",
+     "volum": 137.494
+    },
+    {
+     "fra": "fartoy-1989004789",
+     "til": "k-987625937",
+     "volum": 45.482
+    },
+    {
+     "fra": "fartoy-1990004501",
+     "til": "k-879639972",
+     "volum": 849.741
+    },
+    {
+     "fra": "fartoy-1990004501",
+     "til": "k-958596758",
+     "volum": 336.961
+    },
+    {
+     "fra": "fartoy-1990004501",
+     "til": "k-961138973",
+     "volum": 276.274
+    },
+    {
+     "fra": "fartoy-1990004501",
+     "til": "k-976549597",
+     "volum": 553.792
+    },
+    {
+     "fra": "fartoy-1990004501",
+     "til": "k-977027373",
+     "volum": 488.286
+    },
+    {
+     "fra": "fartoy-1990004501",
+     "til": "k-979639996",
+     "volum": 592.121
+    },
+    {
+     "fra": "fartoy-1990004501",
+     "til": "k-983543448",
+     "volum": 406.412
+    },
+    {
+     "fra": "fartoy-1991000243",
+     "til": "k-886541082",
+     "volum": 597.967
+    },
+    {
+     "fra": "fartoy-1991000243",
+     "til": "k-923015159",
+     "volum": 114.716
+    },
+    {
+     "fra": "fartoy-1991000243",
+     "til": "k-948208997",
+     "volum": 146.997
+    },
+    {
+     "fra": "fartoy-1991000243",
+     "til": "k-959587884",
+     "volum": 1867.067
+    },
+    {
+     "fra": "fartoy-1991000243",
+     "til": "k-961138973",
+     "volum": 1140.3
+    },
+    {
+     "fra": "fartoy-1991000243",
+     "til": "k-963591888",
+     "volum": 159.649
+    },
+    {
+     "fra": "fartoy-1991000243",
+     "til": "k-977393191",
+     "volum": 43.278
+    },
+    {
+     "fra": "fartoy-1991000243",
+     "til": "k-979114869",
+     "volum": 402.794
+    },
+    {
+     "fra": "fartoy-1991000243",
+     "til": "k-980072967",
+     "volum": 564.939
+    },
+    {
+     "fra": "fartoy-1991000243",
+     "til": "k-985224757",
+     "volum": 0.15
+    },
+    {
+     "fra": "fartoy-1991000243",
+     "til": "k-986442499",
+     "volum": 134.824
+    },
+    {
+     "fra": "fartoy-1992002230",
+     "til": "k-843379702",
+     "volum": 493.88
+    },
+    {
+     "fra": "fartoy-1992002230",
+     "til": "k-952499181",
+     "volum": 55.361
+    },
+    {
+     "fra": "fartoy-1992002230",
+     "til": "k-957067492",
+     "volum": 346.111
+    },
+    {
+     "fra": "fartoy-1992002230",
+     "til": "k-959587884",
+     "volum": 1049.354
+    },
+    {
+     "fra": "fartoy-1992002230",
+     "til": "k-964786054",
+     "volum": 542.473
+    },
+    {
+     "fra": "fartoy-1993003818",
+     "til": "k-879639972",
+     "volum": 2329.89
+    },
+    {
+     "fra": "fartoy-1993003818",
+     "til": "k-948208997",
+     "volum": 669.73
+    },
+    {
+     "fra": "fartoy-1993003818",
+     "til": "k-979639996",
+     "volum": 2666.491
+    },
+    {
+     "fra": "fartoy-1993003818",
+     "til": "k-985224757",
+     "volum": 640.941
+    },
+    {
+     "fra": "fartoy-1993004855",
+     "til": "k-916153120",
+     "volum": 161.857
+    },
+    {
+     "fra": "fartoy-1993004855",
+     "til": "k-948208997",
+     "volum": 225.193
+    },
+    {
+     "fra": "fartoy-1993004855",
+     "til": "k-958596758",
+     "volum": 330.686
+    },
+    {
+     "fra": "fartoy-1993004855",
+     "til": "k-963840667",
+     "volum": 74.687
+    },
+    {
+     "fra": "fartoy-1993004855",
+     "til": "k-965120726",
+     "volum": 63.559
+    },
+    {
+     "fra": "fartoy-1993004855",
+     "til": "k-977027373",
+     "volum": 121.499
+    },
+    {
+     "fra": "fartoy-1993004855",
+     "til": "k-979114869",
+     "volum": 214.085
+    },
+    {
+     "fra": "fartoy-1993004855",
+     "til": "k-985224757",
+     "volum": 286.434
+    },
+    {
+     "fra": "fartoy-1993004855",
+     "til": "ovrige-vestland",
+     "volum": 351.651
+    },
+    {
+     "fra": "fartoy-1993005459",
+     "til": "k-886541082",
+     "volum": 50.629
+    },
+    {
+     "fra": "fartoy-1993005459",
+     "til": "k-958596758",
+     "volum": 42.666
+    },
+    {
+     "fra": "fartoy-1993005459",
+     "til": "k-965120726",
+     "volum": 284.368
+    },
+    {
+     "fra": "fartoy-1993005459",
+     "til": "k-979639996",
+     "volum": 1011.13
+    },
+    {
+     "fra": "fartoy-1993005459",
+     "til": "k-981955757",
+     "volum": 2050.008
+    },
+    {
+     "fra": "fartoy-1993005459",
+     "til": "k-985224757",
+     "volum": 266.851
+    },
+    {
+     "fra": "fartoy-1994002908",
+     "til": "k-923015159",
+     "volum": 588.66
+    },
+    {
+     "fra": "fartoy-1994002908",
+     "til": "k-963591888",
+     "volum": 327.808
+    },
+    {
+     "fra": "fartoy-1994002908",
+     "til": "k-963840667",
+     "volum": 669.53
+    },
+    {
+     "fra": "fartoy-1994002908",
+     "til": "k-964786054",
+     "volum": 559.137
+    },
+    {
+     "fra": "fartoy-1994002908",
+     "til": "k-965120726",
+     "volum": 512.342
+    },
+    {
+     "fra": "fartoy-1994002908",
+     "til": "k-981955757",
+     "volum": 936.701
+    },
+    {
+     "fra": "fartoy-1994002908",
+     "til": "k-985224757",
+     "volum": 440.538
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-837195462",
+     "volum": 116.085
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-843379702",
+     "volum": 141.467
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-867078312",
+     "volum": 123.406
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-959587884",
+     "volum": 311.776
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-961138973",
+     "volum": 375.266
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-963840667",
+     "volum": 843.242
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-977027373",
+     "volum": 85.091
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-977393191",
+     "volum": 469.968
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-979639996",
+     "volum": 633.51
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-981955757",
+     "volum": 518.087
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-983543448",
+     "volum": 417.508
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-985224757",
+     "volum": 771.535
+    },
+    {
+     "fra": "fartoy-1994003806",
+     "til": "k-985779988",
+     "volum": 524.412
+    },
+    {
+     "fra": "fartoy-1995000358",
+     "til": "k-913212207",
+     "volum": 185.854
+    },
+    {
+     "fra": "fartoy-1995000358",
+     "til": "k-938407177",
+     "volum": 138.311
+    },
+    {
+     "fra": "fartoy-1995000358",
+     "til": "k-958596758",
+     "volum": 289.727
+    },
+    {
+     "fra": "fartoy-1995000358",
+     "til": "k-961138973",
+     "volum": 318.168
+    },
+    {
+     "fra": "fartoy-1995000358",
+     "til": "k-963591888",
+     "volum": 249.732
+    },
+    {
+     "fra": "fartoy-1995000358",
+     "til": "k-977393191",
+     "volum": 35.835
+    },
+    {
+     "fra": "fartoy-1995000358",
+     "til": "k-986442499",
+     "volum": 81.72
+    },
+    {
+     "fra": "fartoy-1995000358",
+     "til": "k-987625937",
+     "volum": 77.372
+    },
+    {
+     "fra": "fartoy-1995001355",
+     "til": "k-938407177",
+     "volum": 82.759
+    },
+    {
+     "fra": "fartoy-1995001355",
+     "til": "k-958596758",
+     "volum": 406.191
+    },
+    {
+     "fra": "fartoy-1995001355",
+     "til": "k-959587884",
+     "volum": 251.579
+    },
+    {
+     "fra": "fartoy-1995001355",
+     "til": "k-975967344",
+     "volum": 129.36
+    },
+    {
+     "fra": "fartoy-1995001355",
+     "til": "k-977393191",
+     "volum": 82.98
+    },
+    {
+     "fra": "fartoy-1995001355",
+     "til": "k-979639996",
+     "volum": 688.256
+    },
+    {
+     "fra": "fartoy-1995001355",
+     "til": "k-980072967",
+     "volum": 465.388
+    },
+    {
+     "fra": "fartoy-1995001355",
+     "til": "k-981955757",
+     "volum": 381.167
+    },
+    {
+     "fra": "fartoy-1995001355",
+     "til": "k-983543448",
+     "volum": 145.302
+    },
+    {
+     "fra": "fartoy-1995001355",
+     "til": "k-986442499",
+     "volum": 101.922
+    },
+    {
+     "fra": "fartoy-1996003158",
+     "til": "k-948208997",
+     "volum": 89.969
+    },
+    {
+     "fra": "fartoy-1996003158",
+     "til": "k-957067492",
+     "volum": 260.221
+    },
+    {
+     "fra": "fartoy-1996003158",
+     "til": "k-963840667",
+     "volum": 3.662
+    },
+    {
+     "fra": "fartoy-1996003158",
+     "til": "k-980072967",
+     "volum": 164.502
+    },
+    {
+     "fra": "fartoy-1996003158",
+     "til": "k-981955757",
+     "volum": 88.248
+    },
+    {
+     "fra": "fartoy-1996003158",
+     "til": "k-983543448",
+     "volum": 21.735
+    },
+    {
+     "fra": "fartoy-1996003158",
+     "til": "k-985224757",
+     "volum": 342.573
+    },
+    {
+     "fra": "fartoy-1996003158",
+     "til": "k-986442499",
+     "volum": 31.192
+    },
+    {
+     "fra": "fartoy-1996003893",
+     "til": "k-837195462",
+     "volum": 112.272
+    },
+    {
+     "fra": "fartoy-1996003893",
+     "til": "k-867078312",
+     "volum": 98.691
+    },
+    {
+     "fra": "fartoy-1996003893",
+     "til": "k-879639972",
+     "volum": 530.745
+    },
+    {
+     "fra": "fartoy-1996003893",
+     "til": "k-964786054",
+     "volum": 509.422
+    },
+    {
+     "fra": "fartoy-1996003893",
+     "til": "k-979639996",
+     "volum": 1269.353
+    },
+    {
+     "fra": "fartoy-1996003893",
+     "til": "k-980836177",
+     "volum": 86.6
+    },
+    {
+     "fra": "fartoy-1996003893",
+     "til": "k-985224757",
+     "volum": 2057.304
+    },
+    {
+     "fra": "fartoy-1996007191",
+     "til": "k-879639972",
+     "volum": 1289.53
+    },
+    {
+     "fra": "fartoy-1996007191",
+     "til": "k-923015159",
+     "volum": 110.074
+    },
+    {
+     "fra": "fartoy-1996007191",
+     "til": "k-963591888",
+     "volum": 57.469
+    },
+    {
+     "fra": "fartoy-1996007191",
+     "til": "k-963840667",
+     "volum": 93.952
+    },
+    {
+     "fra": "fartoy-1996007191",
+     "til": "k-965120726",
+     "volum": 156.051
+    },
+    {
+     "fra": "fartoy-1996007191",
+     "til": "k-974526425",
+     "volum": 405.4
+    },
+    {
+     "fra": "fartoy-1996007191",
+     "til": "k-978668046",
+     "volum": 504.2
+    },
+    {
+     "fra": "fartoy-1996007191",
+     "til": "k-979114869",
+     "volum": 491.135
+    },
+    {
+     "fra": "fartoy-1996007191",
+     "til": "k-979639996",
+     "volum": 621.409
+    },
+    {
+     "fra": "fartoy-1996007191",
+     "til": "k-985224757",
+     "volum": 95.562
+    },
+    {
+     "fra": "fartoy-1996007191",
+     "til": "k-986442499",
+     "volum": 121.54
+    },
+    {
+     "fra": "fartoy-1996007913",
+     "til": "k-837195462",
+     "volum": 291.832
+    },
+    {
+     "fra": "fartoy-1996007913",
+     "til": "k-867078312",
+     "volum": 268.192
+    },
+    {
+     "fra": "fartoy-1996007913",
+     "til": "k-879639972",
+     "volum": 1106.445
+    },
+    {
+     "fra": "fartoy-1996007913",
+     "til": "k-948208997",
+     "volum": 654.042
+    },
+    {
+     "fra": "fartoy-1996007913",
+     "til": "k-965120726",
+     "volum": 158.008
+    },
+    {
+     "fra": "fartoy-1996007913",
+     "til": "k-975967344",
+     "volum": 252.147
+    },
+    {
+     "fra": "fartoy-1996007913",
+     "til": "k-979639996",
+     "volum": 552.284
+    },
+    {
+     "fra": "fartoy-1996007913",
+     "til": "k-980072967",
+     "volum": 113.206
+    },
+    {
+     "fra": "fartoy-1996007913",
+     "til": "k-985224757",
+     "volum": 27.842
+    },
+    {
+     "fra": "fartoy-1996007913",
+     "til": "k-985779988",
+     "volum": 4.992
+    },
+    {
+     "fra": "fartoy-1996008782",
+     "til": "k-911657937",
+     "volum": 65.338
+    },
+    {
+     "fra": "fartoy-1996008782",
+     "til": "k-963840667",
+     "volum": 95.111
+    },
+    {
+     "fra": "fartoy-1996008782",
+     "til": "k-965120726",
+     "volum": 119.457
+    },
+    {
+     "fra": "fartoy-1996008782",
+     "til": "k-980072967",
+     "volum": 96.586
+    },
+    {
+     "fra": "fartoy-1996008782",
+     "til": "k-983543448",
+     "volum": 95.163
+    },
+    {
+     "fra": "fartoy-1996008782",
+     "til": "k-983559441",
+     "volum": 72.678
+    },
+    {
+     "fra": "fartoy-1996008782",
+     "til": "k-985779988",
+     "volum": 44.103
+    },
+    {
+     "fra": "fartoy-1996008782",
+     "til": "nergard",
+     "volum": 66.896
+    },
+    {
+     "fra": "fartoy-1996008968",
+     "til": "k-948208997",
+     "volum": 48.0
+    },
+    {
+     "fra": "fartoy-1996008968",
+     "til": "k-957067492",
+     "volum": 103.243
+    },
+    {
+     "fra": "fartoy-1996008968",
+     "til": "k-965120726",
+     "volum": 16.922
+    },
+    {
+     "fra": "fartoy-1996008968",
+     "til": "k-975778894",
+     "volum": 204.41
+    },
+    {
+     "fra": "fartoy-1996008968",
+     "til": "k-978668046",
+     "volum": 260.222
+    },
+    {
+     "fra": "fartoy-1996008968",
+     "til": "k-983559441",
+     "volum": 292.893
+    },
+    {
+     "fra": "fartoy-1996008968",
+     "til": "k-985224757",
+     "volum": 28.408
+    },
+    {
+     "fra": "fartoy-1996008968",
+     "til": "k-985779988",
+     "volum": 25.0
+    },
+    {
+     "fra": "fartoy-1996008968",
+     "til": "k-986442499",
+     "volum": 99.296
+    },
+    {
+     "fra": "fartoy-1997002949",
+     "til": "k-913212207",
+     "volum": 2215.917
+    },
+    {
+     "fra": "fartoy-1997002949",
+     "til": "k-974526425",
+     "volum": 278.5
+    },
+    {
+     "fra": "fartoy-1997002949",
+     "til": "k-981955757",
+     "volum": 327.184
+    },
+    {
+     "fra": "fartoy-1997002949",
+     "til": "k-985224757",
+     "volum": 1.0
+    },
+    {
+     "fra": "fartoy-1997002949",
+     "til": "k-985779988",
+     "volum": 237.41
+    },
+    {
+     "fra": "fartoy-1997003315",
+     "til": "k-843379702",
+     "volum": 253.552
+    },
+    {
+     "fra": "fartoy-1997003315",
+     "til": "k-886541082",
+     "volum": 85.914
+    },
+    {
+     "fra": "fartoy-1997003315",
+     "til": "k-912280780",
+     "volum": 86.747
+    },
+    {
+     "fra": "fartoy-1997003315",
+     "til": "k-948208997",
+     "volum": 89.969
+    },
+    {
+     "fra": "fartoy-1997003315",
+     "til": "k-959587884",
+     "volum": 392.324
+    },
+    {
+     "fra": "fartoy-1997003315",
+     "til": "k-961138973",
+     "volum": 500.119
+    },
+    {
+     "fra": "fartoy-1997003315",
+     "til": "k-963840667",
+     "volum": 8.374
+    },
+    {
+     "fra": "fartoy-1997003315",
+     "til": "k-980072967",
+     "volum": 352.608
+    },
+    {
+     "fra": "fartoy-1997003315",
+     "til": "k-981955757",
+     "volum": 154.428
+    },
+    {
+     "fra": "fartoy-1997003315",
+     "til": "k-983543448",
+     "volum": 203.028
+    },
+    {
+     "fra": "fartoy-1997003315",
+     "til": "k-985224757",
+     "volum": 174.852
+    },
+    {
+     "fra": "fartoy-1997003315",
+     "til": "k-986442499",
+     "volum": 131.535
+    },
+    {
+     "fra": "fartoy-1997003835",
+     "til": "k-936801978",
+     "volum": 0.3
+    },
+    {
+     "fra": "fartoy-1997003835",
+     "til": "k-948208997",
+     "volum": 570.006
+    },
+    {
+     "fra": "fartoy-1997003835",
+     "til": "k-963591888",
+     "volum": 387.784
+    },
+    {
+     "fra": "fartoy-1997003835",
+     "til": "k-974526425",
+     "volum": 378.917
+    },
+    {
+     "fra": "fartoy-1997003835",
+     "til": "k-977393191",
+     "volum": 203.084
+    },
+    {
+     "fra": "fartoy-1997003835",
+     "til": "k-979639996",
+     "volum": 410.609
+    },
+    {
+     "fra": "fartoy-1997003835",
+     "til": "k-985224757",
+     "volum": 313.685
+    },
+    {
+     "fra": "fartoy-1997003835",
+     "til": "ovrige-vestland",
+     "volum": 327.392
+    },
+    {
+     "fra": "fartoy-1997004176",
+     "til": "k-837195462",
+     "volum": 97.078
+    },
+    {
+     "fra": "fartoy-1997004176",
+     "til": "k-867078312",
+     "volum": 122.205
+    },
+    {
+     "fra": "fartoy-1997004176",
+     "til": "k-879639972",
+     "volum": 525.06
+    },
+    {
+     "fra": "fartoy-1997004176",
+     "til": "k-965120726",
+     "volum": 750.394
+    },
+    {
+     "fra": "fartoy-1997004176",
+     "til": "k-983543448",
+     "volum": 1092.709
+    },
+    {
+     "fra": "fartoy-1997004176",
+     "til": "k-985224757",
+     "volum": 721.003
+    },
+    {
+     "fra": "fartoy-1997004682",
+     "til": "k-837195462",
+     "volum": 68.311
+    },
+    {
+     "fra": "fartoy-1997004682",
+     "til": "k-867078312",
+     "volum": 78.995
+    },
+    {
+     "fra": "fartoy-1997004682",
+     "til": "k-879639972",
+     "volum": 332.475
+    },
+    {
+     "fra": "fartoy-1997004682",
+     "til": "k-959587884",
+     "volum": 659.957
+    },
+    {
+     "fra": "fartoy-1997004682",
+     "til": "k-961138973",
+     "volum": 270.398
+    },
+    {
+     "fra": "fartoy-1997004682",
+     "til": "k-965120726",
+     "volum": 3729.956
+    },
+    {
+     "fra": "fartoy-1997004682",
+     "til": "k-979639996",
+     "volum": 79.028
+    },
+    {
+     "fra": "fartoy-1997004682",
+     "til": "k-985224757",
+     "volum": 3.0
+    },
+    {
+     "fra": "fartoy-1997004880",
+     "til": "k-837195462",
+     "volum": 606.47
+    },
+    {
+     "fra": "fartoy-1997004880",
+     "til": "k-843379702",
+     "volum": 586.327
+    },
+    {
+     "fra": "fartoy-1997004880",
+     "til": "k-867078312",
+     "volum": 714.29
+    },
+    {
+     "fra": "fartoy-1997004880",
+     "til": "k-879639972",
+     "volum": 863.841
+    },
+    {
+     "fra": "fartoy-1997004880",
+     "til": "k-964786054",
+     "volum": 702.081
+    },
+    {
+     "fra": "fartoy-1997004880",
+     "til": "k-985224757",
+     "volum": 964.958
+    },
+    {
+     "fra": "fartoy-1997009011",
+     "til": "k-843379702",
+     "volum": 982.347
+    },
+    {
+     "fra": "fartoy-1997009011",
+     "til": "k-913212207",
+     "volum": 507.207
+    },
+    {
+     "fra": "fartoy-1997009011",
+     "til": "k-916003765",
+     "volum": 408.0
+    },
+    {
+     "fra": "fartoy-1997009011",
+     "til": "k-963591888",
+     "volum": 274.382
+    },
+    {
+     "fra": "fartoy-1997009011",
+     "til": "k-977393191",
+     "volum": 216.122
+    },
+    {
+     "fra": "fartoy-1997009011",
+     "til": "k-979114869",
+     "volum": 600.273
+    },
+    {
+     "fra": "fartoy-1997009011",
+     "til": "k-981955757",
+     "volum": 228.774
+    },
+    {
+     "fra": "fartoy-1997009011",
+     "til": "ovrige-vestland",
+     "volum": 95.331
+    },
+    {
+     "fra": "fartoy-1998002208",
+     "til": "k-916003765",
+     "volum": 145.506
+    },
+    {
+     "fra": "fartoy-1998002208",
+     "til": "k-959587884",
+     "volum": 120.982
+    },
+    {
+     "fra": "fartoy-1998002208",
+     "til": "k-965120726",
+     "volum": 476.974
+    },
+    {
+     "fra": "fartoy-1998002208",
+     "til": "k-977393191",
+     "volum": 57.501
+    },
+    {
+     "fra": "fartoy-1998002208",
+     "til": "k-983543448",
+     "volum": 205.589
+    },
+    {
+     "fra": "fartoy-1998002208",
+     "til": "k-986442499",
+     "volum": 25.0
+    },
+    {
+     "fra": "fartoy-1998003078",
+     "til": "k-843379702",
+     "volum": 1521.321
+    },
+    {
+     "fra": "fartoy-1998003078",
+     "til": "k-916153120",
+     "volum": 1.64
+    },
+    {
+     "fra": "fartoy-1998003078",
+     "til": "k-959587884",
+     "volum": 588.492
+    },
+    {
+     "fra": "fartoy-1998003078",
+     "til": "k-979639996",
+     "volum": 655.714
+    },
+    {
+     "fra": "fartoy-1998003078",
+     "til": "k-980072967",
+     "volum": 438.092
+    },
+    {
+     "fra": "fartoy-1998003078",
+     "til": "k-985224757",
+     "volum": 1000.266
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "k-911657937",
+     "volum": 65.338
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "k-961138973",
+     "volum": 184.658
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "k-963840667",
+     "volum": 95.411
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "k-965120726",
+     "volum": 119.457
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "k-977393191",
+     "volum": 174.939
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "k-980072967",
+     "volum": 574.899
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "k-983543448",
+     "volum": 95.163
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "k-983559441",
+     "volum": 72.678
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "k-985224757",
+     "volum": 150.505
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "k-985779988",
+     "volum": 44.103
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "k-986442499",
+     "volum": 11.861
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "k-987625937",
+     "volum": 40.819
+    },
+    {
+     "fra": "fartoy-1998003110",
+     "til": "nergard",
+     "volum": 66.895
+    },
+    {
+     "fra": "fartoy-1998003464",
+     "til": "k-886541082",
+     "volum": 85.914
+    },
+    {
+     "fra": "fartoy-1998003464",
+     "til": "k-948208997",
+     "volum": 89.969
+    },
+    {
+     "fra": "fartoy-1998003464",
+     "til": "k-959587884",
+     "volum": 314.486
+    },
+    {
+     "fra": "fartoy-1998003464",
+     "til": "k-961138973",
+     "volum": 422.319
+    },
+    {
+     "fra": "fartoy-1998003464",
+     "til": "k-963840667",
+     "volum": 6.129
+    },
+    {
+     "fra": "fartoy-1998003464",
+     "til": "k-965120726",
+     "volum": 20.227
+    },
+    {
+     "fra": "fartoy-1998003464",
+     "til": "k-980072967",
+     "volum": 352.608
+    },
+    {
+     "fra": "fartoy-1998003464",
+     "til": "k-985224757",
+     "volum": 421.183
+    },
+    {
+     "fra": "fartoy-1998003464",
+     "til": "k-986442499",
+     "volum": 114.587
+    },
+    {
+     "fra": "fartoy-1998003464",
+     "til": "k-987625937",
+     "volum": 282.3
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "k-911657937",
+     "volum": 65.338
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "k-961138973",
+     "volum": 366.818
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "k-963840667",
+     "volum": 95.411
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "k-965120726",
+     "volum": 119.457
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "k-977393191",
+     "volum": 174.938
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "k-980072967",
+     "volum": 986.64
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "k-983543448",
+     "volum": 95.163
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "k-983559441",
+     "volum": 72.678
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "k-985224757",
+     "volum": 150.505
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "k-985779988",
+     "volum": 44.103
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "k-986442499",
+     "volum": 95.768
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "k-987625937",
+     "volum": 40.819
+    },
+    {
+     "fra": "fartoy-1998003467",
+     "til": "nergard",
+     "volum": 66.896
+    },
+    {
+     "fra": "fartoy-1998003525",
+     "til": "k-912280780",
+     "volum": 95.0
+    },
+    {
+     "fra": "fartoy-1998003525",
+     "til": "k-948208997",
+     "volum": 136.225
+    },
+    {
+     "fra": "fartoy-1998003525",
+     "til": "k-959587884",
+     "volum": 93.341
+    },
+    {
+     "fra": "fartoy-1998003525",
+     "til": "k-977393191",
+     "volum": 195.724
+    },
+    {
+     "fra": "fartoy-1998003525",
+     "til": "k-978668046",
+     "volum": 83.814
+    },
+    {
+     "fra": "fartoy-1998003525",
+     "til": "k-979114869",
+     "volum": 365.195
+    },
+    {
+     "fra": "fartoy-1998003525",
+     "til": "k-985779988",
+     "volum": 382.75
+    },
+    {
+     "fra": "fartoy-1998003525",
+     "til": "k-987625937",
+     "volum": 163.158
+    },
+    {
+     "fra": "fartoy-1998003525",
+     "til": "nergard",
+     "volum": 176.875
+    },
+    {
+     "fra": "fartoy-1998004150",
+     "til": "k-916153120",
+     "volum": 1906.22
+    },
+    {
+     "fra": "fartoy-1998004150",
+     "til": "k-961138973",
+     "volum": 7.35
+    },
+    {
+     "fra": "fartoy-1998004150",
+     "til": "k-974526425",
+     "volum": 1154.691
+    },
+    {
+     "fra": "fartoy-1998004150",
+     "til": "k-979639996",
+     "volum": 342.559
+    },
+    {
+     "fra": "fartoy-1998004150",
+     "til": "k-985224757",
+     "volum": 1103.593
+    },
+    {
+     "fra": "fartoy-1998004150",
+     "til": "ovrige-vestland",
+     "volum": 335.827
+    },
+    {
+     "fra": "fartoy-1998006803",
+     "til": "k-837195462",
+     "volum": 45.093
+    },
+    {
+     "fra": "fartoy-1998006803",
+     "til": "k-843379702",
+     "volum": 382.9
+    },
+    {
+     "fra": "fartoy-1998006803",
+     "til": "k-867078312",
+     "volum": 44.913
+    },
+    {
+     "fra": "fartoy-1998006803",
+     "til": "k-948208997",
+     "volum": 124.118
+    },
+    {
+     "fra": "fartoy-1998006803",
+     "til": "k-957067492",
+     "volum": 94.374
+    },
+    {
+     "fra": "fartoy-1998006803",
+     "til": "k-963591888",
+     "volum": 102.781
+    },
+    {
+     "fra": "fartoy-1998006803",
+     "til": "k-977027373",
+     "volum": 124.227
+    },
+    {
+     "fra": "fartoy-1998006803",
+     "til": "k-977393191",
+     "volum": 86.458
+    },
+    {
+     "fra": "fartoy-1998006803",
+     "til": "k-979114869",
+     "volum": 438.042
+    },
+    {
+     "fra": "fartoy-1998006803",
+     "til": "k-983543448",
+     "volum": 53.37
+    },
+    {
+     "fra": "fartoy-1998006803",
+     "til": "k-985224757",
+     "volum": 1034.849
+    },
+    {
+     "fra": "fartoy-1998008607",
+     "til": "k-886541082",
+     "volum": 49.782
+    },
+    {
+     "fra": "fartoy-1998008607",
+     "til": "k-938407177",
+     "volum": 96.712
+    },
+    {
+     "fra": "fartoy-1998008607",
+     "til": "k-957067492",
+     "volum": 437.838
+    },
+    {
+     "fra": "fartoy-1998008607",
+     "til": "k-961138973",
+     "volum": 201.532
+    },
+    {
+     "fra": "fartoy-1998008607",
+     "til": "k-966240326",
+     "volum": 303.333
+    },
+    {
+     "fra": "fartoy-1998008607",
+     "til": "k-975967344",
+     "volum": 106.68
+    },
+    {
+     "fra": "fartoy-1998008607",
+     "til": "k-977393191",
+     "volum": 87.216
+    },
+    {
+     "fra": "fartoy-1998008607",
+     "til": "k-980072967",
+     "volum": 342.56
+    },
+    {
+     "fra": "fartoy-1998008607",
+     "til": "k-983543448",
+     "volum": 263.194
+    },
+    {
+     "fra": "fartoy-1998008607",
+     "til": "k-985224757",
+     "volum": 338.582
+    },
+    {
+     "fra": "fartoy-1998008856",
+     "til": "k-948208997",
+     "volum": 248.41
+    },
+    {
+     "fra": "fartoy-1998008856",
+     "til": "k-959587884",
+     "volum": 1159.422
+    },
+    {
+     "fra": "fartoy-1998008856",
+     "til": "k-965120726",
+     "volum": 37.358
+    },
+    {
+     "fra": "fartoy-1998008856",
+     "til": "k-985224757",
+     "volum": 73.828
+    },
+    {
+     "fra": "fartoy-1998008856",
+     "til": "k-987625937",
+     "volum": 172.127
+    },
+    {
+     "fra": "fartoy-1998010666",
+     "til": "k-843379702",
+     "volum": 363.926
+    },
+    {
+     "fra": "fartoy-1998010666",
+     "til": "k-948208997",
+     "volum": 590.842
+    },
+    {
+     "fra": "fartoy-1998010666",
+     "til": "k-959587884",
+     "volum": 166.591
+    },
+    {
+     "fra": "fartoy-1998010666",
+     "til": "k-965120726",
+     "volum": 346.514
+    },
+    {
+     "fra": "fartoy-1998010666",
+     "til": "k-977393191",
+     "volum": 301.078
+    },
+    {
+     "fra": "fartoy-1998010666",
+     "til": "k-978668046",
+     "volum": 298.621
+    },
+    {
+     "fra": "fartoy-1998010666",
+     "til": "k-980072967",
+     "volum": 387.786
+    },
+    {
+     "fra": "fartoy-1998010666",
+     "til": "k-981955757",
+     "volum": 279.213
+    },
+    {
+     "fra": "fartoy-1998010666",
+     "til": "k-985224757",
+     "volum": 612.345
+    },
+    {
+     "fra": "fartoy-1998010666",
+     "til": "nergard",
+     "volum": 95.0
+    },
+    {
+     "fra": "fartoy-1998010765",
+     "til": "k-837195462",
+     "volum": 76.089
+    },
+    {
+     "fra": "fartoy-1998010765",
+     "til": "k-867078312",
+     "volum": 79.661
+    },
+    {
+     "fra": "fartoy-1998010765",
+     "til": "k-913212207",
+     "volum": 839.807
+    },
+    {
+     "fra": "fartoy-1998010765",
+     "til": "k-948208997",
+     "volum": 1732.543
+    },
+    {
+     "fra": "fartoy-1998010765",
+     "til": "k-958596758",
+     "volum": 209.036
+    },
+    {
+     "fra": "fartoy-1998010765",
+     "til": "k-959587884",
+     "volum": 647.612
+    },
+    {
+     "fra": "fartoy-1998010765",
+     "til": "k-966240326",
+     "volum": 3.6
+    },
+    {
+     "fra": "fartoy-1998010765",
+     "til": "k-981955757",
+     "volum": 1.2
+    },
+    {
+     "fra": "fartoy-1998010765",
+     "til": "k-983543448",
+     "volum": 104.205
+    },
+    {
+     "fra": "fartoy-1998010765",
+     "til": "k-985224757",
+     "volum": 226.19
+    },
+    {
+     "fra": "fartoy-1999000806",
+     "til": "k-961138973",
+     "volum": 100.332
+    },
+    {
+     "fra": "fartoy-1999000806",
+     "til": "k-963591888",
+     "volum": 158.401
+    },
+    {
+     "fra": "fartoy-1999000806",
+     "til": "k-963840667",
+     "volum": 75.016
+    },
+    {
+     "fra": "fartoy-1999000806",
+     "til": "k-974526425",
+     "volum": 127.98
+    },
+    {
+     "fra": "fartoy-1999000806",
+     "til": "k-978668046",
+     "volum": 117.867
+    },
+    {
+     "fra": "fartoy-1999000806",
+     "til": "k-979639996",
+     "volum": 43.537
+    },
+    {
+     "fra": "fartoy-1999000806",
+     "til": "k-985224757",
+     "volum": 158.79
+    },
+    {
+     "fra": "fartoy-1999002827",
+     "til": "k-843379702",
+     "volum": 331.798
+    },
+    {
+     "fra": "fartoy-1999002827",
+     "til": "k-938407177",
+     "volum": 100.308
+    },
+    {
+     "fra": "fartoy-1999002827",
+     "til": "k-948208997",
+     "volum": 114.625
+    },
+    {
+     "fra": "fartoy-1999002827",
+     "til": "k-961138973",
+     "volum": 15.839
+    },
+    {
+     "fra": "fartoy-1999002827",
+     "til": "k-964786054",
+     "volum": 355.55
+    },
+    {
+     "fra": "fartoy-1999002827",
+     "til": "k-965120726",
+     "volum": 45.778
+    },
+    {
+     "fra": "fartoy-1999002827",
+     "til": "k-975778894",
+     "volum": 53.658
+    },
+    {
+     "fra": "fartoy-1999002827",
+     "til": "k-978668046",
+     "volum": 324.462
+    },
+    {
+     "fra": "fartoy-1999002827",
+     "til": "k-980072967",
+     "volum": 164.575
+    },
+    {
+     "fra": "fartoy-1999002827",
+     "til": "k-985224757",
+     "volum": 191.326
+    },
+    {
+     "fra": "fartoy-1999002858",
+     "til": "k-837195462",
+     "volum": 706.056
+    },
+    {
+     "fra": "fartoy-1999002858",
+     "til": "k-867078312",
+     "volum": 865.202
+    },
+    {
+     "fra": "fartoy-1999002858",
+     "til": "k-911657937",
+     "volum": 735.204
+    },
+    {
+     "fra": "fartoy-1999002858",
+     "til": "k-916153120",
+     "volum": 5.687
+    },
+    {
+     "fra": "fartoy-1999002858",
+     "til": "k-948208997",
+     "volum": 311.54
+    },
+    {
+     "fra": "fartoy-1999002858",
+     "til": "k-963591888",
+     "volum": 3.038
+    },
+    {
+     "fra": "fartoy-1999002858",
+     "til": "k-965120726",
+     "volum": 200.625
+    },
+    {
+     "fra": "fartoy-1999002858",
+     "til": "k-977027373",
+     "volum": 24.529
+    },
+    {
+     "fra": "fartoy-1999002858",
+     "til": "k-977393191",
+     "volum": 493.015
+    },
+    {
+     "fra": "fartoy-1999002858",
+     "til": "k-985224757",
+     "volum": 243.112
+    },
+    {
+     "fra": "fartoy-1999002862",
+     "til": "k-843379702",
+     "volum": 591.416
+    },
+    {
+     "fra": "fartoy-1999002862",
+     "til": "k-913212207",
+     "volum": 96.466
+    },
+    {
+     "fra": "fartoy-1999002862",
+     "til": "k-923015159",
+     "volum": 104.391
+    },
+    {
+     "fra": "fartoy-1999002862",
+     "til": "k-957067492",
+     "volum": 378.209
+    },
+    {
+     "fra": "fartoy-1999002862",
+     "til": "k-959587884",
+     "volum": 78.484
+    },
+    {
+     "fra": "fartoy-1999002862",
+     "til": "k-963591888",
+     "volum": 413.004
+    },
+    {
+     "fra": "fartoy-1999002862",
+     "til": "k-963840667",
+     "volum": 53.288
+    },
+    {
+     "fra": "fartoy-1999002862",
+     "til": "k-977393191",
+     "volum": 43.385
+    },
+    {
+     "fra": "fartoy-1999002862",
+     "til": "k-979114869",
+     "volum": 487.596
+    },
+    {
+     "fra": "fartoy-1999002862",
+     "til": "k-980072967",
+     "volum": 301.291
+    },
+    {
+     "fra": "fartoy-1999002862",
+     "til": "k-985224757",
+     "volum": 826.413
+    },
+    {
+     "fra": "fartoy-1999003028",
+     "til": "k-923015159",
+     "volum": 65.289
+    },
+    {
+     "fra": "fartoy-1999003028",
+     "til": "k-948208997",
+     "volum": 326.431
+    },
+    {
+     "fra": "fartoy-1999003028",
+     "til": "k-963840667",
+     "volum": 118.048
+    },
+    {
+     "fra": "fartoy-1999003028",
+     "til": "k-974526425",
+     "volum": 0.3
+    },
+    {
+     "fra": "fartoy-1999003028",
+     "til": "k-979639996",
+     "volum": 644.371
+    },
+    {
+     "fra": "fartoy-1999003028",
+     "til": "k-985224757",
+     "volum": 1075.878
+    },
+    {
+     "fra": "fartoy-1999003055",
+     "til": "k-948208997",
+     "volum": 96.362
+    },
+    {
+     "fra": "fartoy-1999003055",
+     "til": "k-966240326",
+     "volum": 429.846
+    },
+    {
+     "fra": "fartoy-1999003055",
+     "til": "k-979114869",
+     "volum": 353.558
+    },
+    {
+     "fra": "fartoy-1999003055",
+     "til": "k-980072967",
+     "volum": 490.481
+    },
+    {
+     "fra": "fartoy-1999003055",
+     "til": "k-983543448",
+     "volum": 164.1
+    },
+    {
+     "fra": "fartoy-1999003055",
+     "til": "k-985224757",
+     "volum": 1312.615
+    },
+    {
+     "fra": "fartoy-1999003112",
+     "til": "k-833676342",
+     "volum": 453.27
+    },
+    {
+     "fra": "fartoy-1999003112",
+     "til": "k-843379702",
+     "volum": 274.792
+    },
+    {
+     "fra": "fartoy-1999003112",
+     "til": "k-879639972",
+     "volum": 446.051
+    },
+    {
+     "fra": "fartoy-1999003112",
+     "til": "k-923015159",
+     "volum": 104.565
+    },
+    {
+     "fra": "fartoy-1999003112",
+     "til": "k-959587884",
+     "volum": 464.147
+    },
+    {
+     "fra": "fartoy-1999003112",
+     "til": "k-963591888",
+     "volum": 742.483
+    },
+    {
+     "fra": "fartoy-1999003112",
+     "til": "k-976549597",
+     "volum": 409.295
+    },
+    {
+     "fra": "fartoy-1999003112",
+     "til": "k-977393191",
+     "volum": 266.815
+    },
+    {
+     "fra": "fartoy-1999003112",
+     "til": "k-978668046",
+     "volum": 296.42
+    },
+    {
+     "fra": "fartoy-1999003112",
+     "til": "k-986442499",
+     "volum": 120.286
+    },
+    {
+     "fra": "fartoy-1999003112",
+     "til": "k-986541071",
+     "volum": 294.038
+    },
+    {
+     "fra": "fartoy-1999003171",
+     "til": "k-957067492",
+     "volum": 431.089
+    },
+    {
+     "fra": "fartoy-1999003171",
+     "til": "k-958596758",
+     "volum": 259.945
+    },
+    {
+     "fra": "fartoy-1999003171",
+     "til": "k-976549597",
+     "volum": 26.247
+    },
+    {
+     "fra": "fartoy-1999003171",
+     "til": "k-977393191",
+     "volum": 369.818
+    },
+    {
+     "fra": "fartoy-1999003171",
+     "til": "k-979114869",
+     "volum": 478.359
+    },
+    {
+     "fra": "fartoy-1999003171",
+     "til": "k-979639996",
+     "volum": 1469.465
+    },
+    {
+     "fra": "fartoy-1999003171",
+     "til": "k-985224757",
+     "volum": 185.922
+    },
+    {
+     "fra": "fartoy-1999003323",
+     "til": "k-837195462",
+     "volum": 306.508
+    },
+    {
+     "fra": "fartoy-1999003323",
+     "til": "k-867078312",
+     "volum": 304.568
+    },
+    {
+     "fra": "fartoy-1999003323",
+     "til": "k-879639972",
+     "volum": 581.329
+    },
+    {
+     "fra": "fartoy-1999003323",
+     "til": "k-959587884",
+     "volum": 785.056
+    },
+    {
+     "fra": "fartoy-1999003323",
+     "til": "k-963591888",
+     "volum": 258.32
+    },
+    {
+     "fra": "fartoy-1999003323",
+     "til": "k-963840667",
+     "volum": 225.497
+    },
+    {
+     "fra": "fartoy-1999003323",
+     "til": "k-977393191",
+     "volum": 285.668
+    },
+    {
+     "fra": "fartoy-1999003323",
+     "til": "k-979639996",
+     "volum": 724.248
+    },
+    {
+     "fra": "fartoy-1999003323",
+     "til": "k-985224757",
+     "volum": 1086.08
+    },
+    {
+     "fra": "fartoy-1999003405",
+     "til": "k-837195462",
+     "volum": 647.899
+    },
+    {
+     "fra": "fartoy-1999003405",
+     "til": "k-867078312",
+     "volum": 741.16
+    },
+    {
+     "fra": "fartoy-1999003405",
+     "til": "k-879639972",
+     "volum": 1272.88
+    },
+    {
+     "fra": "fartoy-1999003405",
+     "til": "k-964786054",
+     "volum": 0.98
+    },
+    {
+     "fra": "fartoy-1999003405",
+     "til": "k-976549597",
+     "volum": 0.784
+    },
+    {
+     "fra": "fartoy-1999003405",
+     "til": "k-979639996",
+     "volum": 1628.548
+    },
+    {
+     "fra": "fartoy-1999003405",
+     "til": "k-980072967",
+     "volum": 1090.162
+    },
+    {
+     "fra": "fartoy-1999004017",
+     "til": "k-879639972",
+     "volum": 519.995
+    },
+    {
+     "fra": "fartoy-1999004017",
+     "til": "k-977027373",
+     "volum": 168.865
+    },
+    {
+     "fra": "fartoy-1999004017",
+     "til": "k-979639996",
+     "volum": 358.078
+    },
+    {
+     "fra": "fartoy-1999004017",
+     "til": "k-980072967",
+     "volum": 772.658
+    },
+    {
+     "fra": "fartoy-1999004017",
+     "til": "k-981955757",
+     "volum": 641.515
+    },
+    {
+     "fra": "fartoy-1999004017",
+     "til": "k-983543448",
+     "volum": 921.653
+    },
+    {
+     "fra": "fartoy-1999004017",
+     "til": "k-985224757",
+     "volum": 763.143
+    },
+    {
+     "fra": "fartoy-1999004027",
+     "til": "k-958596758",
+     "volum": 121.369
+    },
+    {
+     "fra": "fartoy-1999004027",
+     "til": "k-961138973",
+     "volum": 0.517
+    },
+    {
+     "fra": "fartoy-1999004027",
+     "til": "k-965120726",
+     "volum": 65.736
+    },
+    {
+     "fra": "fartoy-1999004027",
+     "til": "k-980072967",
+     "volum": 246.332
+    },
+    {
+     "fra": "fartoy-1999004027",
+     "til": "k-981955757",
+     "volum": 331.222
+    },
+    {
+     "fra": "fartoy-1999004027",
+     "til": "nergard",
+     "volum": 317.086
+    },
+    {
+     "fra": "fartoy-1999004203",
+     "til": "k-837195462",
+     "volum": 370.869
+    },
+    {
+     "fra": "fartoy-1999004203",
+     "til": "k-867078312",
+     "volum": 486.357
+    },
+    {
+     "fra": "fartoy-1999004203",
+     "til": "k-879639972",
+     "volum": 591.991
+    },
+    {
+     "fra": "fartoy-1999004203",
+     "til": "k-936801978",
+     "volum": 5.2
+    },
+    {
+     "fra": "fartoy-1999004203",
+     "til": "k-979639996",
+     "volum": 850.161
+    },
+    {
+     "fra": "fartoy-1999004203",
+     "til": "k-985224757",
+     "volum": 3631.9
+    },
+    {
+     "fra": "fartoy-1999004426",
+     "til": "k-837195462",
+     "volum": 214.536
+    },
+    {
+     "fra": "fartoy-1999004426",
+     "til": "k-867078312",
+     "volum": 223.261
+    },
+    {
+     "fra": "fartoy-1999004426",
+     "til": "k-916153120",
+     "volum": 88.056
+    },
+    {
+     "fra": "fartoy-1999004426",
+     "til": "k-923015159",
+     "volum": 212.028
+    },
+    {
+     "fra": "fartoy-1999004426",
+     "til": "k-957067492",
+     "volum": 589.261
+    },
+    {
+     "fra": "fartoy-1999004426",
+     "til": "k-958596758",
+     "volum": 595.764
+    },
+    {
+     "fra": "fartoy-1999004426",
+     "til": "k-963840667",
+     "volum": 268.923
+    },
+    {
+     "fra": "fartoy-1999004426",
+     "til": "k-965120726",
+     "volum": 292.84
+    },
+    {
+     "fra": "fartoy-1999004426",
+     "til": "k-979639996",
+     "volum": 580.653
+    },
+    {
+     "fra": "fartoy-1999004426",
+     "til": "k-983543448",
+     "volum": 341.368
+    },
+    {
+     "fra": "fartoy-1999004701",
+     "til": "k-843379702",
+     "volum": 79.416
+    },
+    {
+     "fra": "fartoy-1999004701",
+     "til": "k-913212207",
+     "volum": 189.176
+    },
+    {
+     "fra": "fartoy-1999004701",
+     "til": "k-916153120",
+     "volum": 362.351
+    },
+    {
+     "fra": "fartoy-1999004701",
+     "til": "k-936801978",
+     "volum": 744.882
+    },
+    {
+     "fra": "fartoy-1999004701",
+     "til": "k-977393191",
+     "volum": 298.815
+    },
+    {
+     "fra": "fartoy-1999004701",
+     "til": "k-979639996",
+     "volum": 484.023
+    },
+    {
+     "fra": "fartoy-1999004701",
+     "til": "k-981955757",
+     "volum": 1350.905
+    },
+    {
+     "fra": "fartoy-1999004701",
+     "til": "k-986442499",
+     "volum": 354.452
+    },
+    {
+     "fra": "fartoy-1999004853",
+     "til": "k-843379702",
+     "volum": 230.726
+    },
+    {
+     "fra": "fartoy-1999004853",
+     "til": "k-879639972",
+     "volum": 1990.206
+    },
+    {
+     "fra": "fartoy-1999004853",
+     "til": "k-965120726",
+     "volum": 248.838
+    },
+    {
+     "fra": "fartoy-1999004853",
+     "til": "k-979639996",
+     "volum": 2909.885
+    },
+    {
+     "fra": "fartoy-1999004873",
+     "til": "k-837195462",
+     "volum": 118.304
+    },
+    {
+     "fra": "fartoy-1999004873",
+     "til": "k-867078312",
+     "volum": 111.132
+    },
+    {
+     "fra": "fartoy-1999004873",
+     "til": "k-879639972",
+     "volum": 346.033
+    },
+    {
+     "fra": "fartoy-1999004873",
+     "til": "k-948208997",
+     "volum": 1792.706
+    },
+    {
+     "fra": "fartoy-1999004873",
+     "til": "k-979639996",
+     "volum": 587.277
+    },
+    {
+     "fra": "fartoy-1999004873",
+     "til": "k-985224757",
+     "volum": 1705.943
+    },
+    {
+     "fra": "fartoy-1999005288",
+     "til": "k-879639972",
+     "volum": 707.457
+    },
+    {
+     "fra": "fartoy-1999005288",
+     "til": "k-965120726",
+     "volum": 3188.135
+    },
+    {
+     "fra": "fartoy-1999005288",
+     "til": "k-976549597",
+     "volum": 1.666
+    },
+    {
+     "fra": "fartoy-1999005288",
+     "til": "k-977393191",
+     "volum": 63.094
+    },
+    {
+     "fra": "fartoy-1999005441",
+     "til": "k-948208997",
+     "volum": 1179.742
+    },
+    {
+     "fra": "fartoy-1999005441",
+     "til": "k-959587884",
+     "volum": 589.779
+    },
+    {
+     "fra": "fartoy-1999005441",
+     "til": "k-981955757",
+     "volum": 830.515
+    },
+    {
+     "fra": "fartoy-1999005441",
+     "til": "k-985224757",
+     "volum": 491.853
+    },
+    {
+     "fra": "fartoy-1999005441",
+     "til": "k-985779988",
+     "volum": 352.792
+    },
+    {
+     "fra": "fartoy-1999008412",
+     "til": "k-843379702",
+     "volum": 46.14
+    },
+    {
+     "fra": "fartoy-1999008412",
+     "til": "k-879639972",
+     "volum": 592.217
+    },
+    {
+     "fra": "fartoy-1999008412",
+     "til": "k-913212207",
+     "volum": 630.549
+    },
+    {
+     "fra": "fartoy-1999008412",
+     "til": "k-948208997",
+     "volum": 1029.081
+    },
+    {
+     "fra": "fartoy-1999008412",
+     "til": "k-979639996",
+     "volum": 1299.807
+    },
+    {
+     "fra": "fartoy-1999008412",
+     "til": "k-981955757",
+     "volum": 23.262
+    },
+    {
+     "fra": "fartoy-1999008412",
+     "til": "k-985224757",
+     "volum": 694.717
+    },
+    {
+     "fra": "fartoy-1999008551",
+     "til": "k-961138973",
+     "volum": 100.332
+    },
+    {
+     "fra": "fartoy-1999008551",
+     "til": "k-963591888",
+     "volum": 157.911
+    },
+    {
+     "fra": "fartoy-1999008551",
+     "til": "k-974526425",
+     "volum": 127.98
+    },
+    {
+     "fra": "fartoy-1999008551",
+     "til": "k-978668046",
+     "volum": 117.867
+    },
+    {
+     "fra": "fartoy-1999008551",
+     "til": "k-979639996",
+     "volum": 43.537
+    },
+    {
+     "fra": "fartoy-1999008551",
+     "til": "k-985224757",
+     "volum": 158.791
+    },
+    {
+     "fra": "fartoy-1999008551",
+     "til": "k-986442499",
+     "volum": 0.105
+    },
+    {
+     "fra": "fartoy-1999013374",
+     "til": "k-913212207",
+     "volum": 486.572
+    },
+    {
+     "fra": "fartoy-1999013374",
+     "til": "k-958596758",
+     "volum": 1.6
+    },
+    {
+     "fra": "fartoy-1999013374",
+     "til": "k-963591888",
+     "volum": 96.299
+    },
+    {
+     "fra": "fartoy-1999013374",
+     "til": "k-977393191",
+     "volum": 85.764
+    },
+    {
+     "fra": "fartoy-1999013374",
+     "til": "k-981955757",
+     "volum": 1103.043
+    },
+    {
+     "fra": "fartoy-1999013374",
+     "til": "k-983543448",
+     "volum": 553.78
+    },
+    {
+     "fra": "fartoy-1999013384",
+     "til": "k-843379702",
+     "volum": 139.187
+    },
+    {
+     "fra": "fartoy-1999013384",
+     "til": "k-958596758",
+     "volum": 0.6
+    },
+    {
+     "fra": "fartoy-1999013384",
+     "til": "k-965120726",
+     "volum": 134.876
+    },
+    {
+     "fra": "fartoy-1999013384",
+     "til": "k-980072967",
+     "volum": 386.44
+    },
+    {
+     "fra": "fartoy-1999013384",
+     "til": "k-981955757",
+     "volum": 4.1
+    },
+    {
+     "fra": "fartoy-1999013384",
+     "til": "k-985224757",
+     "volum": 2983.742
+    },
+    {
+     "fra": "fartoy-1999013384",
+     "til": "k-986442499",
+     "volum": 224.95
+    },
+    {
+     "fra": "fartoy-2000013274",
+     "til": "k-867078312",
+     "volum": 0.9
+    },
+    {
+     "fra": "fartoy-2000013274",
+     "til": "k-916153120",
+     "volum": 623.154
+    },
+    {
+     "fra": "fartoy-2000013274",
+     "til": "k-963591888",
+     "volum": 253.524
+    },
+    {
+     "fra": "fartoy-2000013274",
+     "til": "k-963840667",
+     "volum": 118.286
+    },
+    {
+     "fra": "fartoy-2000013274",
+     "til": "k-965120726",
+     "volum": 1322.382
+    },
+    {
+     "fra": "fartoy-2000013274",
+     "til": "k-974526425",
+     "volum": 96.38
+    },
+    {
+     "fra": "fartoy-2000013274",
+     "til": "k-978668046",
+     "volum": 1364.371
+    },
+    {
+     "fra": "fartoy-2000013274",
+     "til": "k-980836177",
+     "volum": 88.511
+    },
+    {
+     "fra": "fartoy-2000013274",
+     "til": "k-985224757",
+     "volum": 1082.461
+    },
+    {
+     "fra": "fartoy-2000013274",
+     "til": "k-986442499",
+     "volum": 319.174
+    },
+    {
+     "fra": "fartoy-2000013297",
+     "til": "k-965120726",
+     "volum": 1105.916
+    },
+    {
+     "fra": "fartoy-2000013297",
+     "til": "k-985224757",
+     "volum": 3365.035
+    },
+    {
+     "fra": "fartoy-2000013318",
+     "til": "k-837195462",
+     "volum": 117.366
+    },
+    {
+     "fra": "fartoy-2000013318",
+     "til": "k-843379702",
+     "volum": 123.217
+    },
+    {
+     "fra": "fartoy-2000013318",
+     "til": "k-867078312",
+     "volum": 111.813
+    },
+    {
+     "fra": "fartoy-2000013318",
+     "til": "k-879639972",
+     "volum": 1550.785
+    },
+    {
+     "fra": "fartoy-2000013318",
+     "til": "k-963591888",
+     "volum": 280.709
+    },
+    {
+     "fra": "fartoy-2000013318",
+     "til": "k-975967344",
+     "volum": 54.495
+    },
+    {
+     "fra": "fartoy-2000013318",
+     "til": "k-980836177",
+     "volum": 57.176
+    },
+    {
+     "fra": "fartoy-2000013318",
+     "til": "k-985224757",
+     "volum": 894.937
+    },
+    {
+     "fra": "fartoy-2000013382",
+     "til": "k-923015159",
+     "volum": 180.675
+    },
+    {
+     "fra": "fartoy-2000013382",
+     "til": "k-963591888",
+     "volum": 545.741
+    },
+    {
+     "fra": "fartoy-2000013382",
+     "til": "k-963840667",
+     "volum": 794.774
+    },
+    {
+     "fra": "fartoy-2000013382",
+     "til": "k-965120726",
+     "volum": 339.874
+    },
+    {
+     "fra": "fartoy-2000013382",
+     "til": "k-979439776",
+     "volum": 7.0
+    },
+    {
+     "fra": "fartoy-2000013382",
+     "til": "k-980072967",
+     "volum": 1945.055
+    },
+    {
+     "fra": "fartoy-2000013382",
+     "til": "k-985224757",
+     "volum": 2228.843
+    },
+    {
+     "fra": "fartoy-2000013560",
+     "til": "k-879639972",
+     "volum": 431.281
+    },
+    {
+     "fra": "fartoy-2000013560",
+     "til": "k-959587884",
+     "volum": 429.019
+    },
+    {
+     "fra": "fartoy-2000013560",
+     "til": "k-977393191",
+     "volum": 20.0
+    },
+    {
+     "fra": "fartoy-2000013560",
+     "til": "k-985224757",
+     "volum": 258.599
+    },
+    {
+     "fra": "fartoy-2000013560",
+     "til": "k-986541071",
+     "volum": 16.066
+    },
+    {
+     "fra": "fartoy-2000013560",
+     "til": "k-987625937",
+     "volum": 66.722
+    },
+    {
+     "fra": "fartoy-2000013560",
+     "til": "nergard",
+     "volum": 263.315
+    },
+    {
+     "fra": "fartoy-2000013581",
+     "til": "k-923015159",
+     "volum": 371.736
+    },
+    {
+     "fra": "fartoy-2000013581",
+     "til": "k-948208997",
+     "volum": 506.072
+    },
+    {
+     "fra": "fartoy-2000013581",
+     "til": "k-963591888",
+     "volum": 1208.872
+    },
+    {
+     "fra": "fartoy-2000013581",
+     "til": "k-963840667",
+     "volum": 890.644
+    },
+    {
+     "fra": "fartoy-2000013581",
+     "til": "k-965120726",
+     "volum": 208.724
+    },
+    {
+     "fra": "fartoy-2000013581",
+     "til": "k-974526425",
+     "volum": 0.3
+    },
+    {
+     "fra": "fartoy-2000013581",
+     "til": "k-977393191",
+     "volum": 15.223
+    },
+    {
+     "fra": "fartoy-2000013581",
+     "til": "k-983543448",
+     "volum": 315.127
+    },
+    {
+     "fra": "fartoy-2000013664",
+     "til": "k-837195462",
+     "volum": 166.333
+    },
+    {
+     "fra": "fartoy-2000013664",
+     "til": "k-843379702",
+     "volum": 146.567
+    },
+    {
+     "fra": "fartoy-2000013664",
+     "til": "k-867078312",
+     "volum": 174.916
+    },
+    {
+     "fra": "fartoy-2000013664",
+     "til": "k-957067492",
+     "volum": 316.648
+    },
+    {
+     "fra": "fartoy-2000013664",
+     "til": "k-965120726",
+     "volum": 68.485
+    },
+    {
+     "fra": "fartoy-2000013664",
+     "til": "k-978668046",
+     "volum": 718.963
+    },
+    {
+     "fra": "fartoy-2000013664",
+     "til": "k-979639996",
+     "volum": 161.604
+    },
+    {
+     "fra": "fartoy-2000013664",
+     "til": "k-980072967",
+     "volum": 208.622
+    },
+    {
+     "fra": "fartoy-2000013664",
+     "til": "k-981955757",
+     "volum": 366.912
+    },
+    {
+     "fra": "fartoy-2000013664",
+     "til": "k-985224757",
+     "volum": 565.604
+    },
+    {
+     "fra": "fartoy-2000013664",
+     "til": "nergard",
+     "volum": 228.331
+    },
+    {
+     "fra": "fartoy-2001014402",
+     "til": "k-957067492",
+     "volum": 2603.79
+    },
+    {
+     "fra": "fartoy-2001014402",
+     "til": "k-965120726",
+     "volum": 14.727
+    },
+    {
+     "fra": "fartoy-2001014402",
+     "til": "k-985224757",
+     "volum": 118.096
+    },
+    {
+     "fra": "fartoy-2001015541",
+     "til": "k-837195462",
+     "volum": 391.318
+    },
+    {
+     "fra": "fartoy-2001015541",
+     "til": "k-843379702",
+     "volum": 311.223
+    },
+    {
+     "fra": "fartoy-2001015541",
+     "til": "k-867078312",
+     "volum": 337.139
+    },
+    {
+     "fra": "fartoy-2001015541",
+     "til": "k-879639972",
+     "volum": 1833.581
+    },
+    {
+     "fra": "fartoy-2001015541",
+     "til": "k-948208997",
+     "volum": 758.133
+    },
+    {
+     "fra": "fartoy-2001015541",
+     "til": "k-957067492",
+     "volum": 352.368
+    },
+    {
+     "fra": "fartoy-2001015541",
+     "til": "k-977027373",
+     "volum": 412.074
+    },
+    {
+     "fra": "fartoy-2001015541",
+     "til": "k-977393191",
+     "volum": 118.269
+    },
+    {
+     "fra": "fartoy-2001015541",
+     "til": "k-979114869",
+     "volum": 0.24
+    },
+    {
+     "fra": "fartoy-2001015541",
+     "til": "k-985224757",
+     "volum": 866.234
+    },
+    {
+     "fra": "fartoy-2001015702",
+     "til": "k-886541082",
+     "volum": 314.774
+    },
+    {
+     "fra": "fartoy-2001015702",
+     "til": "k-959587884",
+     "volum": 339.681
+    },
+    {
+     "fra": "fartoy-2001015702",
+     "til": "k-965120726",
+     "volum": 135.007
+    },
+    {
+     "fra": "fartoy-2001015702",
+     "til": "k-974526425",
+     "volum": 278.9
+    },
+    {
+     "fra": "fartoy-2001015702",
+     "til": "k-977393191",
+     "volum": 30.15
+    },
+    {
+     "fra": "fartoy-2001015702",
+     "til": "k-979114869",
+     "volum": 225.859
+    },
+    {
+     "fra": "fartoy-2001015702",
+     "til": "k-985224757",
+     "volum": 4270.745
+    },
+    {
+     "fra": "fartoy-2001016521",
+     "til": "k-964786054",
+     "volum": 577.45
+    },
+    {
+     "fra": "fartoy-2001016521",
+     "til": "k-985224757",
+     "volum": 3700.483
+    },
+    {
+     "fra": "fartoy-2001016541",
+     "til": "k-837195462",
+     "volum": 100.074
+    },
+    {
+     "fra": "fartoy-2001016541",
+     "til": "k-843379702",
+     "volum": 531.104
+    },
+    {
+     "fra": "fartoy-2001016541",
+     "til": "k-867078312",
+     "volum": 108.145
+    },
+    {
+     "fra": "fartoy-2001016541",
+     "til": "k-879639972",
+     "volum": 1683.941
+    },
+    {
+     "fra": "fartoy-2001016541",
+     "til": "k-958596758",
+     "volum": 450.394
+    },
+    {
+     "fra": "fartoy-2001016541",
+     "til": "k-985224757",
+     "volum": 904.391
+    },
+    {
+     "fra": "fartoy-2002017164",
+     "til": "k-879639972",
+     "volum": 729.613
+    },
+    {
+     "fra": "fartoy-2002017164",
+     "til": "k-948208997",
+     "volum": 1291.356
+    },
+    {
+     "fra": "fartoy-2002017164",
+     "til": "k-979639996",
+     "volum": 259.68
+    },
+    {
+     "fra": "fartoy-2002017164",
+     "til": "k-979654189",
+     "volum": 729.402
+    },
+    {
+     "fra": "fartoy-2002017164",
+     "til": "k-980072967",
+     "volum": 235.464
+    },
+    {
+     "fra": "fartoy-2002017164",
+     "til": "k-985224757",
+     "volum": 767.091
+    },
+    {
+     "fra": "fartoy-2002017544",
+     "til": "k-833676342",
+     "volum": 727.153
+    },
+    {
+     "fra": "fartoy-2002017544",
+     "til": "k-837195462",
+     "volum": 263.311
+    },
+    {
+     "fra": "fartoy-2002017544",
+     "til": "k-867078312",
+     "volum": 264.705
+    },
+    {
+     "fra": "fartoy-2002017544",
+     "til": "k-913212207",
+     "volum": 544.571
+    },
+    {
+     "fra": "fartoy-2002017544",
+     "til": "k-958596758",
+     "volum": 1.0
+    },
+    {
+     "fra": "fartoy-2002017544",
+     "til": "k-959587884",
+     "volum": 20.325
+    },
+    {
+     "fra": "fartoy-2002017544",
+     "til": "k-977393191",
+     "volum": 386.536
+    },
+    {
+     "fra": "fartoy-2002017544",
+     "til": "k-985224757",
+     "volum": 965.016
+    },
+    {
+     "fra": "fartoy-2002017921",
+     "til": "k-948208997",
+     "volum": 585.667
+    },
+    {
+     "fra": "fartoy-2002017921",
+     "til": "k-952499181",
+     "volum": 403.53
+    },
+    {
+     "fra": "fartoy-2002017921",
+     "til": "k-963840667",
+     "volum": 351.649
+    },
+    {
+     "fra": "fartoy-2002017921",
+     "til": "k-977027373",
+     "volum": 352.091
+    },
+    {
+     "fra": "fartoy-2002017921",
+     "til": "k-977393191",
+     "volum": 415.222
+    },
+    {
+     "fra": "fartoy-2002017921",
+     "til": "k-985224757",
+     "volum": 420.693
+    },
+    {
+     "fra": "fartoy-2002017921",
+     "til": "k-986442499",
+     "volum": 498.948
+    },
+    {
+     "fra": "fartoy-2002017921",
+     "til": "nergard",
+     "volum": 753.225
+    },
+    {
+     "fra": "fartoy-2002018602",
+     "til": "k-843379702",
+     "volum": 677.459
+    },
+    {
+     "fra": "fartoy-2002018602",
+     "til": "k-948208997",
+     "volum": 2079.774
+    },
+    {
+     "fra": "fartoy-2002018602",
+     "til": "k-959587884",
+     "volum": 805.302
+    },
+    {
+     "fra": "fartoy-2002018602",
+     "til": "k-963591888",
+     "volum": 407.308
+    },
+    {
+     "fra": "fartoy-2002018602",
+     "til": "k-985224757",
+     "volum": 1106.035
+    },
+    {
+     "fra": "fartoy-2002019021",
+     "til": "k-837195462",
+     "volum": 110.964
+    },
+    {
+     "fra": "fartoy-2002019021",
+     "til": "k-843379702",
+     "volum": 574.808
+    },
+    {
+     "fra": "fartoy-2002019021",
+     "til": "k-867078312",
+     "volum": 121.687
+    },
+    {
+     "fra": "fartoy-2002019021",
+     "til": "k-948208997",
+     "volum": 335.753
+    },
+    {
+     "fra": "fartoy-2002019021",
+     "til": "k-959587884",
+     "volum": 2275.438
+    },
+    {
+     "fra": "fartoy-2002019021",
+     "til": "k-963840667",
+     "volum": 78.834
+    },
+    {
+     "fra": "fartoy-2002019021",
+     "til": "k-966240326",
+     "volum": 3.6
+    },
+    {
+     "fra": "fartoy-2002019021",
+     "til": "k-977393191",
+     "volum": 57.267
+    },
+    {
+     "fra": "fartoy-2002019021",
+     "til": "k-985224757",
+     "volum": 393.992
+    },
+    {
+     "fra": "fartoy-2002019581",
+     "til": "k-961138973",
+     "volum": 160.152
+    },
+    {
+     "fra": "fartoy-2002019581",
+     "til": "k-975967344",
+     "volum": 5464.948
+    },
+    {
+     "fra": "fartoy-2002019581",
+     "til": "k-976549597",
+     "volum": 1.47
+    },
+    {
+     "fra": "fartoy-2002019601",
+     "til": "k-879639972",
+     "volum": 351.905
+    },
+    {
+     "fra": "fartoy-2002019601",
+     "til": "k-963840667",
+     "volum": 0.25
+    },
+    {
+     "fra": "fartoy-2002019601",
+     "til": "k-974526425",
+     "volum": 232.74
+    },
+    {
+     "fra": "fartoy-2002019601",
+     "til": "k-977393191",
+     "volum": 8.896
+    },
+    {
+     "fra": "fartoy-2002019601",
+     "til": "k-978668046",
+     "volum": 210.628
+    },
+    {
+     "fra": "fartoy-2002019601",
+     "til": "k-985224757",
+     "volum": 209.529
+    },
+    {
+     "fra": "fartoy-2002019601",
+     "til": "k-986442499",
+     "volum": 57.071
+    },
+    {
+     "fra": "fartoy-2002019601",
+     "til": "k-987625937",
+     "volum": 93.998
+    },
+    {
+     "fra": "fartoy-2003019783",
+     "til": "k-818201362",
+     "volum": 43.857
+    },
+    {
+     "fra": "fartoy-2003019783",
+     "til": "k-886541082",
+     "volum": 222.747
+    },
+    {
+     "fra": "fartoy-2003019783",
+     "til": "k-916153120",
+     "volum": 284.812
+    },
+    {
+     "fra": "fartoy-2003019783",
+     "til": "k-976549597",
+     "volum": 265.377
+    },
+    {
+     "fra": "fartoy-2003019783",
+     "til": "k-980072967",
+     "volum": 440.193
+    },
+    {
+     "fra": "fartoy-2003019783",
+     "til": "k-985224757",
+     "volum": 513.89
+    },
+    {
+     "fra": "fartoy-2003019783",
+     "til": "k-985779988",
+     "volum": 397.501
+    },
+    {
+     "fra": "fartoy-2003019783",
+     "til": "k-986442499",
+     "volum": 824.488
+    },
+    {
+     "fra": "fartoy-2003019845",
+     "til": "k-965120726",
+     "volum": 932.388
+    },
+    {
+     "fra": "fartoy-2003019866",
+     "til": "k-959587884",
+     "volum": 161.591
+    },
+    {
+     "fra": "fartoy-2003019866",
+     "til": "k-965120726",
+     "volum": 406.408
+    },
+    {
+     "fra": "fartoy-2003019866",
+     "til": "k-977393191",
+     "volum": 103.485
+    },
+    {
+     "fra": "fartoy-2003019866",
+     "til": "k-985224757",
+     "volum": 3069.635
+    },
+    {
+     "fra": "fartoy-2003019867",
+     "til": "k-837195462",
+     "volum": 373.253
+    },
+    {
+     "fra": "fartoy-2003019867",
+     "til": "k-867078312",
+     "volum": 345.288
+    },
+    {
+     "fra": "fartoy-2003019867",
+     "til": "k-923015159",
+     "volum": 48.168
+    },
+    {
+     "fra": "fartoy-2003019867",
+     "til": "k-936801978",
+     "volum": 651.977
+    },
+    {
+     "fra": "fartoy-2003019867",
+     "til": "k-985224757",
+     "volum": 698.188
+    },
+    {
+     "fra": "fartoy-2003019867",
+     "til": "nergard",
+     "volum": 971.553
+    },
+    {
+     "fra": "fartoy-2003020565",
+     "til": "k-843379702",
+     "volum": 718.886
+    },
+    {
+     "fra": "fartoy-2003020565",
+     "til": "k-948208997",
+     "volum": 1799.278
+    },
+    {
+     "fra": "fartoy-2003020565",
+     "til": "k-958596758",
+     "volum": 0.5
+    },
+    {
+     "fra": "fartoy-2003020565",
+     "til": "k-966240326",
+     "volum": 29.7
+    },
+    {
+     "fra": "fartoy-2003020565",
+     "til": "k-977393191",
+     "volum": 165.734
+    },
+    {
+     "fra": "fartoy-2003020565",
+     "til": "k-981955757",
+     "volum": 630.189
+    },
+    {
+     "fra": "fartoy-2003020565",
+     "til": "k-985224757",
+     "volum": 2152.501
+    },
+    {
+     "fra": "fartoy-2003020565",
+     "til": "k-987625937",
+     "volum": 216.503
+    },
+    {
+     "fra": "fartoy-2003021026",
+     "til": "k-843379702",
+     "volum": 139.887
+    },
+    {
+     "fra": "fartoy-2003021026",
+     "til": "k-913212207",
+     "volum": 719.002
+    },
+    {
+     "fra": "fartoy-2003021026",
+     "til": "k-959587884",
+     "volum": 1644.769
+    },
+    {
+     "fra": "fartoy-2003021026",
+     "til": "k-965120726",
+     "volum": 567.11
+    },
+    {
+     "fra": "fartoy-2003021026",
+     "til": "k-975967344",
+     "volum": 42.863
+    },
+    {
+     "fra": "fartoy-2003021026",
+     "til": "k-977393191",
+     "volum": 229.148
+    },
+    {
+     "fra": "fartoy-2003021026",
+     "til": "k-985224757",
+     "volum": 1499.29
+    },
+    {
+     "fra": "fartoy-2003022205",
+     "til": "k-837195462",
+     "volum": 334.292
+    },
+    {
+     "fra": "fartoy-2003022205",
+     "til": "k-867078312",
+     "volum": 352.531
+    },
+    {
+     "fra": "fartoy-2003022205",
+     "til": "k-913212207",
+     "volum": 828.548
+    },
+    {
+     "fra": "fartoy-2003022205",
+     "til": "k-923015159",
+     "volum": 152.323
+    },
+    {
+     "fra": "fartoy-2003022205",
+     "til": "k-948208997",
+     "volum": 333.196
+    },
+    {
+     "fra": "fartoy-2003022205",
+     "til": "k-963591888",
+     "volum": 629.451
+    },
+    {
+     "fra": "fartoy-2003022205",
+     "til": "k-963840667",
+     "volum": 62.778
+    },
+    {
+     "fra": "fartoy-2003022205",
+     "til": "k-981955757",
+     "volum": 721.832
+    },
+    {
+     "fra": "fartoy-2003022205",
+     "til": "k-983543448",
+     "volum": 483.488
+    },
+    {
+     "fra": "fartoy-2003022205",
+     "til": "k-985224757",
+     "volum": 479.833
+    },
+    {
+     "fra": "fartoy-2003023465",
+     "til": "k-837195462",
+     "volum": 961.32
+    },
+    {
+     "fra": "fartoy-2003023465",
+     "til": "k-867078312",
+     "volum": 1134.452
+    },
+    {
+     "fra": "fartoy-2003023465",
+     "til": "k-980072967",
+     "volum": 478.671
+    },
+    {
+     "fra": "fartoy-2003023465",
+     "til": "k-985224757",
+     "volum": 684.601
+    },
+    {
+     "fra": "fartoy-2003026345",
+     "til": "k-837195462",
+     "volum": 204.769
+    },
+    {
+     "fra": "fartoy-2003026345",
+     "til": "k-867078312",
+     "volum": 215.302
+    },
+    {
+     "fra": "fartoy-2003026345",
+     "til": "k-879639972",
+     "volum": 1048.488
+    },
+    {
+     "fra": "fartoy-2003026345",
+     "til": "k-923015159",
+     "volum": 126.656
+    },
+    {
+     "fra": "fartoy-2003026345",
+     "til": "k-936801978",
+     "volum": 0.5
+    },
+    {
+     "fra": "fartoy-2003026345",
+     "til": "k-952499181",
+     "volum": 0.4
+    },
+    {
+     "fra": "fartoy-2003026345",
+     "til": "k-963591888",
+     "volum": 147.513
+    },
+    {
+     "fra": "fartoy-2003026345",
+     "til": "k-965120726",
+     "volum": 1006.476
+    },
+    {
+     "fra": "fartoy-2003026345",
+     "til": "k-977393191",
+     "volum": 254.279
+    },
+    {
+     "fra": "fartoy-2003026345",
+     "til": "k-979639996",
+     "volum": 799.954
+    },
+    {
+     "fra": "fartoy-2003026345",
+     "til": "k-981955757",
+     "volum": 2.0
+    },
+    {
+     "fra": "fartoy-2003026345",
+     "til": "k-985224757",
+     "volum": 1035.507
+    },
+    {
+     "fra": "fartoy-2004026505",
+     "til": "k-837195462",
+     "volum": 276.021
+    },
+    {
+     "fra": "fartoy-2004026505",
+     "til": "k-867078312",
+     "volum": 342.632
+    },
+    {
+     "fra": "fartoy-2004026505",
+     "til": "k-963591888",
+     "volum": 1.47
+    },
+    {
+     "fra": "fartoy-2004026505",
+     "til": "k-980836177",
+     "volum": 16.759
+    },
+    {
+     "fra": "fartoy-2004026505",
+     "til": "k-981955757",
+     "volum": 1358.677
+    },
+    {
+     "fra": "fartoy-2004026505",
+     "til": "k-985224757",
+     "volum": 1098.396
+    },
+    {
+     "fra": "fartoy-2004026505",
+     "til": "k-986442499",
+     "volum": 408.364
+    },
+    {
+     "fra": "fartoy-2004026585",
+     "til": "k-837195462",
+     "volum": 336.184
+    },
+    {
+     "fra": "fartoy-2004026585",
+     "til": "k-867078312",
+     "volum": 328.018
+    },
+    {
+     "fra": "fartoy-2004026585",
+     "til": "k-952499181",
+     "volum": 432.5
+    },
+    {
+     "fra": "fartoy-2004026585",
+     "til": "k-977393191",
+     "volum": 49.355
+    },
+    {
+     "fra": "fartoy-2004026585",
+     "til": "k-979639996",
+     "volum": 428.088
+    },
+    {
+     "fra": "fartoy-2004026585",
+     "til": "k-980072967",
+     "volum": 168.344
+    },
+    {
+     "fra": "fartoy-2004026585",
+     "til": "k-985224757",
+     "volum": 465.089
+    },
+    {
+     "fra": "fartoy-2004027185",
+     "til": "k-879639972",
+     "volum": 90.828
+    },
+    {
+     "fra": "fartoy-2004027185",
+     "til": "k-911657937",
+     "volum": 7.8
+    },
+    {
+     "fra": "fartoy-2004027185",
+     "til": "k-948208997",
+     "volum": 187.481
+    },
+    {
+     "fra": "fartoy-2004027185",
+     "til": "k-959587884",
+     "volum": 788.695
+    },
+    {
+     "fra": "fartoy-2004027185",
+     "til": "k-966240326",
+     "volum": 5.1
+    },
+    {
+     "fra": "fartoy-2004027185",
+     "til": "k-974526425",
+     "volum": 179.38
+    },
+    {
+     "fra": "fartoy-2004027185",
+     "til": "k-979639996",
+     "volum": 1100.007
+    },
+    {
+     "fra": "fartoy-2004027185",
+     "til": "k-985224757",
+     "volum": 310.56
+    },
+    {
+     "fra": "fartoy-2004027550",
+     "til": "k-886541082",
+     "volum": 2.263
+    },
+    {
+     "fra": "fartoy-2004027550",
+     "til": "k-948208997",
+     "volum": 360.0
+    },
+    {
+     "fra": "fartoy-2004027550",
+     "til": "k-952499181",
+     "volum": 379.256
+    },
+    {
+     "fra": "fartoy-2004027550",
+     "til": "k-961138973",
+     "volum": 130.022
+    },
+    {
+     "fra": "fartoy-2004027550",
+     "til": "k-965120726",
+     "volum": 548.643
+    },
+    {
+     "fra": "fartoy-2004027550",
+     "til": "k-975967344",
+     "volum": 28.175
+    },
+    {
+     "fra": "fartoy-2004027550",
+     "til": "k-981955757",
+     "volum": 505.554
+    },
+    {
+     "fra": "fartoy-2004027550",
+     "til": "k-985224757",
+     "volum": 2117.539
+    },
+    {
+     "fra": "fartoy-2004027725",
+     "til": "k-879639972",
+     "volum": 541.693
+    },
+    {
+     "fra": "fartoy-2004027725",
+     "til": "k-961138973",
+     "volum": 333.454
+    },
+    {
+     "fra": "fartoy-2004027725",
+     "til": "k-966240326",
+     "volum": 620.945
+    },
+    {
+     "fra": "fartoy-2004027725",
+     "til": "k-981955757",
+     "volum": 438.713
+    },
+    {
+     "fra": "fartoy-2004027725",
+     "til": "k-983543448",
+     "volum": 422.945
+    },
+    {
+     "fra": "fartoy-2004027725",
+     "til": "k-985224757",
+     "volum": 1672.14
+    },
+    {
+     "fra": "fartoy-2004027725",
+     "til": "nergard",
+     "volum": 365.663
+    },
+    {
+     "fra": "fartoy-2004028245",
+     "til": "k-879639972",
+     "volum": 2680.909
+    },
+    {
+     "fra": "fartoy-2004028245",
+     "til": "k-911657937",
+     "volum": 452.983
+    },
+    {
+     "fra": "fartoy-2004028245",
+     "til": "k-976549597",
+     "volum": 0.392
+    },
+    {
+     "fra": "fartoy-2004028245",
+     "til": "k-979439776",
+     "volum": 377.46
+    },
+    {
+     "fra": "fartoy-2004028245",
+     "til": "k-979639996",
+     "volum": 623.236
+    },
+    {
+     "fra": "fartoy-2004028245",
+     "til": "k-985224757",
+     "volum": 246.227
+    },
+    {
+     "fra": "fartoy-2004028686",
+     "til": "k-837195462",
+     "volum": 385.225
+    },
+    {
+     "fra": "fartoy-2004028686",
+     "til": "k-867078312",
+     "volum": 397.458
+    },
+    {
+     "fra": "fartoy-2004028686",
+     "til": "k-948208997",
+     "volum": 444.238
+    },
+    {
+     "fra": "fartoy-2004028686",
+     "til": "k-961138973",
+     "volum": 393.0
+    },
+    {
+     "fra": "fartoy-2004028686",
+     "til": "k-978668046",
+     "volum": 487.195
+    },
+    {
+     "fra": "fartoy-2004028686",
+     "til": "k-979639996",
+     "volum": 3.57
+    },
+    {
+     "fra": "fartoy-2004028686",
+     "til": "k-985224757",
+     "volum": 434.132
+    },
+    {
+     "fra": "fartoy-2004028746",
+     "til": "k-879639972",
+     "volum": 577.612
+    },
+    {
+     "fra": "fartoy-2004028746",
+     "til": "k-916153120",
+     "volum": 24.203
+    },
+    {
+     "fra": "fartoy-2004028746",
+     "til": "k-979639996",
+     "volum": 590.974
+    },
+    {
+     "fra": "fartoy-2004028746",
+     "til": "k-980836177",
+     "volum": 2500.787
+    },
+    {
+     "fra": "fartoy-2004028746",
+     "til": "k-981955757",
+     "volum": 1.9
+    },
+    {
+     "fra": "fartoy-2004028746",
+     "til": "k-986442499",
+     "volum": 131.652
+    },
+    {
+     "fra": "fartoy-2004030126",
+     "til": "k-837195462",
+     "volum": 0.7
+    },
+    {
+     "fra": "fartoy-2004030126",
+     "til": "k-843379702",
+     "volum": 997.903
+    },
+    {
+     "fra": "fartoy-2004030126",
+     "til": "k-867078312",
+     "volum": 0.6
+    },
+    {
+     "fra": "fartoy-2004030126",
+     "til": "k-913212207",
+     "volum": 633.798
+    },
+    {
+     "fra": "fartoy-2004030126",
+     "til": "k-963591888",
+     "volum": 594.681
+    },
+    {
+     "fra": "fartoy-2004030126",
+     "til": "k-965120726",
+     "volum": 470.17
+    },
+    {
+     "fra": "fartoy-2004030126",
+     "til": "k-977393191",
+     "volum": 254.357
+    },
+    {
+     "fra": "fartoy-2004030126",
+     "til": "k-985224757",
+     "volum": 0.65
+    },
+    {
+     "fra": "fartoy-2004030165",
+     "til": "k-843379702",
+     "volum": 17.947
+    },
+    {
+     "fra": "fartoy-2004030165",
+     "til": "k-916003765",
+     "volum": 615.928
+    },
+    {
+     "fra": "fartoy-2004030165",
+     "til": "k-979639996",
+     "volum": 679.41
+    },
+    {
+     "fra": "fartoy-2004030165",
+     "til": "k-985224757",
+     "volum": 0.5
+    },
+    {
+     "fra": "fartoy-2004030226",
+     "til": "k-818201362",
+     "volum": 10.563
+    },
+    {
+     "fra": "fartoy-2004030226",
+     "til": "k-837195462",
+     "volum": 404.637
+    },
+    {
+     "fra": "fartoy-2004030226",
+     "til": "k-867078312",
+     "volum": 406.56
+    },
+    {
+     "fra": "fartoy-2004030226",
+     "til": "k-879639972",
+     "volum": 720.882
+    },
+    {
+     "fra": "fartoy-2004030226",
+     "til": "k-923015159",
+     "volum": 288.408
+    },
+    {
+     "fra": "fartoy-2004030226",
+     "til": "k-963591888",
+     "volum": 141.784
+    },
+    {
+     "fra": "fartoy-2004030226",
+     "til": "k-963840667",
+     "volum": 445.097
+    },
+    {
+     "fra": "fartoy-2004030226",
+     "til": "k-977393191",
+     "volum": 105.289
+    },
+    {
+     "fra": "fartoy-2004030226",
+     "til": "k-978668046",
+     "volum": 647.715
+    },
+    {
+     "fra": "fartoy-2004030226",
+     "til": "k-985224757",
+     "volum": 897.541
+    },
+    {
+     "fra": "fartoy-2004030226",
+     "til": "k-986442499",
+     "volum": 187.802
+    },
+    {
+     "fra": "fartoy-2005033386",
+     "til": "k-961138973",
+     "volum": 199.006
+    },
+    {
+     "fra": "fartoy-2005033386",
+     "til": "k-964786054",
+     "volum": 507.816
+    },
+    {
+     "fra": "fartoy-2005033386",
+     "til": "k-979639996",
+     "volum": 130.206
+    },
+    {
+     "fra": "fartoy-2005033386",
+     "til": "k-980072967",
+     "volum": 913.131
+    },
+    {
+     "fra": "fartoy-2005033386",
+     "til": "k-981955757",
+     "volum": 691.774
+    },
+    {
+     "fra": "fartoy-2005033386",
+     "til": "k-985224757",
+     "volum": 1201.976
+    },
+    {
+     "fra": "fartoy-2005033386",
+     "til": "nergard",
+     "volum": 530.805
+    },
+    {
+     "fra": "fartoy-2005033587",
+     "til": "k-837195462",
+     "volum": 90.947
+    },
+    {
+     "fra": "fartoy-2005033587",
+     "til": "k-867078312",
+     "volum": 99.141
+    },
+    {
+     "fra": "fartoy-2005033587",
+     "til": "k-879639972",
+     "volum": 507.139
+    },
+    {
+     "fra": "fartoy-2005033587",
+     "til": "k-959587884",
+     "volum": 767.547
+    },
+    {
+     "fra": "fartoy-2005033587",
+     "til": "k-976549597",
+     "volum": 0.196
+    },
+    {
+     "fra": "fartoy-2005033587",
+     "til": "k-979639996",
+     "volum": 424.787
+    },
+    {
+     "fra": "fartoy-2005033587",
+     "til": "k-985224757",
+     "volum": 2717.979
+    },
+    {
+     "fra": "fartoy-2006034608",
+     "til": "k-961138973",
+     "volum": 835.902
+    },
+    {
+     "fra": "fartoy-2006034608",
+     "til": "k-985224757",
+     "volum": 483.875
+    },
+    {
+     "fra": "fartoy-2006035306",
+     "til": "k-837195462",
+     "volum": 281.167
+    },
+    {
+     "fra": "fartoy-2006035306",
+     "til": "k-867078312",
+     "volum": 334.307
+    },
+    {
+     "fra": "fartoy-2006035306",
+     "til": "k-879639972",
+     "volum": 1923.365
+    },
+    {
+     "fra": "fartoy-2006035306",
+     "til": "k-959587884",
+     "volum": 599.339
+    },
+    {
+     "fra": "fartoy-2006035306",
+     "til": "k-974526425",
+     "volum": 552.38
+    },
+    {
+     "fra": "fartoy-2006035306",
+     "til": "k-975778894",
+     "volum": 63.381
+    },
+    {
+     "fra": "fartoy-2006035306",
+     "til": "k-977393191",
+     "volum": 622.767
+    },
+    {
+     "fra": "fartoy-2006035306",
+     "til": "k-980072967",
+     "volum": 174.195
+    },
+    {
+     "fra": "fartoy-2006035306",
+     "til": "k-985224757",
+     "volum": 796.154
+    },
+    {
+     "fra": "fartoy-2006035306",
+     "til": "k-986442499",
+     "volum": 52.338
+    },
+    {
+     "fra": "fartoy-2006035905",
+     "til": "k-879639972",
+     "volum": 534.003
+    },
+    {
+     "fra": "fartoy-2006035905",
+     "til": "k-948208997",
+     "volum": 302.472
+    },
+    {
+     "fra": "fartoy-2006035905",
+     "til": "k-965120726",
+     "volum": 770.721
+    },
+    {
+     "fra": "fartoy-2006035905",
+     "til": "k-979639996",
+     "volum": 407.903
+    },
+    {
+     "fra": "fartoy-2006035905",
+     "til": "k-986442499",
+     "volum": 478.488
+    },
+    {
+     "fra": "fartoy-2006035905",
+     "til": "nergard",
+     "volum": 219.716
+    },
+    {
+     "fra": "hav-ovrige-not",
+     "til": "k-959587884",
+     "volum": 157.628
+    },
+    {
+     "fra": "hav-ovrige-not",
+     "til": "k-975778894",
+     "volum": 126.831
+    },
+    {
+     "fra": "hav-ovrige-not",
+     "til": "k-979639996",
+     "volum": 87.342
+    },
+    {
+     "fra": "hav-ovrige-not",
+     "til": "k-980072967",
+     "volum": 216.482
+    },
+    {
+     "fra": "hav-ovrige-not",
+     "til": "k-983543448",
+     "volum": 269.343
+    },
+    {
+     "fra": "hav-ovrige-not",
+     "til": "ovrige-vestland",
+     "volum": 117.603
+    },
+    {
+     "fra": "hav-ovrige-tral",
+     "til": "k-957067492",
+     "volum": 161.575
+    },
+    {
+     "fra": "hav-ovrige-tral",
+     "til": "k-961138973",
+     "volum": 6.177
+    },
+    {
+     "fra": "hav-ovrige-tral",
+     "til": "k-963840667",
+     "volum": 0.25
+    },
+    {
+     "fra": "hav-ovrige-tral",
+     "til": "k-964786054",
+     "volum": 456.473
+    },
+    {
+     "fra": "hav-ovrige-tral",
+     "til": "k-977393191",
+     "volum": 8.986
+    },
+    {
+     "fra": "hav-ovrige-tral",
+     "til": "k-979439776",
+     "volum": 88.925
+    },
+    {
+     "fra": "import",
+     "til": "k-843379702",
+     "volum": 1986.327
+    },
+    {
+     "fra": "import",
+     "til": "k-879418712",
+     "volum": 1102.565
+    },
+    {
+     "fra": "import",
+     "til": "k-879639972",
+     "volum": 4641.867
+    },
+    {
+     "fra": "import",
+     "til": "k-886541082",
+     "volum": 90.0
+    },
+    {
+     "fra": "import",
+     "til": "k-913212207",
+     "volum": 593.054
+    },
+    {
+     "fra": "import",
+     "til": "k-916003765",
+     "volum": 1068.196
+    },
+    {
+     "fra": "import",
+     "til": "k-916153120",
+     "volum": 18.0
+    },
+    {
+     "fra": "import",
+     "til": "k-923015159",
+     "volum": 399.487
+    },
+    {
+     "fra": "import",
+     "til": "k-936801978",
+     "volum": 930.576
+    },
+    {
+     "fra": "import",
+     "til": "k-958596758",
+     "volum": 16.206
+    },
+    {
+     "fra": "import",
+     "til": "k-959587884",
+     "volum": 1417.513
+    },
+    {
+     "fra": "import",
+     "til": "k-963591888",
+     "volum": 36.743
+    },
+    {
+     "fra": "import",
+     "til": "k-963840667",
+     "volum": 1360.417
+    },
+    {
+     "fra": "import",
+     "til": "k-964786054",
+     "volum": 1090.443
+    },
+    {
+     "fra": "import",
+     "til": "k-966240326",
+     "volum": 1351.72
+    },
+    {
+     "fra": "import",
+     "til": "k-976549597",
+     "volum": 152.297
+    },
+    {
+     "fra": "import",
+     "til": "k-979114869",
+     "volum": 4.008
+    },
+    {
+     "fra": "import",
+     "til": "k-979639996",
+     "volum": 1058.983
+    },
+    {
+     "fra": "import",
+     "til": "k-980072967",
+     "volum": 694.305
+    },
+    {
+     "fra": "import",
+     "til": "k-981955757",
+     "volum": 1413.763
+    },
+    {
+     "fra": "import",
+     "til": "k-985224757",
+     "volum": 8445.214
+    },
+    {
+     "fra": "import",
+     "til": "k-985779988",
+     "volum": 458.375
+    },
+    {
+     "fra": "import",
+     "til": "k-986442499",
+     "volum": 126.679
+    },
+    {
+     "fra": "import",
+     "til": "nergard",
+     "volum": 498.083
+    },
+    {
+     "fra": "kyst-agder-1",
+     "til": "k-838195482",
+     "volum": 6.94
+    },
+    {
+     "fra": "kyst-agder-1",
+     "til": "k-870983492",
+     "volum": 0.3
+    },
+    {
+     "fra": "kyst-agder-1",
+     "til": "k-945746343",
+     "volum": 1.425
+    },
+    {
+     "fra": "kyst-agder-1",
+     "til": "k-956866944",
+     "volum": 4.172
+    },
+    {
+     "fra": "kyst-agder-1",
+     "til": "k-974411571",
+     "volum": 0.068
+    },
+    {
+     "fra": "kyst-agder-1",
+     "til": "k-987260874",
+     "volum": 2.739
+    },
+    {
+     "fra": "kyst-agder-1",
+     "til": "ovrige-agder",
+     "volum": 0.142
+    },
+    {
+     "fra": "kyst-agder-2",
+     "til": "k-965120726",
+     "volum": 16.701
+    },
+    {
+     "fra": "kyst-agder-2",
+     "til": "k-974411571",
+     "volum": 0.002
+    },
+    {
+     "fra": "kyst-agder-2",
+     "til": "k-983581528",
+     "volum": 0.015
+    },
+    {
+     "fra": "kyst-agder-2",
+     "til": "ovrige-agder",
+     "volum": 0.654
+    },
+    {
+     "fra": "kyst-agder-3",
+     "til": "k-956866944",
+     "volum": 0.001
+    },
+    {
+     "fra": "kyst-agder-3",
+     "til": "k-957067492",
+     "volum": 108.675
+    },
+    {
+     "fra": "kyst-agder-3",
+     "til": "k-979439776",
+     "volum": 51.02
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-818201362",
+     "volum": 103.958
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-828873202",
+     "volum": 93.1
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-879639972",
+     "volum": 407.007
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-886541082",
+     "volum": 153.812
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-957067492",
+     "volum": 428.202
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-958596758",
+     "volum": 112.214
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-959587884",
+     "volum": 165.636
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-974526425",
+     "volum": 97.04
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-975778894",
+     "volum": 14.428
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-975967344",
+     "volum": 27.594
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-977393191",
+     "volum": 117.23
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-978668046",
+     "volum": 274.165
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-979639996",
+     "volum": 176.956
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-980072967",
+     "volum": 275.494
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-983559441",
+     "volum": 133.911
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-985224757",
+     "volum": 371.719
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-985622892",
+     "volum": 126.195
+    },
+    {
+     "fra": "kyst-agder-4",
+     "til": "k-987625937",
+     "volum": 81.63
+    },
+    {
+     "fra": "kyst-more-og-romsdal-1",
+     "til": "k-960218515",
+     "volum": 0.022
+    },
+    {
+     "fra": "kyst-more-og-romsdal-1",
+     "til": "k-961138973",
+     "volum": 110.0
+    },
+    {
+     "fra": "kyst-more-og-romsdal-1",
+     "til": "k-977027373",
+     "volum": 127.595
+    },
+    {
+     "fra": "kyst-more-og-romsdal-1",
+     "til": "k-981955757",
+     "volum": 194.206
+    },
+    {
+     "fra": "kyst-more-og-romsdal-1",
+     "til": "ovrige-vestland",
+     "volum": 0.53
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-818201362",
+     "volum": 45.825
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-833676342",
+     "volum": 54.753
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-879497752",
+     "volum": 2.742
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-886541082",
+     "volum": 98.782
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-948208997",
+     "volum": 454.647
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-957067492",
+     "volum": 526.649
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-958596758",
+     "volum": 14.583
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-961138973",
+     "volum": 842.229
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-965120726",
+     "volum": 129.029
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-966240326",
+     "volum": 52.984
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-977027373",
+     "volum": 251.77
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-979439776",
+     "volum": 179.099
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-981955757",
+     "volum": 451.624
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-985224757",
+     "volum": 75.2
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "k-985779988",
+     "volum": 79.183
+    },
+    {
+     "fra": "kyst-more-og-romsdal-2",
+     "til": "ovrige-nordland",
+     "volum": 104.26
+    },
+    {
+     "fra": "kyst-more-og-romsdal-3",
+     "til": "k-828873202",
+     "volum": 65.8
+    },
+    {
+     "fra": "kyst-more-og-romsdal-3",
+     "til": "k-948208997",
+     "volum": 61.907
+    },
+    {
+     "fra": "kyst-more-og-romsdal-3",
+     "til": "k-958596758",
+     "volum": 124.443
+    },
+    {
+     "fra": "kyst-more-og-romsdal-3",
+     "til": "k-961138973",
+     "volum": 78.906
+    },
+    {
+     "fra": "kyst-more-og-romsdal-3",
+     "til": "k-965120726",
+     "volum": 120.393
+    },
+    {
+     "fra": "kyst-more-og-romsdal-3",
+     "til": "k-979439776",
+     "volum": 97.14
+    },
+    {
+     "fra": "kyst-more-og-romsdal-3",
+     "til": "k-981955757",
+     "volum": 103.193
+    },
+    {
+     "fra": "kyst-more-og-romsdal-3",
+     "til": "k-983543448",
+     "volum": 24.738
+    },
+    {
+     "fra": "kyst-more-og-romsdal-3",
+     "til": "k-985622892",
+     "volum": 64.527
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-818201362",
+     "volum": 87.889
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-833676342",
+     "volum": 485.463
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-837195462",
+     "volum": 150.625
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-843379702",
+     "volum": 332.679
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-867078312",
+     "volum": 291.764
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-879639972",
+     "volum": 428.989
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-884652472",
+     "volum": 258.944
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-886541082",
+     "volum": 241.006
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-911657937",
+     "volum": 539.433
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-913212207",
+     "volum": 148.187
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-916153120",
+     "volum": 478.639
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-923015159",
+     "volum": 130.792
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-936801978",
+     "volum": 988.018
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-938407177",
+     "volum": 128.499
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-948208997",
+     "volum": 698.095
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-952499181",
+     "volum": 291.052
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-957067492",
+     "volum": 1942.302
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-958596758",
+     "volum": 1475.962
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-959587884",
+     "volum": 695.386
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-961138973",
+     "volum": 744.988
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-963591888",
+     "volum": 479.919
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-963840667",
+     "volum": 98.105
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-965120726",
+     "volum": 289.279
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-966240326",
+     "volum": 178.81
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-974526425",
+     "volum": 254.19
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-975778894",
+     "volum": 159.815
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-976200020",
+     "volum": 149.612
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-976549597",
+     "volum": 702.402
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-977027373",
+     "volum": 326.06
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-977393191",
+     "volum": 439.124
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-978668046",
+     "volum": 433.406
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-979114869",
+     "volum": 728.074
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-979439776",
+     "volum": 808.077
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-979639996",
+     "volum": 1454.962
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-980072967",
+     "volum": 643.512
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-980836177",
+     "volum": 674.182
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-981955757",
+     "volum": 1503.526
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-983543448",
+     "volum": 3155.925
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-985224757",
+     "volum": 4994.024
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-985622892",
+     "volum": 169.361
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-985779988",
+     "volum": 1807.844
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-986442499",
+     "volum": 301.256
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "k-987625937",
+     "volum": 198.426
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "nergard",
+     "volum": 934.468
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "ovrige-nordland",
+     "volum": 73.134
+    },
+    {
+     "fra": "kyst-more-og-romsdal-4",
+     "til": "ovrige-vestland",
+     "volum": 439.027
+    },
+    {
+     "fra": "kyst-nordland-1",
+     "til": "k-886541082",
+     "volum": 300.221
+    },
+    {
+     "fra": "kyst-nordland-1",
+     "til": "k-957067492",
+     "volum": 329.78
+    },
+    {
+     "fra": "kyst-nordland-1",
+     "til": "k-965120726",
+     "volum": 21.145
+    },
+    {
+     "fra": "kyst-nordland-1",
+     "til": "k-977027373",
+     "volum": 94.2
+    },
+    {
+     "fra": "kyst-nordland-1",
+     "til": "k-981676726",
+     "volum": 0.94
+    },
+    {
+     "fra": "kyst-nordland-1",
+     "til": "k-983543448",
+     "volum": 10.85
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-818201362",
+     "volum": 2844.43
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-886541082",
+     "volum": 612.648
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-911657937",
+     "volum": 78.929
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-938407177",
+     "volum": 34.127
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-957067492",
+     "volum": 1505.567
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-961138973",
+     "volum": 213.298
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-965120726",
+     "volum": 20.964
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-975778894",
+     "volum": 98.729
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-977027373",
+     "volum": 546.764
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-981676726",
+     "volum": 3.681
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-983543448",
+     "volum": 326.124
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-984029586",
+     "volum": 121.542
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "k-987625937",
+     "volum": 163.651
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "ovrige-nordland",
+     "volum": 52.091
+    },
+    {
+     "fra": "kyst-nordland-2",
+     "til": "ovrige-vestland",
+     "volum": 9.196
+    },
+    {
+     "fra": "kyst-nordland-3",
+     "til": "k-818201362",
+     "volum": 799.978
+    },
+    {
+     "fra": "kyst-nordland-3",
+     "til": "k-884652472",
+     "volum": 26.754
+    },
+    {
+     "fra": "kyst-nordland-3",
+     "til": "k-886541082",
+     "volum": 165.226
+    },
+    {
+     "fra": "kyst-nordland-3",
+     "til": "k-938407177",
+     "volum": 28.063
+    },
+    {
+     "fra": "kyst-nordland-3",
+     "til": "k-957067492",
+     "volum": 318.669
+    },
+    {
+     "fra": "kyst-nordland-3",
+     "til": "k-961138973",
+     "volum": 143.75
+    },
+    {
+     "fra": "kyst-nordland-3",
+     "til": "k-965120726",
+     "volum": 33.019
+    },
+    {
+     "fra": "kyst-nordland-3",
+     "til": "k-975778894",
+     "volum": 35.415
+    },
+    {
+     "fra": "kyst-nordland-3",
+     "til": "k-980836177",
+     "volum": 54.219
+    },
+    {
+     "fra": "kyst-nordland-3",
+     "til": "k-983543448",
+     "volum": 381.473
+    },
+    {
+     "fra": "kyst-nordland-3",
+     "til": "k-987625937",
+     "volum": 318.17
+    },
+    {
+     "fra": "kyst-nordland-3",
+     "til": "ovrige-nordland",
+     "volum": 362.553
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-818201362",
+     "volum": 2417.215
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-828873202",
+     "volum": 151.73
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-833676342",
+     "volum": 339.969
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-837195462",
+     "volum": 262.363
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-867078312",
+     "volum": 214.694
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-879639972",
+     "volum": 150.008
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-884652472",
+     "volum": 2907.03
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-886541082",
+     "volum": 895.853
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-911657937",
+     "volum": 1119.4
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-912280780",
+     "volum": 131.783
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-914589967",
+     "volum": 117.248
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-916153120",
+     "volum": 869.054
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-923015159",
+     "volum": 123.945
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-936801978",
+     "volum": 136.087
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-938407177",
+     "volum": 592.544
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-948208997",
+     "volum": 1104.409
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-952499181",
+     "volum": 533.493
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-957067492",
+     "volum": 9147.172
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-958596758",
+     "volum": 1426.249
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-959587884",
+     "volum": 5402.994
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-961138973",
+     "volum": 878.835
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-963591888",
+     "volum": 520.651
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-963840667",
+     "volum": 134.422
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-965120726",
+     "volum": 2561.477
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-966240326",
+     "volum": 740.897
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-974526425",
+     "volum": 7.0
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-975778894",
+     "volum": 3020.712
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-975967344",
+     "volum": 1718.395
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-976200020",
+     "volum": 190.224
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-976549597",
+     "volum": 307.277
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-977027373",
+     "volum": 200.114
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-977393191",
+     "volum": 301.651
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-978668046",
+     "volum": 1866.017
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-979114869",
+     "volum": 837.644
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-979439776",
+     "volum": 301.83
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-979639996",
+     "volum": 972.473
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-980072967",
+     "volum": 2696.908
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-980836177",
+     "volum": 92.447
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-981955757",
+     "volum": 622.711
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-983543448",
+     "volum": 5485.486
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-984029586",
+     "volum": 131.807
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-985224757",
+     "volum": 5200.068
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-985622892",
+     "volum": 675.872
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-985779988",
+     "volum": 900.573
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "k-987625937",
+     "volum": 5044.621
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "nergard",
+     "volum": 2281.511
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "ovrige-nordland",
+     "volum": 398.762
+    },
+    {
+     "fra": "kyst-nordland-4",
+     "til": "ovrige-vestland",
+     "volum": 368.99
+    },
+    {
+     "fra": "kyst-rogaland-1",
+     "til": "k-913688368",
+     "volum": 45.526
+    },
+    {
+     "fra": "kyst-rogaland-1",
+     "til": "k-914709628",
+     "volum": 1.309
+    },
+    {
+     "fra": "kyst-rogaland-1",
+     "til": "k-986442499",
+     "volum": 61.996
+    },
+    {
+     "fra": "kyst-rogaland-1",
+     "til": "leroy",
+     "volum": 36.61
+    },
+    {
+     "fra": "kyst-rogaland-2",
+     "til": "k-913688368",
+     "volum": 0.19
+    },
+    {
+     "fra": "kyst-rogaland-2",
+     "til": "k-953037181",
+     "volum": 4.234
+    },
+    {
+     "fra": "kyst-rogaland-2",
+     "til": "k-985224757",
+     "volum": 5.846
+    },
+    {
+     "fra": "kyst-rogaland-2",
+     "til": "k-986442499",
+     "volum": 141.91
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-843379702",
+     "volum": 115.353
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-910071793",
+     "volum": 26.0
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-923015159",
+     "volum": 25.833
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-936801978",
+     "volum": 0.3
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-948208997",
+     "volum": 124.168
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-958596758",
+     "volum": 361.798
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-961138973",
+     "volum": 20.754
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-963591888",
+     "volum": 52.071
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-965120726",
+     "volum": 38.805
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-976549597",
+     "volum": 120.371
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-977393191",
+     "volum": 124.948
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-979114869",
+     "volum": 68.679
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-979439776",
+     "volum": 61.3
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-979639996",
+     "volum": 68.271
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-981955757",
+     "volum": 179.042
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-983543448",
+     "volum": 179.701
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-985224757",
+     "volum": 235.408
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-985779988",
+     "volum": 99.972
+    },
+    {
+     "fra": "kyst-rogaland-4",
+     "til": "k-986442499",
+     "volum": 44.99
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-2",
+     "til": "k-818201362",
+     "volum": 97.294
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-2",
+     "til": "k-957067492",
+     "volum": 72.08
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-2",
+     "til": "k-961138973",
+     "volum": 35.01
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-2",
+     "til": "k-965120726",
+     "volum": 86.828
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-2",
+     "til": "k-975778894",
+     "volum": 33.332
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-2",
+     "til": "k-983543448",
+     "volum": 117.027
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-2",
+     "til": "k-987625937",
+     "volum": 32.752
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-2",
+     "til": "nergard",
+     "volum": 33.292
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-818201362",
+     "volum": 266.18
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-828873202",
+     "volum": 231.69
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-884652472",
+     "volum": 58.76
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-886541082",
+     "volum": 73.348
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-938407177",
+     "volum": 112.588
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-957067492",
+     "volum": 81.889
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-959587884",
+     "volum": 63.418
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-961138973",
+     "volum": 250.426
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-965120726",
+     "volum": 144.306
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-975778894",
+     "volum": 82.941
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-978668046",
+     "volum": 107.967
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-980072967",
+     "volum": 46.768
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-980836177",
+     "volum": 12.815
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-983543448",
+     "volum": 166.817
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-985622892",
+     "volum": 200.562
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "k-987625937",
+     "volum": 142.681
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "nergard",
+     "volum": 266.002
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-3",
+     "til": "ovrige-nordland",
+     "volum": 122.704
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-818201362",
+     "volum": 103.882
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-828873202",
+     "volum": 261.97
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-837195462",
+     "volum": 229.575
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-867078312",
+     "volum": 239.664
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-879639972",
+     "volum": 682.608
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-884652472",
+     "volum": 665.01
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-886541082",
+     "volum": 324.827
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-911657937",
+     "volum": 491.592
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-912280780",
+     "volum": 118.015
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-916153120",
+     "volum": 104.751
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-923015159",
+     "volum": 167.901
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-936801978",
+     "volum": 250.911
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-938407177",
+     "volum": 218.027
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-948208997",
+     "volum": 160.9
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-952499181",
+     "volum": 166.417
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-957067492",
+     "volum": 4199.039
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-958596758",
+     "volum": 297.776
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-959587884",
+     "volum": 728.06
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-961138973",
+     "volum": 132.824
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-965120726",
+     "volum": 5655.886
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-966240326",
+     "volum": 398.157
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-975778894",
+     "volum": 957.629
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-975967344",
+     "volum": 640.385
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-976549597",
+     "volum": 0.686
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-977393191",
+     "volum": 251.518
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-978668046",
+     "volum": 2600.637
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-979114869",
+     "volum": 84.218
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-979439776",
+     "volum": 150.12
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-979639996",
+     "volum": 712.102
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-980072967",
+     "volum": 1823.583
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-980836177",
+     "volum": 159.63
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-981955757",
+     "volum": 393.194
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-983543448",
+     "volum": 2425.081
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-985224757",
+     "volum": 2677.687
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-985622892",
+     "volum": 864.857
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-985779988",
+     "volum": 517.659
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-986581154",
+     "volum": 91.523
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "k-987625937",
+     "volum": 1535.799
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "nergard",
+     "volum": 6013.178
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "ovrige-nordland",
+     "volum": 250.239
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-4",
+     "til": "ovrige-vestland",
+     "volum": 150.179
+    },
+    {
+     "fra": "kyst-trondelag-1",
+     "til": "k-916770138",
+     "volum": 9.643
+    },
+    {
+     "fra": "kyst-trondelag-1",
+     "til": "k-945271906",
+     "volum": 11.882
+    },
+    {
+     "fra": "kyst-trondelag-1",
+     "til": "k-953532476",
+     "volum": 41.4
+    },
+    {
+     "fra": "kyst-trondelag-1",
+     "til": "k-965512497",
+     "volum": 0.73
+    },
+    {
+     "fra": "kyst-trondelag-1",
+     "til": "k-984029586",
+     "volum": 850.822
+    },
+    {
+     "fra": "kyst-trondelag-2",
+     "til": "k-818201362",
+     "volum": 108.807
+    },
+    {
+     "fra": "kyst-trondelag-2",
+     "til": "k-884652472",
+     "volum": 72.776
+    },
+    {
+     "fra": "kyst-trondelag-2",
+     "til": "k-948208997",
+     "volum": 74.316
+    },
+    {
+     "fra": "kyst-trondelag-2",
+     "til": "k-961138973",
+     "volum": 76.75
+    },
+    {
+     "fra": "kyst-trondelag-2",
+     "til": "k-983543448",
+     "volum": 89.972
+    },
+    {
+     "fra": "kyst-trondelag-2",
+     "til": "k-984029586",
+     "volum": 28.255
+    },
+    {
+     "fra": "kyst-trondelag-2",
+     "til": "k-987625937",
+     "volum": 187.586
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-818201362",
+     "volum": 261.938
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-837195462",
+     "volum": 42.192
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-867078312",
+     "volum": 65.798
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-884652472",
+     "volum": 28.74
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-886541082",
+     "volum": 89.065
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-911657937",
+     "volum": 75.413
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-952499181",
+     "volum": 51.242
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-957067492",
+     "volum": 42.45
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-958596758",
+     "volum": 83.265
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-961138973",
+     "volum": 289.104
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-965120726",
+     "volum": 64.121
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-966240326",
+     "volum": 64.414
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-975778894",
+     "volum": 196.983
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-980072967",
+     "volum": 84.872
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-981955757",
+     "volum": 48.065
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-983543448",
+     "volum": 504.288
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-984029586",
+     "volum": 280.869
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-985622892",
+     "volum": 56.063
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-985779988",
+     "volum": 117.945
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "k-987625937",
+     "volum": 252.282
+    },
+    {
+     "fra": "kyst-trondelag-3",
+     "til": "ovrige-nordland",
+     "volum": 31.363
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-818201362",
+     "volum": 109.446
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-837195462",
+     "volum": 70.844
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-867078312",
+     "volum": 79.426
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-886541082",
+     "volum": 241.0
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-911657937",
+     "volum": 418.11
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-916153120",
+     "volum": 416.169
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-936801978",
+     "volum": 127.538
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-948208997",
+     "volum": 486.424
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-957067492",
+     "volum": 561.853
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-959587884",
+     "volum": 656.97
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-961138973",
+     "volum": 232.082
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-965120726",
+     "volum": 136.396
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-975778894",
+     "volum": 433.469
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-975967344",
+     "volum": 175.95
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-976549597",
+     "volum": 138.374
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-978668046",
+     "volum": 483.429
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-979439776",
+     "volum": 150.43
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-979639996",
+     "volum": 121.834
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-980072967",
+     "volum": 302.613
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-983543448",
+     "volum": 1858.947
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-983559441",
+     "volum": 159.271
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-984029586",
+     "volum": 614.721
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-985224757",
+     "volum": 738.23
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-985622892",
+     "volum": 102.578
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-985779988",
+     "volum": 244.861
+    },
+    {
+     "fra": "kyst-trondelag-4",
+     "til": "k-987625937",
+     "volum": 111.931
+    },
+    {
+     "fra": "kyst-vestfold-og-telemark-1",
+     "til": "k-837691362",
+     "volum": 0.026
+    },
+    {
+     "fra": "kyst-vestfold-og-telemark-1",
+     "til": "k-977171539",
+     "volum": 0.188
+    },
+    {
+     "fra": "kyst-vestfold-og-telemark-2",
+     "til": "k-837691362",
+     "volum": 0.051
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "k-843379702",
+     "volum": 29.754
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "k-879497752",
+     "volum": 5.454
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "k-886541082",
+     "volum": 220.214
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "k-912280780",
+     "volum": 120.0
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "k-913688368",
+     "volum": 48.701
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "k-953037181",
+     "volum": 13.669
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "k-977027373",
+     "volum": 2.273
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "k-985224757",
+     "volum": 547.848
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "k-986442499",
+     "volum": 147.246
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "k-988409065",
+     "volum": 3.092
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "leroy",
+     "volum": 169.209
+    },
+    {
+     "fra": "kyst-vestland-1",
+     "til": "ovrige-vestland",
+     "volum": 0.47
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-818201362",
+     "volum": 34.705
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-884652472",
+     "volum": 39.738
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-886541082",
+     "volum": 143.714
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-912280780",
+     "volum": 210.0
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-913688368",
+     "volum": 101.86
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-916003765",
+     "volum": 40.942
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-938407177",
+     "volum": 38.101
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-953037181",
+     "volum": 6.615
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-957067492",
+     "volum": 131.138
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-961138973",
+     "volum": 185.287
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-965120726",
+     "volum": 75.664
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-975778894",
+     "volum": 33.732
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-977027373",
+     "volum": 225.098
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-983543448",
+     "volum": 180.543
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-985224757",
+     "volum": 457.971
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "k-986442499",
+     "volum": 51.525
+    },
+    {
+     "fra": "kyst-vestland-2",
+     "til": "leroy",
+     "volum": 176.483
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-833676342",
+     "volum": 84.299
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-837195462",
+     "volum": 26.175
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-843379702",
+     "volum": 29.446
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-867078312",
+     "volum": 35.603
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-884652472",
+     "volum": 25.742
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-886541082",
+     "volum": 3.151
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-911657937",
+     "volum": 78.351
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-936801978",
+     "volum": 66.608
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-961138973",
+     "volum": 105.968
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-965120726",
+     "volum": 75.43
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-966240326",
+     "volum": 68.064
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-977027373",
+     "volum": 135.581
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-978668046",
+     "volum": 116.658
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-979639996",
+     "volum": 58.514
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-980072967",
+     "volum": 69.179
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-981955757",
+     "volum": 195.907
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-983543448",
+     "volum": 62.892
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-983559441",
+     "volum": 60.094
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-985224757",
+     "volum": 204.627
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "k-986442499",
+     "volum": 11.1
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "nergard",
+     "volum": 77.949
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "ovrige-nordland",
+     "volum": 42.78
+    },
+    {
+     "fra": "kyst-vestland-3",
+     "til": "ovrige-vestland",
+     "volum": 59.906
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-818201362",
+     "volum": 719.939
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-828873202",
+     "volum": 227.33
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-833676342",
+     "volum": 258.037
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-837195462",
+     "volum": 823.608
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-843379702",
+     "volum": 599.284
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-867078312",
+     "volum": 599.963
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-879639972",
+     "volum": 1057.216
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-884652472",
+     "volum": 538.897
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-886541082",
+     "volum": 638.762
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-911657937",
+     "volum": 920.457
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-912280780",
+     "volum": 177.471
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-913212207",
+     "volum": 545.761
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-916153120",
+     "volum": 787.716
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-923015159",
+     "volum": 217.639
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-936801978",
+     "volum": 709.126
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-938407177",
+     "volum": 252.04
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-948208997",
+     "volum": 583.484
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-952499181",
+     "volum": 201.321
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-957067492",
+     "volum": 2026.494
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-958596758",
+     "volum": 701.039
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-959587884",
+     "volum": 1291.006
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-961138973",
+     "volum": 545.518
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-963591888",
+     "volum": 89.047
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-963840667",
+     "volum": 227.171
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-965120726",
+     "volum": 856.88
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-966240326",
+     "volum": 620.37
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-974526425",
+     "volum": 82.36
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-975778894",
+     "volum": 467.471
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-975967344",
+     "volum": 707.604
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-976200020",
+     "volum": 13.302
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-976549597",
+     "volum": 203.408
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-977027373",
+     "volum": 2555.671
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-977393191",
+     "volum": 1100.549
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-978668046",
+     "volum": 1986.266
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-979114869",
+     "volum": 795.654
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-979639996",
+     "volum": 2015.886
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-980072967",
+     "volum": 1635.84
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-980836177",
+     "volum": 129.114
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-981955757",
+     "volum": 1444.061
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-983543448",
+     "volum": 2522.806
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-983559441",
+     "volum": 339.249
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-985224757",
+     "volum": 11255.936
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-985622892",
+     "volum": 725.362
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-985779988",
+     "volum": 832.686
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-986442499",
+     "volum": 1035.268
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "k-987625937",
+     "volum": 649.937
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "nergard",
+     "volum": 978.004
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "ovrige-nordland",
+     "volum": 308.248
+    },
+    {
+     "fra": "kyst-vestland-4",
+     "til": "ovrige-vestland",
+     "volum": 78.229
+    },
+    {
+     "fra": "kyst-viken-1",
+     "til": "k-953264560",
+     "volum": 0.312
+    },
+    {
+     "fra": "kyst-viken-1",
+     "til": "k-961138973",
+     "volum": 336.742
+    },
+    {
+     "fra": "kyst-viken-1",
+     "til": "k-963164513",
+     "volum": 128.12
+    },
+    {
+     "fra": "kyst-viken-1",
+     "til": "ovrige-vestland",
+     "volum": 0.093
+    },
+    {
+     "fra": "kyst-viken-2",
+     "til": "k-837691362",
+     "volum": 0.062
+    },
+    {
+     "fra": "kyst-viken-2",
+     "til": "k-886541082",
+     "volum": 28.288
+    },
+    {
+     "fra": "kyst-viken-2",
+     "til": "k-961138973",
+     "volum": 194.358
+    },
+    {
+     "fra": "kyst-viken-2",
+     "til": "k-963164513",
+     "volum": 164.97
+    },
+    {
+     "fra": "kyst-viken-2",
+     "til": "k-974526425",
+     "volum": 38.68
+    },
+    {
+     "fra": "kyst-viken-3",
+     "til": "k-833676342",
+     "volum": 84.572
+    },
+    {
+     "fra": "kyst-viken-3",
+     "til": "k-843379702",
+     "volum": 75.437
+    },
+    {
+     "fra": "kyst-viken-3",
+     "til": "k-911657937",
+     "volum": 81.0
+    },
+    {
+     "fra": "kyst-viken-3",
+     "til": "k-916153120",
+     "volum": 87.515
+    },
+    {
+     "fra": "kyst-viken-3",
+     "til": "k-961138973",
+     "volum": 36.294
+    },
+    {
+     "fra": "kyst-viken-3",
+     "til": "k-979114869",
+     "volum": 78.929
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "k-837691362",
+     "volum": 0.05
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "k-870983492",
+     "volum": 0.054
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "k-953264560",
+     "volum": 0.178
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "k-974411571",
+     "volum": 0.04
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "k-980072967",
+     "volum": 155.337
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "k-980906175",
+     "volum": 0.015
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "k-983543448",
+     "volum": 557.332
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "k-987260874",
+     "volum": 0.51
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "k-987625937",
+     "volum": 33.905
+    },
+    {
+     "fra": "norske-uten-fartoydata",
+     "til": "ovrige-vestland",
+     "volum": 0.07
+    }
+   ],
+   "strommerDekning": 0.8836
+  }
+ ],
+ "kilder": [
+  {
+   "tekst": "Fiskeridirektoratet, åpne data: fangstdata (seddel) koblet med fartøydata (NLOD)",
+   "tekstEn": "Fiskeridirektoratet (Directorate of Fisheries), open data: catch data (sales notes) linked with vessel data (NLOD)",
+   "url": "https://www.fiskeridir.no/statistikk-tall-og-analyse/data-og-statistikk-om-yrkesfiske/apne-data-fangstdata-seddel-koblet-med-fartoydata",
+   "dato": "2006"
+  },
+  {
+   "tekst": "Brønnøysundregistrene, Enhetsregisteret (åpent API)",
+   "tekstEn": "Brønnøysundregistrene (Brønnøysund Register Centre), Enhetsregisteret (open API)",
+   "url": "https://data.brreg.no/enhetsregisteret/api/enheter"
+  },
+  {
+   "tekst": "Kartlegging av sluttseddeldataene (Kindex, forskningsnotat)",
+   "tekstEn": "Survey of the sales-note data (Kindex, research note)",
+   "dato": "2026-12",
+   "merknad": "docs/forskning/sluttsedler_datagrunnlag.md",
+   "merknadEn": "docs/forskning/sluttsedler_datagrunnlag.md"
+  }
+ ],
+ "antakelser": [
+  "Utvalg: Art - FDIR ∈ {Norsk vårgytende sild, Nordsjøsild, Skagerraksild, Fjordsild}, dokumenttype sluttseddel, rundvekt > 0. Andelene er rundvekt; teorien forutsetter volum, og alt landet volum regnes som videreført.",
+  "Totalt 739.5 kt i 2006. Andelene på begge ledd er regnet mot dette totalvolumet.",
+  "Aktør på fartøyleddet er ikke rederi eller konsern: kystfartøy (under 28 m) er slått sammen per region × lengdegruppe, fordi eierdata ikke finnes i det åpne uttrekket. Fartøy 28 m og over er egne aktører når de har minst 0.1% av årets landinger; mindre havfiskefartøy er slått sammen per redskapsgruppe. Fylkene er harmonisert til regionene fra 2020. Utenlandske fartøy er importaktøren.",
+  "Fordi kystfartøyene er gruppert, er fartøyleddet mindre konsentrert i virkeligheten enn tallene viser, og strømmene viser grupper, ikke enkeltbåter. Kjøpermøtt konsentrasjon per båt er derfor ikke synlig her; se docs/forskning/sluttsedler_datagrunnlag.md.",
+  "Kjøperleddet: de 180 største kjøperne er egne aktører; resten er slått sammen til «Øvrige kjøpere» per region der kjøperen kjøpte mest sild. Kjøpere er juridiske enheter (orgnr). Bare Lerøy-systemet og Nergård er slått sammen til konsern, som i torskekjeden; andre konsern er ikke konsolidert, så kjøperleddet kan være mer konsentrert enn tallene viser. Kjøpere uten selskapsform i navnet (trolig enkeltpersonforetak) vises ikke med navn, men inngår i «Øvrige kjøpere».",
+  "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 0.884); antatt fordelt som de observerte. Strømmer finnes bare for sedler med kjøper-ID eller avledet kjøper.",
+  "Konkurranseform: satt til ukjent på begge ledd. Kvantum er bestemt av kvoter og prisgulvet av salgslagenes minstepris, og det finnes ikke et estimat for kjøpernes priselastisitet for denne arten. Markupgulv vises derfor ikke."
+ ],
+ "antakelserEn": [
+  "Selection: Art - FDIR ∈ {Norsk vårgytende sild, Nordsjøsild, Skagerraksild, Fjordsild}, document type final sales note, round weight > 0. The shares are round weight; the theory assumes volume, and all landed volume is counted as passed on.",
+  "In total 739.5 kt in 2006. The shares at both stages are computed against this total volume.",
+  "A firm at the vessel stage is not a shipowner or group: coastal vessels (under 28 m) are pooled per region × length group, because ownership data are not in the open extract. Vessels of 28 m and over are separate firms when they have at least 0.1% of the year’s landings; smaller deep-sea vessels are pooled per gear group. The counties are harmonised to the regions from 2020. Foreign vessels are the import firm.",
+  "Because the coastal vessels are grouped, the vessel stage is less concentrated in reality than the figures show, and the flows show groups, not single boats. Buyer-facing concentration per boat is therefore not visible here; see docs/forskning/sluttsedler_datagrunnlag.md.",
+  "Buyer stage: the 180 largest buyers are separate firms; the rest are pooled into “Other buyers” per region where the buyer bought the most herring. Buyers are legal entities (organisation numbers). Only the Lerøy system and Nergård are merged into groups, as in the cod chain; other groups are not consolidated, so the buyer stage may be more concentrated than the figures show. Buyers without a company form in the name (probably sole proprietorships) are not shown by name but are part of “Other buyers”.",
+  "Sales notes without a buyer ID are the unobserved residual at the buyer stage (coverage 0.884); assumed to be distributed like the observed. Flows exist only for sales notes with a buyer ID or a derived buyer.",
+  "Form of competition: set to unknown at both stages. Quantity is set by quotas and the price floor by the sales organisations’ minimum price, and there is no estimate of the buyers’ price elasticity for this species. Markup floors are therefore not shown."
+ ]
+}

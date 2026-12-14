@@ -40,11 +40,12 @@ Kindex er laget for å være et felles faktagrunnlag som alle kan etterprøve.
 
 **[reidarkind.github.io/kindex](https://reidarkind.github.io/kindex/)** – på norsk og engelsk.
 
-Katalogen har fire ferdig modellerte kjeder:
+Katalogen har elleve ferdig modellerte kjeder, blant annet disse:
 
 | Kjede | Ledd | År | Hendelse å teste mot |
 | --- | --- | --- | --- |
-| Torsk | Fartøy → kjøper, med observerte strømmer | 2002–2021 | Lerøys oppkjøp av Havfisk (2016) |
+| Torsk | Fartøy → kjøper, med observerte strømmer | 2002–2025 | Lerøys oppkjøp av Havfisk (2016) |
+| Hyse, sei, makrell, sild | Fartøy → kjøper, med observerte strømmer | 2002–2025 | Hvitfisk med mange kjøpere mot pelagisk med få |
 | Dagligvare | Grossist → kjedegruppe | 2004, 2009–2025 | ICA/NorgesGruppen (2013), Coop/ICA (2015) |
 | Kjøtt | Bonde → slakteri → foredling → kjede | 2025 | Søylestrukturen og eksklusive leveranser |
 | Mobil | Nett → tjenesteleverandør → kunde | 2015–2025 | Grossistavtaler og eierbindinger |

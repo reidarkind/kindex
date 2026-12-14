@@ -1,11 +1,11 @@
 {
  "versjon": 1,
- "generert": "2026-12-10T20:08:33+00:00",
+ "generert": "2026-12-14T09:05:00+00:00",
  "kjeder": [
   {
    "id": "torsk",
    "navn": "Torsk: fartøy → kjøper → eksportør",
-   "beskrivelse": "Førstehåndsomsetning av torsk 2002–2025 fra Fiskeridirektoratets seddeldata, med et anslått eksportledd. Eneste kjede med observerte strømmer per lenke (fartøy → kjøper). Fra 2022 mangler kjøper-ID i det åpne uttrekket; kjøperen er da avledet fra mottaksstasjonen for om lag halvparten av volumet og anslått for resten (fryselagre). Eksportleddet er anslått fra integrerte kjøpere, næringskoder og regnskap.",
+   "beskrivelse": "Førstehåndsomsetning av torsk 2002–2025 fra Fiskeridirektoratets seddeldata, med et anslått eksportledd. Strømmene er observert per lenke (fartøy → kjøper). Fra 2022 mangler kjøper-ID i det åpne uttrekket; kjøperen er da avledet fra mottaksstasjonen for om lag halvparten av volumet og anslått for resten (fryselagre). Eksportleddet er anslått fra integrerte kjøpere, næringskoder og regnskap.",
    "hendelser": [
     {
      "aar": 2016,
@@ -119,6 +119,430 @@
    ],
    "navnEn": "Cod: vessel → buyer → exporter",
    "beskrivelseEn": "Norwegian first-hand cod sales 2002–2025 from the Directorate of Fisheries' sales notes, with observed flows per link, and an estimated export stage. From 2022 the open extract lacks the buyer ID; the buyer is then derived from the receiving station for about half the volume and estimated for the rest (cold stores). The export stage is estimated from integrated buyers, industry codes and company accounts. Test case: Lerøy's acquisition of Havfisk (2016)."
+  },
+  {
+   "id": "hyse",
+   "navn": "Hyse: fartøy → kjøper",
+   "beskrivelse": "Førstehåndsomsetning av hyse 2002–2025 fra Fiskeridirektoratets seddeldata, med observerte strømmer per lenke (fartøy → kjøper). Fartøyene er gruppert etter region, lengde og redskap; store havfiskefartøy er egne aktører. Fra 2022 mangler kjøper-ID i det åpne uttrekket; kjøperen er da avledet fra mottaksstasjonen og anslått for fryselagre og terminaler.",
+   "hendelser": [],
+   "aar": [
+    {
+     "aar": 2002,
+     "fil": "hyse/2002.json"
+    },
+    {
+     "aar": 2003,
+     "fil": "hyse/2003.json"
+    },
+    {
+     "aar": 2004,
+     "fil": "hyse/2004.json"
+    },
+    {
+     "aar": 2005,
+     "fil": "hyse/2005.json"
+    },
+    {
+     "aar": 2006,
+     "fil": "hyse/2006.json"
+    },
+    {
+     "aar": 2007,
+     "fil": "hyse/2007.json"
+    },
+    {
+     "aar": 2008,
+     "fil": "hyse/2008.json"
+    },
+    {
+     "aar": 2009,
+     "fil": "hyse/2009.json"
+    },
+    {
+     "aar": 2010,
+     "fil": "hyse/2010.json"
+    },
+    {
+     "aar": 2011,
+     "fil": "hyse/2011.json"
+    },
+    {
+     "aar": 2012,
+     "fil": "hyse/2012.json"
+    },
+    {
+     "aar": 2013,
+     "fil": "hyse/2013.json"
+    },
+    {
+     "aar": 2014,
+     "fil": "hyse/2014.json"
+    },
+    {
+     "aar": 2015,
+     "fil": "hyse/2015.json"
+    },
+    {
+     "aar": 2016,
+     "fil": "hyse/2016.json"
+    },
+    {
+     "aar": 2017,
+     "fil": "hyse/2017.json"
+    },
+    {
+     "aar": 2018,
+     "fil": "hyse/2018.json"
+    },
+    {
+     "aar": 2019,
+     "fil": "hyse/2019.json"
+    },
+    {
+     "aar": 2020,
+     "fil": "hyse/2020.json"
+    },
+    {
+     "aar": 2021,
+     "fil": "hyse/2021.json"
+    },
+    {
+     "aar": 2022,
+     "fil": "hyse/2022.json"
+    },
+    {
+     "aar": 2023,
+     "fil": "hyse/2023.json"
+    },
+    {
+     "aar": 2024,
+     "fil": "hyse/2024.json"
+    },
+    {
+     "aar": 2025,
+     "fil": "hyse/2025.json"
+    }
+   ],
+   "navnEn": "Haddock: vessel → buyer",
+   "beskrivelseEn": "First-hand sales of haddock in Norway 2002–2025 from the Directorate of Fisheries' sales notes, with observed flows per link (vessel → buyer). The vessels are grouped by region, length and gear; large deep-sea vessels are separate firms. From 2022 the open extract lacks the buyer ID; the buyer is then derived from the receiving station and estimated for cold stores and terminals."
+  },
+  {
+   "id": "sei",
+   "navn": "Sei: fartøy → kjøper",
+   "beskrivelse": "Førstehåndsomsetning av sei 2002–2025 fra Fiskeridirektoratets seddeldata, med observerte strømmer per lenke (fartøy → kjøper). Fartøyene er gruppert etter region, lengde og redskap; store havfiskefartøy er egne aktører. Fra 2022 mangler kjøper-ID i det åpne uttrekket; kjøperen er da avledet fra mottaksstasjonen og anslått for fryselagre og terminaler.",
+   "hendelser": [],
+   "aar": [
+    {
+     "aar": 2002,
+     "fil": "sei/2002.json"
+    },
+    {
+     "aar": 2003,
+     "fil": "sei/2003.json"
+    },
+    {
+     "aar": 2004,
+     "fil": "sei/2004.json"
+    },
+    {
+     "aar": 2005,
+     "fil": "sei/2005.json"
+    },
+    {
+     "aar": 2006,
+     "fil": "sei/2006.json"
+    },
+    {
+     "aar": 2007,
+     "fil": "sei/2007.json"
+    },
+    {
+     "aar": 2008,
+     "fil": "sei/2008.json"
+    },
+    {
+     "aar": 2009,
+     "fil": "sei/2009.json"
+    },
+    {
+     "aar": 2010,
+     "fil": "sei/2010.json"
+    },
+    {
+     "aar": 2011,
+     "fil": "sei/2011.json"
+    },
+    {
+     "aar": 2012,
+     "fil": "sei/2012.json"
+    },
+    {
+     "aar": 2013,
+     "fil": "sei/2013.json"
+    },
+    {
+     "aar": 2014,
+     "fil": "sei/2014.json"
+    },
+    {
+     "aar": 2015,
+     "fil": "sei/2015.json"
+    },
+    {
+     "aar": 2016,
+     "fil": "sei/2016.json"
+    },
+    {
+     "aar": 2017,
+     "fil": "sei/2017.json"
+    },
+    {
+     "aar": 2018,
+     "fil": "sei/2018.json"
+    },
+    {
+     "aar": 2019,
+     "fil": "sei/2019.json"
+    },
+    {
+     "aar": 2020,
+     "fil": "sei/2020.json"
+    },
+    {
+     "aar": 2021,
+     "fil": "sei/2021.json"
+    },
+    {
+     "aar": 2022,
+     "fil": "sei/2022.json"
+    },
+    {
+     "aar": 2023,
+     "fil": "sei/2023.json"
+    },
+    {
+     "aar": 2024,
+     "fil": "sei/2024.json"
+    },
+    {
+     "aar": 2025,
+     "fil": "sei/2025.json"
+    }
+   ],
+   "navnEn": "Saithe: vessel → buyer",
+   "beskrivelseEn": "First-hand sales of saithe in Norway 2002–2025 from the Directorate of Fisheries' sales notes, with observed flows per link (vessel → buyer). The vessels are grouped by region, length and gear; large deep-sea vessels are separate firms. From 2022 the open extract lacks the buyer ID; the buyer is then derived from the receiving station and estimated for cold stores and terminals."
+  },
+  {
+   "id": "makrell",
+   "navn": "Makrell: fartøy → kjøper",
+   "beskrivelse": "Førstehåndsomsetning av makrell 2002–2025 fra Fiskeridirektoratets seddeldata, med observerte strømmer per lenke (fartøy → kjøper). Fartøyene er gruppert etter region, lengde og redskap; store havfiskefartøy er egne aktører. Fra 2022 mangler kjøper-ID i det åpne uttrekket; kjøperen er da avledet fra mottaksstasjonen og anslått for fryselagre og terminaler.",
+   "hendelser": [],
+   "aar": [
+    {
+     "aar": 2002,
+     "fil": "makrell/2002.json"
+    },
+    {
+     "aar": 2003,
+     "fil": "makrell/2003.json"
+    },
+    {
+     "aar": 2004,
+     "fil": "makrell/2004.json"
+    },
+    {
+     "aar": 2005,
+     "fil": "makrell/2005.json"
+    },
+    {
+     "aar": 2006,
+     "fil": "makrell/2006.json"
+    },
+    {
+     "aar": 2007,
+     "fil": "makrell/2007.json"
+    },
+    {
+     "aar": 2008,
+     "fil": "makrell/2008.json"
+    },
+    {
+     "aar": 2009,
+     "fil": "makrell/2009.json"
+    },
+    {
+     "aar": 2010,
+     "fil": "makrell/2010.json"
+    },
+    {
+     "aar": 2011,
+     "fil": "makrell/2011.json"
+    },
+    {
+     "aar": 2012,
+     "fil": "makrell/2012.json"
+    },
+    {
+     "aar": 2013,
+     "fil": "makrell/2013.json"
+    },
+    {
+     "aar": 2014,
+     "fil": "makrell/2014.json"
+    },
+    {
+     "aar": 2015,
+     "fil": "makrell/2015.json"
+    },
+    {
+     "aar": 2016,
+     "fil": "makrell/2016.json"
+    },
+    {
+     "aar": 2017,
+     "fil": "makrell/2017.json"
+    },
+    {
+     "aar": 2018,
+     "fil": "makrell/2018.json"
+    },
+    {
+     "aar": 2019,
+     "fil": "makrell/2019.json"
+    },
+    {
+     "aar": 2020,
+     "fil": "makrell/2020.json"
+    },
+    {
+     "aar": 2021,
+     "fil": "makrell/2021.json"
+    },
+    {
+     "aar": 2022,
+     "fil": "makrell/2022.json"
+    },
+    {
+     "aar": 2023,
+     "fil": "makrell/2023.json"
+    },
+    {
+     "aar": 2024,
+     "fil": "makrell/2024.json"
+    },
+    {
+     "aar": 2025,
+     "fil": "makrell/2025.json"
+    }
+   ],
+   "navnEn": "Mackerel: vessel → buyer",
+   "beskrivelseEn": "First-hand sales of mackerel in Norway 2002–2025 from the Directorate of Fisheries' sales notes, with observed flows per link (vessel → buyer). The vessels are grouped by region, length and gear; large deep-sea vessels are separate firms. From 2022 the open extract lacks the buyer ID; the buyer is then derived from the receiving station and estimated for cold stores and terminals."
+  },
+  {
+   "id": "sild",
+   "navn": "Sild: fartøy → kjøper",
+   "beskrivelse": "Førstehåndsomsetning av sild 2002–2025 fra Fiskeridirektoratets seddeldata, med observerte strømmer per lenke (fartøy → kjøper). Fartøyene er gruppert etter region, lengde og redskap; store havfiskefartøy er egne aktører. Fra 2022 mangler kjøper-ID i det åpne uttrekket; kjøperen er da avledet fra mottaksstasjonen og anslått for fryselagre og terminaler.",
+   "hendelser": [],
+   "aar": [
+    {
+     "aar": 2002,
+     "fil": "sild/2002.json"
+    },
+    {
+     "aar": 2003,
+     "fil": "sild/2003.json"
+    },
+    {
+     "aar": 2004,
+     "fil": "sild/2004.json"
+    },
+    {
+     "aar": 2005,
+     "fil": "sild/2005.json"
+    },
+    {
+     "aar": 2006,
+     "fil": "sild/2006.json"
+    },
+    {
+     "aar": 2007,
+     "fil": "sild/2007.json"
+    },
+    {
+     "aar": 2008,
+     "fil": "sild/2008.json"
+    },
+    {
+     "aar": 2009,
+     "fil": "sild/2009.json"
+    },
+    {
+     "aar": 2010,
+     "fil": "sild/2010.json"
+    },
+    {
+     "aar": 2011,
+     "fil": "sild/2011.json"
+    },
+    {
+     "aar": 2012,
+     "fil": "sild/2012.json"
+    },
+    {
+     "aar": 2013,
+     "fil": "sild/2013.json"
+    },
+    {
+     "aar": 2014,
+     "fil": "sild/2014.json"
+    },
+    {
+     "aar": 2015,
+     "fil": "sild/2015.json"
+    },
+    {
+     "aar": 2016,
+     "fil": "sild/2016.json"
+    },
+    {
+     "aar": 2017,
+     "fil": "sild/2017.json"
+    },
+    {
+     "aar": 2018,
+     "fil": "sild/2018.json"
+    },
+    {
+     "aar": 2019,
+     "fil": "sild/2019.json"
+    },
+    {
+     "aar": 2020,
+     "fil": "sild/2020.json"
+    },
+    {
+     "aar": 2021,
+     "fil": "sild/2021.json"
+    },
+    {
+     "aar": 2022,
+     "fil": "sild/2022.json"
+    },
+    {
+     "aar": 2023,
+     "fil": "sild/2023.json"
+    },
+    {
+     "aar": 2024,
+     "fil": "sild/2024.json"
+    },
+    {
+     "aar": 2025,
+     "fil": "sild/2025.json"
+    }
+   ],
+   "navnEn": "Herring: vessel → buyer",
+   "beskrivelseEn": "First-hand sales of herring in Norway 2002–2025 from the Directorate of Fisheries' sales notes, with observed flows per link (vessel → buyer). The vessels are grouped by region, length and gear; large deep-sea vessels are separate firms. From 2022 the open extract lacks the buyer ID; the buyer is then derived from the receiving station and estimated for cold stores and terminals."
   },
   {
    "id": "dagligvare",
