@@ -287,6 +287,85 @@ Y3 har et snitt under 1 % for torsk. Utfallet er sjeldent, og styrken er lav. De
 
 ---
 
+## 11. Beskrivende tall (lagt til etter registreringen)
+
+Denne delen er skrevet etter at del 1–10 ble committet. Den bygger på `skript/forskning/sluttsedler_panel.py`. Ingen regresjon av utfall på andelene er kjørt. Tallene er bare panelets størrelse, dekning, behandlingsvariablene og hvor mye av utfallene som finnes. Byggingen tar om lag 4 minutter med fire prosesser, og panelet er 42 MB (gitignorert).
+
+### 11.1 Panelets størrelse
+
+Tabell 11.1. Hovedutvalget: markeder med minst 20 fartøy og 5 kjøpergrupper, uten integrerte par.
+
+| År | Par | Fartøy | Kjøpergrupper | Markeder | Verdi (mrd. kr) | Andel av verdien i panelet |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2008 | 34 739 | 6 045 | 432 | 39 | 11,2 | 0,991 |
+| 2010 | 29 827 | 5 360 | 396 | 42 | 11,2 | 0,975 |
+| 2012 | 29 804 | 5 287 | 415 | 44 | 13,0 | 0,980 |
+| 2014 | 28 073 | 5 835 | 436 | 42 | 13,1 | 0,973 |
+| 2016 | 29 765 | 6 220 | 395 | 42 | 16,0 | 0,956 |
+| 2018 | 29 833 | 6 528 | 418 | 41 | 16,8 | 0,962 |
+| 2020 | 31 383 | 6 927 | 429 | 42 | 18,9 | 0,961 |
+| 2021 | 28 155 | 5 679 | 404 | 43 | 17,6 | 0,957 |
+
+Over alle 14 år har panelet om lag 418 000 par (fartøy × kjøpergruppe × marked × år). Om lag 30 av markedene per år er hvitfisk og 12 er pelagiske. Regel 1–5 beholder 97–99 % av verdien i 2008–2020 og 89 % i 2021. I 2021 mangler 3,1 % av verdien kjøper, selv uten desember.
+
+### 11.2 Fartøy og kjøpere
+
+- **Utenlandske fartøy.** 13–19 % av verdien er fra utenlandske fartøy. 97–100 % av den verdien kobles med radiokallesignal. Ingen verdi står igjen uten fartøy etter koblingen.
+- **Kjøpergrupper.** 25–35 juridiske enheter er slått sammen til de kuraterte gruppene. De har 21–28 % av verdien (tabell 11.2). Med navnestammene som ikke er kontrollert, er andelen 38–47 %. Resten er enheter som står alene. Det er altså fortsatt mange enheter som kan tilhøre konsern vi ikke kjenner.
+- **Integrerte par.** Fartøy på 28 m og over der eieren (Fisker ID) har samme navnestamme som kjøpergruppen, står for 3,8 % av rundvekten i torsk, 5,2 % i hyse og 1,6 % i sei. De er ute av hovedutvalget.
+
+Tabell 11.2. Andel av verdien (alle fem arter) i de kuraterte gruppene.
+
+| År | Aker | Austevoll | Lerøy | Nergård | Pelagia | Sum | Sum med navnestammer |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2008 | 0,045 | 0,144 | – | 0,018 | – | 0,207 | 0,379 |
+| 2012 | 0,041 | 0,167 | – | 0,050 | – | 0,258 | 0,479 |
+| 2014 | 0,038 | – | 0,008 | 0,043 | 0,128 | 0,216 | 0,445 |
+| 2015 | 0,046 | – | 0,012 | 0,044 | 0,158 | 0,260 | 0,423 |
+| 2016 | – | – | 0,052 | 0,048 | 0,157 | 0,257 | 0,433 |
+| 2018 | – | – | 0,081 | 0,043 | 0,145 | 0,269 | 0,444 |
+| 2021 | – | – | 0,058 | 0,048 | 0,171 | 0,277 | 0,463 |
+
+### 11.3 Kjøpermøtt HHI
+
+Tabell 11.3. Kjøpermøtt HHI per fartøy × marked × år, vektet med rundvekt. «Én kjøper» er andelen fartøy × marked med bare én kjøpergruppe.
+
+| År | Hvitfisk: HHI^K | Hvitfisk: p25 | Hvitfisk: én kjøper (antall / vekt) | Hvitfisk: g | Pelagisk: HHI^K | Pelagisk: én kjøper (antall / vekt) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2008 | 0,641 | 0,75 | 0,59 / 0,28 | 0,76 | 0,616 | 0,47 / 0,21 |
+| 2010 | 0,649 | 0,80 | 0,61 / 0,30 | 0,74 | 0,600 | 0,43 / 0,21 |
+| 2012 | 0,642 | 0,82 | 0,63 / 0,26 | 0,75 | 0,660 | 0,52 / 0,31 |
+| 2014 | 0,659 | 0,86 | 0,65 / 0,30 | 0,74 | 0,698 | 0,61 / 0,35 |
+| 2016 | 0,649 | 0,91 | 0,68 / 0,27 | 0,75 | 0,754 | 0,67 / 0,41 |
+| 2018 | 0,707 | 0,91 | 0,68 / 0,33 | 0,63 | 0,733 | 0,57 / 0,37 |
+| 2020 | 0,667 | 0,92 | 0,68 / 0,32 | 0,72 | 0,724 | 0,54 / 0,32 |
+| 2021 | 0,699 | 0,89 | 0,66 / 0,30 | 0,62 | 0,689 | 0,54 / 0,34 |
+
+Medianen er 1 i alle år: over halvparten av fartøyene selger til én kjøpergruppe i markedet. De er små. Målt i rundvekt selger 70 % til minst to grupper. H1 identifiseres bare fra dem.
+
+Kjøpermøtt HHI i hvitfisk steg fra 0,64 i 2008 til 0,70 i 2021. Det meste av økningen kom fra 2017. I pelagisk steg den fra 0,62 til 0,75 mellom 2008 og 2015 og har falt litt siden. Pelagia ble etablert i 2014, men økningen startet før.
+
+Tabell 11.4. Markedsmål for hvitfisk, snitt over markedene vektet med verdi (nats).
+
+| År | H\_F | H\_K | I | h | g | HHI kjøperleddet | Kjøpermøtt HHI |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2008 | 5,39 | 3,39 | 2,72 | 2,67 | 0,67 | 0,089 | 0,673 |
+| 2012 | 5,06 | 3,31 | 2,56 | 2,50 | 0,76 | 0,076 | 0,641 |
+| 2016 | 5,09 | 3,30 | 2,52 | 2,57 | 0,78 | 0,083 | 0,643 |
+| 2018 | 5,20 | 3,16 | 2,53 | 2,67 | 0,63 | 0,109 | 0,707 |
+| 2021 | 5,08 | 3,05 | 2,40 | 2,69 | 0,65 | 0,106 | 0,689 |
+
+Leddets HHI er 0,08–0,11, men kjøpermøtt HHI er 0,64–0,71. Fra 2008 til 2021 falt H\_K med 0,34 nats og I med 0,33. g er derfor nesten uendret. Kjøpersiden ble mer konsentrert, men bindingen mellom fartøy og kjøper ble svakere.
+
+### 11.4 Hva dette betyr for styrken
+
+- **H2.** Standardavviket i kjøpermøtt HHI er 0,32 i alt og 0,175 innen samme fartøy og marked over tid (hvitfisk, vektet). Om lag halvparten av variasjonen er altså innen fartøy. Med standardfeilen fra piloten (0,0025 per enhet HHI) er minste påvisbare effekt om lag 0,1 % per standardavvik. Styrken holder trolig, men standardfeilen kan bli større med fartøyfaste effekter.
+- **H4.** Bare 26 fartøy × marked hadde salg til både Lerøy-enheter og Aker-enheter i 2014–2015. Ingen har ΔHHI ≥ 0,05. Største snitt i et marked er 0,02. Lerøy kjøpte lite hvitfisk før 2016 (0,8–1,2 % av verdien). Etter regelen i del 9 er H4 ute av primærfamilien. Primærfamilien er H1 og H2, og Holm gjelder for to tester.
+- **Hva hendelsen likevel gir.** 2 341 fartøy × marked solgte til Aker-enheter uten å selge til Lerøy. For dem skiftet eieren av kjøperen, men konsentrasjonen de møtte, endret seg ikke. Det er en test av eierskifte uten ΔHHI, og den er ikke registrert. Den må eventuelt legges til i endringsloggen før fase 2.
+- **Utfallene.** Y1 finnes for 60–75 % av rundvekten. Resten ligger i celler med bare én kjøpergruppe. Y2 finnes for 39–69 % av hvitfisken. Snittet er høyt: 39 % i torsk, 25 % i hyse og 52 % i sei. Proxyen fanger altså en stor masse i bunnen av fordelingen. Det stemmer med et bindende gulv, men kan også bety at 5-persentilen er for grov. Y3 har snitt 1,1 % i torsk og sei og 2,0 % i hyse.
+
+---
+
 ## Kilder
 
 - Dhyne, E., A. K. Kikkawa og G. Magerman (2022): «Imperfect Competition in Firm-to-Firm Trade», *Journal of the European Economic Association* 20(5), 1933–1970. [doi:10.1093/jeea/jvac013](https://doi.org/10.1093/jeea/jvac013). Verifisert via api.crossref.org.
@@ -306,4 +385,4 @@ Y3 har et snitt under 1 % for torsk. Utfallet er sjeldent, og styrken er lav. De
 
 ## Endringslogg
 
-Ingen endringer ennå.
+- 14.12.2026: Del 11 lagt til (beskrivende tall). Ingen endring i del 1–10. Etter regelen i del 9 er H4 ute av primærfamilien, fordi ingen fartøy har ΔHHI ≥ 0,05 (del 11.4).
