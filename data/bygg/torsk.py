@@ -830,7 +830,7 @@ def bygg() -> tuple[dict, list[dict]]:
         "id": ID,
         "navn": NAVN,
         "beskrivelse": ("Førstehåndsomsetning av torsk 2002–2025 fra Fiskeridirektoratets seddeldata, med et anslått "
-                        "eksportledd. Eneste kjede med observerte strømmer per lenke (fartøy → kjøper). Fra 2022 "
+                        "eksportledd. Strømmene er observert per lenke (fartøy → kjøper). Fra 2022 "
                         "mangler kjøper-ID i det åpne uttrekket; kjøperen er da avledet fra mottaksstasjonen for om "
                         "lag halvparten av volumet og anslått for resten (fryselagre). Eksportleddet er anslått fra "
                         "integrerte kjøpere, næringskoder og regnskap."),

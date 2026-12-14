@@ -5,8 +5,9 @@ Kindex er i drift på https://reidarkind.github.io/kindex/ (norsk og engelsk). K
 ## Ferdig
 
 - **Appen** (React + Vite, regnemotoren i en Web Worker, alt regnes i nettleseren):
-  - *Katalog:* sju fulle verdikjeder over flere år, 81 kjede-år, alle med status ok i regnemotoren:
+  - *Katalog:* elleve fulle verdikjeder over flere år, 177 kjede-år, alle med status ok i regnemotoren:
     - torsk (fartøy → kjøper → eksportør, 2002–2025)
+    - hyse, sei, makrell og sild (fartøy → kjøper med observerte strømmer, 2002–2025)
     - dagligvare (leverandør → grossist → kjede, 2004–2025)
     - kjøtt (bonde → slakteri → foredling → kjede, 2015–2025)
     - mobil (nett → tjenesteleverandør → kunde, 2015–2025)

@@ -1,4 +1,4 @@
-"""Aggregerer Fiskeridirektoratets seddeldata for torsk til fartøy × kjøper per år.
+"""Aggregerer Fiskeridirektoratets seddeldata for en art (standard torsk) til fartøy × kjøper per år.
 
 Leser årsfilene `fangstdata_ÅÅÅÅ.csv.zip` (lastes ned til data/raw/fiskeridir/ hvis de mangler)
 direkte fra zip, i biter, og skriver et lite mellomlager per år til data/raw/sjomat/torsk_agg_ÅÅÅÅ.csv.
@@ -67,6 +67,17 @@ NOKLER = [
 
 STASJON = "Mottaksstasjon"
 
+# Artene som kan aggregeres: id → mengden av «Art - FDIR» som tas med. Torsk er standard (torskekjeden).
+ARTER: dict[str, frozenset[str]] = {
+    "torsk": frozenset({"Torsk", "Nordøstarktisk torsk"}),
+    "hyse": frozenset({"Hyse", "Nordøstarktisk hyse"}),
+    "sei": frozenset({"Sei"}),
+    "makrell": frozenset({"Makrell"}),
+    "sild": frozenset({"Norsk vårgytende sild", "Nordsjøsild", "Skagerraksild", "Fjordsild"}),
+    "kongekrabbe": frozenset({"Kongekrabbe", "Kongekrabbe, han-", "Kongekrabbe, hann-", "Kongekrabbe, hun-",
+                              "Kongekrabbe, hunn-"}),
+}
+
 
 def last_ned(aar: int) -> Path:
     FISKERIDIR.mkdir(parents=True, exist_ok=True)
@@ -79,7 +90,7 @@ def last_ned(aar: int) -> Path:
     return mal
 
 
-def _les(aar: int, nokler: list[str], cache: Path) -> pd.DataFrame:
+def _les(aar: int, nokler: list[str], cache: Path, art: str = "torsk") -> pd.DataFrame:
     CACHE.mkdir(parents=True, exist_ok=True)
     if cache.exists():
         return pd.read_csv(cache, dtype={"Fartøy ID": str, "Mottaker ID": str, "Lengdegruppe (kode)": str,
@@ -92,7 +103,7 @@ def _les(aar: int, nokler: list[str], cache: Path) -> pd.DataFrame:
         with z.open(navn) as f:
             for ch in pd.read_csv(f, sep=";", usecols=kolonner, encoding="utf-8-sig", dtype=str,
                                   keep_default_na=False, chunksize=500_000, low_memory=False):
-                ch = ch[ch["Art - FDIR"].isin(["Torsk", "Nordøstarktisk torsk"])
+                ch = ch[ch["Art - FDIR"].isin(ARTER[art])
                         & ch["Dokumenttype"].str.contains("Sluttseddel", na=False)]
                 if ch.empty:
                     continue
@@ -105,24 +116,24 @@ def _les(aar: int, nokler: list[str], cache: Path) -> pd.DataFrame:
                 ).reset_index())
     d = pd.concat(deler).groupby(nokler, observed=True).sum(numeric_only=True).reset_index()
     d.to_csv(cache, index=False)
-    print(f"  torsk {aar}: {len(d)} rader, {d['vekt'].sum() / 1e6:.1f} kt", flush=True)
+    print(f"  {art} {aar}: {len(d)} rader, {d['vekt'].sum() / 1e6:.1f} kt", flush=True)
     return d
 
 
-def aggreger_stasjon(aar: int) -> pd.DataFrame:
+def aggreger_stasjon(aar: int, art: str = "torsk") -> pd.DataFrame:
     """Som aggreger(), men med mottaksstasjonen som ekstra nøkkel (rå kjøper-ID, ikke avledet)."""
-    return _les(aar, NOKLER + [STASJON], CACHE / f"torsk_stasjon_{aar}.csv")
+    return _les(aar, NOKLER + [STASJON], CACHE / f"{art}_stasjon_{aar}.csv", art)
 
 
-def aggreger(aar: int) -> pd.DataFrame:
+def aggreger(aar: int, art: str = "torsk") -> pd.DataFrame:
     """Fartøy × kjøper for året. Fra 2022 er kjøperen avledet fra mottaksstasjonen (kolonnen «avledet»),
     og volumet uten avledet kjøper er fordelt etter historikken (kolonnen «fordelt», anslag)."""
     if aar < FORSTE_AVLEDET:
-        d = _les(aar, NOKLER, CACHE / f"torsk_agg_{aar}.csv")
+        d = _les(aar, NOKLER, CACHE / f"{art}_agg_{aar}.csv", art)
         d["avledet"] = 0
         d["fordelt"] = 0
         return d
-    return avled(aggreger_stasjon(aar), HISTORIKK)
+    return avled(aggreger_stasjon(aar, art), HISTORIKK, art=art)
 
 
 def aggreger_som_avledet(aar: int, historikk: tuple[int, ...]) -> pd.DataFrame:
@@ -134,15 +145,16 @@ def aggreger_som_avledet(aar: int, historikk: tuple[int, ...]) -> pd.DataFrame:
     return avled(d, historikk, ekstra=["sann"])
 
 
-def avled(d: pd.DataFrame, historikk: tuple[int, ...], ekstra: list[str] | None = None) -> pd.DataFrame:
+def avled(d: pd.DataFrame, historikk: tuple[int, ...], ekstra: list[str] | None = None,
+          art: str = "torsk") -> pd.DataFrame:
     d = d.copy()
-    kart = stasjonskart(historikk)
+    kart = stasjonskart(historikk, art)
     tom = d["Mottaker ID"] == ""
     d["avledet"] = 0
     d["fordelt"] = 0
     d.loc[tom, "Mottaker ID"] = d.loc[tom, STASJON].map(lambda s: kart.get(normaliser(s), ""))
     d.loc[tom & (d["Mottaker ID"] != ""), "avledet"] = 1
-    d = fordel(d, historikk, kart).drop(columns="fordelt_niva")
+    d = fordel(d, historikk, kart, art).drop(columns="fordelt_niva")
     return d.groupby(NOKLER + ["avledet", "fordelt"] + (ekstra or []), observed=True).sum(
         numeric_only=True).reset_index()
 
@@ -162,7 +174,7 @@ def _mikser(h: pd.DataFrame, nokkel: str) -> dict[str, dict[str, float]]:
     return ut
 
 
-def fordel(d: pd.DataFrame, historikk: tuple[int, ...], kart: dict[str, str]) -> pd.DataFrame:
+def fordel(d: pd.DataFrame, historikk: tuple[int, ...], kart: dict[str, str], art: str = "torsk") -> pd.DataFrame:
     """Fordeler rader uten kjøper på kjøpere etter kjøperfordelingen i historikkårene (anslag).
 
     Bare historikk fra stasjoner uten avledet kjøper (fryselagre, terminaler, flerkjøperstasjoner) brukes.
@@ -173,7 +185,7 @@ def fordel(d: pd.DataFrame, historikk: tuple[int, ...], kart: dict[str, str]) ->
     if not tom.any():
         d["fordelt_niva"] = 0
         return d
-    h = pd.concat([aggreger_stasjon(a) for a in historikk])
+    h = pd.concat([aggreger_stasjon(a, art) for a in historikk])
     h = h[h["Mottaker ID"] != ""].copy()
     h["st"] = h[STASJON].map(normaliser)
     h = h[h["st"].map(lambda s: kart.get(s, "") == "")]
@@ -239,9 +251,9 @@ def kjoperregister() -> list[dict]:
     return alle
 
 
-def _historikk(historikk: tuple[int, ...]) -> tuple[dict[str, str], set[str]]:
-    """Enkeltkjøperstasjoner (stasjon → kjøper) og flerkjøperstasjoner fra årene med kjøper-ID."""
-    deler = [aggreger_stasjon(a) for a in historikk]
+def _historikk(historikk: tuple[int, ...], art: str = "torsk") -> tuple[dict[str, str], set[str]]:
+    """Enkeltkjøperstasjoner (stasjon → kjøper) og flerkjøperstasjoner fra årene med kjøper-ID (for arten)."""
+    deler = [aggreger_stasjon(a, art) for a in historikk]
     d = pd.concat(deler)
     d = d[d["Mottaker ID"] != ""].assign(st=lambda x: x[STASJON].map(normaliser))
     sk = d.groupby(["st", "Mottaker ID"]).vekt.sum().reset_index()
@@ -253,7 +265,7 @@ def _historikk(historikk: tuple[int, ...]) -> tuple[dict[str, str], set[str]]:
     return en, flere
 
 
-_KART: dict[tuple[int, ...], dict[str, str]] = {}
+_KART: dict[tuple[tuple[int, ...], str], dict[str, str]] = {}
 
 
 def er_lager(stasjon: str, typer: set[str]) -> bool:
@@ -261,15 +273,15 @@ def er_lager(stasjon: str, typer: set[str]) -> bool:
     return "FROZEN_STORAGE_FACILITY_T" in typer or bool(re.fullmatch(r"[A-Z]+9\d{3}", stasjon))
 
 
-def stasjonskart(historikk: tuple[int, ...] = HISTORIKK) -> dict[str, str]:
+def stasjonskart(historikk: tuple[int, ...] = HISTORIKK, art: str = "torsk") -> dict[str, str]:
     """Mottaksstasjon (normalisert godkjenningsnummer) → kjøperens orgnr, eller tom når ukjent.
 
     1. Fryselager/terminal, eller flerkjøperstasjon i 2019–2021: ukjent.
     2. Godkjenningsnummeret står på kjøpssteder med én og samme hovedenhet i kjøperregisteret: den.
     3. Ellers enkeltkjøperstasjon i 2019–2021: kjøperen derfra.
     """
-    if historikk in _KART:
-        return _KART[historikk]
+    if (historikk, art) in _KART:
+        return _KART[(historikk, art)]
     reg_eier: dict[str, set[str]] = {}
     reg_type: dict[str, set[str]] = {}
     for x in kjoperregister():
@@ -278,7 +290,7 @@ def stasjonskart(historikk: tuple[int, ...] = HISTORIKK) -> dict[str, str]:
             if g:
                 reg_eier.setdefault(g, set()).add(x.get("mainLegalEntityId") or "")
                 reg_type.setdefault(g, set()).add(x.get("locationType") or "")
-    en, flere = _historikk(historikk)
+    en, flere = _historikk(historikk, art)
     kart: dict[str, str] = {}
     for s in set(reg_eier) | set(en) | flere:
         if er_lager(s, reg_type.get(s, set())) or s in flere:
@@ -287,11 +299,12 @@ def stasjonskart(historikk: tuple[int, ...] = HISTORIKK) -> dict[str, str]:
             kart[s] = next(iter(reg_eier[s] - {""}))
         else:
             kart[s] = en.get(s, "")
-    _KART[historikk] = kart
+    _KART[(historikk, art)] = kart
     return kart
 
 
 if __name__ == "__main__":
-    aarene = [int(a) for a in sys.argv[1:]] or list(range(2002, 2026))
+    art = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] in ARTER else "torsk"
+    aarene = [int(a) for a in sys.argv[1:] if a != art] or list(range(2002, 2026))
     for a in aarene:
-        aggreger(a)
+        aggreger(a, art)

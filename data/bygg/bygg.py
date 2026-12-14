@@ -25,10 +25,11 @@ import bok  # noqa: E402
 import dagligvare
 import kjott
 import mobil
+import sjomat
 import torsk
 from felles import UT, skriv_json, valider
 
-MODULER = {"torsk": torsk, "dagligvare": dagligvare, "kjott": kjott, "mobil": mobil, "apotek": apotek,
+MODULER = {"torsk": torsk, **sjomat.MODULER, "dagligvare": dagligvare, "kjott": kjott, "mobil": mobil, "apotek": apotek,
            "bank": bank, "bok": bok}
 
 
@@ -65,6 +66,9 @@ ENGELSK = {
             "The Norwegian book market 2023–2025: publishing groups from the publishers' association statistics, "
             "the two distribution centres and the bookshop chains Norli, Ark and Akademika (by number of shops)."),
 }
+
+ENGELSK.update(sjomat.ENGELSK)
+
 
 def main(valgte: list[str]) -> int:
     valgte = valgte or list(MODULER)

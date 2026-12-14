@@ -235,7 +235,7 @@ describe('Resultater på engelsk', () => {
   });
 });
 
-const KATALOGFILER = ['dagligvare/2025.json', 'mobil/2015.json', 'torsk/2015.json', 'kjott/2025.json'];
+const KATALOGFILER = ['dagligvare/2025.json', 'mobil/2015.json', 'torsk/2015.json', 'kjott/2025.json', 'makrell/2024.json', 'hyse/2019.json'];
 
 describe.skipIf(!existsSync(join(mappe, 'index.json')))('Katalogfiler på engelsk', () => {
   for (const fil of KATALOGFILER)

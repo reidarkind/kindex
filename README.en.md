@@ -40,11 +40,12 @@ Kindex is built to be a common factual basis that anyone can verify.
 
 **[reidarkind.github.io/kindex](https://reidarkind.github.io/kindex/)** – in Norwegian and English.
 
-The catalogue has four ready-made chains:
+The catalogue has eleven ready-made chains, among them these:
 
 | Chain | Stages | Years | Event to test against |
 | --- | --- | --- | --- |
-| Cod | Vessel → buyer, with observed flows | 2002–2021 | Lerøy's acquisition of Havfisk (2016) |
+| Cod | Vessel → buyer, with observed flows | 2002–2025 | Lerøy's acquisition of Havfisk (2016) |
+| Haddock, saithe, mackerel, herring | Vessel → buyer, with observed flows | 2002–2025 | Whitefish with many buyers against pelagic with few |
 | Groceries | Wholesaler → chain group | 2004, 2009–2025 | ICA/NorgesGruppen (2013), Coop/ICA (2015) |
 | Meat | Farmer → slaughterhouse → processing → chain | 2025 | The pillar structure and exclusive supply |
 | Mobile | Network → service provider → customer | 2015–2025 | Wholesale agreements and ownership ties |
