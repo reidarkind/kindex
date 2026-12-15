@@ -91,6 +91,8 @@ Prisen per linje l er **kroner per kg rundvekt**: «Beløp for fisker» delt på
 
 Proxyen fanger at minsteprisen gir en masse i bunnen av fordelingen. Den er feil når hele cellen ligger over minsteprisen. Da måler den bare bunnen av fordelingen. Robusthet: 10-persentilen, og et gulv fra bunching (den laveste prisen med minst 5 % av cellens vekt innen ±1 %). Hvis minsteprislistene kan samles inn (open question, del 10), erstatter de proxyen i fase 2. Det må i så fall avgjøres og loggføres før utfallene kjøres.
 
+*Endret 15.12.2026, før utfallene er kjørt:* Y2 bruker nå Råfisklagets faktiske minstepriser der de finnes, og proxyen ellers. Se del 12 og endringsloggen.
+
 **Y3: kvalitetsfordelingen.** Y3 er andelen av parets rundvekt med kvalitet under A: «B», «Skadd», «Vrak», «Frostskadet», «Afrika» og «Offal». «Ekstra» og «A» regnes som god vare. «Uspesifisert» tas ut av nevneren. Bare hvitfisk, fordi kvalitetsfeltet ikke brukes for pelagisk (datagrunnlaget, del 2.1). I torsk 2019 er 99,0 % av rundvekten A. Utfallet er altså sjeldent, se del 9.
 
 ### 3.4 Forklaringsvariabler
@@ -279,7 +281,7 @@ Y3 har et snitt under 1 % for torsk. Utfallet er sjeldent, og styrken er lav. De
 
 ## 10. Åpne spørsmål før fase 2
 
-1. Kan Råfisklagets minsteprislister 2008–2021 samles inn og kodes? Da erstatter de proxyen for Y2.
+1. Kan Råfisklagets minsteprislister 2008–2021 samles inn og kodes? Da erstatter de proxyen for Y2. *Besvart 15.12.2026: delvis. Se del 12.*
 2. Egersund Fisk sine kjøper-ID-er og Pelagia-hendelsen (6.2).
 3. Skal konsernlisten utvides med eierdata, for eksempel fra Aksjonærregisteret eller årsregnskap? Det må gjøres før utfallene kjøres.
 4. Datoen da Lerøy fikk kontroll over Havfisk og Norway Seafoods.
@@ -364,6 +366,105 @@ Leddets HHI er 0,08–0,11, men kjøpermøtt HHI er 0,64–0,71. Fra 2008 til 20
 - **Hva hendelsen likevel gir.** 2 341 fartøy × marked solgte til Aker-enheter uten å selge til Lerøy. For dem skiftet eieren av kjøperen, men konsentrasjonen de møtte, endret seg ikke. Det er en test av eierskifte uten ΔHHI, og den er ikke registrert. Den må eventuelt legges til i endringsloggen før fase 2.
 - **Utfallene.** Y1 finnes for 60–75 % av rundvekten. Resten ligger i celler med bare én kjøpergruppe. Y2 finnes for 39–69 % av hvitfisken. Snittet er høyt: 39 % i torsk, 25 % i hyse og 52 % i sei. Proxyen fanger altså en stor masse i bunnen av fordelingen. Det stemmer med et bindende gulv, men kan også bety at 5-persentilen er for grov. Y3 har snitt 1,1 % i torsk og sei og 2,0 % i hyse.
 
+## 12. Råfisklagets minstepriser (lagt til 15.12.2026)
+
+Dette er gjort før noen utfallsregresjon er kjørt.
+
+### 12.1 Hva vi fant
+
+Råfisklaget gir ut minsteprislistene som rundskriv, «Minstepriser til fisker fra og med …», tre ganger i året. Det gamle nettstedet med rundskrivarkivet svarer ikke lenger. Rundskrivene ligger i Internet Archive. Listen over utgåtte rundskriv (verifisert via web.archive.org, svarer 200) har oppføringer fra juni 2009. Det nye nettstedet har bare rundskriv fra 2016 og dagens priser (verifisert via rafisklaget.no, API-ene svarer 200).
+
+| Periode | Torsk | Hyse | Sei |
+|---|---|---|---|
+| 1.1.2008–9.1.2011 | ikke funnet | ikke funnet | ikke funnet |
+| 10.1.2011–2.10.2016 | faste lister | faste lister | faste lister |
+| 3.10.2016–29.1.2017 | dynamisk, ikke funnet | faste lister | faste lister |
+| 30.1.2017–16.12.2018 | dynamisk, ikke funnet | faste lister | dynamisk, ikke funnet |
+| 17.12.2018–31.12.2021 | dynamisk, ikke funnet | dynamisk, ikke funnet | dynamisk, ikke funnet |
+
+- 2008 til juni 2009: listene står ikke i det arkiverte rundskrivarkivet.
+- Juni 2009 til 2010: rundskrivene 26/2009, 38/2009, 46/2009, 16/2010 og 34/2010 står i arkivet, men PDF-ene er ikke arkivert.
+- 2011–2018: 25 hovedlister er hentet. I tillegg tre rundskriv som forlenger en liste (29/2011, 27/2014 og 13/2015).
+- Dynamiske minstepriser: torsk fra 3.10.2016 (rundskriv 31/2016), sei fra 30.1.2017 (4/2017), hyse fra 17.12.2018 (34/2018). Prisene ble kunngjort på nettsiden hver 14. dag. Vi har ikke funnet en historisk serie. Disse periodene bruker proxyen.
+- I 2015/14 er pristabellen for sløyd fisk et bilde. Prisene er lest av og merket i tabellen.
+
+Tabellen er `data/forskning/minstepriser_rafisklaget.csv` (751 rader). Den lages av `skript/forskning/rafisklaget_minstepris_uttrekk.py`. Hver rad har rundskrivnummer og en Wayback-lenke som svarer. Listen gir øre per kg sløyd fisk uten hode etter størrelse, og egne tabeller for rund torsk, rund hyse og rund sei. Sløyd med hode og sløyd uten hode og ørebein er regnet om med listens egne faktorer (torsk 0,787 og 1,200, hyse 0,814 og 1,179, sei 0,889). Raden er da merket «avledet».
+
+### 12.2 Kobling til sluttseddelen
+
+| Liste | Sluttseddel |
+|---|---|
+| Torsk | `Art - FDIR` = Torsk, Nordøstarktisk torsk, Annen torsk |
+| Hyse | Hyse, Nordøstarktisk hyse, Nordsjøhyse |
+| Sei | Sei |
+| Sløyd u/hode | `Produkttilstand` = «Sløyd uten hode, …» (unntatt «uten ørebein») |
+| Sløyd u/hode og ørebein | «Sløyd uten hode, uten ørebein» |
+| Sløyd m/hode | «Sløyd med hode» |
+| Rund | «Rund» |
+| God vare | `Kvalitet` = A, Superior eller Ekstra |
+| Størrelse | `Størrelsesgruppering (kode)`: 4AAABBB er kg × 10, 7AAABBB er gram, 999 er åpen øvre grense |
+| Snørefanget hyse | `Redskap - gruppe` = Krokredskap |
+
+Regler og tvil:
+
+- Bare Råfisklagets distrikt, sluttseddel, konsum og fersk fisk. Til og med 2011 er fersk fisk ført med konservering «Uspesifisert». Vi regner den som fersk. Fryst fisk står alltid som «Frossen».
+- Skadd vare kan prises inntil 40 % lavere. Den kobles ikke. Levende torsk og sjøltilvirket tørrfisk har egne lister og kobles ikke.
+- Størrelseskoden kobles til de priskategoriene den overlapper, med 5 % toleranse på grensene. Mange koder spenner over to kategorier, for eksempel torsk «2,5 kg og over» mot «2,5–6 kg» og «minst 6 kg». Da bruker vi den laveste prisen. Det er en nedre grense for gulvet. Linjen kan derfor se ut til å ligge over gulvet når den ligger på det høyere gulvet. I torsk er bare en tredjedel av den koblede vekten entydig. Robusthet: bare entydige linjer (`y2_mp_entydig`).
+- Koder i centimeter og «uspesifisert» kobles ikke. Sei under 35 cm har fri pris.
+- Listens fotnoter om vårpris for småhyse (2016 og 2017) er lagt inn som egne perioder.
+- Pris på linjen er `Beløp for fisker / Produktvekt`, i samme enhet som listen. Ved gulvet betyr pris ≤ 1,01 × minstepris. Proxyen bruker 1,02 × P5.
+- Dato er dokumentets salgsdato.
+
+### 12.3 Validering
+
+Skriptet `skript/forskning/sluttsedler_minstepris.py` kobler alle linjer for torsk, hyse og sei i Råfisklagets distrikt til konsum, 2008–2021. Andeler av rundvekt.
+
+| År | Koblet | Herav entydig | Ved gulvet (≤ 1,01) | Innen ±1 % | Under 0,99 | Proxy på samme linjer | Enighet (linjer) |
+|---|---|---|---|---|---|---|---|
+| 2008–2010 | 0 % | – | – | – | – | – | – |
+| 2011 | 50 % | 30 % | 39 % | 39 % | 0,1 % | 44 % | 93 % |
+| 2012 | 51 % | 30 % | 45 % | 45 % | 0,0 % | 45 % | 90 % |
+| 2013 | 51 % | 25 % | 80 % | 80 % | 0,1 % | 77 % | 85 % |
+| 2014 | 54 % | 25 % | 68 % | 68 % | 0,0 % | 63 % | 91 % |
+| 2015 | 52 % | 25 % | 18 % | 18 % | 0,0 % | 20 % | 95 % |
+| 2016 | 46 % | 24 % | 15 % | 15 % | 0,0 % | 17 % | 92 % |
+| 2017 | 5 % | 5 % | 20 % | 20 % | 0,0 % | 21 % | 80 % |
+| 2018 | 4 % | 4 % | 19 % | 19 % | 0,0 % | 18 % | 84 % |
+| 2019–2021 | 0 % | – | – | – | – | – | – |
+
+Det som ikke kobles, er for det meste fryst fisk (48 % av rundvekten), skadd vare og koder uten kg. I 2012–2015, da alle tre artene har faste lister, er under 3 000 tonn av den kvalifiserte ferske fisken uten kobling.
+
+Tre ting skiller seg ut:
+
+1. Medianprisen på de koblede linjene er nøyaktig lik minsteprisen (forhold 1,000) i alle år og arter unntatt torsk 2015–2016 (1,07 og 1,21) og sei 2017 (1,03). Nesten ingen linjer ligger under. Kodingen treffer altså listen.
+2. Proxyens gulv er også lik minsteprisen i medianen (forhold 1,000), unntatt hyse 2013 (0,79) og torsk 2016 (1,03). Proxyen og minsteprisen er enige om 85–95 % av linjene. Proxyen var altså bedre enn fryktet i del 11.
+3. Andelen ved gulvet svinger mye mellom år. Torsk 2013–2014: 78–84 %. Torsk 2016: 5 %. Det følger av at listen ligger fast i fire måneder mens markedsprisen beveger seg.
+
+### 12.4 Y2 i panelet
+
+`sluttsedler_panel.py` regner nå tre varianter: `y2_mp` (faktisk minstepris), `y2_proxy` (den registrerte proxyen) og `y2`, som er `y2_mp` der den finnes og ellers `y2_proxy`. Hvitfisk i hovedutvalget, andel av rundvekt:
+
+| År | Y2 i alt | Fra minstepris | Herav entydig | Proxy alene (før) | Snitt Y2 | Snitt proxy | Snitt minstepris |
+|---|---|---|---|---|---|---|---|
+| 2008 | 44 % | 0 % | 0 % | 44 % | 30 % | 30 % | – |
+| 2009 | 41 % | 0 % | 0 % | 41 % | 55 % | 55 % | – |
+| 2010 | 49 % | 0 % | 0 % | 49 % | 65 % | 65 % | – |
+| 2011 | 56 % | 37 % | 22 % | 51 % | 39 % | 42 % | 39 % |
+| 2012 | 61 % | 40 % | 23 % | 59 % | 41 % | 41 % | 45 % |
+| 2013 | 64 % | 40 % | 19 % | 63 % | 62 % | 60 % | 80 % |
+| 2014 | 62 % | 43 % | 20 % | 61 % | 59 % | 55 % | 68 % |
+| 2015 | 64 % | 42 % | 20 % | 63 % | 23 % | 24 % | 18 % |
+| 2016 | 63 % | 38 % | 20 % | 62 % | 23 % | 24 % | 15 % |
+| 2017 | 61 % | 4 % | 4 % | 61 % | 24 % | 24 % | 20 % |
+| 2018 | 61 % | 4 % | 4 % | 61 % | 29 % | 29 % | 19 % |
+| 2019 | 57 % | 0 % | 0 % | 57 % | 28 % | 28 % | – |
+| 2020 | 58 % | 0 % | 0 % | 58 % | 30 % | 30 % | – |
+| 2021 | 63 % | 0 % | 0 % | 63 % | 38 % | 38 % | – |
+
+Over hele perioden har Y2 verdi for 69 % av torsken (før 69 %), 43 % av hysen (før 43 %) og 41 % av seien (før 39 %). Faktisk minstepris dekker 22 % av torsken, 17 % av hysen og 14 % av seien.
+
+Hovedanalysen i fase 2 bruker `y2`. To robusthetstester legges til: bare `y2_mp` (2011–2018), og bare entydige linjer. Hvis resultatet for H3a snur fortegn mellom `y2` og `y2_proxy`, rapporteres begge.
+
 ---
 
 ## Kilder
@@ -379,6 +480,11 @@ Leddets HHI er 0,08–0,11, men kjøpermøtt HHI er 0,64–0,71. Fra 2008 til 20
 - Fiskesalslagslova, LOV-2013-06-21-75, §§ 8, 11 og 12. [lovdata.no](https://lovdata.no/dokument/NL/lov/2013-06-21-75). Verifisert via URL (svarer 200; lest i datagrunnlaget).
 - Nergård AS: årsregnskap 2024, konsernoversikt og note om datterselskaper. [nergard.no](https://nergard.no/wp-content/uploads/2025/05/Nergard_2024_Arsregnskap-Spreads.pdf). Verifisert via URL (PDF lastet ned og lest).
 - Brønnøysundregistrene: Enhetsregisteret, åpent API (`data.brreg.no/enhetsregisteret/api/enheter/{orgnr}`), navn og historiske navn. Verifisert via URL (svarer 200).
+- Norges Råfisklag: minsteprislister 2011–2018, rundskriv 1, 13 og 22/2011, 3, 17, 26 og 35/2012, 17, 29 og 38/2013, 15, 21 og 28/2014, 14, 24 og 29/2015, 17, 28 og 36/2016, 17, 23 og 30/2017, 16 og 29/2018. Én Wayback-lenke per rundskriv står i kolonnen `kilde_url` i `data/forskning/minstepriser_rafisklaget.csv`. Verifisert via web.archive.org (alle 24 lenker svarer 200, 15.12.2026; PDF-ene lastet ned og lest).
+- Norges Råfisklag: rundskriv 29/2011 «Videreføring av gjeldende minstepriser for fisk inntil videre» ([web.archive.org](https://web.archive.org/web/20221206004749/https://gammel.rafisklaget.no/portal/pls/portal/docs/1/1891803.PDF)), 27/2014 «Forlenget prisperiode» ([web.archive.org](https://web.archive.org/web/20221126121000/https://gammel.rafisklaget.no/portal/pls/portal/docs/1/3097804.PDF)) og 13/2015 «Forlenget prisperiode» ([web.archive.org](https://web.archive.org/web/20221208023742/https://gammel.rafisklaget.no/portal/pls/portal/docs/1/3273795.PDF)). Verifisert via web.archive.org (svarer 200; lest).
+- Norges Råfisklag: rundskriv 31/2016 «Dynamiske minstepriser på torsk – forsøksordning» ([web.archive.org](https://web.archive.org/web/20220625141704/https://gammel.rafisklaget.no/portal/pls/portal/docs/1/3831802.PDF)), 4/2017 «Dynamiske minstepriser for sei – forsøksordning» ([web.archive.org](https://web.archive.org/web/20170627144332/http://www.rafisklaget.no/portal/pls/portal/docs/1/3961796.PDF)) og 34/2018 «Dynamiske minstepriser for hyse – prøveordning» ([web.archive.org](https://web.archive.org/web/20210120190431/https://www.rafisklaget.no/portal/pls/portal/docs/1/4907794.PDF)). Verifisert via web.archive.org (svarer 200; lest).
+- Norges Råfisklag: «Utgåtte rundskriv og meldinger», arkivert 17.9.2021. [web.archive.org](https://web.archive.org/web/20210917191433/https://gammel.rafisklaget.no/portal/page/portal/NR/Omoss/Regelverk/Utgatte_rundskriv_og_meldinger). Verifisert via web.archive.org (svarer 200; lest).
+- Norges Råfisklag: rundskrivarkiv og gjeldende minstepriser på det nye nettstedet, `https://rafisklaget.no/umbraco/Surface/Rundskriv/GetRundskrivs/` og `https://rafisklaget.no/umbraco/Surface/MinimalPrice/GetMinimalPrices/`. Verifisert via URL (svarer 200, 15.12.2026).
 - Fiskeridirektoratet: «Åpne data: fangstdata (seddel) koblet med fartøydata» og dokumentasjonen «Samansette driftsdata for fangst (setel) og fartøy». Se kildene i `sluttsedler_datagrunnlag.md`.
 
 ---
@@ -386,3 +492,4 @@ Leddets HHI er 0,08–0,11, men kjøpermøtt HHI er 0,64–0,71. Fra 2008 til 20
 ## Endringslogg
 
 - 14.12.2026: Del 11 lagt til (beskrivende tall). Ingen endring i del 1–10. Etter regelen i del 9 er H4 ute av primærfamilien, fordi ingen fartøy har ΔHHI ≥ 0,05 (del 11.4).
+- 15.12.2026: Y2 bruker nå Råfisklagets faktiske minstepriser der de finnes, og proxyen ellers (del 3.3 og del 12). Grunnen: proxyen er et anslag, mens listene er det faktiske gulvet. Listene finnes for torsk 10.1.2011–2.10.2016, sei 10.1.2011–29.1.2017 og hyse 10.1.2011–16.12.2018. De gjelder fersk fisk av god kvalitet i Råfisklagets distrikt. Før 2011 er listene ikke arkivert. Etter innføringen av dynamiske minstepriser finnes ingen historisk serie. Endringen er gjort før noen utfallsregresjon er kjørt. Den registrerte proxyen beholdes som `y2_proxy`, og to robusthetstester er lagt til (del 12.4).

@@ -37,6 +37,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sluttsedler_felles import H, INN, artsgruppe, region  # noqa: E402
+import sluttsedler_minstepris as minstepris  # noqa: E402
 
 ROT = Path(__file__).resolve().parents[2]
 FISKERIDIR = ROT / "data" / "raw" / "fiskeridir"
@@ -54,7 +55,7 @@ KOL = ["Dokumenttype", "Dokument salgsdato", "Salgslag", "Mottaker ID", "Landing
        "Radiokallesignal (seddel)", "Registreringsmerke (seddel)", "Fartøynasjonalitet gruppe",
        "Fartøynasjonalitet (kode)", "Lengdegruppe (kode)", "Redskap - hovedgruppe", "Art - FDIR", "Produkttilstand",
        "Konserveringsmåte", "Kvalitet", "Størrelsesgruppering (kode)", "Anvendelse hovedgruppe", "Rundvekt",
-       "Beløp for fisker"]
+       "Beløp for fisker", "Produktvekt", "Redskap - gruppe"]
 MARKED = ["gr", "reg", "redskap"]
 PAR = ["fartoy", "gruppe"] + MARKED
 
@@ -190,7 +191,7 @@ def ett_aar(arg: tuple[int, dict[str, tuple[str, str, str]], str]) -> str:
                 ch = ch.assign(gr=artsgruppe(ch["Art - FDIR"]))
                 deler.append(ch[ch["gr"].isin(ARTER)].drop(columns="Dokumenttype"))
     d = pd.concat(deler, ignore_index=True)
-    for c in ["Rundvekt", "Beløp for fisker"]:
+    for c in ["Rundvekt", "Beløp for fisker", "Produktvekt"]:
         d[c] = pd.to_numeric(d[c].str.replace(",", ".", regex=False), errors="coerce")
     tell = {"år": aar}
     d = d[(d["Rundvekt"] > 0) & d["Beløp for fisker"].notna()]                                # regel 1
@@ -246,10 +247,18 @@ def ett_aar(arg: tuple[int, dict[str, tuple[str, str, str]], str]) -> str:
     st = ph.groupby("gc").agg(n=("p", "size"), ng=("gruppe", "nunique"))
     gyldig = st.index[(st.n >= 30) & (st.ng >= 3)]
     ph = ph[ph["gc"].isin(gyldig)]
-    for q, navn in ((0.05, "y2"), (0.10, "y2_p10")):
+    for q, navn in ((0.05, "y2_proxy"), (0.10, "y2_p10")):
         f = vektet_kvantil(ph, "gc", q)
         ph[navn] = (ph["p"] <= 1.02 * ph["gc"].map(f)).astype(float)
-    p = p.join(ph[["y2", "y2_p10"]])
+    p = p.join(ph[["y2_proxy", "y2_p10"]])
+    # Y2 med Råfisklagets faktiske minstepriser der de finnes (endringsloggen 15.12.2026), ellers proxyen
+    hv = p[p["gr"].isin(HVITFISK)]
+    mp, grenser = minstepris.les_minstepriser()
+    hv = minstepris.koble(minstepris.forbered(hv), mp, grenser)
+    pp = hv["Beløp for fisker"] / hv["Produktvekt"]
+    p["y2_mp"] = (pp <= 1.01 * hv["mp_kr"]).astype(float).where(hv["mp_kr"].notna())
+    p["y2_mp_entydig"] = p["y2_mp"].where(hv["mp_n"] == 1)
+    p["y2"] = p["y2_mp"].fillna(p["y2_proxy"])
     # Y3: andel under A (bare hvitfisk, uten «Uspesifisert»)
     kv = p["Kvalitet"]
     p["y3"] = np.where(p["gr"].isin(HVITFISK) & (kv.isin(LAV_KVALITET) | kv.isin(GOD_KVALITET)),
@@ -270,7 +279,7 @@ def ett_aar(arg: tuple[int, dict[str, tuple[str, str, str]], str]) -> str:
         koblet=("koblet", lambda s: s.mode().iat[0]),
         gruppe_bred=("gruppe_bred", lambda s: s.mode().iat[0]),
         gruppe_austevoll=("gruppe_austevoll", lambda s: s.mode().iat[0]))
-    for kol in ["y1", "y1_kval", "y1_mnd", "y1_nasj", "y2", "y2_p10", "y3"]:
+    for kol in ["y1", "y1_kval", "y1_mnd", "y1_nasj", "y2", "y2_proxy", "y2_mp", "y2_mp_entydig", "y2_p10", "y3"]:
         alle = alle.join(vsum(p, kol))
     alle = alle.reset_index()
     alle["år"] = aar
@@ -427,9 +436,12 @@ def beskriv(P: pd.DataFrame, Mk: pd.DataFrame, dek: pd.DataFrame, kart: dict, ni
     print("\n=== Tabell I: dekning av utfallene i hovedutvalget (andel rundvekt med gyldig verdi) ===")
     rad = []
     for gr, m in U.groupby("gr"):
-        rad.append({"gr": gr, **{k: float(m[f"{k}_w"].sum() / m.q.sum()) for k in ["y1", "y2", "y3"]},
+        rad.append({"gr": gr, **{k: float(m[f"{k}_w"].sum() / m.q.sum())
+                                 for k in ["y1", "y2", "y2_proxy", "y2_mp", "y3"]},
                     "Y3_snitt": float(m.y3_sum.sum() / m.y3_w.sum()) if m.y3_w.sum() > 0 else np.nan,
                     "Y2_snitt": float(m.y2_sum.sum() / m.y2_w.sum()) if m.y2_w.sum() > 0 else np.nan,
+                    "Y2_proxy_snitt": float(m.y2_proxy_sum.sum() / m.y2_proxy_w.sum()),
+                    "Y2_mp_snitt": float(m.y2_mp_sum.sum() / m.y2_mp_w.sum()) if m.y2_mp_w.sum() > 0 else np.nan,
                     "integrerte_par_vekt": float(P[(P.gr == gr) & P.i_utvalg & P.integrert].q.sum()
                                                  / P[(P.gr == gr) & P.i_utvalg].q.sum())})
     print(pd.DataFrame(rad).round(4).to_string(index=False)); pd.DataFrame(rad).to_csv(f"{ut}_I.csv", index=False)
@@ -449,7 +461,7 @@ def main() -> None:
         for r in ex.map(ett_aar, [(a, kart[a], nivaa) for a in AAR]):
             print(r, flush=True)
     P = pd.concat([pd.read_parquet(INN / f"panel_{nivaa}_{a}.parquet") for a in AAR], ignore_index=True)
-    for kol in ["y1", "y1_kval", "y1_mnd", "y1_nasj", "y2", "y2_p10", "y3"]:
+    for kol in ["y1", "y1_kval", "y1_mnd", "y1_nasj", "y2", "y2_proxy", "y2_mp", "y2_mp_entydig", "y2_p10", "y3"]:
         P[kol] = P[f"{kol}_sum"] / P[f"{kol}_w"]
     P = andeler(P)
     P["integrert"] = integrerte(P)
