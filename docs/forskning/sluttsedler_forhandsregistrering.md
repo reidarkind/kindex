@@ -40,6 +40,7 @@ Utfallene er definert i del 3. Fortegnene gjelder kjøpermakt.
 | H3b | Par og fartøy | Andelen nedgradert vare stiger med x\_vb og kjøpermøtt HHI | β > 0 | Sekundær |
 | H4 | Hendelse | Fartøy som solgte til både Lerøy og Norway Seafoods eller Havfisk før 2016, får lavere relativ pris etter sammenslåingen, mer jo større ΔHHI | β < 0 | Primær |
 | H5 | Marked | Gitt H\_K har markeder med høy I lavere relativ pris | β < 0 | Utforskende |
+| H6 | Hendelse (placebo) | Fartøy som solgte til Aker-enheter, men ikke til Lerøy, før 2016, får *ingen* endring i Y1, Y2 eller Y3 etter at Lerøy overtok. Eieren skifter, men kjøpermøtt HHI er uendret. Lagt til 15.12.2026, se del 6.4 | θ = 0 (ekvivalens) | Placebo |
 
 Hovedutvalget for H1–H4 er hvitfisk (torsk, hyse, sei). Pelagisk (sild, makrell) testes for seg. Der går nesten alt over elektronisk auksjon, så bindingen er svakere og tolkningen en annen (se datagrunnlaget del 2.2).
 
@@ -202,6 +203,8 @@ Noen fartøy eies av samme konsern som kjøperen. Eksempler er Havfisk sine trå
 
 Lerøy Seafood Group meldte 30. juni 2016 kjøpet av 64,4 % av Havfisk ASA og 73,6 % av Norway Seafoods Group AS. Aksjekjøpsavtalene er datert 2. juni 2016. Norway Seafoods hadde «Norges største innkjøpsnettverk for hvitfisk (tretten stasjoner)» og kjøpte fra over 600 fartøy (verifisert via konkurransetilsynet.no, meldingen, offentlig versjon). Datoen da kontrollen gikk over, har vi ikke verifisert. 2016 er derfor et overgangsår og tas ut av estimeringen. Før er 2008–2015, etter er 2017–2021.
 
+*Lagt til 15.12.2026:* Kontrolldatoen er 31. august 2016. Da ble aksjene overført til Lerøy Seafood Group etter de siste offentlige godkjenningene. Lerøy fikk 100 % av begge selskapene 27. oktober 2016, og konsoliderte dem fra 1. september 2016 (verifisert via Lerøys årsrapport 2016 og kvartalsrapport for 4. kvartal 2016, leroyseafood.com). Datoen ligger inne i 2016, så regelen om å ta ut 2016 står.
+
 **Behandling.** For hvert fartøy og hvitfiskmarked regnes andelene i 2014–2015 til Lerøy-enhetene (a\_L) og til Norway Seafoods og Havfisk (a\_N). Den mekaniske økningen i kjøpermøtt HHI ved sammenslåingen er ΔHHI\_vm = 2 a\_L a\_N. Det er dHHI-logikken brukt per fartøy, med andeler fra før hendelsen.
 
 **Spesifikasjon.**
@@ -221,6 +224,47 @@ EU-kommisjonen godkjente 19. desember 2013 at Austevoll og Kvefi (Kverva) etable
 ### 6.3 Kjøpere som går ut
 
 En kjøpergruppe regnes som utgått når den hadde minst 1 % av markedets rundvekt i år t − 1 og ingen kjøp i noe marked i år t og t + 1. Fartøy med x\_vb ≥ 0,2 til gruppen i år t − 1 er behandlet. Dette er en sekundær hendelsesstudie med samme form som 6.1, stablet per hendelse. Den bygger bare på dataene og krever ingen ekstern kilde.
+
+### 6.4 Placebo: eierskifte uten endring i konsentrasjon (H6, lagt til 15.12.2026)
+
+Lagt til før noen utfallsregresjon er kjørt.
+
+**Idé.** Når Lerøy overtar Aker-enhetene, skifter eieren for fartøyene som solgte til Aker. For et fartøy som ikke solgte til Lerøy før, endres ikke kjøpermøtt HHI: andelen som gikk til Aker, går nå til Lerøy, og ingen andeler slås sammen (ΔHHI\_vm = 2 a\_L a\_N = 0). Teorien sier da at prisen ikke skal endre seg. Finner vi en effekt, skyldes den noe annet enn konsentrasjon, for eksempel ny innkjøpspolitikk, endret drift i Norway Seafoods eller felles sjokk for Aker-fartøyene. Det ville svekke tolkningen av H4 og av H1–H2.
+
+**Hypotese.** Eierskiftet har ingen effekt på Y1 (relativ log pris), Y2 (andel ved minsteprisen, del 12) og Y3 (andel under A): θ = 0. Vi vil kunne *støtte* «ingen effekt», ikke bare unnlate å forkaste den. Derfor brukes en ekvivalenstest (TOST). Der er nullhypotesen at |θ| er minst like stor som den minste interessante effekten. Den vanlige testen av θ = 0 kjøres også.
+
+**Hendelsesdato.** 31. august 2016 (del 6.1, verifisert). 2016 tas ut.
+
+**Hendelsesvindu.** Før: 2008–2015, med 2015 som referanseår. Etter: 2017–2021. θ er snittet av β\_k for 2017–2021.
+
+**Utvalg.** Hvitfisk (torsk, hyse, sei), hovedutvalget i del 2. Enheten er fartøy × marked × år, som i H2. Marked er artsgruppe × region × redskapsgruppe. Andelene regnes i 2014–2015:
+
+- a\_N: fartøyets andel av rundvekten i markedet til Aker-enhetene (gruppen «aker» i del 5.4 og del 13: Norway Seafoods, Havfisk og Aker Seafoods).
+- a\_L: andelen til Lerøy-enhetene (gruppen «leroy» i 2014–2015).
+
+**Behandlet:** fartøy × marked med a\_N > 0 og a\_L = 0.
+**Kontroll:** fartøy × marked i samme marked med a\_N = 0 og a\_L = 0.
+Fartøy × marked med a\_L > 0 er med i H4 og tas ut her. Fartøy × marked som ikke solgte i 2014–2015, har ingen andeler og tas ut. En celle må ha minst ett år før og ett år etter for å bidra.
+
+**Spesifikasjon.**
+
+```latex
+Y_{vmt} = \sum_{k \ne 2015} \beta_k\, D_{vm}\, \mathbf{1}[t = k] + \alpha_{vm} + \tau_{mt} + \varepsilon_{vmt}
+```
+
+D\_vm er eksponeringen a\_N delt på standardavviket til a\_N blant behandlede og kontroller. Det gir effekten per standardavvik, som i beslutningsregelen. Robusthet: binær D\_vm = 1[a\_N > 0]. α\_vm er fartøy × marked. τ\_mt er marked × år. Vekter: rundvekt i cellen.
+
+**Klynging.** På fartøy. Kjøpergruppe kan ikke brukes, fordi behandlingen er knyttet til én gruppe. Robusthet: toveis på fartøy og marked.
+
+**Forhåndstest.** β\_k for 2008–2014 skal samlet ikke være forskjellig fra null (F-test, 5 %). Feiler den, rapporteres H6, men konklusjonen merkes som usikker.
+
+**Beslutningsregel.** Minste interessante effekt er den samme som for H1 og H2: 0,5 % per standardavvik for Y1. For Y2 og Y3, som er andeler, er grensen 0,5 prosentpoeng per standardavvik.
+
+- *Ingen effekt støttet:* For alle tre utfallene ligger 90 %-intervallet for θ innenfor ±grensen (TOST med to ensidige tester på 5 %). Siden alle tre må holde, trengs ingen justering for flere tester (intersection–union).
+- *Placebo feiler:* For minst ett utfall er θ forskjellig fra null etter Holm-justering over de tre utfallene (5 %). Da rapporteres H1, H2 og H4 med en merknad om at eierskifte alene ser ut til å påvirke prisen.
+- *Uavklart* ellers.
+
+H6 er ikke i primærfamilien og endrer ikke regelen i del 8.
 
 ---
 
@@ -284,7 +328,7 @@ Y3 har et snitt under 1 % for torsk. Utfallet er sjeldent, og styrken er lav. De
 1. Kan Råfisklagets minsteprislister 2008–2021 samles inn og kodes? Da erstatter de proxyen for Y2. *Besvart 15.12.2026: delvis. Se del 12.*
 2. Egersund Fisk sine kjøper-ID-er og Pelagia-hendelsen (6.2).
 3. Skal konsernlisten utvides med eierdata, for eksempel fra Aksjonærregisteret eller årsregnskap? Det må gjøres før utfallene kjøres. *Delvis gjort 15.12.2026 for de 50 største kjøperne. Se del 13.*
-4. Datoen da Lerøy fikk kontroll over Havfisk og Norway Seafoods.
+4. Datoen da Lerøy fikk kontroll over Havfisk og Norway Seafoods. *Besvart 15.12.2026: 31. august 2016, se del 6.1.*
 5. Bør Fiskeridirektoratet spørres om kjøper-ID for 2022–2025?
 
 ---
@@ -548,6 +592,7 @@ Pelagia er ett selskap fra 2015. Derfor faller andelen i konsern med flere kjøp
 - Brønnøysundregistrene: «Data on beneficial owners». [brreg.no](https://www.brreg.no/en/use-of-data-from-the-bronnoysund-register-centre/datasets-and-api/data-on-beneficial-owners/). Verifisert via URL (lest). Regjeringen: «Register over reelle rettighetshavere … åpnet i dag», 1.10.2024. [regjeringen.no](https://www.regjeringen.no/no/aktuelt/register-over-reelle-rettighetshavere-viktig-verktoy-i-kampen-mot-okonomisk-kriminalitet-apnet-i-dag/id3055901/). Verifisert via URL (lest).
 - Brønnøysundregistrene: Regnskapsregisteret, åpent API (`data.brreg.no/regnskapsregisteret/regnskap/{orgnr}`). Verifisert via URL (svarer 200, testet 15.12.2026).
 - Skatteetaten: «Aksjonærregisteret». [skatteetaten.no](https://www.skatteetaten.no/nn/deling/aksjonarregisteret/). Verifisert via URL (lest).
+- Lerøy Seafood Group ASA: «Annual Report 2016» og «Q4 2016». [Årsrapport](https://www.leroyseafood.com/globalassets/02--documents/english/annual-reports/annual-report-2016.pdf), [4. kvartal](https://www.leroyseafood.com/globalassets/02--documents/rapporter/kvartalsrapporter/2016/q42016.pdf). Verifisert via URL (svarer 200; PDF lastet ned og lest: «the shares were transferred to Lerøy Seafood Group on 31 August 2016. This date represents the control date»; 100 % kontroll 27.10.2016; konsolidert fra 1.9.2016).
 - Fiskeridirektoratet: «Åpne data: fangstdata (seddel) koblet med fartøydata» og dokumentasjonen «Samansette driftsdata for fangst (setel) og fartøy». Se kildene i `sluttsedler_datagrunnlag.md`.
 
 ---
@@ -557,3 +602,4 @@ Pelagia er ett selskap fra 2015. Derfor faller andelen i konsern med flere kjøp
 - 14.12.2026: Del 11 lagt til (beskrivende tall). Ingen endring i del 1–10. Etter regelen i del 9 er H4 ute av primærfamilien, fordi ingen fartøy har ΔHHI ≥ 0,05 (del 11.4).
 - 15.12.2026: Y2 bruker nå Råfisklagets faktiske minstepriser der de finnes, og proxyen ellers (del 3.3 og del 12). Grunnen: proxyen er et anslag, mens listene er det faktiske gulvet. Listene finnes for torsk 10.1.2011–2.10.2016, sei 10.1.2011–29.1.2017 og hyse 10.1.2011–16.12.2018. De gjelder fersk fisk av god kvalitet i Råfisklagets distrikt. Før 2011 er listene ikke arkivert. Etter innføringen av dynamiske minstepriser finnes ingen historisk serie. Endringen er gjort før noen utfallsregresjon er kjørt. Den registrerte proxyen beholdes som `y2_proxy`, og to robusthetstester er lagt til (del 12.4).
 - 15.12.2026: Kjøpergruppene bruker nå `data/forskning/kjoperkonsern.csv` for de 50 største kjøperne der vi fant kilde (del 13). Listen går foran navnestammene i del 5.4. Viktigste endring: Norway Pelagic er egen gruppe 2008–2012, fordi Austevoll ikke hadde kontroll før februar 2013. Nye grupper: Egersund Fisk (2013), Fjordlaks (fra 2015) og Insula (fra 2017). Andelen av verdien hos kjøpere med kildebelagt konsern øker fra 20–27 % til 24–38 %. Endringen er gjort før noen utfallsregresjon er kjørt.
+- 15.12.2026: H6 lagt til, en placebotest for eierskifte uten endring i konsentrasjon (del 1.3 og del 6.4), med ekvivalenstest (TOST). Kontrolldatoen for Lerøys overtakelse er verifisert til 31.8.2016 (del 6.1). Lagt til før noen utfallsregresjon er kjørt, og før koden for testen er skrevet.
