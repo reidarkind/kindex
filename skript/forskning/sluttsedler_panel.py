@@ -2,7 +2,7 @@
 docs/forskning/sluttsedler_forhandsregistrering.md (fase 1).
 
 Marked = artsgruppe × landingsregion × redskapsgruppe × år. Artene er torsk, hyse, sei, sild og makrell.
-Kjøpergruppe = konsern etter den kuraterte listen i GRUPPER (navnestammer med kilde og gyldige år), ellers
+Kjøpergruppe = konsern etter data/forskning/kjoperkonsern.csv, så den kuraterte listen i GRUPPER (navnestammer med kilde og gyldige år), ellers
 hovedenheten i Enhetsregisteret, ellers den juridiske enheten. Utenlandske fartøy uten Fartøy ID kobles med
 radiokallesignal, ellers registreringsmerke.
 
@@ -75,6 +75,13 @@ GRUPPER = [
 BRED = [("sperre", r"SPERRE"), ("fosnavaag", r"FOSNAVAAG"), ("prestfjord", r"PRESTFJORD"),
         ("global", r"^GLOBAL\b"), ("egersund", r"EGERSUND"), ("klo", r"\bKLO\b"), ("sjoset", r"SJØSET")]
 SELSKAPSFORM = re.compile(r"\b(AS|ASA|SA|DA|ANS|BA|KS)\b")
+# Konsern per orgnr og år for de største kjøperne, med kilde (endringsloggen 15.12.2026). Går foran GRUPPER.
+KONSERN_FIL = ROT / "data" / "forskning" / "kjoperkonsern.csv"
+
+
+def les_konsern() -> dict[tuple[str, int], str]:
+    k = pd.read_csv(KONSERN_FIL, dtype={"orgnr": str})
+    return {(r.orgnr, a): r.konsern for r in k.itertuples() for a in range(r.fra_aar, r.til_aar + 1)}
 
 
 def navn_i_aar(info: dict, aar: int) -> list[str]:
@@ -135,8 +142,12 @@ def gruppe_for(navn: list[str], aar: int, bred: bool = False) -> str | None:
     return None
 
 
-def gruppekart(kjopere: list[str]) -> dict[int, dict[str, tuple[str, str, str]]]:
-    """år → orgnr → (gruppe, gruppe_bred, gruppe_austevoll). Ukjent gruppe gir orgnr (eller hovedenhetens)."""
+def gruppekart(kjopere: list[str], liste: bool = True) -> dict[int, dict[str, tuple[str, str, str]]]:
+    """år → orgnr → (gruppe, gruppe_bred, gruppe_austevoll). Ukjent gruppe gir orgnr (eller hovedenhetens).
+
+    Med liste=True går kjoperkonsern.csv foran navnestammene i GRUPPER. «frittstaende» gir orgnr.
+    """
+    konsern = les_konsern() if liste else {}
     info = brreg_hent(kjopere, BRREG_NAVN)
     foreldre = [v.get("overordnet") for v in info.values() if v and v.get("overordnet")]
     info = brreg_hent(kjopere + foreldre, BRREG_NAVN) if foreldre else info
@@ -150,10 +161,32 @@ def gruppekart(kjopere: list[str]) -> dict[int, dict[str, tuple[str, str, str]]]
             navn = navn_i_aar(vh, aar) + navn_i_aar(v, aar)
             g = gruppe_for(navn, aar) or hoved
             gb = gruppe_for(navn, aar, bred=True) or hoved
+            if (o, aar) in konsern:
+                g = gb = hoved if konsern[(o, aar)] == "frittstaende" else konsern[(o, aar)]
             ga = "austevoll" if (g in ("leroy", "pelagia") or g == "austevoll") else g
             k[o] = (g, gb, ga)
         kart[aar] = k
     return kart
+
+
+def konsern_dekning(kjopere: list[str], kart: dict) -> pd.DataFrame:
+    """Andel av førstehåndsverdien (panelets arter) hos kjøpere med kildebelagt konsern, før og etter listen."""
+    gammel = gruppekart(kjopere, liste=False)
+    konsern = les_konsern()
+    navngitt = {g for g, *_ in GRUPPER}
+    rader = []
+    for aar in AAR:
+        l = pd.read_parquet(INN / f"lenker_{aar}.parquet", columns=["Mottaker ID", "Art - FDIR", "verdi"])
+        l = l[artsgruppe(l["Art - FDIR"]).isin(ARTER) & (l["Mottaker ID"] != "")]
+        v = l.groupby("Mottaker ID").verdi.sum()
+        tot = v.sum()
+        g_ny = pd.Series({o: kart[aar].get(o, (o,))[0] for o in v.index})
+        flere = (g_ny.map(g_ny.value_counts()) >= 2).to_numpy()
+        for_ = np.array([gammel[aar].get(o, (o,))[0] in navngitt for o in v.index])
+        etter = for_ | np.array([(o, aar) in konsern for o in v.index])
+        rader.append({"år": aar, "før_kildebelagt": v[for_].sum() / tot, "etter_kildebelagt": v[etter].sum() / tot,
+                      "etter_i_konsern_med_flere_kjøpere": v[flere].sum() / tot})
+    return pd.DataFrame(rader).set_index("år")
 
 
 # ---------------------------------------------------------------- ett år: linjer → par med utfall
@@ -364,7 +397,7 @@ def beskriv(P: pd.DataFrame, Mk: pd.DataFrame, dek: pd.DataFrame, kart: dict, ni
     print("\n=== Tabell C: andel av verdien i kjøpergrupper med flere enheter, per gruppe ===")
     Pv = P.groupby(["år", "gruppe"]).v.sum().reset_index()
     tot = P.groupby("år").v.sum()
-    navngitt = {g for g, *_ in GRUPPER}
+    navngitt = {g for g, *_ in GRUPPER} | set(pd.read_csv(KONSERN_FIL).konsern) - {"frittstaende"}
     c = Pv[Pv.gruppe.isin(navngitt)].pivot(index="år", columns="gruppe", values="v").div(tot, axis=0)
     c["sum_kuratert"] = c.sum(axis=1)
     # enheter per gruppe
@@ -486,6 +519,11 @@ def main() -> None:
                         "andel_uten_kjøper": dek.verdi_uten_kjoper / base,
                         "andel_etter_regel_1_5": dek.verdi_utvalg / base})
     beskriv(P, Mk, dek, kart, nivaa)
+    if nivaa == "gruppe":
+        kd = konsern_dekning(sorted(kjopere), kart)
+        print("\n=== Tabell J: andel av verdien hos kjøpere med kildebelagt konsern ===")
+        print(kd.round(3).to_string())
+        kd.to_csv(INN / f"panel_beskrivende_{nivaa}_J.csv")
 
 
 if __name__ == "__main__":

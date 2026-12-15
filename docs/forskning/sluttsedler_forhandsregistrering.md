@@ -171,7 +171,7 @@ Gruppene i hovedspesifikasjonen:
 | Gruppe | År | Navnestammer | Kilde |
 | --- | --- | --- | --- |
 | Aker (Norway Seafoods og Havfisk) | 2008–2015 | NORWAY SEAFOODS, AKER SEAFOODS, HAVFISK | Meldingen Lerøy/Havfisk/Norway Seafoods: begge kontrollert av Aker (verifisert via konkurransetilsynet.no) |
-| Austevoll (Lerøy og Norway Pelagic) | 2008–2013 | LERØY, NORWAY PELAGIC | Meldingen over: Lerøy kontrollert av Austevoll Seafood ASA. EU-sak M.7035: Norway Pelagic ASA heleid av Austevoll (verifisert via ec.europa.eu) |
+| Austevoll (Lerøy og Norway Pelagic; *endret 15.12.2026, se del 13*) | 2008–2013 | LERØY, NORWAY PELAGIC | Meldingen over: Lerøy kontrollert av Austevoll Seafood ASA. EU-sak M.7035: Norway Pelagic ASA heleid av Austevoll (verifisert via ec.europa.eu) |
 | Lerøy | 2014–2015 | LERØY | Som over |
 | Lerøy (med Norway Seafoods og Havfisk) | 2016–2021 | LERØY, NORWAY SEAFOODS, AKER SEAFOODS, HAVFISK | Meldingen over, aksjekjøpsavtaler datert 2. juni 2016 |
 | Pelagia | 2014–2021 | PELAGIA, NORWAY PELAGIC | EU-sak M.7035: felleskontrollert foretak av Austevoll og Kverva (Kvefi), med Norway Pelagic, Welcon og Egersund Fisk, godkjent 19.12.2013 (verifisert via ec.europa.eu) |
@@ -283,7 +283,7 @@ Y3 har et snitt under 1 % for torsk. Utfallet er sjeldent, og styrken er lav. De
 
 1. Kan Råfisklagets minsteprislister 2008–2021 samles inn og kodes? Da erstatter de proxyen for Y2. *Besvart 15.12.2026: delvis. Se del 12.*
 2. Egersund Fisk sine kjøper-ID-er og Pelagia-hendelsen (6.2).
-3. Skal konsernlisten utvides med eierdata, for eksempel fra Aksjonærregisteret eller årsregnskap? Det må gjøres før utfallene kjøres.
+3. Skal konsernlisten utvides med eierdata, for eksempel fra Aksjonærregisteret eller årsregnskap? Det må gjøres før utfallene kjøres. *Delvis gjort 15.12.2026 for de 50 største kjøperne. Se del 13.*
 4. Datoen da Lerøy fikk kontroll over Havfisk og Norway Seafoods.
 5. Bør Fiskeridirektoratet spørres om kjøper-ID for 2022–2025?
 
@@ -465,6 +465,59 @@ Over hele perioden har Y2 verdi for 69 % av torsken (før 69 %), 43 % av hysen (
 
 Hovedanalysen i fase 2 bruker `y2`. To robusthetstester legges til: bare `y2_mp` (2011–2018), og bare entydige linjer. Hvis resultatet for H3a snur fortegn mellom `y2` og `y2_proxy`, rapporteres begge.
 
+## 13. Konsern for de største kjøperne (lagt til 15.12.2026)
+
+Dette er gjort før noen utfallsregresjon er kjørt.
+
+### 13.1 Hvilke registre gir konsern bakover i tid
+
+Vi testet fire kilder mot Lerøy-, Nergård- og Pelagia-enhetene.
+
+| Kilde | Hva den gir | År | Åpen? |
+|---|---|---|---|
+| Enhetsregisteret, `overordnetEnhet` | Bare underenhet → hovedenhet (f.eks. «Lerøy Norway Seafoods AS avd. Båtsfjord» → selskapet). For aksjeselskapene er feltet tomt. Gir ikke eier. | i dag | Ja, gratis API |
+| Regnskapsregisteret, `data.brreg.no/regnskapsregisteret/regnskap/{orgnr}` | Siste årsregnskap, med flagg for om selskapet er morselskap. Ikke navn på morselskapet. Parameter for år gir feil 400. | bare siste år | Ja, gratis API |
+| Register over reelle rettighetshavere | Personer bak selskapet. Bare via API for virksomheter med hvitvaskingsplikt, myndigheter, presse, frivillige organisasjoner og høyere utdanning. Åpnet 1.10.2024. | fra 2024 | Nei |
+| Aksjonærregisteret (Skatteetaten) | Eiere per 31.12. Uttrekk i CSV for inntektsårene 2005–2025, bestilles og leveres innen fem virkedager. Alle kan få tilgang. Inneholder personopplysninger, så mottakeren må ha behandlingsgrunnlag. Pris er ikke oppgitt. | 2005–2025 | Ja, etter bestilling |
+
+Aksjonærregisteret er den beste åpne kilden for 2008–2021. Vi har ikke bestilt det ennå. Listen under bygger derfor på årsrapporter, vedtak fra Konkurransetilsynet og EU, og selskapenes egne sider.
+
+### 13.2 Listen
+
+`data/forskning/kjoperkonsern.csv` har én rad per orgnr og periode, med kilde. Den dekker de 50 største kjøperne etter førstehåndsverdi 2008–2021 (74 % av verdien), der vi fant en kilde. Listen går foran navnestammene i del 5.4. Et konsern begynner i det første hele året etter kjøpet, unntatt der del 5.4 allerede har en regel.
+
+Endringer mot del 5.4:
+
+- Norway Pelagic var ikke kontrollert av Austevoll før februar 2013. Austevoll eide 33 % fra 2010 og 43 % fra juni 2011 (Austevolls årsrapport 2012). Norway Pelagic er derfor egen gruppe 2008–2012. Modolv Sjøset Pelagic er i Austevoll-gruppen 2008–2010, i Norway Pelagic 2011–2012 og i Pelagia 2014.
+- Egersund Seafood og Egersund Nor er i én gruppe (Egersund Fisk) i 2013 og i Pelagia i 2014. Koblingen er delvis: kilden nevner anleggene i Egersund og Tromsø, ikke selskapene ved navn.
+- Nye grupper med flere kjøpere: Fjordlaks (Fjordlaks, Tufjordbruket, Karlsøybruket) fra 2015, og Insula (Tobø Fisk fra 2017, Båtsfjordbruket fra 2018).
+- Lofoten Viking er i Nergård-gruppen fra 2013.
+
+Ikke funnet med kilde for 2008–2021: Sperre-selskapene (Brødrene Sperre, Vikomar og Sevrin Tranvåg er i samme konsern i dag, men vi vet ikke fra når), Global Florø (i Nergård-konsernet først i 2023), Fosnavaag Seafood og de fleste mindre eksportører. For dem har vi bare dagens eierskap fra aggregatorer. Det er ikke brukt.
+
+### 13.3 Dekning
+
+Andel av førstehåndsverdien (panelets arter, alle kjøpere) hos kjøpere med kildebelagt konsern:
+
+| År | Før (del 5.4) | Etter | Herav i konsern med flere kjøpere |
+|---|---|---|---|
+| 2008 | 20 % | 24 % | 11 % |
+| 2009 | 22 % | 26 % | 11 % |
+| 2010 | 24 % | 25 % | 10 % |
+| 2011 | 24 % | 26 % | 26 % |
+| 2012 | 26 % | 28 % | 27 % |
+| 2013 | 24 % | 33 % | 33 % |
+| 2014 | 22 % | 31 % | 31 % |
+| 2015 | 26 % | 32 % | 16 % |
+| 2016 | 26 % | 31 % | 16 % |
+| 2017 | 26 % | 33 % | 17 % |
+| 2018 | 27 % | 33 % | 18 % |
+| 2019 | 24 % | 33 % | 17 % |
+| 2020 | 26 % | 35 % | 18 % |
+| 2021 | 27 % | 38 % | 20 % |
+
+Pelagia er ett selskap fra 2015. Derfor faller andelen i konsern med flere kjøpere da.
+
 ---
 
 ## Kilder
@@ -485,6 +538,16 @@ Hovedanalysen i fase 2 bruker `y2`. To robusthetstester legges til: bare `y2_mp`
 - Norges Råfisklag: rundskriv 31/2016 «Dynamiske minstepriser på torsk – forsøksordning» ([web.archive.org](https://web.archive.org/web/20220625141704/https://gammel.rafisklaget.no/portal/pls/portal/docs/1/3831802.PDF)), 4/2017 «Dynamiske minstepriser for sei – forsøksordning» ([web.archive.org](https://web.archive.org/web/20170627144332/http://www.rafisklaget.no/portal/pls/portal/docs/1/3961796.PDF)) og 34/2018 «Dynamiske minstepriser for hyse – prøveordning» ([web.archive.org](https://web.archive.org/web/20210120190431/https://www.rafisklaget.no/portal/pls/portal/docs/1/4907794.PDF)). Verifisert via web.archive.org (svarer 200; lest).
 - Norges Råfisklag: «Utgåtte rundskriv og meldinger», arkivert 17.9.2021. [web.archive.org](https://web.archive.org/web/20210917191433/https://gammel.rafisklaget.no/portal/page/portal/NR/Omoss/Regelverk/Utgatte_rundskriv_og_meldinger). Verifisert via web.archive.org (svarer 200; lest).
 - Norges Råfisklag: rundskrivarkiv og gjeldende minstepriser på det nye nettstedet, `https://rafisklaget.no/umbraco/Surface/Rundskriv/GetRundskrivs/` og `https://rafisklaget.no/umbraco/Surface/MinimalPrice/GetMinimalPrices/`. Verifisert via URL (svarer 200, 15.12.2026).
+- Austevoll Seafood ASA: årsrapport 2011 (selskapsoversikt) og 2012 (viktige hendelser, eierandel i Norway Pelagic). [auss.no 2011](https://auss.no/Files/Filer/Auss/pdf/Annual%20report/auss_annualreport2011.pdf), [auss.no 2012](https://auss.no/Files/Filer/Auss/pdf/Annual%20report/austevoll_annual_report_2012.pdf). Verifisert via URL (svarer 200; PDF lastet ned og lest).
+- Nergård AS: årsrapport 2013 og årsregnskap 2018. [nergard.no 2013](https://nergard.no/wp-content/uploads/2019/10/nergard_aarsrap2013_lowres.pdf), [nergard.no 2018](https://nergard.no/wp-content/uploads/2019/10/Nergard_Aarsregnskap_2018.pdf). Verifisert via URL (svarer 200; 2013 lest).
+- iLaks: «Kverva og Austevoll samler krefter i pelagisk», 12.8.2013. [ilaks.no](https://ilaks.no/kverva-og-austevoll-samler-krefter-i-pelagisk/). Verifisert via URL (svarer 200).
+- Fjordlaks: konsernside, arkivert 17.1.2015. [web.archive.org](http://web.archive.org/web/20150117063209/http://www.fjordlaks.no/public.aspx?pageid=93987). Verifisert via web.archive.org (svarer 200; Tufjordbruket AS og Karlsøybruket AS står på siden).
+- Insula: sidene om Tobø Fisk og Båtsfjordbruket. [Tobø Fisk](https://insula-com.stage22.coretrek.no/about-insula/our-companies/tobo-fisk/), [Båtsfjordbruket](https://insula-com.stage22.coretrek.no/about-insula/our-companies/batsfjordbruket/). Verifisert via URL (svarer 200).
+- Konkurransetilsynet: meldinger 2017_0403 (Insula / Båtsfjordbruket), 2012_0394 (Eidsfjord Sjøfarm / Skottneslaks) og 2024_0691 (Holmøy Havbruk / Mortenlaks). [2017](https://konkurransetilsynet.no/wp-content/uploads/2017/09/2017_0403-1-OFF-Insula-AS-Nordic-Group-AS-og-AS-Batsfjordbruket.pdf), [2012](https://konkurransetilsynet.no/wp-content/uploads/2012/05/2012_0394-1-Eidsfjord-Sjofarm-AS-–-Skottneslaks-AS-OFF.pdf), [2024](https://konkurransetilsynet.no/wp-content/uploads/2025/01/2024_0691-1-OFF-Holmoy-Havbruk-AS-Mortenlaks-AS.pdf). Verifisert via URL (svarer 200).
+- iLaks om Nor Seafoods ([ilaks.no](https://ilaks.no/nor-seafoods-okte-omsetningen-med-over-en-halv-milliard/)) og Fiskerforum om Ramoen ([fiskerforum.com](https://fiskerforum.com/ramoen-ready-for-sea/)). Verifisert via URL (svarer 200).
+- Brønnøysundregistrene: «Data on beneficial owners». [brreg.no](https://www.brreg.no/en/use-of-data-from-the-bronnoysund-register-centre/datasets-and-api/data-on-beneficial-owners/). Verifisert via URL (lest). Regjeringen: «Register over reelle rettighetshavere … åpnet i dag», 1.10.2024. [regjeringen.no](https://www.regjeringen.no/no/aktuelt/register-over-reelle-rettighetshavere-viktig-verktoy-i-kampen-mot-okonomisk-kriminalitet-apnet-i-dag/id3055901/). Verifisert via URL (lest).
+- Brønnøysundregistrene: Regnskapsregisteret, åpent API (`data.brreg.no/regnskapsregisteret/regnskap/{orgnr}`). Verifisert via URL (svarer 200, testet 15.12.2026).
+- Skatteetaten: «Aksjonærregisteret». [skatteetaten.no](https://www.skatteetaten.no/nn/deling/aksjonarregisteret/). Verifisert via URL (lest).
 - Fiskeridirektoratet: «Åpne data: fangstdata (seddel) koblet med fartøydata» og dokumentasjonen «Samansette driftsdata for fangst (setel) og fartøy». Se kildene i `sluttsedler_datagrunnlag.md`.
 
 ---
@@ -493,3 +556,4 @@ Hovedanalysen i fase 2 bruker `y2`. To robusthetstester legges til: bare `y2_mp`
 
 - 14.12.2026: Del 11 lagt til (beskrivende tall). Ingen endring i del 1–10. Etter regelen i del 9 er H4 ute av primærfamilien, fordi ingen fartøy har ΔHHI ≥ 0,05 (del 11.4).
 - 15.12.2026: Y2 bruker nå Råfisklagets faktiske minstepriser der de finnes, og proxyen ellers (del 3.3 og del 12). Grunnen: proxyen er et anslag, mens listene er det faktiske gulvet. Listene finnes for torsk 10.1.2011–2.10.2016, sei 10.1.2011–29.1.2017 og hyse 10.1.2011–16.12.2018. De gjelder fersk fisk av god kvalitet i Råfisklagets distrikt. Før 2011 er listene ikke arkivert. Etter innføringen av dynamiske minstepriser finnes ingen historisk serie. Endringen er gjort før noen utfallsregresjon er kjørt. Den registrerte proxyen beholdes som `y2_proxy`, og to robusthetstester er lagt til (del 12.4).
+- 15.12.2026: Kjøpergruppene bruker nå `data/forskning/kjoperkonsern.csv` for de 50 største kjøperne der vi fant kilde (del 13). Listen går foran navnestammene i del 5.4. Viktigste endring: Norway Pelagic er egen gruppe 2008–2012, fordi Austevoll ikke hadde kontroll før februar 2013. Nye grupper: Egersund Fisk (2013), Fjordlaks (fra 2015) og Insula (fra 2017). Andelen av verdien hos kjøpere med kildebelagt konsern øker fra 20–27 % til 24–38 %. Endringen er gjort før noen utfallsregresjon er kjørt.
