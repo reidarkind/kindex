@@ -113,7 +113,7 @@ export interface Scenarioresultat {
   K: Intervall;
   h: Intervall;
   I: Intervall;
-  /** Grossistleddets HHI (s̄ i logit-kalibreringen). */
+  /** Grossistleddets HHI. */
   hhiLedd: Intervall;
   kunder: Kunderad[];
 }
@@ -125,18 +125,41 @@ export interface Grossistberegning {
   /** Katalogkjeden uten de uavhengige. */
   katalogK: Intervall;
   scenarier: Scenarioresultat[];
-  /** Monopolgulvet (HHI_j = 1) for hver form, med s̄ fra A. */
+  /** Monopolgulvet (HHI_j = 1) for hver form: 1/ε for begge. */
   monopol: { cournot: Intervall; logit: Intervall };
 }
 
 /**
- * Markup-grensen på salg til én kunde j: m(HHI_j) med motorens markupGrense. Under Cournot med
- * kundevis konkurranse er andelsvektet Lerner på salg til j eksakt HHI_j/ε (grunnlagsartikkelen
- * sats 7, ledd for ledd per kunde). Under logit-Bertrand med ε kalibreres α·p̄ = ε/(1 − s̄) på
- * leddet (tillegg B.2, s̄ = leddets HHI som i analyser), og grensen er (1 − s̄)/(ε(1 − (1 − S₀)HHI_j)).
+ * Markup-grensen på salg til én kunde j: m(HHI_j) med motorens markupGrense, med hver kunde som
+ * sitt eget marked med samme etterspørselselastisitet ε.
+ *
+ * Cournot: med kundevis konkurranse er andelsvektet Lerner på salg til j eksakt HHI_j/ε
+ * (grunnlagsartikkelen sats 7, brukt per kunde). Ved HHI_j = 1 er gulvet 1/ε.
+ *
+ * Logit-Bertrand, kalibrert per kunde. Motoren har ingen kalibrering per kunde (analyser kalibrerer
+ * α·p̄ = ε/(1 − s̄) én gang for leddet, tillegg B.2), så den utledes her fra logit-formlene i del 4.1
+ * og tillegg B.2:
+ *  - I kunde j sitt marked har selger i andelen s_i av de innvendige kjøpene og S_i = (1 − S₀)s_i av
+ *    total etterspørsel, der S₀ er utenforandelen. Innvendig etterspørsel er (1 − S₀) = Σe^(δ−αp)/(1 + Σe^(δ−αp)),
+ *    så elastisiteten til kundens samlede kjøp når alle prisene stiger likt, er α·p̄·S₀.
+ *  - Setter vi denne lik ε, samme etterspørselselastisitet som i Cournot, blir α·p̄ = ε/S₀.
+ *  - Markupen til selger i er α(p − c) = 1/(1 − S_i) (del 4.1), altså (p − c)/p̄ = S₀/(ε(1 − (1 − S₀)s_i)).
+ *    Funksjonen er stigende og konveks i s_i, så sats 5 gir gulvet m(HHI_j) = S₀/(ε(1 − (1 − S₀)HHI_j)).
+ *  - Ved HHI_j = 1 er gulvet S₀/(ε·S₀) = 1/ε, som under Cournot. Med flere leverandører er det lavere
+ *    enn HHI_j/ε og avhenger av S₀.
+ * Dette er motorens markupFunksjon for logit med ε når s̄ settes lik 1 − S₀, så grensen regnes med
+ * markupGrense for fast S₀. Gulvet stiger i S₀ (for HHI_j < 1) og faller i ε, så det nedre tallet
+ * tar S₀-min og ε-maks, det øvre S₀-maks og ε-min, og punktet de sentrale verdiene.
+ * (B.2-kalibreringen per kunde, med ε som snittets egenpriselastisitet, gir i stedet 1/ε for alle HHI_j
+ * og skiller ikke monopol fra flere leverandører; den er derfor ikke brukt.)
  */
-export function kundegrense(form: 'cournot' | 'logit', hhi: Intervall, eps: Parameterspenn, S0: Parameterspenn, sbar: Intervall): Intervall {
-  return form === 'cournot' ? markupGrense('cournot', hhi, eps) : markupGrense('logit', hhi, { ...eps, type: 'epsilon' }, S0, sbar);
+export function kundegrense(form: 'cournot' | 'logit', hhi: Intervall, eps: Parameterspenn, S0: Parameterspenn): Intervall {
+  if (form === 'cournot') return markupGrense('cournot', hhi, eps);
+  const ved = (s0: number) => markupGrense('logit', hhi, { ...eps, type: 'epsilon' }, { min: s0, max: s0, sentral: s0 }, { lav: 1 - s0, hoy: 1 - s0, punkt: 1 - s0 });
+  const lav = ved(S0.min).lav;
+  const hoy = ved(S0.max).hoy;
+  const punkt = ved(S0.sentral ?? S0.min).punkt;
+  return { lav, hoy, ...(punkt !== undefined ? { punkt } : {}) };
 }
 
 const iv = (t: { verdi: Intervall } | null | undefined): Intervall => {
@@ -166,21 +189,20 @@ export function beregn(katalog: Kjede, valg: Grossistvalg = STANDARDVALG, sprak?
         id: kid,
         navn: r.kjede.ledd[2]!.aktorer.find((x) => x.id === kid)!.navn,
         hhi,
-        cournot: kundegrense('cournot', hhi, eps, S0, hhiLedd),
-        logit: kundegrense('logit', hhi, eps, S0, hhiLedd),
+        cournot: kundegrense('cournot', hhi, eps, S0),
+        logit: kundegrense('logit', hhi, eps, S0),
       };
     });
     return { id, kjede: r.kjede, analyse: a, K: iv(a.kjedemal.K), h: iv(L.h), I: iv(L.I), hhiLedd, kunder };
   });
   const en = { lav: 1, hoy: 1, punkt: 1 };
-  const sbarA = scenarier[0]!.hhiLedd;
   return {
     valg,
     epsilon: eps,
     utenforandel: S0,
     katalogK: iv(ka.kjedemal.K),
     scenarier,
-    monopol: { cournot: kundegrense('cournot', en, eps, S0, sbarA), logit: kundegrense('logit', en, eps, S0, sbarA) },
+    monopol: { cournot: kundegrense('cournot', en, eps, S0), logit: kundegrense('logit', en, eps, S0) },
   };
 }
 

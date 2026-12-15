@@ -58,13 +58,18 @@ describe('grossisttilgang', () => {
       expect(x.punkt!).toBeCloseTo(y.punkt!, 9);
     };
     lik(uavh('A').cournot, b.monopol.cournot);
-    // Logit med ε: (1 − s̄)/(ε·S₀) ved HHI_j = 1.
-    const sbar = sc('A').hhiLedd.punkt!;
-    expect(uavh('A').logit.punkt).toBeCloseTo((1 - sbar) / (eps.sentral! * b.utenforandel.sentral!), 9);
+    // Logit, kalibrert per kunde med samme ε: monopolgulvet er også 1/ε.
+    expect(uavh('A').logit.punkt).toBeCloseTo(1 / eps.sentral!, 9);
+    expect(uavh('A').logit.lav).toBeCloseTo(1 / eps.max, 9);
+    expect(uavh('A').logit.hoy).toBeCloseTo(1 / eps.min, 9);
     lik(uavh('A').logit, b.monopol.logit);
-    // Åpen tilgang senker gulvet for de uavhengige under begge formene.
-    expect(uavh('B').cournot.punkt!).toBeLessThan(uavh('A').cournot.punkt!);
-    expect(uavh('C').logit.punkt!).toBeLessThan(uavh('B').logit.punkt!);
+    // Åpen tilgang senker gulvet for de uavhengige under begge formene: C < B < A.
+    for (const f of ['cournot', 'logit'] as const) {
+      expect(uavh('C')[f].punkt!).toBeLessThan(uavh('B')[f].punkt!);
+      expect(uavh('B')[f].punkt!).toBeLessThan(uavh('A')[f].punkt!);
+    }
+    // Med flere leverandører skiller formene seg.
+    expect(Math.abs(uavh('B').logit.punkt! - uavh('B').cournot.punkt!)).toBeGreaterThan(0.01);
   });
 
   it('Cournot-gulvene per kunde veid med kjøpsvolum gir leddets gulv fra analysen', () => {

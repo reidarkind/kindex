@@ -762,7 +762,7 @@ export const nb = {
           'Mot leverandører som Ringnes er det tre grossister som kjøper. De er oligopsonister. Kjøpermakt presser innkjøpsprisen ned, ikke opp ({del-7-3|metoden del 7.3}). Den kan derfor ikke forklare at de uavhengige betaler mer.',
           'Markup-gulvet følger av strukturen per kunde. Konkurrerer grossistene om hver kunde for seg, styres markupen på salg til kunde j av HHI_j, konsentrasjonen i kundens leverandørportefølje ({del-5-2|metoden del 5.2}). Under Cournot er den andelsvektede Lerner-indeksen på salg til j nøyaktig HHI_j/ε.',
           'De uavhengige har HHI_j = 1. Gulvet deres er da monopolmarkupen. K flytter seg nesten ikke, fordi de veier om lag 0,2 % i snittet.',
-          'Under logit-Bertrand stiger gulvet også med HHI_j ({del-4|metoden del 4}). Men ved HHI_j = 1 er det bare kundens utenforalternativ S₀ som holder prisen nede. Med ε kalibrert på leddet ({tillegg-b-2|tillegg B.2}) blir gulvet (1 − s̄)/(ε·S₀) av snittprisen, der s̄ er leddets HHI. Det er mye høyere enn 1/ε og svært usikkert.',
+          'Vi antar at hver kunde er sitt eget marked med samme etterspørselselastisitet ε. Derfor gir logit-Bertrand og Cournot samme gulv ved monopol, 1/ε ({del-4|metoden del 4}). Med flere leverandører skiller de seg: under logit faller gulvet raskere når kunden får flere å velge mellom.',
           'Konklusjonen: om de uavhengige møter monopolmarkup, avhenger ikke av konkurranseformen. Hvor høy den er, gjør det.',
         ],
       },
@@ -787,8 +787,7 @@ export const nb = {
       uavh: 'Uavhengige',
     },
     merknader: (eps: string, s0: string) => [
-      `ε er en ANTAKELSE: ${eps}, samme spenn som kjedeleddet i katalogen bruker. Tallet først er sentral verdi, spennet står i parentes.`,
-      `Logit bruker også kjedeleddets utenforandel S₀, ${s0}. Gulvet er markup som andel av snittprisen p̄ og kan bli over 1.`,
+      `ε er en ANTAKELSE: ${eps}, samme spenn som kjedeleddet i katalogen bruker. Tallet først er sentral verdi, spennet står i parentes. Logit bruker også kjedeleddets utenforandel (${s0}) når kunden har flere leverandører.`,
       'For NorgesGruppen, Coop og Rema er selgeren egen grossist. Marginen blir da i konsernet (metoden del 6.2).',
       'Bunnpris får litt lavere HHI i B og C. Rema Distribusjon har da ledig volum, og Bunnpris har en åpen lenke dit.',
       'K-intervallet kommer fra den uobserverte resten på leverandørleddet. Grossistleddet har konkurranseform «ukjent» i katalogen; formen er satt bare i kopiene her.',

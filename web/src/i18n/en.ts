@@ -759,7 +759,7 @@ export const en: Ordbok = {
           'Towards suppliers such as Ringnes, three wholesalers are buying. They are oligopsonists. Buyer power pushes purchase prices down, not up ({del-7-3|method section 7.3}). It therefore cannot explain why the independents pay more.',
           'The markup floor follows from the structure per customer. If the wholesalers compete for each customer separately, the markup on sales to customer j is governed by HHI_j, the concentration in the customer’s supplier portfolio ({del-5-2|method section 5.2}). Under Cournot, the share-weighted Lerner index on sales to j is exactly HHI_j/ε.',
           'The independents have HHI_j = 1. Their floor is then the monopoly markup. K hardly moves, because they weigh about 0.2% in the average.',
-          'Under logit-Bertrand the floor also rises with HHI_j ({del-4|method section 4}). But at HHI_j = 1, only the customer’s outside option S₀ holds the price down. With ε calibrated on the stage ({tillegg-b-2|Appendix B.2}), the floor becomes (1 − s̄)/(ε·S₀) of the average price, where s̄ is the stage’s HHI. That is far higher than 1/ε and very uncertain.',
+          'We assume that each customer is its own market with the same demand elasticity ε. That is why logit-Bertrand and Cournot give the same floor at monopoly, 1/ε ({del-4|method section 4}). With several suppliers they differ: under logit the floor falls faster when the customer gets more sellers to choose from.',
           'The conclusion: whether the independents face monopoly markup does not depend on the form of competition. How high it is does.',
         ],
       },
@@ -784,8 +784,7 @@ export const en: Ordbok = {
       uavh: 'Independents',
     },
     merknader: (eps, s0) => [
-      `ε is an ASSUMPTION: ${eps}, the same range the catalogue’s retail stage uses. The first number is the central value; the range is in brackets.`,
-      `Logit also uses the retail stage’s outside share S₀, ${s0}. The floor is markup as a share of the average price p̄ and can exceed 1.`,
+      `ε is an ASSUMPTION: ${eps}, the same range the catalogue’s retail stage uses. The first number is the central value; the range is in brackets. Logit also uses the retail stage’s outside share (${s0}) when the customer has several suppliers.`,
       'For NorgesGruppen, Coop and Rema the seller is their own wholesaler. The margin then stays within the group (method section 6.2).',
       'Bunnpris gets a slightly lower HHI in B and C. Rema Distribusjon then has spare volume, and Bunnpris has an open link to it.',
       'The K interval comes from the unobserved residual on the supplier stage. The wholesale stage has the form of competition “unknown” in the catalogue; the form is set only in the copies here.',
