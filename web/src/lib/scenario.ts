@@ -69,7 +69,7 @@ export function oppsplittingsfeil(kjede: Kjede, op: Extract<Operasjon, { type: '
 }
 export const LUKKINGER: Lukkingsvalg[] = ['ingen', 'innkjop', 'salg', 'begge'];
 
-function unikId(kjede: Kjede, ledd: string, grunn: string, opptatt: Iterable<string> = []): string {
+export function unikId(kjede: Kjede, ledd: string, grunn: string, opptatt: Iterable<string> = []): string {
   const L = kjede.ledd.find((l) => l.id === ledd);
   const brukt = new Set([...(L?.aktorer.map((a) => a.id) ?? []), ...opptatt]);
   const base =

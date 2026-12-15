@@ -129,6 +129,11 @@ export function KjedeSide() {
           ))}
         </p>
       )}
+      {kjedeId === 'dagligvare' && (
+        <p className="kjedesaker">
+          {o.kjede.grossistLenke} <Link to="/grossisttilgang">{o.kjede.grossistLenkeTekst}</Link>.
+        </p>
+      )}
       <div className="knapperad">
         <label>
           {o.felles.aar}{' '}

@@ -175,6 +175,11 @@ export function Metode() {
             <br />
             <span className="dempet">{o.metode.arbeidsnotatTekst}</span>
           </p>
+          <p className="arbeidsnotat-lenke">
+            <Link to="/grossisttilgang">{o.metode.grossist}</Link>
+            <br />
+            <span className="dempet">{o.metode.grossistTekst}</span>
+          </p>
         </>
       }
     />
