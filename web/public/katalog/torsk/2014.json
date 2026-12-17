@@ -794,12 +794,6 @@
    "markedEn": "First-hand purchases of cod in Norway (final sales notes), round weight",
    "aktorer": [
     {
-     "id": "k-879418712",
-     "navn": "Vesterålen Shipping As",
-     "andel": 0.112235,
-     "orgnr": "879418712"
-    },
-    {
      "id": "norway-seafoods",
      "navn": "Norway Seafoods / Aker Seafoods (Aker-sfæren)",
      "navnEn": "Norway Seafoods / Aker Seafoods (Aker group)",
@@ -1726,12 +1720,6 @@
      "konsern": "Svolvær Seafood As"
     },
     {
-     "id": "ovrige-agder",
-     "navn": "Øvrige kjøpere, Agder",
-     "navnEn": "Other buyers, Agder",
-     "andel": 0.000294
-    },
-    {
      "id": "ovrige-nordland",
      "navn": "Øvrige kjøpere, Nordland",
      "navnEn": "Other buyers, Nordland",
@@ -1754,6 +1742,12 @@
      "navn": "Tindskjær Da",
      "andel": 0.000252,
      "orgnr": "960558456"
+    },
+    {
+     "id": "ovrige-agder",
+     "navn": "Øvrige kjøpere, Agder",
+     "navnEn": "Other buyers, Agder",
+     "andel": 0.000215
     },
     {
      "id": "k-958973306",
@@ -1967,6 +1961,12 @@
      "konsern": "Fiskesalg As"
     },
     {
+     "id": "k-987260874",
+     "navn": "Fiskelaget As",
+     "andel": 7.9e-05,
+     "orgnr": "987260874"
+    },
+    {
      "id": "ovrige-vestfold-og-telemark",
      "navn": "Øvrige kjøpere, Vestfold og Telemark",
      "navnEn": "Other buyers, Vestfold og Telemark",
@@ -1980,7 +1980,7 @@
     }
    ],
    "malegrunnlag": "volum",
-   "dekningsgrad": 0.99777,
+   "dekningsgrad": 0.885535,
    "restantakelse": "som_observert",
    "konkurranseform": "logit",
    "parameter": {
@@ -9977,11 +9977,6 @@
     },
     {
      "fra": "import",
-     "til": "k-879418712",
-     "volum": 67215.475
-    },
-    {
-     "fra": "import",
      "til": "k-929462610",
      "volum": 4679.493
     },
@@ -10082,6 +10077,11 @@
     },
     {
      "fra": "kyst-agder-1",
+     "til": "k-987260874",
+     "volum": 23.446
+    },
+    {
+     "fra": "kyst-agder-1",
      "til": "k-988997935",
      "volum": 57.523
     },
@@ -10103,7 +10103,7 @@
     {
      "fra": "kyst-agder-1",
      "til": "ovrige-agder",
-     "volum": 62.099
+     "volum": 38.653
     },
     {
      "fra": "kyst-agder-2",
@@ -10157,13 +10157,18 @@
     },
     {
      "fra": "kyst-agder-2",
+     "til": "k-987260874",
+     "volum": 3.735
+    },
+    {
+     "fra": "kyst-agder-2",
      "til": "k-990583943",
      "volum": 0.035
     },
     {
      "fra": "kyst-agder-2",
      "til": "ovrige-agder",
-     "volum": 59.758
+     "volum": 56.023
     },
     {
      "fra": "kyst-agder-2",
@@ -10187,8 +10192,13 @@
     },
     {
      "fra": "kyst-agder-3",
+     "til": "k-987260874",
+     "volum": 5.24
+    },
+    {
+     "fra": "kyst-agder-3",
      "til": "ovrige-agder",
-     "volum": 11.833
+     "volum": 6.594
     },
     {
      "fra": "kyst-agder-4",
@@ -10222,13 +10232,18 @@
     },
     {
      "fra": "kyst-agder-4",
+     "til": "k-987260874",
+     "volum": 12.229
+    },
+    {
+     "fra": "kyst-agder-4",
      "til": "k-990583943",
      "volum": 129.824
     },
     {
      "fra": "kyst-agder-4",
      "til": "ovrige-agder",
-     "volum": 34.628
+     "volum": 22.399
     },
     {
      "fra": "kyst-agder-4",
@@ -14922,6 +14937,11 @@
     },
     {
      "fra": "norske-uten-fartoydata",
+     "til": "k-987260874",
+     "volum": 2.526
+    },
+    {
+     "fra": "norske-uten-fartoydata",
      "til": "k-987828366",
      "volum": 6.125
     },
@@ -15053,7 +15073,7 @@
     {
      "fra": "norske-uten-fartoydata",
      "til": "ovrige-agder",
-     "volum": 3.333
+     "volum": 0.807
     },
     {
      "fra": "norske-uten-fartoydata",
@@ -15091,7 +15111,7 @@
      "volum": 4.071
     }
    ],
-   "strommerDekning": 0.9978
+   "strommerDekning": 0.8855
   },
   {
    "t": 1,
@@ -15739,9 +15759,10 @@
   "Utenlandske fartøys landinger i Norge er importaktøren på fartøyleddet.",
   "Kjøperleddet: de 180 største kjøperne (konsern der det er slått sammen) er egne aktører; resten er slått sammen til «Øvrige kjøpere» per region der kjøperen kjøpte mest torsk.",
   "Kjøpere er juridiske enheter (orgnr). Konsernsammenslåing er bare gjort for Lerøy-systemet (navn med Lerøy, Norway Seafoods eller Aker Seafoods; fra 2016 samlet i Lerøy Seafood Group, før 2016 er Norway Seafoods/Aker Seafoods egen aktør) og Nergård. Andre konsern er ikke konsolidert.",
-  "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 0.998); antatt fordelt som de observerte (restantakelse som_observert). Strømmer finnes bare for sedler med kjøper-ID.",
+  "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 0.886); antatt fordelt som de observerte (restantakelse som_observert). Strømmer finnes bare for sedler med kjøper-ID.",
   "Havfisk er bare representert ved de tre GADUS-trålerne (navneidentifisert som i sjømatnotatet); resten av Havfisk-flåten er ikke koblet. Eierbindingen GADUS → Lerøy (fra 2016) og GADUS → Norway Seafoods (2014–2015, Aker-sfæren) er markert med verdi 1 (ikke stengt), fordi strømmene viser leveranser også til andre kjøpere. Eierforhold før 2014 er ikke kontrollert og ikke markert.",
   "Konkurranseform: fartøyleddet er satt til ukjent, fordi kvantum er bestemt av kvoter og prisgulvet av salgslagenes minstepris. Kjøperleddet er logit med α = 0,047–0,127 per kr/kg (sentralt 0,087), ±1 SE rundt OLS-estimatet for fersk torsk sløyd uten hode i Råfisklagets distrikt 2014–2018 (sjømatnotatet kap. 6.1). Estimatet gjelder kystflåtens kjøpervalg og overføres her til hele leddet og alle år.",
+  "Lager og terminaler som står som mottaker, er ikke kjøpere: Vesterålen Shipping AS (heleid av Eimskip Norway, kjølelagre for fryst fisk fra utenlandske fartøy) regnes som uobservert kjøper. Det gjelder 11,2 % av volumet i året. Ellers ville alle disse båtene sett ut til å ha én fast kjøper, som gir for høy I og for lav h. Kilde: Eimskip Norway, redegjørelse etter åpenhetsloven 2023 (https://old.eimskip.com/media/3545/2023-06-20-eimskip-norway-as-redegjoerelse-iht-a-penhetsloven.pdf).",
   "ANSLAG: eksportleddet er ikke observert. Eksport per foretak finnes bare i tolldeklarasjonene, som ikke er åpne. Leddet er bygget slik: (1) Integrerte kjøpere eksporterer eget volum, og andelen deres på eksportleddet er lik andelen på kjøperleddet (rundvekt). Integrert er konsernene Lerøy (og Norway Seafoods før 2016) og Nergård, dokumentert med årsrapportene, og kjøpere som har næringskode 46.322 (hoved- eller bikode) Engroshandel med fisk i Enhetsregisteret (handelshus og mottak som selger videre selv). I år: 3 konsern og 43 handelshus. (2) Rene eksportører uten eget mottak får for 2023–2025 en andel fra regnskapet: driftsinntekter × torskeandel / SSBs eksportverdi for torsk, med torskeandel 0,4 (spenn 0,2–0,6), fordi omsetningen ikke er delt på art. For andre år er de i resten. (3) Resten er uobservert: foredlere som eksporterer selv eller selger videre, og mindre eksportører. Dekningsgrad 0,386; restantakelse som_observert med tak N = 444 (NFD, høringsnotat om Sjømatrådet 2015 (444 registrerte eksportører i 2014, Menons undersøkelse, PDF s. 11)).",
   "Antakelser bak tallene: all landet torsk eksporteres (hjemmemarkedet er lite og ikke trukket fra), og verdien per kg er lik for alle eksportører, slik at volumandeler og verdiandeler kan blandes. Næringskoden er dagens (SN2025), også for tidligere år. Vesterålen Shipping AS (stor kjøper av frosne landinger, næringskode 52.100 Lagring) er ikke regnet som eksportør, fordi rollen ikke er dokumentert. Konsern ut over Lerøy og Nergård er ikke konsolidert (f.eks. Nergårds 52,3 % i Lofoten Viking, Insula med Båtsfjordbruket og Nordic Group, Coast/Br. Karlsen/Gunnar Klo i North Coast).",
   "Tilgang kjøper → eksportør: integrerte kjøpere har eierbinding (markert, ikke stengt) til seg selv på eksportleddet; øvrige lenker er åpne. Ingen strømmer: volumet mellom kjøper og eksportør er ikke observert.",
@@ -15755,9 +15776,10 @@
   "Landings in Norway by foreign vessels are the import firm at the vessel stage.",
   "Buyer stage: the 180 largest buyers (groups where these are merged) are separate firms; the rest are pooled into “Other buyers” per region where the buyer bought the most cod.",
   "Buyers are legal entities (organisation numbers). Groups are merged only for the Lerøy system (names containing Lerøy, Norway Seafoods or Aker Seafoods; from 2016 combined in Lerøy Seafood Group, before 2016 Norway Seafoods/Aker Seafoods is a separate firm) and Nergård. Other groups are not consolidated.",
-  "Sales notes without a buyer ID are the unobserved residual at the buyer stage (coverage 0.998); assumed to be distributed like the observed (residual assumption som_observert). Flows exist only for sales notes with a buyer ID.",
+  "Sales notes without a buyer ID are the unobserved residual at the buyer stage (coverage 0.886); assumed to be distributed like the observed (residual assumption som_observert). Flows exist only for sales notes with a buyer ID.",
   "Havfisk is represented only by the three GADUS trawlers (identified by name, as in the seafood note); the rest of the Havfisk fleet is not linked. The ownership tie GADUS → Lerøy (from 2016) and GADUS → Norway Seafoods (2014–2015, the Aker group) is marked with value 1 (not closed), because the flows show supplies to other buyers as well. Ownership before 2014 is not checked and not marked.",
   "Form of competition: the vessel stage is set to unknown, because quantity is set by quotas and the price floor by the sales organisations’ minimum price. The buyer stage is logit with α = 0.047–0.127 per NOK/kg (central 0.087), ±1 SE around the OLS estimate for fresh gutted headless cod in the district of Råfisklaget (Norwegian Fishermen’s Sales Organisation) 2014–2018 (the seafood note, ch. 6.1). The estimate applies to the coastal fleet’s choice of buyer and is carried over here to the whole stage and all years.",
+  "Cold stores and terminals recorded as recipient are not buyers: Vesterålen Shipping AS (wholly owned by Eimskip Norway, cold stores for frozen fish from foreign vessels) is treated as an unobserved buyer. This concerns 11.2% of the volume in the year. Otherwise all these vessels would appear to have one fixed buyer, which gives too high I and too low h. Source: Eimskip Norway, statement under the Transparency Act 2023 (https://old.eimskip.com/media/3545/2023-06-20-eimskip-norway-as-redegjoerelse-iht-a-penhetsloven.pdf).",
   "ESTIMATE: the export stage is not observed. Exports per company exist only in the customs declarations, which are not open. The stage is built as follows: (1) Integrated buyers export their own volume, and their share at the export stage equals their share at the buyer stage (round weight). Integrated means the groups Lerøy (and Norway Seafoods before 2016) and Nergård, documented by their annual reports, and buyers with industry code 46.322 (main or secondary code) Engroshandel med fisk (wholesale of fish) in Enhetsregisteret (trading houses and receiving stations that sell on themselves). This year: 3 groups and 43 trading houses. (2) Pure exporters without their own receiving station get a share from the accounts for 2023–2025: operating revenue × cod share / SSB’s export value for cod, with cod share 0.4 (range 0.2–0.6), because revenue is not split by species. For other years they are in the residual. (3) The rest is unobserved: processors that export themselves or sell on, and smaller exporters. Coverage 0.386; residual assumption som_observert with cap N = 444 (NFD (Ministry of Trade, Industry and Fisheries), consultation paper on the Seafood Council 2015 (444 registered exporters in 2014, Menon’s survey, PDF p. 11)).",
   "Assumptions behind the figures: all landed cod is exported (the home market is small and not deducted), and the value per kg is the same for all exporters, so that volume shares and value shares can be mixed. The industry code is today’s (SN2025), also for earlier years. Vesterålen Shipping AS (a large buyer of frozen landings, industry code 52.100 Storage) is not counted as an exporter, because its role is not documented. Groups other than Lerøy and Nergård are not consolidated (e.g. Nergård’s 52.3% of Lofoten Viking, Insula with Båtsfjordbruket and Nordic Group, Coast/Br. Karlsen/Gunnar Klo in North Coast).",
   "Access buyer → exporter: integrated buyers have an ownership tie (marked, not closed) to themselves at the export stage; the other links are open. No flows: the volume between buyer and exporter is not observed.",

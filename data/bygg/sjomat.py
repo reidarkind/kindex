@@ -18,6 +18,7 @@ import pandas as pd
 import torsk_aggreger
 from felles import antakelser as tospraklige_antakelser
 from felles import (brreg_navn, dekning as dekningsgrad, en_pst, kilde, navn_i_aar, nb_pst, rund, slug, to)
+from torsk import LAGER_ORGNR, lager_antakelse, uten_lager
 from torsk import (BRREG_URL, FDIR_FIL, FDIR_URL, FARTOY_TERSKEL, KJOPERREG_URL, LENGDE, LENGDE_EN, REDSKAP_EN,
                    REGION, konsern_kjoper, region_en)
 
@@ -73,6 +74,9 @@ class Art:
         d = torsk_aggreger.aggreger(aar, self.ID).copy()
         d["vekt"] = d["vekt"].astype(float) / 1000.0  # tonn
         d["belop"] = d["belop"].astype(float)
+        d["lager"] = d["Mottaker ID"].isin(LAGER_ORGNR).astype(int)
+        d = uten_lager(d)
+        lagerandel = float(d.loc[d["lager"] == 1, "vekt"].sum() / d["vekt"].sum())
         total = d["vekt"].sum()
         norsk = d["Fartøynasjonalitet gruppe"] == "Norske fartøy"
         lg = d["Lengdegruppe (kode)"]
@@ -280,7 +284,8 @@ class Art:
                 kilde(("Kartlegging av sluttseddeldataene (Kindex, forskningsnotat)",
                        "Survey of the sales-note data (Kindex, research note)"), None, "2026-12", (NOTAT, NOTAT)),
             ],
-            **tospraklige_antakelser(self.antakelser(aar, total, dekning, avledet, fordelt)),
+            **tospraklige_antakelser(self.antakelser(aar, total, dekning, avledet, fordelt)
+                                     + ([lager_antakelse(lagerandel)] if lagerandel > 0 else [])),
         }
 
     def antakelser(self, aar: int, total: float, dekning: float, avledet: float,

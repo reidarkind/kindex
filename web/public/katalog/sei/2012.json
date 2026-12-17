@@ -808,12 +808,6 @@
      "orgnr": "966240326"
     },
     {
-     "id": "k-879418712",
-     "navn": "Vesterålen Shipping As",
-     "andel": 0.037898,
-     "orgnr": "879418712"
-    },
-    {
      "id": "k-852342072",
      "navn": "Normarine As",
      "andel": 0.036109,
@@ -1593,12 +1587,6 @@
      "orgnr": "985838682"
     },
     {
-     "id": "ovrige-ukjent-region",
-     "navn": "Øvrige kjøpere, ukjent region",
-     "navnEn": "Other buyers, unknown region",
-     "andel": 0.000499
-    },
-    {
      "id": "k-929445260",
      "navn": "Ole Løvold As",
      "andel": 0.000487,
@@ -1681,6 +1669,12 @@
      "navn": "Grøntvedt Pelagic As",
      "andel": 0.000393,
      "orgnr": "948208997"
+    },
+    {
+     "id": "ovrige-ukjent-region",
+     "navn": "Øvrige kjøpere, ukjent region",
+     "navnEn": "Other buyers, unknown region",
+     "andel": 0.000378
     },
     {
      "id": "k-998229391",
@@ -1911,6 +1905,12 @@
      "orgnr": "960218515"
     },
     {
+     "id": "k-991335404",
+     "navn": "Erly As",
+     "andel": 0.000121,
+     "orgnr": "991335404"
+    },
+    {
      "id": "ovrige-more-og-romsdal",
      "navn": "Øvrige kjøpere, Møre og Romsdal",
      "navnEn": "Other buyers, Møre og Romsdal",
@@ -1924,7 +1924,7 @@
     }
    ],
    "malegrunnlag": "volum",
-   "dekningsgrad": 0.994953,
+   "dekningsgrad": 0.957055,
    "restantakelse": "som_observert",
    "konkurranseform": "ukjent",
    "markedsstorrelseMnok": 1413.9,
@@ -6095,11 +6095,6 @@
     },
     {
      "fra": "import",
-     "til": "k-879418712",
-     "volum": 7026.933
-    },
-    {
-     "fra": "import",
      "til": "k-916153120",
      "volum": 5.0
     },
@@ -8600,6 +8595,11 @@
     },
     {
      "fra": "kyst-rogaland-4",
+     "til": "k-991335404",
+     "volum": 22.426
+    },
+    {
+     "fra": "kyst-rogaland-4",
      "til": "k-991872140",
      "volum": 0.432
     },
@@ -8621,7 +8621,7 @@
     {
      "fra": "kyst-rogaland-4",
      "til": "ovrige-ukjent-region",
-     "volum": 30.375
+     "volum": 7.949
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
@@ -11374,7 +11374,7 @@
      "volum": 0.003
     }
    ],
-   "strommerDekning": 0.995
+   "strommerDekning": 0.9571
   }
  ],
  "kilder": [
@@ -11403,8 +11403,9 @@
   "Aktør på fartøyleddet er ikke rederi eller konsern: kystfartøy (under 28 m) er slått sammen per region × lengdegruppe, fordi eierdata ikke finnes i det åpne uttrekket. Fartøy 28 m og over er egne aktører når de har minst 0.1% av årets landinger; mindre havfiskefartøy er slått sammen per redskapsgruppe. Fylkene er harmonisert til regionene fra 2020. Utenlandske fartøy er importaktøren.",
   "Fordi kystfartøyene er gruppert, er fartøyleddet mindre konsentrert i virkeligheten enn tallene viser, og strømmene viser grupper, ikke enkeltbåter. Kjøpermøtt konsentrasjon per båt er derfor ikke synlig her; se docs/forskning/sluttsedler_datagrunnlag.md.",
   "Kjøperleddet: de 180 største kjøperne er egne aktører; resten er slått sammen til «Øvrige kjøpere» per region der kjøperen kjøpte mest sei. Kjøpere er juridiske enheter (orgnr). Bare Lerøy-systemet og Nergård er slått sammen til konsern, som i torskekjeden; andre konsern er ikke konsolidert, så kjøperleddet kan være mer konsentrert enn tallene viser. Kjøpere uten selskapsform i navnet (trolig enkeltpersonforetak) vises ikke med navn, men inngår i «Øvrige kjøpere».",
-  "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 0.995); antatt fordelt som de observerte. Strømmer finnes bare for sedler med kjøper-ID eller avledet kjøper.",
-  "Konkurranseform: satt til ukjent på begge ledd. Kvantum er bestemt av kvoter og prisgulvet av salgslagenes minstepris, og det finnes ikke et estimat for kjøpernes priselastisitet for denne arten. Markupgulv vises derfor ikke."
+  "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 0.957); antatt fordelt som de observerte. Strømmer finnes bare for sedler med kjøper-ID eller avledet kjøper.",
+  "Konkurranseform: satt til ukjent på begge ledd. Kvantum er bestemt av kvoter og prisgulvet av salgslagenes minstepris, og det finnes ikke et estimat for kjøpernes priselastisitet for denne arten. Markupgulv vises derfor ikke.",
+  "Lager og terminaler som står som mottaker, er ikke kjøpere: Vesterålen Shipping AS (heleid av Eimskip Norway, kjølelagre for fryst fisk fra utenlandske fartøy) regnes som uobservert kjøper. Det gjelder 3,8 % av volumet i året. Ellers ville alle disse båtene sett ut til å ha én fast kjøper, som gir for høy I og for lav h. Kilde: Eimskip Norway, redegjørelse etter åpenhetsloven 2023 (https://old.eimskip.com/media/3545/2023-06-20-eimskip-norway-as-redegjoerelse-iht-a-penhetsloven.pdf)."
  ],
  "antakelserEn": [
   "Selection: Art - FDIR ∈ {Sei}, document type final sales note, round weight > 0. The shares are round weight; the theory assumes volume, and all landed volume is counted as passed on.",
@@ -11412,7 +11413,8 @@
   "A firm at the vessel stage is not a shipowner or group: coastal vessels (under 28 m) are pooled per region × length group, because ownership data are not in the open extract. Vessels of 28 m and over are separate firms when they have at least 0.1% of the year’s landings; smaller deep-sea vessels are pooled per gear group. The counties are harmonised to the regions from 2020. Foreign vessels are the import firm.",
   "Because the coastal vessels are grouped, the vessel stage is less concentrated in reality than the figures show, and the flows show groups, not single boats. Buyer-facing concentration per boat is therefore not visible here; see docs/forskning/sluttsedler_datagrunnlag.md.",
   "Buyer stage: the 180 largest buyers are separate firms; the rest are pooled into “Other buyers” per region where the buyer bought the most saithe. Buyers are legal entities (organisation numbers). Only the Lerøy system and Nergård are merged into groups, as in the cod chain; other groups are not consolidated, so the buyer stage may be more concentrated than the figures show. Buyers without a company form in the name (probably sole proprietorships) are not shown by name but are part of “Other buyers”.",
-  "Sales notes without a buyer ID are the unobserved residual at the buyer stage (coverage 0.995); assumed to be distributed like the observed. Flows exist only for sales notes with a buyer ID or a derived buyer.",
-  "Form of competition: set to unknown at both stages. Quantity is set by quotas and the price floor by the sales organisations’ minimum price, and there is no estimate of the buyers’ price elasticity for this species. Markup floors are therefore not shown."
+  "Sales notes without a buyer ID are the unobserved residual at the buyer stage (coverage 0.957); assumed to be distributed like the observed. Flows exist only for sales notes with a buyer ID or a derived buyer.",
+  "Form of competition: set to unknown at both stages. Quantity is set by quotas and the price floor by the sales organisations’ minimum price, and there is no estimate of the buyers’ price elasticity for this species. Markup floors are therefore not shown.",
+  "Cold stores and terminals recorded as recipient are not buyers: Vesterålen Shipping AS (wholly owned by Eimskip Norway, cold stores for frozen fish from foreign vessels) is treated as an unobserved buyer. This concerns 3.8% of the volume in the year. Otherwise all these vessels would appear to have one fixed buyer, which gives too high I and too low h. Source: Eimskip Norway, statement under the Transparency Act 2023 (https://old.eimskip.com/media/3545/2023-06-20-eimskip-norway-as-redegjoerelse-iht-a-penhetsloven.pdf)."
  ]
 }
