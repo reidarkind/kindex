@@ -59,7 +59,7 @@ Hovedutvalget for H1–H4 er hvitfisk (torsk, hyse, sei). Pelagisk (sild, makrel
 2. Landet utenfor Norge (landingsfylke tomt). Region «Utland/ukjent» er ute.
 3. Salgsdato i desember 2021.
 4. Ukjent fartøy etter koblingen i del 5.5.
-5. Ukjent kjøper (tom «Mottaker ID»).
+5. Ukjent kjøper (tom «Mottaker ID»). *Fra 18.12.2026:* Mottakere som er lager eller terminal (`kjoper_lager`, del 14.4: Vesterålen Shipping) regnes også som ukjent kjøper. Robusthet: med dem.
 6. Markeder med færre enn 20 fartøy eller færre enn 5 kjøpergrupper i året.
 7. Par der fartøyets eier og kjøperen er i samme konsern (del 5.6). De er med i en robusthetstest.
 8. For prisutfallene: linjer uten pris, linjer med «Anvendelse hovedgruppe» ulik konsum for hvitfisk, og linjer med pris mer enn faktor 3 fra cellemedianen.
@@ -639,6 +639,8 @@ Andel av førstehåndsverdien (panelets arter, alle kjøpere) hos kjøpere med k
 
 Ikke funnet i registeret: Atlantic Dawn Seafoods og SN Seafood. De står uten konsern.
 
+**Hvilken definisjon som gjelder (18.12.2026).** Dekningen måles som i kolonnen «Del 14»: andelen av verdien hos kjøpere med kildebelagt kontrollforhold, enten de er i et konsern eller frittstående. Kolonnen «Del 13» og tabellen i del 13.3 telte bare kjøpere i konsern. De er ikke sammenlignbare med del 14 og brukes ikke videre.
+
 ---
 
 ## Kilder
@@ -684,3 +686,4 @@ Ikke funnet i registeret: Atlantic Dawn Seafoods og SN Seafood. De står uten ko
 - 15.12.2026: Kjøpergruppene bruker nå `data/forskning/kjoperkonsern.csv` for de 50 største kjøperne der vi fant kilde (del 13). Listen går foran navnestammene i del 5.4. Viktigste endring: Norway Pelagic er egen gruppe 2008–2012, fordi Austevoll ikke hadde kontroll før februar 2013. Nye grupper: Egersund Fisk (2013), Fjordlaks (fra 2015) og Insula (fra 2017). Andelen av verdien hos kjøpere med kildebelagt konsern øker fra 20–27 % til 24–38 %. Endringen er gjort før noen utfallsregresjon er kjørt.
 - 15.12.2026: H6 lagt til, en placebotest for eierskifte uten endring i konsentrasjon (del 1.3 og del 6.4), med ekvivalenstest (TOST). Kontrolldatoen for Lerøys overtakelse er verifisert til 31.8.2016 (del 6.1). Lagt til før noen utfallsregresjon er kjørt, og før koden for testen er skrevet.
 - 17.12.2026: Kjøpergruppene bygger nå på aksjonærregisteret 2008–2021: kontroll er toppen av kjeden av eiere med mer enn 50 % (del 14). Endringer: Kverva (Egersund Nor 2008–2013, Tobø Fisk fra 2016, Båtsfjordbruket fra 2019), Sperre (Brødrene Sperre, Vikomar fra 2012, Sevrin Tranvåg fra 2018), Nils Sperre (med Fosnavaag Pelagic 2014–2019), Fjordlaks fra 2008, Lofoten Viking i Nergård fra 2008, Egersund Seafood frittstående. Navnestammen for Norway Pelagic i del 5.4 er rettet (egen gruppe 2008–2012). Vesterålen Shipping flagges som lagerholder (`kjoper_lager`) og anbefales tatt ut av hovedanalysen. Andelen av verdien med kildebelagt konsern øker fra 24–38 % til 57–80 %. Endringen er gjort før noen utfallsregresjon er kjørt.
+- 18.12.2026: Lager- og terminalmottakere (`kjoper_lager`, Vesterålen Shipping) tas ut av hovedanalysen og regnes som ukjent kjøper (del 2, regel 5). De er med bare i en robusthetstest. Dekningen av konsern måles som i del 14.5 (konsern eller frittstående med kilde). Besluttet før noen utfallsregresjon er kjørt.
