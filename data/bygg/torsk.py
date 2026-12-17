@@ -90,11 +90,40 @@ def havfisk_konsern(aar: int) -> str | None:
     return None
 
 
+# Mottakere som er lager eller terminal, ikke kjøpere: volumet regnes som uobservert kjøper (ingen strøm).
+# Vesterålen Shipping AS: heleid av Eimskip Norway, næringskode 52.100 Lagring, tar bare imot fryst fisk fra
+# utenlandske fartøy ved kjølelagre (docs/forskning/sluttsedler_forhandsregistrering.md på grenen sluttsedler-test).
+LAGER_ORGNR = {"879418712"}
+EIMSKIP_KILDE = "https://old.eimskip.com/media/3545/2023-06-20-eimskip-norway-as-redegjoerelse-iht-a-penhetsloven.pdf"
+
+
+def uten_lager(d: pd.DataFrame) -> pd.DataFrame:
+    """Gjør lager- og terminalmottakere til uobservert kjøper (tom kjøper-ID, ikke fordelt)."""
+    lager = d["Mottaker ID"].isin(LAGER_ORGNR)
+    d.loc[lager, "Mottaker ID"] = ""
+    if "fordelt" in d:
+        d.loc[lager, "fordelt"] = 0
+    return d
+
+
+def lager_antakelse(andel: float) -> tuple[str, str]:
+    return (f"Lager og terminaler som står som mottaker, er ikke kjøpere: Vesterålen Shipping AS (heleid av Eimskip "
+            f"Norway, kjølelagre for fryst fisk fra utenlandske fartøy) regnes som uobservert kjøper. Det gjelder "
+            f"{nb_pst(andel)} av volumet i året. Ellers ville alle disse båtene sett ut til å ha én fast kjøper, som gir "
+            f"for høy I og for lav h. Kilde: Eimskip Norway, redegjørelse etter åpenhetsloven 2023 ({EIMSKIP_KILDE}).",
+            f"Cold stores and terminals recorded as recipient are not buyers: Vesterålen Shipping AS (wholly owned by "
+            f"Eimskip Norway, cold stores for frozen fish from foreign vessels) is treated as an unobserved buyer. This "
+            f"concerns {en_pst(andel)} of the volume in the year. Otherwise all these vessels would appear to have one "
+            f"fixed buyer, which gives too high I and too low h. Source: Eimskip Norway, statement under the "
+            f"Transparency Act 2023 ({EIMSKIP_KILDE}).")
+
+
 def les(aar: int, d: pd.DataFrame | None = None) -> pd.DataFrame:
     d = (torsk_aggreger.aggreger(aar) if d is None else d).copy()
     d["vekt"] = d["vekt"].astype(float) / 1000.0  # tonn
     d["belop"] = d["belop"].astype(float)
-    return d
+    d["lager"] = d["Mottaker ID"].isin(LAGER_ORGNR).astype(int)
+    return uten_lager(d)
 
 
 def bygg_aar(aar: int, navn: dict[str, dict], rå: pd.DataFrame | None = None,
@@ -254,6 +283,7 @@ def bygg_aar(aar: int, navn: dict[str, dict], rå: pd.DataFrame | None = None,
             })
 
     belop = d["belop"].sum()
+    lagerandel = float(d.loc[d["lager"] == 1, "vekt"].sum() / total)
     avledet = rund(d.loc[d["avledet"] == 1, "vekt"].sum() / total, 3)
     fordelt = rund(d.loc[d["fordelt"] == 1, "vekt"].sum() / total, 3)
     restint = restintervall(d, total) if fordelt > 0 else None
@@ -350,6 +380,7 @@ def bygg_aar(aar: int, navn: dict[str, dict], rå: pd.DataFrame | None = None,
                    "Notification Lerøy/Havfisk/Norway Seafoods 2016 (public version)"), MELDING_LEROY, 2016),
         ] + ([eks_info["ssb_kilde"]] if eks_info else []),
         **tospraklige_antakelser(antakelser(aar, total, dekning, avledet, fordelt, restint)
+                                 + ([lager_antakelse(lagerandel)] if lagerandel > 0 else [])
                                  + eksport_antakelser(eks_info)),
     }
     return kjede

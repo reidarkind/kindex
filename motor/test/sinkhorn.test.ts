@@ -88,7 +88,8 @@ describe.skipIf(!existsSync(fil))('Torsk 2019 (katalogen)', () => {
     expect(a.status, JSON.stringify(a.feil)).toBe('ok');
     expect(a.varsler.map((v) => v.kode)).not.toContain('ikke_konvergert');
     expect(a.nivaer.friksjon).not.toBeNull();
-    expect(a.nivaer.friksjon!.verdi.punkt).toBeCloseTo(5.670519720302, 9);
+    // Etter at lageret Vesterålen Shipping regnes som uobservert kjøper (desember 2026); før 5,670519720302.
+    expect(a.nivaer.friksjon!.verdi.punkt).toBeCloseTo(6.519466197442, 9);
     expect(ms).toBeLessThan(2000);
   });
 });

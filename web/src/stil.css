@@ -2272,3 +2272,15 @@ button.begrep:hover {
   font-size: 0.9rem;
   overflow-wrap: anywhere;
 }
+
+/* Grossisttilgang: tabellen med scenariene A–C. */
+.grossisttabell tbody th[scope='row'] {
+  font-weight: 400;
+  background: none;
+}
+.grossisttabell tr.gruppe th {
+  background: var(--aksent-lys);
+}
+.kildehenvisning {
+  white-space: nowrap;
+}
