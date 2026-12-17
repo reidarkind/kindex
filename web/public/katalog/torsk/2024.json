@@ -914,21 +914,6 @@
    "markedEn": "First-hand purchases of cod in Norway (final sales notes), round weight",
    "aktorer": [
     {
-     "id": "k-879418712",
-     "navn": "Vesterålen Shipping As",
-     "andel": 0.09382,
-     "orgnr": "879418712",
-     "anslatt": true,
-     "kilde": {
-      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
-      "tekstEn": "Estimate: the cold-store volume distributed by the buyer distribution 2019–2021 (Fiskeridirektoratet (Directorate of Fisheries), sales-note data)",
-      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
-      "dato": "2024",
-      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert.",
-      "merknadEn": "100.0% of the firm’s volume is distributed from cold stores and terminals according to who bought from the same vessel and station in 2019–2021; the rest is derived from the receiving station. Not observed."
-     }
-    },
-    {
      "id": "leroy",
      "navn": "Lerøy Seafood Group",
      "andel": 0.09204,
@@ -2286,21 +2271,6 @@
      "orgnr": "816128692"
     },
     {
-     "id": "ovrige-troms-og-finnmark",
-     "navn": "Øvrige kjøpere, Troms og Finnmark",
-     "navnEn": "Other buyers, Troms og Finnmark",
-     "andel": 0.000408,
-     "anslatt": true,
-     "kilde": {
-      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
-      "tekstEn": "Estimate: the cold-store volume distributed by the buyer distribution 2019–2021 (Fiskeridirektoratet (Directorate of Fisheries), sales-note data)",
-      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
-      "dato": "2024",
-      "merknad": "49,2 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert.",
-      "merknadEn": "49.2% of the firm’s volume is distributed from cold stores and terminals according to who bought from the same vessel and station in 2019–2021; the rest is derived from the receiving station. Not observed."
-     }
-    },
-    {
      "id": "k-921000839",
      "navn": "Norcoast As",
      "andel": 0.000401,
@@ -2328,6 +2298,21 @@
       "dato": "2024",
       "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert.",
       "merknadEn": "100.0% of the firm’s volume is distributed from cold stores and terminals according to who bought from the same vessel and station in 2019–2021; the rest is derived from the receiving station. Not observed."
+     }
+    },
+    {
+     "id": "ovrige-troms-og-finnmark",
+     "navn": "Øvrige kjøpere, Troms og Finnmark",
+     "navnEn": "Other buyers, Troms og Finnmark",
+     "andel": 0.000368,
+     "anslatt": true,
+     "kilde": {
+      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
+      "tekstEn": "Estimate: the cold-store volume distributed by the buyer distribution 2019–2021 (Fiskeridirektoratet (Directorate of Fisheries), sales-note data)",
+      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
+      "dato": "2024",
+      "merknad": "54,6 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert.",
+      "merknadEn": "54.6% of the firm’s volume is distributed from cold stores and terminals according to who bought from the same vessel and station in 2019–2021; the rest is derived from the receiving station. Not observed."
      }
     },
     {
@@ -3048,6 +3033,12 @@
      "orgnr": "913200586"
     },
     {
+     "id": "k-965260781",
+     "navn": "Aqua Drift As",
+     "andel": 4e-05,
+     "orgnr": "965260781"
+    },
+    {
      "id": "ovrige-rogaland",
      "navn": "Øvrige kjøpere, Rogaland",
      "navnEn": "Other buyers, Rogaland",
@@ -3079,7 +3070,7 @@
     }
    ],
    "malegrunnlag": "volum",
-   "dekningsgrad": 0.999998,
+   "dekningsgrad": 0.906178,
    "restantakelse": "som_observert",
    "konkurranseform": "logit",
    "parameter": {
@@ -3094,8 +3085,8 @@
     "tekstEn": "Fiskeridirektoratet (Directorate of Fisheries), catch data (sales notes), receiving station; the directorate’s buyer register (open API, NLOD); buyer names from Enhetsregisteret (Central Coordinating Register for Legal Entities)",
     "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2024.csv.zip",
     "dato": "2024",
-    "merknad": "Mottaker ID er tom i det åpne uttrekket fra 2022. Kjøperen er avledet fra mottaksstasjonen (Mattilsynets godkjenningsnummer) via hovedenheten som står som eier av kjøpsstedet i kjøperregisteret (uttrekk desember 2026), ellers via kjøperen stasjonen hadde i 2019–2021. Fryselagre og terminaler har mange kjøpere; volumet der (54,9 %) er fordelt på kjøpere etter kjøperfordelingen 2019–2021 (anslag, aktørene er merket anslått). Avledet andel av volumet: 45,1 %. Markedsstørrelse = sum «Beløp for fisker» for alle torskesedler i året.",
-    "merknadEn": "The recipient ID (Mottaker ID) is empty in the open extract from 2022. The buyer is derived from the receiving station (Mattilsynet’s approval number) via the main entity listed as owner of the purchase site in the buyer register (extract December 2026), otherwise via the buyer the station had in 2019–2021. Cold stores and terminals have many buyers; the volume there (54.9%) is distributed over buyers according to the buyer distribution 2019–2021 (estimate; the firms are marked as estimated). Derived share of the volume: 45.1%. Market size = sum of “Beløp for fisker” (amount paid to the fisher) for all cod sales notes in the year."
+    "merknad": "Mottaker ID er tom i det åpne uttrekket fra 2022. Kjøperen er avledet fra mottaksstasjonen (Mattilsynets godkjenningsnummer) via hovedenheten som står som eier av kjøpsstedet i kjøperregisteret (uttrekk desember 2026), ellers via kjøperen stasjonen hadde i 2019–2021. Fryselagre og terminaler har mange kjøpere; volumet der (45,6 %) er fordelt på kjøpere etter kjøperfordelingen 2019–2021 (anslag, aktørene er merket anslått). Avledet andel av volumet: 45,1 %. Markedsstørrelse = sum «Beløp for fisker» for alle torskesedler i året.",
+    "merknadEn": "The recipient ID (Mottaker ID) is empty in the open extract from 2022. The buyer is derived from the receiving station (Mattilsynet’s approval number) via the main entity listed as owner of the purchase site in the buyer register (extract December 2026), otherwise via the buyer the station had in 2019–2021. Cold stores and terminals have many buyers; the volume there (45.6%) is distributed over buyers according to the buyer distribution 2019–2021 (estimate; the firms are marked as estimated). Derived share of the volume: 45.1%. Market size = sum of “Beløp for fisker” (amount paid to the fisher) for all cod sales notes in the year."
    }
   },
   {
@@ -7110,6 +7101,11 @@
     },
     {
      "fra": "kyst-nordland-2",
+     "til": "k-965260781",
+     "volum": 0.058
+    },
+    {
+     "fra": "kyst-nordland-2",
      "til": "k-965896511",
      "volum": 65.059
     },
@@ -7247,11 +7243,6 @@
      "fra": "kyst-nordland-2",
      "til": "ovrige-nordland",
      "volum": 9.446
-    },
-    {
-     "fra": "kyst-nordland-2",
-     "til": "ovrige-troms-og-finnmark",
-     "volum": 0.058
     },
     {
      "fra": "kyst-nordland-3",
@@ -8110,6 +8101,11 @@
     },
     {
      "fra": "kyst-troms-og-finnmark-1",
+     "til": "k-965260781",
+     "volum": 6.832
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-1",
      "til": "k-967435147",
      "volum": 12.383
     },
@@ -8241,7 +8237,7 @@
     {
      "fra": "kyst-troms-og-finnmark-1",
      "til": "ovrige-troms-og-finnmark",
-     "volum": 42.852
+     "volum": 36.021
     },
     {
      "fra": "kyst-troms-og-finnmark-2",
@@ -8370,6 +8366,11 @@
     },
     {
      "fra": "kyst-troms-og-finnmark-2",
+     "til": "k-965260781",
+     "volum": 4.116
+    },
+    {
+     "fra": "kyst-troms-og-finnmark-2",
      "til": "k-967435147",
      "volum": 1.913
     },
@@ -8481,7 +8482,7 @@
     {
      "fra": "kyst-troms-og-finnmark-2",
      "til": "ovrige-troms-og-finnmark",
-     "volum": 4.345
+     "volum": 0.228
     },
     {
      "fra": "kyst-troms-og-finnmark-3",
@@ -11310,13 +11311,14 @@
   "Utenlandske fartøys landinger i Norge er importaktøren på fartøyleddet.",
   "Kjøperleddet: de 180 største kjøperne (konsern der det er slått sammen) er egne aktører; resten er slått sammen til «Øvrige kjøpere» per region der kjøperen kjøpte mest torsk.",
   "Kjøpere er juridiske enheter (orgnr). Konsernsammenslåing er bare gjort for Lerøy-systemet (navn med Lerøy, Norway Seafoods eller Aker Seafoods; fra 2016 samlet i Lerøy Seafood Group, før 2016 er Norway Seafoods/Aker Seafoods egen aktør) og Nergård. Andre konsern er ikke konsolidert.",
-  "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 1.000); antatt fordelt som de observerte (restantakelse som_observert). Strømmer finnes bare for sedler med kjøper-ID.",
+  "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 0.906); antatt fordelt som de observerte (restantakelse som_observert). Strømmer finnes bare for sedler med kjøper-ID.",
   "Havfisk er bare representert ved de tre GADUS-trålerne (navneidentifisert som i sjømatnotatet); resten av Havfisk-flåten er ikke koblet. Eierbindingen GADUS → Lerøy (fra 2016) og GADUS → Norway Seafoods (2014–2015, Aker-sfæren) er markert med verdi 1 (ikke stengt), fordi strømmene viser leveranser også til andre kjøpere. Eierforhold før 2014 er ikke kontrollert og ikke markert.",
   "Konkurranseform: fartøyleddet er satt til ukjent, fordi kvantum er bestemt av kvoter og prisgulvet av salgslagenes minstepris. Kjøperleddet er logit med α = 0,047–0,127 per kr/kg (sentralt 0,087), ±1 SE rundt OLS-estimatet for fersk torsk sløyd uten hode i Råfisklagets distrikt 2014–2018 (sjømatnotatet kap. 6.1). Estimatet gjelder kystflåtens kjøpervalg og overføres her til hele leddet og alle år.",
   "Kjøper-ID mangler i det åpne uttrekket fra 2022. Kjøperen er avledet fra mottaksstasjonen for 45.1% av volumet: stasjonens godkjenningsnummer slås opp i Fiskeridirektoratets kjøperregister (eier = hovedenhetens orgnr, slik registeret står i desember 2026), ellers brukes kjøperen stasjonen hadde i 2019–2021 når én kjøper hadde minst 90 % av volumet der. Kontroll mot 2021, der kjøper-ID finnes: med historikk fra 2018–2020 gir avledningen riktig kjøper for 96,5 % av det avledede volumet. Eierskifter etter 2021 som ikke står i registeret, er ikke fanget.",
-  "ANSLAG: fryselagre, terminaler og flerkjøperstasjoner (54,9 % av volumet) har ingen observert kjøper. Volumet er fordelt på kjøpere etter kjøperfordelingen i 2019–2021, ført videre uendret: først etter hvem som kjøpte fra samme fartøy på samme stasjon, ellers fra samme fartøy på slike stasjoner, ellers på samme stasjon, ellers fra samme nasjonalitet × lengdegruppe × redskap. Kjøpere som har fått fordelt volum, er merket anslått, med fordelt andel i kilden. Det fordelte volumet gir ingen strømmer. Kontroll utenfor utvalget (2021 bygget med historikk 2018–2020 og sammenlignet med observert kjøper): riktig kjøper for 32 % av det fordelte volumet på radnivå, men kjøperfordelingen treffer 74 % (Σ min av andelene); kjøperleddets entropi H blir 3,977 mot observert 4,013 (HHI 0,035 mot 0,042), og K for fartøy → kjøper 7,956 mot 7,992 (med fryselagrene som uobservert rest: 8,175). Fordelingen er altså brukbar for nivået, ikke for enkeltkjøpere. Jo lenger fra 2021, jo svakere er antakelsen.",
-  "Intervall uten anslaget: regnes det fordelte volumet (r = 0,549) som uobservert rest, ligger H på kjøperleddet i [2,328, 6,068] etter sats 15 (tak N = 904 hovedenheter i kjøperregisteret), og i [2,168, 6,068] hvis resten kan gå til kjøpere som allerede er observert (verst: alt til den største). Anslaget gir H = 4,006. HHI ligger i [0,0090, 0,3604]; anslaget gir 0,0336.",
+  "ANSLAG: fryselagre, terminaler og flerkjøperstasjoner (45,6 % av volumet) har ingen observert kjøper. Volumet er fordelt på kjøpere etter kjøperfordelingen i 2019–2021, ført videre uendret: først etter hvem som kjøpte fra samme fartøy på samme stasjon, ellers fra samme fartøy på slike stasjoner, ellers på samme stasjon, ellers fra samme nasjonalitet × lengdegruppe × redskap. Kjøpere som har fått fordelt volum, er merket anslått, med fordelt andel i kilden. Det fordelte volumet gir ingen strømmer. Kontroll utenfor utvalget (2021 bygget med historikk 2018–2020 og sammenlignet med observert kjøper): riktig kjøper for 32 % av det fordelte volumet på radnivå, men kjøperfordelingen treffer 74 % (Σ min av andelene); kjøperleddets entropi H blir 3,977 mot observert 4,013 (HHI 0,035 mot 0,042), og K for fartøy → kjøper 7,956 mot 7,992 (med fryselagrene som uobservert rest: 8,175). Fordelingen er altså brukbar for nivået, ikke for enkeltkjøpere. Jo lenger fra 2021, jo svakere er antakelsen.",
+  "Intervall uten anslaget: regnes det fordelte volumet (r = 0,549) som uobservert rest, ligger H på kjøperleddet i [2,328, 6,068] etter sats 15 (tak N = 904 hovedenheter i kjøperregisteret), og i [2,168, 6,068] hvis resten kan gå til kjøpere som allerede er observert (verst: alt til den største). Anslaget gir H = 3,785. HHI ligger i [0,0090, 0,3604]; anslaget gir 0,0248.",
   "Brudd i serien: 2002–2021 har observert kjøper; fra 2022 er om lag halvparten avledet og resten anslått. Kjøperleddet 2022–2025 er derfor ikke direkte sammenlignbart med 2002–2021 (se kontrollen).",
+  "Lager og terminaler som står som mottaker, er ikke kjøpere: Vesterålen Shipping AS (heleid av Eimskip Norway, kjølelagre for fryst fisk fra utenlandske fartøy) regnes som uobservert kjøper. Det gjelder 9,4 % av volumet i året. Ellers ville alle disse båtene sett ut til å ha én fast kjøper, som gir for høy I og for lav h. Kilde: Eimskip Norway, redegjørelse etter åpenhetsloven 2023 (https://old.eimskip.com/media/3545/2023-06-20-eimskip-norway-as-redegjoerelse-iht-a-penhetsloven.pdf).",
   "ANSLAG: eksportleddet er ikke observert. Eksport per foretak finnes bare i tolldeklarasjonene, som ikke er åpne. Leddet er bygget slik: (1) Integrerte kjøpere eksporterer eget volum, og andelen deres på eksportleddet er lik andelen på kjøperleddet (rundvekt). Integrert er konsernene Lerøy (og Norway Seafoods før 2016) og Nergård, dokumentert med årsrapportene, og kjøpere som har næringskode 46.322 (hoved- eller bikode) Engroshandel med fisk i Enhetsregisteret (handelshus og mottak som selger videre selv). I år: 2 konsern og 58 handelshus. (2) Rene eksportører uten eget mottak får for 2023–2025 en andel fra regnskapet: driftsinntekter × torskeandel / SSBs eksportverdi for torsk, med torskeandel 0,4 (spenn 0,2–0,6), fordi omsetningen ikke er delt på art. For andre år er de i resten. (3) Resten er uobservert: foredlere som eksporterer selv eller selger videre, og mindre eksportører. Dekningsgrad 0,624; restantakelse som_observert med tak N = 504 (Norges sjømatråd, årsberetning og regnskap 2023, note 1 (504 godkjente eksportører 31.12.2023, PDF s. 12)).",
   "Antakelser bak tallene: all landet torsk eksporteres (hjemmemarkedet er lite og ikke trukket fra), og verdien per kg er lik for alle eksportører, slik at volumandeler og verdiandeler kan blandes. Næringskoden er dagens (SN2025), også for tidligere år. Vesterålen Shipping AS (stor kjøper av frosne landinger, næringskode 52.100 Lagring) er ikke regnet som eksportør, fordi rollen ikke er dokumentert. Konsern ut over Lerøy og Nergård er ikke konsolidert (f.eks. Nergårds 52,3 % i Lofoten Viking, Insula med Båtsfjordbruket og Nordic Group, Coast/Br. Karlsen/Gunnar Klo i North Coast).",
   "Tilgang kjøper → eksportør: integrerte kjøpere har eierbinding (markert, ikke stengt) til seg selv på eksportleddet; øvrige lenker er åpne. Ingen strømmer: volumet mellom kjøper og eksportør er ikke observert.",
@@ -11331,13 +11333,14 @@
   "Landings in Norway by foreign vessels are the import firm at the vessel stage.",
   "Buyer stage: the 180 largest buyers (groups where these are merged) are separate firms; the rest are pooled into “Other buyers” per region where the buyer bought the most cod.",
   "Buyers are legal entities (organisation numbers). Groups are merged only for the Lerøy system (names containing Lerøy, Norway Seafoods or Aker Seafoods; from 2016 combined in Lerøy Seafood Group, before 2016 Norway Seafoods/Aker Seafoods is a separate firm) and Nergård. Other groups are not consolidated.",
-  "Sales notes without a buyer ID are the unobserved residual at the buyer stage (coverage 1.000); assumed to be distributed like the observed (residual assumption som_observert). Flows exist only for sales notes with a buyer ID.",
+  "Sales notes without a buyer ID are the unobserved residual at the buyer stage (coverage 0.906); assumed to be distributed like the observed (residual assumption som_observert). Flows exist only for sales notes with a buyer ID.",
   "Havfisk is represented only by the three GADUS trawlers (identified by name, as in the seafood note); the rest of the Havfisk fleet is not linked. The ownership tie GADUS → Lerøy (from 2016) and GADUS → Norway Seafoods (2014–2015, the Aker group) is marked with value 1 (not closed), because the flows show supplies to other buyers as well. Ownership before 2014 is not checked and not marked.",
   "Form of competition: the vessel stage is set to unknown, because quantity is set by quotas and the price floor by the sales organisations’ minimum price. The buyer stage is logit with α = 0.047–0.127 per NOK/kg (central 0.087), ±1 SE around the OLS estimate for fresh gutted headless cod in the district of Råfisklaget (Norwegian Fishermen’s Sales Organisation) 2014–2018 (the seafood note, ch. 6.1). The estimate applies to the coastal fleet’s choice of buyer and is carried over here to the whole stage and all years.",
   "The buyer ID is missing in the open extract from 2022. The buyer is derived from the receiving station for 45.1% of the volume: the station’s approval number is looked up in the buyer register of Fiskeridirektoratet (Directorate of Fisheries) (owner = the main entity’s organisation number, as the register stood in December 2026); otherwise the buyer the station had in 2019–2021 is used when one buyer had at least 90% of the volume there. Check against 2021, where the buyer ID exists: with history from 2018–2020 the derivation gives the right buyer for 96.5% of the derived volume. Changes of ownership after 2021 that are not in the register are not captured.",
-  "ESTIMATE: cold stores, terminals and multi-buyer stations (54.9% of the volume) have no observed buyer. The volume is distributed over buyers according to the buyer distribution in 2019–2021, carried forward unchanged: first by who bought from the same vessel at the same station, otherwise from the same vessel at such stations, otherwise at the same station, otherwise from the same nationality × length group × gear. Buyers that have been allocated volume are marked as estimated, with the allocated share in the source. The allocated volume gives no flows. Out-of-sample check (2021 built with history 2018–2020 and compared with the observed buyer): the right buyer for 32% of the allocated volume at row level, but the buyer distribution matches 74% (Σ min of the shares); the entropy H of the buyer stage becomes 3.977 against 4.013 observed (HHI 0.035 against 0.042), and K for vessel → buyer 7.956 against 7.992 (with the cold stores as unobserved residual: 8.175). The distribution is thus usable for the level, not for individual buyers. The further from 2021, the weaker the assumption.",
-  "Interval without the estimate: if the allocated volume (r = 0.549) is treated as unobserved residual, H at the buyer stage lies in [2.328, 6.068] by Theorem 15 (cap N = 904 main entities in the buyer register), and in [2.168, 6.068] if the residual can go to buyers that are already observed (worst case: all to the largest). The estimate gives H = 4.006. The HHI lies in [0.0090, 0.3604]; the estimate gives 0.0336.",
+  "ESTIMATE: cold stores, terminals and multi-buyer stations (45.6% of the volume) have no observed buyer. The volume is distributed over buyers according to the buyer distribution in 2019–2021, carried forward unchanged: first by who bought from the same vessel at the same station, otherwise from the same vessel at such stations, otherwise at the same station, otherwise from the same nationality × length group × gear. Buyers that have been allocated volume are marked as estimated, with the allocated share in the source. The allocated volume gives no flows. Out-of-sample check (2021 built with history 2018–2020 and compared with the observed buyer): the right buyer for 32% of the allocated volume at row level, but the buyer distribution matches 74% (Σ min of the shares); the entropy H of the buyer stage becomes 3.977 against 4.013 observed (HHI 0.035 against 0.042), and K for vessel → buyer 7.956 against 7.992 (with the cold stores as unobserved residual: 8.175). The distribution is thus usable for the level, not for individual buyers. The further from 2021, the weaker the assumption.",
+  "Interval without the estimate: if the allocated volume (r = 0.549) is treated as unobserved residual, H at the buyer stage lies in [2.328, 6.068] by Theorem 15 (cap N = 904 main entities in the buyer register), and in [2.168, 6.068] if the residual can go to buyers that are already observed (worst case: all to the largest). The estimate gives H = 3.785. The HHI lies in [0.0090, 0.3604]; the estimate gives 0.0248.",
   "Break in the series: 2002–2021 have an observed buyer; from 2022 about half is derived and the rest estimated. The buyer stage 2022–2025 is therefore not directly comparable with 2002–2021 (see the check).",
+  "Cold stores and terminals recorded as recipient are not buyers: Vesterålen Shipping AS (wholly owned by Eimskip Norway, cold stores for frozen fish from foreign vessels) is treated as an unobserved buyer. This concerns 9.4% of the volume in the year. Otherwise all these vessels would appear to have one fixed buyer, which gives too high I and too low h. Source: Eimskip Norway, statement under the Transparency Act 2023 (https://old.eimskip.com/media/3545/2023-06-20-eimskip-norway-as-redegjoerelse-iht-a-penhetsloven.pdf).",
   "ESTIMATE: the export stage is not observed. Exports per company exist only in the customs declarations, which are not open. The stage is built as follows: (1) Integrated buyers export their own volume, and their share at the export stage equals their share at the buyer stage (round weight). Integrated means the groups Lerøy (and Norway Seafoods before 2016) and Nergård, documented by their annual reports, and buyers with industry code 46.322 (main or secondary code) Engroshandel med fisk (wholesale of fish) in Enhetsregisteret (trading houses and receiving stations that sell on themselves). This year: 2 groups and 58 trading houses. (2) Pure exporters without their own receiving station get a share from the accounts for 2023–2025: operating revenue × cod share / SSB’s export value for cod, with cod share 0.4 (range 0.2–0.6), because revenue is not split by species. For other years they are in the residual. (3) The rest is unobserved: processors that export themselves or sell on, and smaller exporters. Coverage 0.624; residual assumption som_observert with cap N = 504 (Norges sjømatråd (Norwegian Seafood Council), annual report and accounts 2023, note 1 (504 approved exporters on 31 December 2023, PDF p. 12)).",
   "Assumptions behind the figures: all landed cod is exported (the home market is small and not deducted), and the value per kg is the same for all exporters, so that volume shares and value shares can be mixed. The industry code is today’s (SN2025), also for earlier years. Vesterålen Shipping AS (a large buyer of frozen landings, industry code 52.100 Storage) is not counted as an exporter, because its role is not documented. Groups other than Lerøy and Nergård are not consolidated (e.g. Nergård’s 52.3% of Lofoten Viking, Insula with Båtsfjordbruket and Nordic Group, Coast/Br. Karlsen/Gunnar Klo in North Coast).",
   "Access buyer → exporter: integrated buyers have an ownership tie (marked, not closed) to themselves at the export stage; the other links are open. No flows: the volume between buyer and exporter is not observed.",

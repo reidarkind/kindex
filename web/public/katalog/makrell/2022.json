@@ -1225,21 +1225,6 @@
      "orgnr": "930344370"
     },
     {
-     "id": "k-879418712",
-     "navn": "Vesterålen Shipping As",
-     "andel": 5.6e-05,
-     "orgnr": "879418712",
-     "anslatt": true,
-     "kilde": {
-      "tekst": "Anslag: fryselagervolumet fordelt etter kjøperfordelingen 2019–2021 (Fiskeridirektoratet, seddeldata)",
-      "tekstEn": "Estimate: the cold-store volume distributed by the buyer distribution 2019–2021 (Fiskeridirektoratet (Directorate of Fisheries), sales-note data)",
-      "url": "https://register.fiskeridir.no/uttrekk/fangstdata_2022.csv.zip",
-      "dato": "2022",
-      "merknad": "100,0 % av aktørens volum er fordelt fra fryselagre og terminaler etter hvem som kjøpte fra samme fartøy og stasjon i 2019–2021; resten er avledet fra mottaksstasjonen. Ikke observert.",
-      "merknadEn": "100.0% of the firm’s volume is distributed from cold stores and terminals according to who bought from the same vessel and station in 2019–2021; the rest is derived from the receiving station. Not observed."
-     }
-    },
-    {
      "id": "k-987260874",
      "navn": "Fiskelaget As",
      "andel": 3.2e-05,
@@ -1829,7 +1814,7 @@
     }
    ],
    "malegrunnlag": "volum",
-   "dekningsgrad": 0.999992,
+   "dekningsgrad": 0.999936,
    "restantakelse": "som_observert",
    "konkurranseform": "ukjent",
    "markedsstorrelseMnok": 5268.0,
@@ -6357,7 +6342,8 @@
   "Sedler uten kjøper-ID er uobservert rest på kjøperleddet (dekningsgrad 1.000); antatt fordelt som de observerte. Strømmer finnes bare for sedler med kjøper-ID eller avledet kjøper.",
   "Konkurranseform: satt til ukjent på begge ledd. Kvantum er bestemt av kvoter og prisgulvet av salgslagenes minstepris, og det finnes ikke et estimat for kjøpernes priselastisitet for denne arten. Markupgulv vises derfor ikke.",
   "Kjøper-ID mangler i det åpne uttrekket fra 2022. Kjøperen er avledet fra mottaksstasjonen for 80.6% av volumet, med samme regler som i torskekjeden: stasjonens godkjenningsnummer slås opp i Fiskeridirektoratets kjøperregister, ellers brukes kjøperen stasjonen hadde i 2019–2021 for denne arten når én kjøper hadde minst 90 % av volumet der. En kontroll over alle arter, der kartet ble bygd på 2018 og prøvd på 2019–2021, ga riktig kjøper for 94–97 % av verdien på enkeltkjøperstasjoner (docs/forskning/sluttsedler_datagrunnlag.md).",
-  "ANSLAG: fryselagre, terminaler og flerkjøperstasjoner (6,4 % av volumet) har ingen observert kjøper. Volumet er fordelt på kjøpere etter kjøperfordelingen i 2019–2021 (samme fartøy og stasjon, ellers samme fartøy, ellers samme stasjon, ellers samme fartøygruppe). Det fordelte volumet teller i kjøpernes andeler, men gir ingen strømmer."
+  "ANSLAG: fryselagre, terminaler og flerkjøperstasjoner (6,4 % av volumet) har ingen observert kjøper. Volumet er fordelt på kjøpere etter kjøperfordelingen i 2019–2021 (samme fartøy og stasjon, ellers samme fartøy, ellers samme stasjon, ellers samme fartøygruppe). Det fordelte volumet teller i kjøpernes andeler, men gir ingen strømmer.",
+  "Lager og terminaler som står som mottaker, er ikke kjøpere: Vesterålen Shipping AS (heleid av Eimskip Norway, kjølelagre for fryst fisk fra utenlandske fartøy) regnes som uobservert kjøper. Det gjelder 0,0 % av volumet i året. Ellers ville alle disse båtene sett ut til å ha én fast kjøper, som gir for høy I og for lav h. Kilde: Eimskip Norway, redegjørelse etter åpenhetsloven 2023 (https://old.eimskip.com/media/3545/2023-06-20-eimskip-norway-as-redegjoerelse-iht-a-penhetsloven.pdf)."
  ],
  "antakelserEn": [
   "Selection: Art - FDIR ∈ {Makrell}, document type final sales note, round weight > 0. The shares are round weight; the theory assumes volume, and all landed volume is counted as passed on.",
@@ -6368,6 +6354,7 @@
   "Sales notes without a buyer ID are the unobserved residual at the buyer stage (coverage 1.000); assumed to be distributed like the observed. Flows exist only for sales notes with a buyer ID or a derived buyer.",
   "Form of competition: set to unknown at both stages. Quantity is set by quotas and the price floor by the sales organisations’ minimum price, and there is no estimate of the buyers’ price elasticity for this species. Markup floors are therefore not shown.",
   "The buyer ID is missing in the open extract from 2022. The buyer is derived from the receiving station for 80.6% of the volume, with the same rules as in the cod chain: the station’s approval number is looked up in the buyer register of Fiskeridirektoratet (Directorate of Fisheries); otherwise the buyer the station had in 2019–2021 for this species is used when one buyer had at least 90% of the volume there. A check over all species, with the map built on 2018 and tested on 2019–2021, gave the right buyer for 94–97% of the value at single-buyer stations (docs/forskning/sluttsedler_datagrunnlag.md).",
-  "ESTIMATE: cold stores, terminals and multi-buyer stations (6.4% of the volume) have no observed buyer. The volume is distributed over buyers by the buyer distribution in 2019–2021 (same vessel and station, otherwise same vessel, otherwise same station, otherwise same vessel group). The distributed volume counts in the buyers’ shares but gives no flows."
+  "ESTIMATE: cold stores, terminals and multi-buyer stations (6.4% of the volume) have no observed buyer. The volume is distributed over buyers by the buyer distribution in 2019–2021 (same vessel and station, otherwise same vessel, otherwise same station, otherwise same vessel group). The distributed volume counts in the buyers’ shares but gives no flows.",
+  "Cold stores and terminals recorded as recipient are not buyers: Vesterålen Shipping AS (wholly owned by Eimskip Norway, cold stores for frozen fish from foreign vessels) is treated as an unobserved buyer. This concerns 0.0% of the volume in the year. Otherwise all these vessels would appear to have one fixed buyer, which gives too high I and too low h. Source: Eimskip Norway, statement under the Transparency Act 2023 (https://old.eimskip.com/media/3545/2023-06-20-eimskip-norway-as-redegjoerelse-iht-a-penhetsloven.pdf)."
  ]
 }
