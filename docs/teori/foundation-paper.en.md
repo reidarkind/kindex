@@ -665,7 +665,7 @@ The chain rule can just as well be read downwards. With g\_t as the entropy of c
 
 Under Cournot oligopsony (a few buyers that choose how much to buy), the price markdown is buyer HHI divided by the supply elasticity, and Theorems 5–8 apply mirrored. The same K thus gives both seller power (upwards) and buyer power (downwards). Fishers' choice between landing stations is a possible example. The sum of the two readings is Ulanowicz's overhead (the remark in Section 3.1).
 
-The mirroring is a theoretical result. Dhyne, Kikkawa and Magerman (2022, footnote 12) found no support for buyer power on Belgian data, and the theoretical channel is in their Appendix E.1. The app shows buyer HHI, but the paper does not claim that the channel is empirically important until it has been tested.
+The mirroring is a theoretical result. Dhyne, Kikkawa and Magerman (2022, footnote 12) found no support for buyer power on Belgian data, and the theoretical channel is in their Appendix E.1. A pre-registered test on Norwegian first-hand sales of whitefish 2008–2021 also found that the price a vessel receives does not fall with the buyer's share or with the buyer-facing HHI (`docs/forskning/sluttsedler_resultater.md`). The stage has minimum prices set by the sales organisations, so the result applies to a regulated stage. The app shows buyer HHI, but the paper does not claim that the channel is empirically important.
 
 ### 7.4 Three levels and identification
 
@@ -1047,6 +1047,7 @@ The mathematics is formalised in Lean 4.36.0 with Mathlib, in 20 files under `le
 - **Customer-by-customer competition.** Theorem 7 assumes that suppliers compete for each customer separately, with a common elasticity. Bargaining between large parties is not modelled.
 - **Linear prices.** Theorems 7 and 8 assume linear prices. With efficient contracts, upstream concentration does not affect the final price (Gans 2007).
 - **The form of markup.** That markup rises with the share has empirical support (Dhyne, Kikkawa and Magerman 2022). That it is convex has not been tested directly.
+- **Little empirical testing.** The only test of the K-index measures so far is the pre-registered test of buyer power on sales notes for whitefish (Section 7.3 and `docs/forskning/sluttsedler_resultater.md`). It found no price effect of buyer concentration, but more of the catch graded below quality A by buyers with a large share of the vessel's sales. The markup floors are therefore not shown in data. Whether they bind where prices are free has not been tested.
 - **Sparse networks.** Real firm-to-firm networks are sparse. The median firm in Dhyne et al. buys from two suppliers per sector. The structural level with open access therefore underestimates the bindings, and I\_t there is a lower estimate.
 - **Outside option.** With an outside option in logit, Theorem 5 applies to the shares among the inside goods, with the markup function adjusted accordingly.
 - **Given shares.** Shares are endogenous. The merger simulation in Appendix B lets them adjust, but only within the chosen mode of competition. High concentration may result from the best actor having grown (Demsetz 1973), and is then not a welfare loss.

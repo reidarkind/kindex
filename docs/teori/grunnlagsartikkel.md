@@ -663,7 +663,7 @@ Kjederegelen kan like gjerne leses nedover. Med g\_t som entropien i kundevalget
 
 Under Cournot-oligopsoni (få kjøpere som velger hvor mye de kjøper) er prisnedslaget kjøper-HHI delt på tilbudselastisiteten, og satsene 5–8 gjelder speilvendt. Samme K gir dermed både selgermakt (oppover) og kjøpermakt (nedover). Fiskeres valg mellom mottak er et mulig eksempel. Summen av de to lesningene er Ulanowicz' overhead (merknaden i del 3.1).
 
-Speilingen er et teoretisk resultat. Dhyne, Kikkawa og Magerman (2022, fotnote 12) fant ikke støtte for kjøpermakt på belgiske data, og den teoretiske kanalen står i vedlegg E.1 hos dem. Appen viser kjøper-HHI, men artikkelen påstår ikke at kanalen er empirisk viktig før den er testet.
+Speilingen er et teoretisk resultat. Dhyne, Kikkawa og Magerman (2022, fotnote 12) fant ikke støtte for kjøpermakt på belgiske data, og den teoretiske kanalen står i vedlegg E.1 hos dem. En forhåndsregistrert test på norsk førstehåndsomsetning av hvitfisk 2008–2021 fant heller ikke at prisen fartøyet får, faller med kjøperens andel eller med kjøpermøtt HHI (`docs/forskning/sluttsedler_resultater.md`). Leddet har minstepriser fra salgslagene, så resultatet gjelder et regulert ledd. Appen viser kjøper-HHI, men artikkelen påstår ikke at kanalen er empirisk viktig.
 
 ### 7.4 Tre nivåer og identifikasjon
 
@@ -1045,6 +1045,7 @@ Matematikken er formalisert i Lean 4.36.0 med Mathlib, i 20 filer under `lean/Ki
 - **Kundevis konkurranse.** Sats 7 forutsetter at leverandørene konkurrerer om hver kunde for seg, med felles elastisitet. Forhandlinger mellom store parter er ikke modellert.
 - **Lineære priser.** Sats 7 og 8 forutsetter lineære priser. Med effektive kontrakter påvirker konsentrasjon oppstrøms ikke sluttprisen (Gans 2007).
 - **Formen på markup.** At markup stiger med andelen, har empirisk støtte (Dhyne, Kikkawa og Magerman 2022). At den er konveks, er ikke testet direkte.
+- **Lite empirisk prøving.** Den eneste testen av K-index-målene så langt er den forhåndsregistrerte testen av kjøpermakt på sluttsedler for hvitfisk (del 7.3 og `docs/forskning/sluttsedler_resultater.md`). Den fant ingen priseffekt av kjøperkonsentrasjon, men mer fangst satt til lavere kvalitet hos kjøpere med stor andel av fartøyets salg. Markup-gulvene er altså ikke vist i data. Om de binder der prisene er frie, er ikke testet.
 - **Glisne nettverk.** Virkelige nettverk mellom foretak er glisne. Medianforetaket i Dhyne mfl. kjøper fra to leverandører per sektor. Strukturelt nivå med åpen tilgang undervurderer derfor bindingene, og I\_t der er et nedre anslag.
 - **Utenforalternativ.** Med et utenforalternativ i logit gjelder sats 5 på andelene blant de interne varene, med markup-funksjonen justert tilsvarende.
 - **Gitte andeler.** Andeler er endogene. Fusjonssimuleringen i tillegg B lar dem tilpasse seg, men bare innenfor den valgte konkurranseformen. Høy konsentrasjon kan komme av at den beste aktøren har vokst (Demsetz 1973), og da er den ikke et velferdstap.
