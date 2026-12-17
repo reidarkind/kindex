@@ -562,6 +562,83 @@ Andel av førstehåndsverdien (panelets arter, alle kjøpere) hos kjøpere med k
 
 Pelagia er ett selskap fra 2015. Derfor faller andelen i konsern med flere kjøpere da.
 
+## 14. Konsern fra aksjonærregisteret (lagt til 17.12.2026)
+
+Dette er gjort før noen utfallsregresjon er kjørt. Del 14 erstatter listen i del 13.2. Den gamle listen ligger urørt i `data/forskning/kjoperkonsern_arsrapporter.csv`.
+
+### 14.1 Regel og kilde
+
+Kilden er Skatteetatens aksjonærregister (aksjeeierbok), inntektsår 2008–2021, bestilt fra [skatteetaten.no](https://www.skatteetaten.no/deling/aksjonarregisteret/). Eierkjedene står i `data/forskning/eierkjeder_2008_2025.csv`. Den har bare selskaper; personlige eiere er pseudonymisert og ikke lagret.
+
+Regel: kontroll er toppen av kjeden av eiere med mer enn 50 %, per 31.12. i året. `skript/forskning/kjoperkonsern_fra_register.py` lager `data/forskning/kjoperkonsern.csv` fra kjedene. Kilden er «Skatteetaten, aksjonærregisteret (aksjeeierbok), inntektsår ÅÅÅÅ». Der en årsrapport eller et vedtak sier det samme, står lenken i `annen_kilde_url`. Der selskapet mangler i registeret, eller ikke har noen eier det året (fusjonsåret), beholdes den gamle raden.
+
+### 14.2 Vurderinger: navnebytte og omorganisering er ikke konsernbytte
+
+Registeret bruker dagens navn. Det gir én felle og flere skjønnsvurderinger:
+
+1. **Norway Pelagic.** Kjeden viser Norway Pelagic AS under «Pelagia AS» i 2008–2012. Orgnr 989094823 het Norway Pelagic ASA fram til 2013 (Enhetsregisteret, historiske navn). Den største eieren hadde 33–43 % (Insula og så Austevoll). Det er altså ingen konflikt: registeret og Austevolls årsrapport 2012 sier begge at Norway Pelagic ikke var kontrollert før 2013. Gruppen heter «norway_pelagic» 2008–2012, «austevoll» 2013 og «pelagia» fra 2014.
+2. **Lerøy og Austevoll.** Toppen er LACO AS i alle år. Gruppen heter «austevoll» til 2013 og «leroy» fra 2014, som i del 5.4.
+3. **Pelagia.** Toppen er Pelagia Holding AS, eid 50/50 av Austevoll og Kvefi. Felles kontroll, egen gruppe.
+4. **Nergård.** Nergård AS er morselskap i alle år. Over det skifter toppen: Nergård Holding (2010–2013), Arne Stang AS (2014–2016), ingen (2017), Norsk Sjømat via Bollagrunn (2018), ingen (2019–2021). Vi regner det som én gruppe, fordi kjøperne ligger under det samme morselskapet hele tiden.
+5. **Kverva.** Kverva Industrier AS er fast mellomledd. Over det står GMW Venture (til 2015) og så Kvarv. I 2021 eier Kverva Industrier 48 % av Insula, så Insula blir toppen. Vi regner alt som «kverva». Egersund Nor (2008–2013, via Egersund Fisk), Tobø Fisk (fra 2016) og Båtsfjordbruket (fra 2019) er i gruppen.
+6. **Sperre.** Brødrene Sperre er under Sperrefish i alle år. Vikomar kommer inn i 2012, Sevrin Tranvåg i 2018. Nils Sperre AS og Fosnavaag Pelagic (2014–2019) er en egen gruppe. Toppen der skifter fra Nils Sperre Eiendom til Nils Sperre Holding og så til Nils Sperre AS. Det er samme familieselskap. Vi har ikke funnet felles kontroll mellom de to Sperre-gruppene.
+7. **Andre navnebytter i holdingleddet:** Aalesund Enterprises Ltd A/S → Aalesund Enterprises AS (Jangaard), Holmøy Holding → Holmøy Holding Invest, Holm Eiendom → Holms Eftf., Global Fish → Global Fish Holding, Ervik Group → Ervik Havfiske Holding → KMS Ervik, Fosnavaag Seafood → Fosnavaag Seafood Holding. Alle har bare én kjøper i panelet, så vurderingen påvirker ikke gruppene.
+
+### 14.3 Det vi sjekket
+
+| Punkt | Registeret | Tidligere kilde | Valgt |
+|---|---|---|---|
+| Norway Pelagic 2008–2012 | Under Norway Pelagic ASA, uten eier over 50 % | Austevoll 33–43 % | Egen gruppe (enig) |
+| Modolv Sjøset Pelagic | LACO 2008–2010, Norway Pelagic ASA 2011–2012, LACO 2013 | Samme | Samme |
+| Tobø Fisk | Kverva fra 2016 (Insula 90 % per 31.12.2016) | Insula fra november 2016 | Kverva fra 2016 |
+| Båtsfjordbruket | Uten eier over 50 % til 2018, Kverva fra 2019 | Insula fikk enekontroll i november 2017 (Konkurransetilsynet) | Registeret: fra 2019. Registeret viser bare 9 % selskapseie i 2017–2018, så tallene kan være ufullstendige. Robusthet: fra 2018 |
+| Vikomar | Norsk Sjømat 2008–2011 (50–90 %), Sperrefish fra 2012 | Ikke funnet | Registeret |
+| Sevrin Tranvåg | Sperrefish fra 2018 | Ikke funnet | Registeret |
+| Brødrene Sperre og Vikomar | Samme topp (Sperrefish) 2012–2021 | Ikke funnet | Én gruppe |
+| Fosnavaag Pelagic | Nils Sperre 2014–2019 (50,1 %), ellers uten eier over 50 % | Ikke funnet | Registeret |
+| Fjordlaks | Tufjordbruket under Fjordlaks/Cape Invest fra 2008, Karlsøybruket fra 2010 | Konsernside januar 2015 | Registeret |
+| Lerøy Norway Seafoods | Aker Capital II 2010–2015, LACO fra 2016 | Konkurransetilsynet 2016 | Enig |
+| Egersund Seafood | Største eier 33 %, ingen kontroll | Egersund Fisk 2013 (delvis) | Frittstående til 2013 |
+| Egersund Nor | Kverva via Egersund Fisk 2008–2013 | Egersund Fisk 2013 | Kverva |
+
+**Norsk Sjømat.** Norsk Sjømat kontrollerte Vikomar i 2008–2011 og Nergård i 2018. I 2008–2011 eide Norsk Sjømat en tredjedel av Bollagrunn, som ikke hadde kontroll over Nergård. I 2018 var Vikomar under Sperrefish. Norsk Sjømat kontrollerte altså aldri to av kjøperne i samme år. Gruppene endres ikke. Men Norsk Sjømat var minoritetseier i Nergård i flere år, og majoritetseier i Vikomar samtidig. En bred variant som slår sammen Vikomar og Nergård i 2008–2011 legges til som robusthetstest.
+
+### 14.4 Vesterålen Shipping AS
+
+Vesterålen Shipping (879418712) er den største kjøperen uten gruppe, med 5,6 % av førstehåndsverdien 2008–2021. Den er heleid av Eimskip Norway AS i alle år.
+
+- Næringskode i Enhetsregisteret: 52.100 Lagring (verifisert via data.brreg.no, svarer 200).
+- I 2009, 2014 og 2019 er 100 % av verdien fryst fisk, og 100 % kommer fra utenlandske fartøy. Mest nordøstarktisk torsk.
+- Mottaksstasjonene ligger i Tromsø, Hammerfest, Sør-Varanger, Båtsfjord og Sortland.
+- Eimskip Norway beskriver konsernet slik: «Konsernet tilbyr tjenester for lagring og transport av ulike varer, primært frossen fisk.» Vesterålen Shipping er ett av datterselskapene (Eimskip Norway, redegjørelse etter åpenhetsloven 2023, verifisert via old.eimskip.com, svarer 200).
+
+Vår vurdering: Vesterålen Shipping er et kjølelager og en terminal som står som mottaker for frosne landinger fra utenlandske trålere. Den forhandler trolig ikke prisen selv. Den bør ikke regnes som en kjøper med markedsmakt.
+
+Anbefaling: Panelet flagger parene som `kjoper_lager`. Hovedanalysen i fase 2 tar dem ut. Robusthet: med dem. Siden alle disse parene er utenlandske fartøy og fryst fisk, berører det mest robusthetstesten for utenlandske fartøy (del 5.5) og ikke Y2.
+
+### 14.5 Dekning
+
+Andel av førstehåndsverdien (panelets arter, alle kjøpere) hos kjøpere med kildebelagt konsern, også frittstående:
+
+| År | Del 5.4 (navnestammer) | Del 13 (15.12.2026) | Del 14 (registeret) | Herav i konsern med flere kjøpere (del 14) |
+|---|---|---|---|---|
+| 2008 | 20 % | 24 % | 57 % | 15 % |
+| 2009 | 22 % | 26 % | 60 % | 15 % |
+| 2010 | 24 % | 25 % | 62 % | 15 % |
+| 2011 | 24 % | 26 % | 66 % | 32 % |
+| 2012 | 26 % | 28 % | 69 % | 40 % |
+| 2013 | 24 % | 33 % | 71 % | 38 % |
+| 2014 | 22 % | 31 % | 71 % | 46 % |
+| 2015 | 26 % | 32 % | 72 % | 28 % |
+| 2016 | 26 % | 31 % | 72 % | 29 % |
+| 2017 | 26 % | 33 % | 72 % | 29 % |
+| 2018 | 27 % | 33 % | 75 % | 30 % |
+| 2019 | 24 % | 33 % | 75 % | 30 % |
+| 2020 | 26 % | 35 % | 76 % | 25 % |
+| 2021 | 27 % | 38 % | 80 % | 28 % |
+
+Ikke funnet i registeret: Atlantic Dawn Seafoods og SN Seafood. De står uten konsern.
+
 ---
 
 ## Kilder
@@ -593,6 +670,9 @@ Pelagia er ett selskap fra 2015. Derfor faller andelen i konsern med flere kjøp
 - Brønnøysundregistrene: Regnskapsregisteret, åpent API (`data.brreg.no/regnskapsregisteret/regnskap/{orgnr}`). Verifisert via URL (svarer 200, testet 15.12.2026).
 - Skatteetaten: «Aksjonærregisteret». [skatteetaten.no](https://www.skatteetaten.no/nn/deling/aksjonarregisteret/). Verifisert via URL (lest).
 - Lerøy Seafood Group ASA: «Annual Report 2016» og «Q4 2016». [Årsrapport](https://www.leroyseafood.com/globalassets/02--documents/english/annual-reports/annual-report-2016.pdf), [4. kvartal](https://www.leroyseafood.com/globalassets/02--documents/rapporter/kvartalsrapporter/2016/q42016.pdf). Verifisert via URL (svarer 200; PDF lastet ned og lest: «the shares were transferred to Lerøy Seafood Group on 31 August 2016. This date represents the control date»; 100 % kontroll 27.10.2016; konsolidert fra 1.9.2016).
+- Skatteetaten: aksjonærregisteret (aksjeeierbok), inntektsår 2008–2021, uttrekk «Alle aksjeselskap». [skatteetaten.no](https://www.skatteetaten.no/deling/aksjonarregisteret/). Verifisert via URL (svarer 200). Personopplysningene er slettet; bare selskapseie er beholdt.
+- Eimskip Norway AS: redegjørelse etter åpenhetsloven, 20.6.2023. [old.eimskip.com](https://old.eimskip.com/media/3545/2023-06-20-eimskip-norway-as-redegjoerelse-iht-a-penhetsloven.pdf). Verifisert via URL (svarer 200; PDF lest).
+- Brønnøysundregistrene: Enhetsregisteret, Vesterålen Shipping AS (`data.brreg.no/enhetsregisteret/api/enheter/879418712`), næringskode 52.100. Verifisert via URL (svarer 200).
 - Fiskeridirektoratet: «Åpne data: fangstdata (seddel) koblet med fartøydata» og dokumentasjonen «Samansette driftsdata for fangst (setel) og fartøy». Se kildene i `sluttsedler_datagrunnlag.md`.
 
 ---
@@ -603,3 +683,4 @@ Pelagia er ett selskap fra 2015. Derfor faller andelen i konsern med flere kjøp
 - 15.12.2026: Y2 bruker nå Råfisklagets faktiske minstepriser der de finnes, og proxyen ellers (del 3.3 og del 12). Grunnen: proxyen er et anslag, mens listene er det faktiske gulvet. Listene finnes for torsk 10.1.2011–2.10.2016, sei 10.1.2011–29.1.2017 og hyse 10.1.2011–16.12.2018. De gjelder fersk fisk av god kvalitet i Råfisklagets distrikt. Før 2011 er listene ikke arkivert. Etter innføringen av dynamiske minstepriser finnes ingen historisk serie. Endringen er gjort før noen utfallsregresjon er kjørt. Den registrerte proxyen beholdes som `y2_proxy`, og to robusthetstester er lagt til (del 12.4).
 - 15.12.2026: Kjøpergruppene bruker nå `data/forskning/kjoperkonsern.csv` for de 50 største kjøperne der vi fant kilde (del 13). Listen går foran navnestammene i del 5.4. Viktigste endring: Norway Pelagic er egen gruppe 2008–2012, fordi Austevoll ikke hadde kontroll før februar 2013. Nye grupper: Egersund Fisk (2013), Fjordlaks (fra 2015) og Insula (fra 2017). Andelen av verdien hos kjøpere med kildebelagt konsern øker fra 20–27 % til 24–38 %. Endringen er gjort før noen utfallsregresjon er kjørt.
 - 15.12.2026: H6 lagt til, en placebotest for eierskifte uten endring i konsentrasjon (del 1.3 og del 6.4), med ekvivalenstest (TOST). Kontrolldatoen for Lerøys overtakelse er verifisert til 31.8.2016 (del 6.1). Lagt til før noen utfallsregresjon er kjørt, og før koden for testen er skrevet.
+- 17.12.2026: Kjøpergruppene bygger nå på aksjonærregisteret 2008–2021: kontroll er toppen av kjeden av eiere med mer enn 50 % (del 14). Endringer: Kverva (Egersund Nor 2008–2013, Tobø Fisk fra 2016, Båtsfjordbruket fra 2019), Sperre (Brødrene Sperre, Vikomar fra 2012, Sevrin Tranvåg fra 2018), Nils Sperre (med Fosnavaag Pelagic 2014–2019), Fjordlaks fra 2008, Lofoten Viking i Nergård fra 2008, Egersund Seafood frittstående. Navnestammen for Norway Pelagic i del 5.4 er rettet (egen gruppe 2008–2012). Vesterålen Shipping flagges som lagerholder (`kjoper_lager`) og anbefales tatt ut av hovedanalysen. Andelen av verdien med kildebelagt konsern øker fra 24–38 % til 57–80 %. Endringen er gjort før noen utfallsregresjon er kjørt.

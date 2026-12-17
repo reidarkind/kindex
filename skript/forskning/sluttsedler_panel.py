@@ -64,7 +64,10 @@ PAR = ["fartoy", "gruppe"] + MARKED
 AKER = r"NORWAY SEAFOODS|AKER SEAFOODS|^(AS )?HAVFISK\b"
 # (gruppe, regex på navnet, første år, siste år). Første treff vinner.
 GRUPPER = [
-    ("austevoll", r"LERØY|NORWAY PELAGIC", 2008, 2013),
+    # Endret 17.12.2026: Norway Pelagic var ikke kontrollert av Austevoll før 2013 (aksjonærregisteret, del 14).
+    ("austevoll", r"LERØY", 2008, 2013),
+    ("austevoll", r"NORWAY PELAGIC", 2013, 2013),
+    ("norway_pelagic", r"NORWAY PELAGIC", 2008, 2012),
     ("aker", AKER, 2008, 2015),
     ("leroy", r"LERØY", 2014, 2015),
     ("leroy", r"LERØY|" + AKER, 2016, 2021),
@@ -77,6 +80,8 @@ BRED = [("sperre", r"SPERRE"), ("fosnavaag", r"FOSNAVAAG"), ("prestfjord", r"PRE
 SELSKAPSFORM = re.compile(r"\b(AS|ASA|SA|DA|ANS|BA|KS)\b")
 # Konsern per orgnr og år for de største kjøperne, med kilde (endringsloggen 15.12.2026). Går foran GRUPPER.
 KONSERN_FIL = ROT / "data" / "forskning" / "kjoperkonsern.csv"
+# Mottakere som er lager- og terminalselskaper, ikke kjøpere (del 14.4). Flagges i panelet som «kjoper_lager».
+LAGERHOLDERE = {"879418712"}  # Vesterålen Shipping AS (Eimskip Norway), NACE 52.100 Lagring
 
 
 def les_konsern() -> dict[tuple[str, int], str]:
@@ -496,6 +501,8 @@ def main() -> None:
     P = pd.concat([pd.read_parquet(INN / f"panel_{nivaa}_{a}.parquet") for a in AAR], ignore_index=True)
     for kol in ["y1", "y1_kval", "y1_mnd", "y1_nasj", "y2", "y2_proxy", "y2_mp", "y2_mp_entydig", "y2_p10", "y3"]:
         P[kol] = P[f"{kol}_sum"] / P[f"{kol}_w"]
+    lager = {kart[a][o][0] for a in AAR for o in LAGERHOLDERE if o in kart[a]}
+    P["kjoper_lager"] = P["gruppe"].isin(lager)
     P = andeler(P)
     P["integrert"] = integrerte(P)
     Mk = markedsmaal(P)
