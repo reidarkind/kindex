@@ -27,7 +27,7 @@ Funnet er et nullresultat. Det er ikke svak støtte. Punktestimatet for H1 har f
 ## 2. Utvalg
 
 - Hvitfisk (torsk, hyse, sei), 2008–2021, hovedutvalget i del 2 i registreringen.
-- Lagermottakere (Vesterålen Shipping) er ute, etter vedtaket 18.12.2026 i endringsloggen.
+- Lagermottakere (Vesterålen Shipping) er ute, etter vedtaket 17.12.2026 i endringsloggen.
 - 374 481 par (fartøy × kjøpergruppe × marked × år) i hvitfisk, 14 679 fartøy. Med pelagisk: 412 689 par.
 - Regresjonene bruker bare observasjoner med utfall og uten singletons i de faste effektene. N står i hver tabell.
 
