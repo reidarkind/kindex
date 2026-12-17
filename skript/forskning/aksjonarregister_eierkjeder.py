@@ -39,7 +39,8 @@ def les(aar: int) -> tuple[pd.DataFrame, pd.DataFrame]:
     salt = secrets.token_bytes(16)
     selskap, person = [], []
     for ch in pd.read_csv(fil, sep=";", dtype=str, encoding="utf-8-sig", keep_default_na=False,
-                          chunksize=400_000, on_bad_lines="skip"):  # 1 feilformatert linje i 2013
+                          chunksize=400_000, on_bad_lines="skip", quoting=csv.QUOTE_NONE):
+        # Anførselstegn er en del av navnene (uparede fra 2020); noen få linjer med ekstra felt hoppes over.
         ch.columns = ["orgnr", "selskap", "klasse", "eier", "id", "sted", "land", "antall", "totalt"]
         ch["antall"] = pd.to_numeric(ch["antall"], errors="coerce").fillna(0)
         ch["totalt"] = pd.to_numeric(ch["totalt"], errors="coerce").fillna(0)
