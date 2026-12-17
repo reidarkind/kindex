@@ -11,6 +11,7 @@ const KjedeSide = lazy(() => import('./sider/KjedeSide').then((m) => ({ default:
 const MineMarkeder = lazy(() => import('./sider/MineMarkeder').then((m) => ({ default: m.MineMarkeder })));
 const MarkedSide = lazy(() => import('./sider/MarkedSide').then((m) => ({ default: m.MarkedSide })));
 const Metode = lazy(() => import('./sider/Metode').then((m) => ({ default: m.Metode })));
+const Grossisttilgang = lazy(() => import('./sider/Grossisttilgang').then((m) => ({ default: m.Grossisttilgang })));
 const Arbeidsnotat = lazy(() => import('./sider/Arbeidsnotat').then((m) => ({ default: m.Arbeidsnotat })));
 const SakerSide = lazy(() => import('./sider/SakerSide').then((m) => ({ default: m.SakerSide })));
 const SakSide = lazy(() => import('./sider/SakSide').then((m) => ({ default: m.SakSide })));
@@ -108,6 +109,7 @@ export function App() {
                 <Route path="/grenseverdier" element={<Grenseverdier />} />
                 <Route path="/metode" element={<Metode />} />
                 <Route path="/arbeidsnotat" element={<Arbeidsnotat />} />
+                <Route path="/grossisttilgang" element={<Grossisttilgang />} />
                 <Route path="/begreper" element={<Begreper />} />
                 <Route path="*" element={<IkkeFunnet />} />
               </Routes>

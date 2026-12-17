@@ -23,10 +23,11 @@ import rehypeKatex from 'rehype-katex';
 import { alleTerskelsett, analyser, forklaring, vurderSak, type Analyse, type Katalog, type Kjede, type Sak, type Sakskatalog, type Tall, type Tospraklig } from '@kindex/motor';
 import { nb } from '../src/i18n/nb';
 import { en } from '../src/i18n/en';
-import { settTallsprak, visIntervall } from '../src/lib/format';
+import { prosent, settTallsprak, visIntervall } from '../src/lib/format';
 import { BEGREPSGRUPPER, ORDLISTE } from '../src/lib/ordliste';
 import { bareNorsk, katalogkjedePaSprak, kjedePaSprak, sakPaSprak } from '../src/lib/sprakdata';
 import { overskriftAnker, satsAnker, ankerForSats } from '../src/lib/metodeAnker';
+import { beregn, spenn, STANDARDVALG, SCENARIER, tabellrader, tekstdeler } from '../src/lib/grossisttilgang';
 
 export type Sprak = 'nb' | 'en';
 
@@ -288,6 +289,7 @@ const STI = {
   oversikt: { nb: 'oversikt/', en: 'en/overview/' },
   metode: { nb: 'metode/', en: 'en/method/' },
   arbeidsnotat: { nb: 'arbeidsnotat/', en: 'en/working-paper/' },
+  grossisttilgang: { nb: 'grossisttilgang/', en: 'en/wholesale-access/' },
   begreper: { nb: 'begreper/', en: 'en/glossary/' },
   grenser: { nb: 'grenseverdier/', en: 'en/thresholds/' },
   sak: (id: string) => ({ nb: `sak/${id}/`, en: `en/case/${id}/` }),
@@ -826,7 +828,7 @@ function metodeSide(g: Grunnlag, sprak: Sprak): Side {
     .map((h) => `<li><a href="#${h.id}">${esc(h.tekst)}</a></li>`)
     .join('')}</ul></nav>
 <article class="artikkel"${lang !== sprak ? ` lang="${lang}"` : ''}>
-<p class="knapper">${knapp(appLenke(b, sprak, '/metode'), s.apneMetode)} ${knapp(`${b}${STI.arbeidsnotat[sprak]}`, s.arbeidsnotat, true)}</p>
+<p class="knapper">${knapp(appLenke(b, sprak, '/metode'), s.apneMetode)} ${knapp(`${b}${STI.arbeidsnotat[sprak]}`, s.arbeidsnotat, true)} ${knapp(`${b}${STI.grossisttilgang[sprak]}`, ORD[sprak].grossist.kort, true)}</p>
 ${artikkelHtml(md)}
 </article>
 </div>`;
@@ -912,6 +914,97 @@ ${artikkelHtml(md)}
       datePublished: '2026-12',
       dateModified: lastmod,
       keywords: ['K-index', 'path entropy', 'vertical concentration', 'mutual information', 'foreclosure', 'exclusive dealing', 'markup bounds', 'merger screening', 'formal verification'],
+      isPartOf: { '@type': 'WebSite', name: 'Kindex', url: g.opphav + b },
+    },
+    innhold,
+  });
+}
+
+/* ------------------------------------------------------------------ grossisttilgang ---- */
+
+/** Forklaringssiden om grossisttilgang for uavhengige butikker. Tallene regnes med motoren ved bygging. */
+function grossistSide(g: Grunnlag, sprak: Sprak): Side {
+  settTallsprak(sprak === 'en' ? 'en-GB' : 'nb-NO');
+  const s = S[sprak];
+  const o = ORD[sprak];
+  const t = o.grossist;
+  const b = g.base;
+  const sti = STI.grossisttilgang;
+  const fil = 'dagligvare/2025.json';
+  const katalog = g.kjedefiler[fil];
+  if (!katalog) throw new Error(`Mangler kjedefilen ${fil}`);
+  const valg = STANDARDVALG;
+  const res = beregn(kjedePaSprak(katalog, sprak), valg, sprak);
+  const rader = tabellrader(res, o);
+  const tekst = (x: string) =>
+    tekstdeler(x)
+      .map((d) =>
+        d.type === 'tekst'
+          ? esc(d.tekst)
+          : d.type === 'kilde'
+            ? `<a href="#kilde-${d.nr}">[${d.nr}${d.side ? `, ${esc(d.side)}` : ''}]</a>`
+            : `<a href="${b}${STI.metode[sprak]}#${d.anker}">${esc(d.tekst)}</a>`,
+      )
+      .join('');
+  const tabell = `<div class="rull"><table class="tabell grossisttabell">
+<thead><tr><th scope="col">${esc(t.kolonne.maal)}</th>${SCENARIER.map((id) => `<th scope="col" class="tall">${esc(t.kolonne[id])}</th>`).join('')}</tr></thead>
+<tbody>${rader
+    .map((r) =>
+      r.gruppe
+        ? `<tr><th scope="colgroup" colspan="${SCENARIER.length + 1}">${esc(r.etikett)}</th></tr>`
+        : `<tr><th scope="row">${esc(r.etikett)}</th>${r.celler.map((c) => `<td class="tall">${esc(c)}</td>`).join('')}</tr>`,
+    )
+    .join('\n')}</tbody>
+</table></div>`;
+  const innhold = `<article class="artikkel">
+<h1>${esc(t.tittel)}</h1>
+<p class="ingress">${esc(t.ingress)}</p>
+${t.seksjoner.map((x) => `<section aria-labelledby="gt-${x.id}"><h2 id="gt-${x.id}">${esc(x.tittel)}</h2>\n${x.avsnitt.map((a) => `<p>${tekst(a)}</p>`).join('\n')}</section>`).join('\n')}
+<section aria-labelledby="gt-tabell"><h2 id="gt-tabell">${esc(t.tabelltittel)}</h2>
+<p>${esc(t.tabellIngress(prosent(valg.andel, 1)))}</p>
+<ul><li>${esc(t.scenarioTekst.A)}</li><li>${esc(t.scenarioTekst.B)}</li><li>${esc(t.scenarioTekst.C(prosent(valg.importandel, 0)))}</li></ul>
+${tabell}
+<ul class="dempet liten"><li>${esc(t.katalogK(visIntervall(res.katalogK, { desimaler: 3 })))}</li>${t
+    .merknader(spenn(res.epsilon), spenn(res.utenforandel, true))
+    .map((m) => `<li>${esc(m)}</li>`)
+    .join('')}</ul>
+<p class="knapper">${knapp(appLenke(b, sprak, '/grossisttilgang'), t.apne)}</p>
+<p class="dempet liten">${esc(t.apneTekst)}</p>
+</section>
+<section aria-labelledby="gt-lenker"><h2 id="gt-lenker">${esc(t.lenkerTittel)}</h2>
+<ul>${t.lenker.map((l) => `<li><a href="${b}${STI.metode[sprak]}#${l.anker}">${esc(l.tekst)}</a></li>`).join('')}</ul></section>
+<section aria-labelledby="gt-kilder"><h2 id="gt-kilder">${esc(t.kilderTittel)}</h2>
+<ol>${t.kilder.map((k, i) => `<li id="kilde-${i + 1}">${esc(k.tekst)} <a href="${esc(k.url)}">${esc(k.url)}</a></li>`).join('\n')}</ol>
+<p class="dempet liten">${esc(t.notat)}</p></section>
+</article>`;
+  settTallsprak('nb-NO');
+  const tittel = `${t.tittel} | Kindex`;
+  const beskrivelse = kort(t.ingress, 200);
+  const lastmod = g.sistEndret(['web/src/lib/grossisttilgang.ts', `web/src/i18n/${sprak}.ts`, `web/public/katalog/${fil}`]);
+  return side({
+    g,
+    sprak,
+    sti,
+    tittel,
+    beskrivelse,
+    type: 'article',
+    lastmod,
+    brodsmuler: [{ navn: s.forside, sti: STI.forside[sprak] }, { navn: s.metode, sti: STI.metode[sprak] }, { navn: t.kort }],
+    jsonld: {
+      '@type': 'Article',
+      headline: t.tittel,
+      description: beskrivelse,
+      inLanguage: sprak,
+      url: g.opphav + b + sti[sprak],
+      author: FORFATTER,
+      license: LISENS_TEKST,
+      dateModified: lastmod,
+      about: [
+        { '@type': 'Thing', name: sprak === 'nb' ? 'Grossisttilgang' : 'Wholesale access' },
+        { '@type': 'Thing', name: 'K-index' },
+        { '@type': 'Thing', name: sprak === 'nb' ? 'Dagligvarehandel i Norge' : 'Grocery retail in Norway' },
+      ],
+      citation: t.kilder.map((k) => ({ '@type': 'CreativeWork', name: k.tekst, url: k.url })),
       isPartOf: { '@type': 'WebSite', name: 'Kindex', url: g.opphav + b },
     },
     innhold,
@@ -1207,7 +1300,7 @@ export function lagSider(g: Grunnlag): Resultat {
     }
   }
   for (const sprak of ['nb', 'en'] as const) {
-    sider.push(oversiktSide(g, sprak, kjedeK[sprak]), metodeSide(g, sprak), arbeidsnotatSide(g, sprak), begrepSide(g, sprak), grenseSide(g, sprak));
+    sider.push(oversiktSide(g, sprak, kjedeK[sprak]), metodeSide(g, sprak), arbeidsnotatSide(g, sprak), grossistSide(g, sprak), begrepSide(g, sprak), grenseSide(g, sprak));
   }
   sider.push(engelskForside(g));
   settTallsprak('nb-NO');

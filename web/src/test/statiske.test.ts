@@ -24,10 +24,10 @@ beforeAll(() => {
 const finn = (sti: string) => r.sider.find((s) => s.sti === sti)!;
 
 describe('statiske sider', () => {
-  it('lager én side per sak og kjede på hvert språk, pluss oversikt, metode, arbeidsnotat, begreper, grenseverdier og engelsk forside', () => {
+  it('lager én side per sak og kjede på hvert språk, pluss oversikt, metode, arbeidsnotat, grossisttilgang, begreper, grenseverdier og engelsk forside', () => {
     const n = grunnlag.saksindeks.saker.length;
     const m = grunnlag.katalog.kjeder.length;
-    expect(r.sider).toHaveLength(2 * (n + m) + 10 + 1);
+    expect(r.sider).toHaveLength(2 * (n + m) + 12 + 1);
     expect(new Set(r.sider.map((s) => s.sti)).size).toBe(r.sider.length);
   });
 
@@ -52,6 +52,28 @@ describe('statiske sider', () => {
     expect(finn('arbeidsnotat/').html).toContain('<article class="artikkel" lang="en">');
     expect(finn('katalog/dagligvare/').html).toContain('"@type":"Dataset"');
     expect(finn('en/').html).toContain('"@type":"WebApplication"');
+  });
+
+  it('grossisttilgang finnes på begge språk, er en Article, står i sitemap og har tabellen fra motoren', () => {
+    for (const [sti, alt] of [
+      ['grossisttilgang/', 'en/wholesale-access/'],
+      ['en/wholesale-access/', 'grossisttilgang/'],
+    ] as const) {
+      const s = finn(sti);
+      expect(s, sti).toBeDefined();
+      expect(s.alternativ).toBe(alt);
+      expect(s.html).toContain('"@type":"Article"');
+      expect(s.html).toContain('<table class="tabell grossisttabell">');
+      expect(r.sitemap).toContain(`<loc>${nettsted}${sti}</loc>`);
+    }
+    const nbHtml = finn('grossisttilgang/').html;
+    expect(nbHtml).toContain('Uavhengige');
+    expect(nbHtml).toContain('18. januar 2027');
+    expect(nbHtml).toContain('href="/kindex/metode/#del-5-2"');
+    // Monopolgulvet under Cournot med ε 2–4 (2,5): 1/ε = 0,400 (0,250–0,500).
+    expect(nbHtml).toContain('0,400 (0,250–0,500)');
+    expect(finn('en/wholesale-access/').html).toContain('Independents');
+    expect(finn('metode/').html).toContain('href="/kindex/grossisttilgang/"');
   });
 
   it('hreflang går begge veier', () => {
