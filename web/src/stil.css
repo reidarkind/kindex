@@ -1402,6 +1402,11 @@ input:invalid {
   font-weight: 600;
 }
 
+.valg-under_behandling {
+  color: var(--dempet);
+  border: 1px dashed currentColor;
+}
+
 .utvikling-konkurransen_svekket,
 .utvikling-konkurransen_holdt,
 .utvikling-uavklart,

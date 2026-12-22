@@ -3,7 +3,7 @@ import { useT } from '../i18n';
 
 export type Beslutning = 'ingen_grunn_til_inngrep' | 'bor_undersokes' | 'grunnlag_for_inngrep';
 export type { Ettertidsdom, Utvikling };
-export type Myndighetsvalg = 'ingen_inngrep' | 'tiltak' | 'stoppet';
+export type Myndighetsvalg = 'ingen_inngrep' | 'tiltak' | 'stoppet' | 'under_behandling';
 
 export const BESLUTNINGER: Beslutning[] = ['ingen_grunn_til_inngrep', 'bor_undersokes', 'grunnlag_for_inngrep'];
 export const UTVIKLINGER: Utvikling[] = ['konkurransen_svekket', 'konkurransen_holdt', 'uavklart'];
@@ -12,6 +12,7 @@ export const MYNDIGHETSVALG: Myndighetsvalg[] = ['ingen_inngrep', 'tiltak', 'sto
 
 /** Myndighetens valg i tre trinn, i samme rekkefølge som Kindex-beslutningene (svakest først). */
 export function myndighetsvalg(u: Utfall): Myndighetsvalg {
+  if (u === 'under_behandling') return 'under_behandling';
   if (u === 'godkjent') return 'ingen_inngrep';
   if (u === 'godkjent_med_vilkar' || u === 'oppsplitting_vurdert_ikke_palagt') return 'tiltak';
   return 'stoppet';

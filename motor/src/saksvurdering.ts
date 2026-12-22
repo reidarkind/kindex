@@ -968,10 +968,11 @@ export function vurderScenarioEtterTerskelsett(kjede: Kjede, steg: Scenariosteg[
 // ---------------------------------------------------------------------------------------------
 
 /** Myndighetens valg i fire grupper for ettertidsregelen. */
-export type Valggruppe = 'godkjent' | 'vilkar' | 'stoppet' | 'ikke_oppsplitting';
+export type Valggruppe = 'godkjent' | 'vilkar' | 'stoppet' | 'ikke_oppsplitting' | 'under_behandling';
 
-/** godkjent → godkjent; godkjent_med_vilkar → vilkar; forbudt, stanset, trukket, oppsplitting_palagt → stoppet; oppsplitting_vurdert_ikke_palagt → ikke_oppsplitting. */
+/** godkjent → godkjent; godkjent_med_vilkar → vilkar; forbudt, stanset, trukket, oppsplitting_palagt → stoppet; oppsplitting_vurdert_ikke_palagt → ikke_oppsplitting; under_behandling → under_behandling. */
 export function valggruppe(u: Utfall): Valggruppe {
+  if (u === 'under_behandling') return 'under_behandling';
   if (u === 'godkjent') return 'godkjent';
   if (u === 'godkjent_med_vilkar') return 'vilkar';
   if (u === 'oppsplitting_vurdert_ikke_palagt') return 'ikke_oppsplitting';
@@ -983,13 +984,26 @@ type Ettertidssak = Pick<Sak, 'utfall' | 'etterpa'>;
 /** Ettertidsregelen i ord, på valgt språk. */
 export function ettertidsregel(sprak?: Sprak): string {
   return tx(sprak)(
-    'Hva som skjedde (svekket, holdt eller uavklart) bygger bare på dokumenterte senere utviklinger. Myndigheten: omgjort av klagenemnd, departement eller domstol fordi grunnlaget ikke holdt ⇒ bommet uansett. Ellers: uavklart utvikling ⇒ uavklart. Godkjent (med eller uten vilkår) og svekket ⇒ bommet; godkjent og holdt ⇒ traff. Stanset, forbudt eller oppsplitting pålagt og faren bekreftet ⇒ traff; og holdt ⇒ uavklart (bommet bare ved omgjøring). Oppsplitting vurdert, ikke pålagt, og svekket ⇒ bommet; og holdt ⇒ traff. Kindex: uavklart utvikling ⇒ uavklart. Grunnlag for inngrep eller bør undersøkes og svekket ⇒ traff; ingen grunn og svekket ⇒ bommet; ingen grunn og holdt ⇒ traff; bør undersøkes og holdt ⇒ delvis; grunnlag for inngrep og holdt ⇒ bommet (falsk alarm) bare når transaksjonen ble godkjent som meldt, ellers uavklart.',
-    'What happened (weakened, held or unresolved) rests only on documented later developments. The authority: overturned by an appeals board, ministry or court because the basis did not hold ⇒ missed, regardless. Otherwise: unresolved development ⇒ unresolved. Cleared (with or without conditions) and weakened ⇒ missed; cleared and held ⇒ hit. Stopped, prohibited or breakup ordered and the harm confirmed ⇒ hit; and held ⇒ unresolved (missed only if overturned). Breakup considered but not ordered and weakened ⇒ missed; and held ⇒ hit. Kindex: unresolved development ⇒ unresolved. Grounds for intervention or should be investigated and weakened ⇒ hit; no grounds and weakened ⇒ missed; no grounds and held ⇒ hit; should be investigated and held ⇒ partly; grounds for intervention and held ⇒ missed (false alarm) only when the transaction was cleared as notified, otherwise unresolved.',
+    'Hva som skjedde (svekket, holdt eller uavklart) bygger bare på dokumenterte senere utviklinger. Saker under behandling ⇒ uavklart for begge til vedtaket og utviklingen er kjent. Myndigheten: omgjort av klagenemnd, departement eller domstol fordi grunnlaget ikke holdt ⇒ bommet uansett. Ellers: uavklart utvikling ⇒ uavklart. Godkjent (med eller uten vilkår) og svekket ⇒ bommet; godkjent og holdt ⇒ traff. Stanset, forbudt eller oppsplitting pålagt og faren bekreftet ⇒ traff; og holdt ⇒ uavklart (bommet bare ved omgjøring). Oppsplitting vurdert, ikke pålagt, og svekket ⇒ bommet; og holdt ⇒ traff. Kindex: uavklart utvikling ⇒ uavklart. Grunnlag for inngrep eller bør undersøkes og svekket ⇒ traff; ingen grunn og svekket ⇒ bommet; ingen grunn og holdt ⇒ traff; bør undersøkes og holdt ⇒ delvis; grunnlag for inngrep og holdt ⇒ bommet (falsk alarm) bare når transaksjonen ble godkjent som meldt, ellers uavklart.',
+    'What happened (weakened, held or unresolved) rests only on documented later developments. Cases under review ⇒ unresolved for both until the decision and the later development are known. The authority: overturned by an appeals board, ministry or court because the basis did not hold ⇒ missed, regardless. Otherwise: unresolved development ⇒ unresolved. Cleared (with or without conditions) and weakened ⇒ missed; cleared and held ⇒ hit. Stopped, prohibited or breakup ordered and the harm confirmed ⇒ hit; and held ⇒ unresolved (missed only if overturned). Breakup considered but not ordered and weakened ⇒ missed; and held ⇒ hit. Kindex: unresolved development ⇒ unresolved. Grounds for intervention or should be investigated and weakened ⇒ hit; no grounds and weakened ⇒ missed; no grounds and held ⇒ hit; should be investigated and held ⇒ partly; grounds for intervention and held ⇒ missed (false alarm) only when the transaction was cleared as notified, otherwise unresolved.',
   );
+}
+
+/** Saken er ikke avgjort: ingen av dommene i ettertid kan felles ennå. */
+function venter(v: ReturnType<typeof tx>): Ettertidsvurdering {
+  return {
+    dom: 'uavklart',
+    kode: 'under_behandling',
+    begrunnelse: v(
+      'Saken er ikke avgjort ennå. Kindex-beslutningen er låst før vedtaket, og dommene felles når vedtaket og utviklingen etterpå er kjent.',
+      'The case has not been decided yet. The Kindex decision is locked before the decision, and the verdicts are given once the decision and the later development are known.',
+    ),
+  };
 }
 
 /**
  * Myndighetens vedtak i ettertid. Regelen, i rekkefølge:
+ *   0. Saken er under behandling ⇒ uavklart (venter på vedtak).
  *   1. Omgjort av klagenemnd, departement eller domstol fordi grunnlaget ikke holdt
  *      (etterpa.omgjort, feilGrunnlag ikke usann) ⇒ bommet, uansett utviklingen.
  *   2. Utviklingen er uavklart ⇒ uavklart.
@@ -1003,6 +1017,7 @@ export function myndighetenIEttertid(sak: Ettertidssak, sprak?: Sprak): Ettertid
   const v = tx(sprak);
   const e = sak.etterpa;
   const g = valggruppe(sak.utfall);
+  if (g === 'under_behandling') return venter(v);
   const o = e?.omgjort;
   if (o && o.feilGrunnlag !== false) {
     const av = sprak === 'en' ? (o.av.en ?? o.av.nb) : o.av.nb;
@@ -1080,6 +1095,7 @@ export function myndighetenIEttertid(sak: Ettertidssak, sprak?: Sprak): Ettertid
  */
 export function kindexIEttertid(sak: Ettertidssak, beslutning: Beslutning, sprak?: Sprak): Ettertidsvurdering {
   const v = tx(sprak);
+  if (sak.utfall === 'under_behandling') return venter(v);
   const u = sak.etterpa?.utvikling ?? 'uavklart';
   const navn = {
     ingen_grunn_til_inngrep: v('ingen grunn til inngrep', 'no grounds for intervention'),

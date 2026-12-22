@@ -267,7 +267,12 @@ export type Utfall =
   | 'trukket'
   | 'stanset'
   | 'oppsplitting_palagt'
-  | 'oppsplitting_vurdert_ikke_palagt';
+  | 'oppsplitting_vurdert_ikke_palagt'
+  /**
+   * Saken er ikke avgjort ennå. Kindex-beslutningen låses før vedtaket (dato og commit), og
+   * dommene i ettertid er uavklart til vedtaket og utviklingen etterpå er kjent.
+   */
+  | 'under_behandling';
 
 /**
  * Hva som skjedde med konkurransen etter saken: svekket (eller, der transaksjonen ble stanset,

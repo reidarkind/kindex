@@ -39,6 +39,10 @@ Regelen gir `kindex.beslutning` for den meldte transaksjonen (det første scenar
 - Simuleringen holder kostnadene faste: ingen synergier, ingen nyetablering, ingen koordinerte virkninger.
 - Regelen ser bare på tallene. Myndighetene vurderer i tillegg lokale markeder, kjøpermakt, innovasjon, synergier og «failing firm». Uenighet mellom regelen og myndigheten er et signal, ikke en dom.
 
+## Verserende saker
+
+En sak som ikke er avgjort ennå, får `utfall: 'under_behandling'`. Kindex-beslutningen regnes og låses med det samme, og `dato` er datoen den ble låst. Saken skal ha `etterpa.utvikling: 'uavklart'` og `etterpa.avgjorende` (hva som vil avgjøre dommene). Begge dommene i ettertid er `uavklart` med koden `under_behandling` til vedtaket kommer; da settes det faktiske utfallet, og beslutningen endres ikke. Verserende saker står ikke i krysstabellen over myndighetens valg og Kindex-beslutningen. Per desember 2026: Mestergruppen/Optimera, låst 22. desember 2026.
+
 ## I ettertid: hva skjedde, og hvem traff
 
 `etterpa.utvikling` beskriver hva som faktisk skjedde med konkurransen etterpå, med begrunnelse i `etterpa.begrunnelse` (nb og en, med [Kn]):

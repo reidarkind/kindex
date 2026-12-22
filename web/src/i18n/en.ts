@@ -213,6 +213,7 @@ export const en: Ordbok = {
       trukket: 'Withdrawn',
       stanset: 'Blocked',
       oppsplitting_palagt: 'Breakup ordered',
+      under_behandling: 'Under review',
       oppsplitting_vurdert_ikke_palagt: 'Breakup considered, not ordered',
     },
     sakstype: {
@@ -242,6 +243,7 @@ export const en: Ordbok = {
       ingen_inngrep: 'Cleared without remedies',
       tiltak: 'Conditions or remedies',
       stoppet: 'Blocked, prohibited or broken up',
+      under_behandling: 'Under review',
     },
     matrise: {
       tittel: 'The authority, Kindex and hindsight',
