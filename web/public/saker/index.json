@@ -1,6 +1,6 @@
 {
  "versjon": 1,
- "generert": "2026-12-11T09:13:02+00:00",
+ "generert": "2026-12-22T10:45:49+00:00",
  "saker": [
   {
    "id": "att-1982",
@@ -693,6 +693,31 @@
     "ledd": 2,
     "aktorer": 4,
     "storsteAndel": 0.95,
+    "anslatt": true
+   }
+  },
+  {
+   "id": "mestergruppen-optimera-2026",
+   "fil": "mestergruppen-optimera-2026.json",
+   "tittel": {
+    "nb": "Mestergruppen / Optimera",
+    "en": "Mestergruppen / Optimera"
+   },
+   "myndighet": "konkurransetilsynet",
+   "aar": 2026,
+   "land": "NO",
+   "sakstype": "horisontal_fusjon",
+   "utfall": "under_behandling",
+   "beslutning": "bor_undersokes",
+   "utvikling": "uavklart",
+   "myndighetenIEttertid": "uavklart",
+   "kindexIEttertid": "uavklart",
+   "kjede": {
+    "navn": "Byggevarehandel og boligbygging (småhus), Norge 2022/2025",
+    "navnEn": "Building-supplies retail and housebuilding (small houses), Norway 2022/2025",
+    "ledd": 2,
+    "aktorer": 7,
+    "storsteAndel": 0.267,
     "anslatt": true
    }
   }

@@ -26,9 +26,11 @@ import { sak as svedalaSkega } from './svedala-skega-1995.js';
 import { sak as teliaTele2 } from './telia-tele2-2015.js';
 import { sak as ticketmaster } from './ticketmaster-live-nation-2010.js';
 import { sak as tomtomTeleAtlas } from './tomtom-teleatlas-2008.js';
+import { sak as mestergruppenOptimera } from './mestergruppen-optimera-2026.js';
 import { sak as whirlpoolMaytag } from './whirlpool-maytag-2006.js';
 
 export const SAKER: Sak[] = [
+  mestergruppenOptimera,
   icaNg, coopIca, teliaTele2, satsElixia, shellYx, infomediaRetriever, ngMckesson, slbChampionx, leroyHavfisk,
   siemensAlstom, tomtomTeleAtlas,
   att, microsoft, googleSok, amazonWholeFoods,

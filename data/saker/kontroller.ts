@@ -24,7 +24,7 @@ const sakmappe = join(rot, 'web', 'public', 'saker');
 
 const MYNDIGHET = ['konkurransetilsynet', 'konkurrensverket', 'europakommisjonen', 'ftc', 'doj', 'cma', 'domstol', 'annen'];
 const SAKSTYPE = ['horisontal_fusjon', 'vertikal_fusjon', 'samarbeid', 'oppsplitting', 'atferd'];
-const UTFALL = ['godkjent', 'godkjent_med_vilkar', 'forbudt', 'trukket', 'stanset', 'oppsplitting_palagt', 'oppsplitting_vurdert_ikke_palagt'];
+const UTFALL = ['godkjent', 'godkjent_med_vilkar', 'forbudt', 'trukket', 'stanset', 'oppsplitting_palagt', 'oppsplitting_vurdert_ikke_palagt', 'under_behandling'];
 const UTVIKLING = ['konkurransen_svekket', 'konkurransen_holdt', 'uavklart'];
 const BESLUTNING = ['ingen_grunn_til_inngrep', 'bor_undersokes', 'grunnlag_for_inngrep'];
 const FORM = ['cournot', 'logit', 'ces', 'ukjent'];
@@ -160,6 +160,11 @@ function sjekkSak(s: Sak, fil: string): string[] {
   if (!MYNDIGHET.includes(s.myndighet)) f.push(`ugyldig myndighet ${s.myndighet}`);
   if (!SAKSTYPE.includes(s.sakstype)) f.push(`ugyldig sakstype ${s.sakstype}`);
   if (!UTFALL.includes(s.utfall)) f.push(`ugyldig utfall ${s.utfall}`);
+  if (s.utfall === 'under_behandling') {
+    if (s.etterpa?.utvikling !== 'uavklart') f.push('sak under behandling må ha etterpa.utvikling uavklart');
+    if (!s.etterpa?.avgjorende) f.push('sak under behandling må ha etterpa.avgjorende (hva som vil avgjøre dommene)');
+    if (!s.dato) f.push('sak under behandling må ha dato (når Kindex-beslutningen ble låst)');
+  }
   if (typeof s.aar !== 'number') f.push('aar mangler');
   if (s.dato && !/^\d{4}-\d{2}-\d{2}$/.test(s.dato)) f.push(`dato ugyldig ${s.dato}`);
   if (!s.land) f.push('land mangler');

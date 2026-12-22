@@ -213,6 +213,7 @@ export const nb = {
       trukket: 'Trukket',
       stanset: 'Stanset',
       oppsplitting_palagt: 'Oppsplitting pålagt',
+      under_behandling: 'Under behandling',
       oppsplitting_vurdert_ikke_palagt: 'Oppsplitting vurdert, ikke pålagt',
     } as Record<string, string>,
     sakstype: {
@@ -242,6 +243,7 @@ export const nb = {
       ingen_inngrep: 'Godkjent uten tiltak',
       tiltak: 'Vilkår eller tiltak',
       stoppet: 'Stanset, forbudt eller splittet opp',
+      under_behandling: 'Under behandling',
     } as Record<string, string>,
     matrise: {
       tittel: 'Myndigheten, Kindex og ettertiden',

@@ -10,6 +10,7 @@ import {
   forklaring,
   ettertidHvis,
   kindexIEttertid,
+  valggruppe,
   myndighetenIEttertid,
   oppsplitting,
   sakensTerskelsett,
@@ -579,5 +580,15 @@ describe('ettertid: myndigheten og Kindex mot det som skjedde', () => {
   it('forklaringen finnes på begge språk', () => {
     expect(forklaring('ettertid').navn).toBe('Myndigheten og Kindex i ettertid');
     expect(forklaring('ettertid', 'en').navn).toBe('The authority and Kindex in hindsight');
+  });
+});
+
+describe('sak under behandling', () => {
+  it('gir uavklart for begge dommene i ettertid, med koden under_behandling', () => {
+    const sak = { utfall: 'under_behandling' as const, etterpa: { tekst: { nb: '', en: '' }, utvikling: 'konkurransen_svekket' as const, begrunnelse: { nb: '', en: '' } } };
+    expect(valggruppe('under_behandling')).toBe('under_behandling');
+    expect(myndighetenIEttertid(sak)).toMatchObject({ dom: 'uavklart', kode: 'under_behandling' });
+    for (const b of ['ingen_grunn_til_inngrep', 'bor_undersokes', 'grunnlag_for_inngrep'] as const)
+      expect(kindexIEttertid(sak, b)).toMatchObject({ dom: 'uavklart', kode: 'under_behandling' });
   });
 });
